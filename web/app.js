@@ -367,7 +367,9 @@ const BASE_STORIES = [
     dateEn: "Dec 22, 2026",
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
-    image: "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
+    image: "assets/photos/cairo_market.jpg",
+    creditAr: "أرشيف MIT Libraries · سوق خضار شعبي · Openverse (CC BY-NC 2.0)",
+    creditEn: "MIT Libraries Archive · Public Produce Market · Openverse (CC BY-NC 2.0)",
     quoteAr: "«الأمل مش شعارات.. الأمل إن 20 أسرة يتفقوا يشتروا سوا من الغيط للبيت مباشرة.»",
     quoteEn: "“Hope isn't a slogan—it's 20 households organizing a direct weekly order from the farm to the block.”",
     bodyAr: [
@@ -400,8 +402,9 @@ const BASE_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/cairo_traffic.jpg",
-    creditAr: "تصوير: David Evers · شوارع وسط القاهرة · Wikimedia Commons (CC BY 2.0)",
-    creditEn: "Photo: David Evers · Downtown Cairo Streets · Wikimedia Commons (CC BY 2.0)",
+    motionLoopUrl: "assets/video/loop_cairo_traffic.mp4",
+    creditAr: "فيديو لوب (MP4) عن تصوير David Evers · وسط القاهرة · CC BY 2.0",
+    creditEn: "MP4 Street Loop from David Evers · Downtown Cairo · CC BY 2.0",
     quoteAr: "«الوقت هو العملة الوحيدة اللي مبتتعوضش — والمدينة العادلة بتقيس نفسها بزمن المشوار.»",
     quoteEn: "“Time is the one currency you never earn back—a fair city measures itself by commute time.”",
     bodyAr: [
@@ -545,6 +548,7 @@ function applyLanguage() {
   renderFrontPage();
   renderBalanceBand();
   renderNumbersStage();
+  renderStreetWalk(state.streetWalkIdx || 0);
   updateFollowedUI();
   if ($("homeBaRange") && $("homeBaBefore")) {
     const pct = 100 - Number($("homeBaRange").value);
@@ -685,7 +689,9 @@ function renderFrontPage() {
     <article class="story-card">
       ${formatSignalBadge(st.signal)}
       <div class="story-card-img-wrap">
-        <img class="story-card-img ${/ISHARA_Slide_/.test(st.image) ? "is-slide" : "ishara-print-photo"}" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+        ${st.motionLoopUrl
+          ? `<video class="story-card-img" src="${assetUrl(st.motionLoopUrl)}" poster="${assetUrl(st.image)}" autoplay muted loop playsinline data-open-story="${st.id}"></video>`
+          : `<img class="story-card-img ishara-print-photo" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />`}
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة القصة]", "[Lite Mode: Story image hidden]")}</div>
         ${st.creditAr ? `<div class="photo-credit"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
       </div>
@@ -1615,6 +1621,73 @@ async function syncSupabase() {
   }
 }
 
+/* ---------- Living-Street Interactive Scrollytelling Band (Homepage Chart.js + Traffic Light) ---------- */
+function renderStreetWalk(idx) {
+  state.streetWalkIdx = idx;
+  const stage = $("streetWalkStage");
+  if (!stage) return;
+  if (state.streetChart) {
+    state.streetChart.destroy();
+    state.streetChart = null;
+  }
+
+  document.querySelectorAll("#streetWalkStops .sw-stop").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.sw) === idx);
+  });
+  const colors = ["red", "amber", "green"];
+  const activeCol = colors[idx] || "red";
+  if ($("swLampRed")) $("swLampRed").classList.toggle("active", activeCol === "red");
+  if ($("swLampAmber")) $("swLampAmber").classList.toggle("active", activeCol === "amber");
+  if ($("swLampGreen")) $("swLampGreen").classList.toggle("active", activeCol === "green");
+
+  if (idx === 2) {
+    stage.innerHTML = `
+      <span class="kicker green">${t("محطة 03 · إشارة خضراء", "STOP 03 · GREEN LIGHT")}</span>
+      <h3 class="h-milan" style="color:#F7F5EF;margin:0;">${t("تعاونيات الأحياء: من الغيط للبيت مباشرة", "Neighborhood Co-ops: Direct Farm-to-Block")}</h3>
+      <img class="ishara-print-photo" src="${assetUrl("assets/photos/cairo_market.jpg")}" alt="${t("سوق خضار شعبي", "Produce market")}" style="width:100%;height:185px;object-fit:cover;border:1px solid rgba(255,255,255,0.16);" />
+      <p style="margin:0;font-size:0.88rem;color:#C5C1B7;line-height:1.7;">${t("تنظيم 20–30 أسرة في حي واحد للشراء الجماعي المباشر يقلّص 3 حلقات وساطة ويرفع دخل المزارع الصغير.", "Organizing 20–30 households on one block cuts 3 middleman layers and raises small-farmer income.")}</p>
+      <button type="button" class="link-action" style="color:#4ADE80;" data-open-story="green-coops">${t("افتح ملف البدائل الخضراء كاملًا ←", "Open Full Green Co-ops Dossier →")}</button>
+    `;
+    bindStoryTriggers(stage);
+    return;
+  }
+
+  stage.innerHTML = `
+    <span class="kicker ${idx === 0 ? "red-light" : "amber"}">${idx === 0 ? t("محطة 01 · بيانات CAPMAS 2023/24", "STOP 01 · CAPMAS 2023/24 DATA") : t("محطة 02 · دراسة البنك الدولي لزحام القاهرة", "STOP 02 · WORLD BANK CAIRO STUDY")}</span>
+    <div class="street-chart-box"><canvas id="streetWalkCanvas"></canvas></div>
+    <button type="button" class="link-action" style="color:#E9C46A;" data-open-story="${idx === 0 ? "shrinkflation" : "commute-hours"}">${idx === 0 ? t("افتح تحقيق الغلاء الكامل ←", "Open Full Cost-of-Living Dossier →") : t("افتح ملف ساعات الطريق ←", "Open Full Commute Dossier →")}</button>
+  `;
+  bindStoryTriggers(stage);
+
+  const ctx = $("streetWalkCanvas");
+  if (!ctx || typeof Chart === "undefined") return;
+  const cfg = idx === 0 ? {
+    labels: isEn() ? ["Poorest 20%", "National Avg", "Top Bracket"] : ["أفقر 20%", "المتوسط الوطني", "الشريحة الأعلى"],
+    data: [50.6, 40.2, 25.4],
+    label: isEn() ? "% of Household Budget Spent on Food (CAPMAS)" : "نسبة الإنفاق على الغذاء من ميزانية الأسرة (CAPMAS)",
+    colors: ["#E63946", "#E9C46A", "#64748B"]
+  } : {
+    labels: isEn() ? ["Wasted Time & Delays", "Health / Emissions", "Fuel & Other"] : ["الوقت المهدر والتأخير", "الكلفة الصحية والعوادم", "الوقود وبنود أخرى"],
+    data: [50, 19, 31],
+    label: isEn() ? "Breakdown of Cairo Congestion Cost (% — World Bank)" : "توزيع كلفة زحام القاهرة (% — البنك الدولي)",
+    colors: ["#E9C46A", "#E63946", "#64748B"]
+  };
+
+  state.streetChart = new Chart(ctx, {
+    type: "bar",
+    data: { labels: cfg.labels, datasets: [{ label: cfg.label, data: cfg.data, backgroundColor: cfg.colors }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: "#ECE9E1" } } },
+      scales: {
+        x: { ticks: { color: "#ECE9E1" }, grid: { color: "rgba(255,255,255,0.08)" } },
+        y: { beginAtZero: true, max: 60, ticks: { color: "#ECE9E1" }, grid: { color: "rgba(255,255,255,0.08)" } }
+      }
+    }
+  });
+}
+
 /* ---------- Event Binding ---------- */
 function bindStoryTriggers(root) {
   root.querySelectorAll("[data-open-story]").forEach((el) => {
@@ -1676,6 +1749,7 @@ function init() {
   renderFrontPage();
   renderBalanceBand();
   renderNumbersStage();
+  renderStreetWalk(state.streetWalkIdx || 0);
   updateFollowedUI();
   if ($("homeBaRange") && $("homeBaBefore")) {
     const pct = 100 - Number($("homeBaRange").value);
@@ -1708,6 +1782,12 @@ function init() {
   };
   window.addEventListener("scroll", updateRoadProgress, { passive: true });
   updateRoadProgress();
+
+  // Living-Street Scrollytelling band init
+  renderStreetWalk(0);
+  document.querySelectorAll("#streetWalkStops .sw-stop").forEach((btn) => {
+    btn.addEventListener("click", () => renderStreetWalk(Number(btn.dataset.sw)));
+  });
 
   // Top strip tools
   $("themeToggle").addEventListener("click", () => {
