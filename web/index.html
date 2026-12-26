@@ -72,9 +72,8 @@
       <nav class="rail-stops">
         <button type="button" class="rail-stop rail-signs-btn" id="railSignsBtn" data-ar="الإشارات ▾" data-en="Signs ▾">الإشارات ▾</button>
         <a href="#walk-the-street" class="rail-stop" data-stop="walk-the-street" data-lamp="red" data-ar="الشارع لمين؟" data-en="The Street">الشارع لمين؟</a>
-        <a href="#street-culture" class="rail-stop" data-stop="street-culture" data-lamp="green" data-ar="تقاطع وخضراء" data-en="Cross & Green">تقاطع وخضراء</a>
-        <a href="#numbers-feature" class="rail-stop" data-stop="numbers-feature" data-lamp="amber" data-ar="رادار الأرقام" data-en="Data Radar">رادار الأرقام</a>
-        <a href="#media-hub" class="rail-stop" data-stop="media-hub" data-lamp="red" data-ar="الريلز" data-en="Reels">الريلز</a>
+        <a href="#numbers-feature" class="rail-stop" data-stop="numbers-feature" data-lamp="amber" data-ar="رادار" data-en="Radar">رادار</a>
+        <a href="#media-hub" class="rail-stop" data-stop="media-hub" data-lamp="red" data-ar="ع الماشي" data-en="Reels">ع الماشي</a>
         <a href="#send-signal" class="rail-stop" data-stop="send-signal" data-lamp="green" data-ar="منطقة عمل" data-en="Work Zone">منطقة عمل</a>
       </nav>
     </div>
@@ -212,25 +211,12 @@
     <!-- Zebra Crosswalk Architectural Divider -->
     <div class="zebra-crosswalk" aria-hidden="true"></div>
 
-    <!-- Crossroads & Green Light (Mapped Directly to Traffic-Sign Grammar!) -->
-    <section id="street-culture" class="editorial-band">
-      <div class="container">
-        <div class="band-head">
-          <div>
-            <span class="kicker green" data-ar="تقاطع طرق وإشارة خضراء" data-en="CROSSROADS & GREEN LIGHT">تقاطع طرق وإشارة خضراء</span>
-            <h2 class="h-milan" data-ar="ثقافة، كورة، وتجارب نجحت بالفعل" data-en="Street Culture, Football & Solutions That Worked">ثقافة، كورة، وتجارب نجحت بالفعل</h2>
-          </div>
-        </div>
-        <div id="balanceGrid" class="balance-grid"></div>
-      </div>
-    </section>
-
-    <!-- Speed Radar · Verified Numbers with Primary Source Citations -->
+    <!-- Radar · Verified Numbers with Primary Source Citations -->
     <section id="numbers-feature" class="editorial-band tinted-band">
       <div class="container">
         <div class="band-head">
           <div>
-            <span class="kicker amber" data-ar="رادار الأرقام · موثّق بالمصدر" data-en="DATA RADAR · CITED PRIMARY SOURCES">رادار الأرقام · موثّق بالمصدر</span>
+            <span class="kicker amber" data-ar="رادار · أرقام موثّقة بالمصدر" data-en="RADAR · CITED PRIMARY DATA">رادار · أرقام موثّقة بالمصدر</span>
             <h2 class="h-milan" data-ar="بين الكلام الرسمي والواقع اللي بنعيشه" data-en="Between Official Claims and Everyday Reality">بين الكلام الرسمي والواقع اللي بنعيشه</h2>
           </div>
           <div class="num-tabs" id="numTabs">
@@ -281,43 +267,46 @@
       </div>
     </section>
 
-    <!-- REAL Playable Vertical Reels & Video Hub -->
+    <!-- REAL Playable Vertical Reels & Video Hub ("ع الماشي · ريلز") -->
     <section id="media-hub" class="editorial-band dark-band">
       <div class="container">
         <div class="band-head">
           <div>
-            <span class="kicker red-light" data-ar="فيديو وريلز" data-en="REELS & VIDEO">فيديو وريلز</span>
-            <h2 class="h-milan" data-ar="إشارة في دقيقة — ريلز حقيقية قابلة للتشغيل بالصوت" data-en="ISHARA in 60 Seconds — Playable Vertical Reels">إشارة في دقيقة — ريلز حقيقية قابلة للتشغيل بالصوت</h2>
+            <span class="kicker red-light" data-ar="ع الماشي · ريلز إشارة" data-en="ON THE MOVE · ISHARA REELS">ع الماشي · ريلز إشارة</span>
+            <h2 class="h-milan" data-ar="ع الماشي — ريلز موشن بالصوت المصري والوثيقة" data-en="On the Move — Editorial Motion Reels (Egyptian Arabic + EN Subtitles)">ع الماشي — ريلز موشن بالصوت المصري والوثيقة</h2>
           </div>
         </div>
         <div class="media-grid">
           <article class="reel-card">
             <div class="reel-video-wrap">
-              <video controls playsinline preload="metadata" poster="assets/art_tv_remote.jpg" src="assets/video/reel_national_tv.mp4"></video>
+              <video data-reel-id="reel_national_tv" controls playsinline preload="metadata" poster="assets/art_tv_remote.jpg" src="assets/video/reel_national_tv.mp4"></video>
               <div class="low-bw-note" data-ar="[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]" data-en="[Lite Mode: Reel paused]">[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]</div>
             </div>
+            <span class="reel-lang-pill" data-ar="صوت مصري · استوديو إشارة" data-en="Egyptian Arabic Audio · English Subtitles ON">صوت مصري · استوديو إشارة</span>
             <h3 class="h-milan" data-ar="أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه" data-en="You Rarely Turn on Public TV—Yet Its Debt Hit EGP 88.3B">أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه</h3>
-            <p data-ar="ريل رأسي بالصوت العربي يشرح تسوية ديون ماسبيرو بالأصول العامة." data-en="Playable vertical Reel with Arabic narration unpacking Maspero's EGP 88.3B asset-for-debt swap.">ريل رأسي بالصوت العربي يشرح تسوية ديون ماسبيرو بالأصول العامة.</p>
+            <p data-ar="ريل موشن بالصوت المصري يشرح تسوية ديون ماسبيرو بالأصول العامة." data-en="Editorial motion Reel with Egyptian Arabic voiceover and synced English subtitles unpacking Maspero's EGP 88.3B asset-for-debt swap.">ريل موشن بالصوت المصري يشرح تسوية ديون ماسبيرو بالأصول العامة.</p>
             <button class="link-action" type="button" data-open-story="national-tv" data-ar="افتح التحقيق الكامل والوثائق ←" data-en="Open Full Investigation →">افتح التحقيق الكامل والوثائق ←</button>
           </article>
 
           <article class="reel-card">
             <div class="reel-video-wrap">
-              <video controls playsinline preload="metadata" poster="assets/art_traffic_signal.jpg" src="assets/video/reel_12_signs.mp4"></video>
+              <video data-reel-id="reel_12_signs" controls playsinline preload="metadata" poster="assets/art_traffic_signal.jpg" src="assets/video/reel_12_signs.mp4"></video>
               <div class="low-bw-note" data-ar="[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]" data-en="[Lite Mode: Reel paused]">[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]</div>
             </div>
+            <span class="reel-lang-pill" data-ar="صوت مصري · استوديو إشارة" data-en="Egyptian Arabic Audio · English Subtitles ON">صوت مصري · استوديو إشارة</span>
             <h3 class="h-milan" data-ar="إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك" data-en="How to Read ISHARA in 1 Second: 12 Road Signs">إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك</h3>
-            <p data-ar="الريل التعريفي المثبّت بالصوت يشرح خريطة الإشارات الحمراء والصفراء والخضراء." data-en="Playable launch Reel introducing our 12-sign editorial road map.">الريل التعريفي المثبّت بالصوت يشرح خريطة الإشارات الحمراء والصفراء والخضراء.</p>
+            <p data-ar="الريل التعريفي المثبّت بالصوت المصري يشرح خريطة الإشارات الحمراء والصفراء والخضراء." data-en="Launch motion Reel with Egyptian Arabic narration and synced English subtitles introducing our 12-sign road map.">الريل التعريفي المثبّت بالصوت المصري يشرح خريطة الإشارات الحمراء والصفراء والخضراء.</p>
             <button class="link-action" type="button" id="openGuideModalBtn" data-ar="اعرض دليل الإشارات الـ 12 ←" data-en="Open 12 Signs Atlas →">اعرض دليل الإشارات الـ 12 ←</button>
           </article>
 
           <article class="reel-card">
             <div class="reel-video-wrap">
-              <video controls playsinline preload="metadata" poster="assets/art_receipt_loupe.jpg" src="assets/video/reel_shrinkflation.mp4"></video>
+              <video data-reel-id="reel_shrinkflation" controls playsinline preload="metadata" poster="assets/art_receipt_loupe.jpg" src="assets/video/reel_shrinkflation.mp4"></video>
               <div class="low-bw-note" data-ar="[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]" data-en="[Lite Mode: Reel paused]">[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]</div>
             </div>
+            <span class="reel-lang-pill" data-ar="صوت مصري · استوديو إشارة" data-en="Egyptian Arabic Audio · English Subtitles ON">صوت مصري · استوديو إشارة</span>
             <h3 class="h-milan" data-ar="نفس العلبة.. وزن أقل وسعر أعلى: أرقام CAPMAS الحقيقية" data-en="Same Box, Lighter Weight: Verified CAPMAS Numbers">نفس العلبة.. وزن أقل وسعر أعلى: أرقام CAPMAS الحقيقية</h3>
-            <p data-ar="ريل بيانات سريع بالصوت يكشف كيف يبتلع الغذاء أكثر من نصف دخل الأسر الأفقر." data-en="Playable data Reel explaining why food absorbs over half of lower-income budgets.">ريل بيانات سريع بالصوت يكشف كيف يبتلع الغذاء أكثر من نصف دخل الأسر الأفقر.</p>
+            <p data-ar="ريل بيانات موشن بالصوت المصري يكشف كيف يبتلع الغذاء أكثر من نصف دخل الأسر الأفقر." data-en="Data motion Reel with Egyptian Arabic voiceover and synced English subtitles explaining why food absorbs over half of lower-income budgets.">ريل بيانات موشن بالصوت المصري يكشف كيف يبتلع الغذاء أكثر من نصف دخل الأسر الأفقر.</p>
             <button class="link-action" type="button" data-open-story="shrinkflation" data-ar="افتح ملف الكروس ميديا الكامل ←" data-en="Open Full Cross-Media Dossier →">افتح ملف الكروس ميديا الكامل ←</button>
           </article>
         </div>
@@ -420,7 +409,7 @@
           <h4 data-ar="أقسام إشارة" data-en="Sections">أقسام إشارة</h4>
           <ul>
             <li><a href="#top" data-sec-jump="red" data-ar="إشارة حمراء · قضايا عاجلة" data-en="Red Light · Urgent">إشارة حمراء · قضايا عاجلة</a></li>
-            <li><a href="#top" data-sec-jump="amber" data-ar="إشارة صفراء · رادار الأرقام" data-en="Amber · Data Radar">إشارة صفراء · رادار الأرقام</a></li>
+            <li><a href="#top" data-sec-jump="amber" data-ar="إشارة صفراء · رادار" data-en="Amber · Radar">إشارة صفراء · رادار</a></li>
             <li><a href="#top" data-sec-jump="cross" data-ar="تقاطع طرق · ثقافة ومدينة" data-en="Crossroads · Culture & City">تقاطع طرق · ثقافة ومدينة</a></li>
             <li><a href="#top" data-sec-jump="green" data-ar="إشارة خضراء · تجارب نجحت" data-en="Green · What Works">إشارة خضراء · تجارب نجحت</a></li>
           </ul>
