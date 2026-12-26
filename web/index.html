@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إشارة | ISHARA — طريقك على فين؟</title>
-  <meta name="description" content="إشارة.. طريقك على فين؟ منصة صحفية شعبية مستقلة تقرأ الحياة اليومية والشارع والثقافة والاقتصاد والمدينة والعالم — بالقصص والوثائق والبيانات المفتوحة." />
+  <title>إشارة | ISHARA — رايحين لفين؟</title>
+  <meta name="description" content="إشارة.. رايحين لفين؟ منصة صحفية شعبية مستقلة تقرأ الحياة اليومية والشارع والثقافة والاقتصاد والمدينة والعالم — بالقصص والوثائق والبيانات المفتوحة." />
   <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-dark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,7 +54,7 @@
             <span class="wm-en">ISHARA</span>
           </div>
         </a>
-        <p class="brand-slogan" data-ar="إشارة.. طريقك على فين؟" data-en="ISHARA — Where does the road lead?">إشارة.. طريقك على فين؟</p>
+        <p class="brand-slogan" data-ar="إشارة.. رايحين لفين؟" data-en="ISHARA — Where are we headed?">إشارة.. رايحين لفين؟</p>
       </div>
 
       <!-- Search Drawer -->
@@ -65,11 +65,14 @@
     </div>
   </header>
 
-  <!-- Sticky 12 Bespoke Wayfinding Traffic-Sign Navigation Bar -->
+  <!-- Sticky 12 Bespoke Wayfinding Traffic-Sign Navigation Bar + Road-Line Scroll Progress -->
   <div class="signals-bar-wrap">
     <div class="container signals-bar-container">
       <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة"></nav>
       <a href="#send-signal" class="snav-cta" data-ar="ابعتلنا إشارة" data-en="Send a Tip">ابعتلنا إشارة</a>
+    </div>
+    <div class="road-progress-track" aria-hidden="true">
+      <div class="road-progress-fill" id="roadProgressFill"></div>
     </div>
   </div>
 
@@ -112,6 +115,9 @@
         <button id="heroQuoteCardBtn" class="quote-card-btn" type="button" data-ar="حوّل الاقتباس لبطاقة ستوري (1080×1350)" data-en="Export 1080×1350 Story Card">حوّل الاقتباس لبطاقة ستوري (1080×1350)</button>
       </div>
     </div>
+
+    <!-- Zebra Crosswalk Architectural Divider -->
+    <div class="zebra-crosswalk" aria-hidden="true"></div>
 
     <!-- Anti-Gloom Editorial Balance Band (25% Street/Culture/Irony + 25% Green Alternatives) -->
     <section class="editorial-band">
@@ -207,6 +213,9 @@
       </div>
     </section>
 
+    <!-- Work-Zone Caution-Tape Divider -->
+    <div class="caution-tape-rule" aria-hidden="true"></div>
+
     <!-- All-Domains Citizen Story Submission ("ابعتلنا إشارة" — Live Supabase RLS) -->
     <section id="send-signal" class="editorial-band tinted-band">
       <div class="container two-split">
@@ -270,8 +279,8 @@
               <span class="wm-en">ISHARA</span>
             </div>
           </div>
-          <p class="footer-slogan" data-ar="إشارة.. طريقك على فين؟ — منصة صحفية شعبية مستقلة." data-en="ISHARA — Where does the road lead? Independent public-interest journalism.">
-            إشارة.. طريقك على فين؟ — منصة صحفية شعبية مستقلة.
+          <p class="footer-slogan" data-ar="إشارة.. رايحين لفين؟ — منصة صحفية شعبية مستقلة." data-en="ISHARA — Where are we headed? Independent public-interest journalism.">
+            إشارة.. رايحين لفين؟ — منصة صحفية شعبية مستقلة.
           </p>
         </div>
 
