@@ -3,341 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إشارة | ISHARA — مختبر صحفي استقصائي مستقل</title>
-  <meta name="description" content="إشارة | ISHARA: مختبر صحفي استقصائي تحليلي مستقل. نبدأ من الفاتورة والشارع لنفكّك السياسات العامة وكارتيلات السوق بالأدلة المفتوحة." />
+  <title>إشارة | ISHARA — طريقك على فين؟</title>
+  <meta name="description" content="إشارة.. طريقك على فين؟ صحافة شعبية مستقلة تقرأ الحياة اليومية والشارع والثقافة والاقتصاد والمدينة والعالم — بالقصص والأرقام المفتوحة." />
+  <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-dark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle archival paper grain overlay -->
   <div class="grain-layer" aria-hidden="true"></div>
 
-  <!-- Broadsheet Masthead -->
+  <!-- Masthead (Concept C Diamond Traffic-Sign Emblem + Unified Broadsheet Header) -->
   <header class="masthead">
     <div class="container">
-      <div class="masthead-utility">
-        <div class="utility-meta">
-          <span data-ar="القاهرة · عدد تأسيسي مفتوح" data-en="CAIRO · OPEN LIVING EDITION">القاهرة · عدد تأسيسي مفتوح</span>
-          <span class="sep">/</span>
-          <time id="issueDate" datetime="2026-12-26">26 ديسمبر 2026</time>
+      <div class="masthead-top">
+        <div class="edition-meta">
+          <span data-ar="القاهرة · عدد حي ومستمر" data-en="CAIRO · LIVING EDITION">القاهرة · عدد حي ومستمر</span>
+          <span class="slash">/</span>
+          <time datetime="2026-12-26">26 ديسمبر 2026</time>
         </div>
-        <div class="utility-controls">
-          <button id="themeToggle" class="util-btn" type="button" data-ar="وضع الحبر الداكن" data-en="Obsidian Mode">وضع الحبر الداكن</button>
-          <button id="langToggle" class="util-btn" type="button">EN / عربي</button>
+        <div class="masthead-tools">
+          <button id="searchToggle" class="tool-btn" type="button" data-ar="بحث في الأرشيف" data-en="Search">بحث في الأرشيف</button>
+          <button id="themeToggle" class="tool-btn" type="button" data-ar="الوضع الداكن" data-en="Dark Mode">الوضع الداكن</button>
+          <button id="langToggle" class="tool-btn" type="button">EN / عربي</button>
         </div>
       </div>
 
-      <div class="masthead-brand-row">
-        <a href="#frontpage" class="masthead-logo" aria-label="إشارة | ISHARA">
-          <img class="wordmark-img logo-paper" src="assets/ISHARA_Wordmark_DarkInk_Transparent.png" alt="إشارة | ISHARA" />
-          <img class="wordmark-img logo-obsidian" src="assets/ISHARA_Wordmark_WhiteInk_Transparent.png" alt="إشارة | ISHARA" />
+      <div class="masthead-brand">
+        <a href="#top" class="concept-c-lockup" data-section-link="all" aria-label="إشارة | ISHARA">
+          <img class="emblem-svg emblem-dark" src="assets/ishara-sign-emblem-dark.svg" alt="" />
+          <img class="emblem-svg emblem-light" src="assets/ishara-sign-emblem-light.svg" alt="" />
+          <div class="wordmark-stack">
+            <span class="wm-ar">إشارة</span>
+            <span class="wm-en">ISHARA</span>
+          </div>
         </a>
-        <p class="masthead-tagline" data-ar="مختبر صحفي استقصائي تحليلي مستقل — الوثيقة أولًا، والإنسان في المركز" data-en="Independent Investigative & Analytical Media Lab — Evidence First, People at the Center">
-          مختبر صحفي استقصائي تحليلي مستقل — الوثيقة أولًا، والإنسان في المركز
+        <p class="brand-slogan" data-ar="إشارة.. طريقك على فين؟" data-en="ISHARA — Where does the road lead?">
+          إشارة.. طريقك على فين؟
         </p>
       </div>
 
-      <nav class="edition-nav" aria-label="أقسام إشارة">
-        <a href="#frontpage" data-ar="الصفحة الأولى" data-en="Front Page">الصفحة الأولى</a>
-        <a href="#discrepancy-lab" data-ar="مختبر التضارب الإحصائي" data-en="Discrepancy Lab">مختبر التضارب الإحصائي</a>
-        <a href="#signs-atlas" data-ar="أطلس إشارات الطريق" data-en="Traffic Signs Atlas">أطلس إشارات الطريق</a>
-        <a href="#evidence-room" data-ar="غرفة الأدلة المفتوحة" data-en="Open Evidence Room">غرفة الأدلة المفتوحة</a>
-        <a href="#changelog" data-ar="سجل التصحيحات والجدار الناري" data-en="Changelog & Firewall">سجل التصحيحات والجدار الناري</a>
-        <a href="#citizen-portal" class="nav-accent" data-ar="أرسل فاتورة أو وثيقة" data-en="Send Receipt / Tip">أرسل فاتورة أو وثيقة</a>
+      <!-- Search Drawer -->
+      <div id="searchBar" class="search-drawer hidden">
+        <input id="globalSearch" type="search" placeholder="ابحث في القصص والتحقيقات (مثل: التلفزيون، الكورة، الغلاء، المواصلات، المناخ)..." />
+        <button id="clearSearch" class="tool-btn" type="button" data-ar="مسح" data-en="Clear">مسح</button>
+      </div>
+
+      <!-- Street-Friendly Traffic-Sign Navigation (Zero Academic Jargon!) -->
+      <nav class="signal-nav" id="signalNav" aria-label="أقسام إشارة">
+        <button class="snav-item active" data-sec="all" type="button" data-ar="الصفحة الأولى" data-en="Front Page">الصفحة الأولى</button>
+        <button class="snav-item" data-sec="red_urgent" type="button">
+          <i class="nav-dot red"></i><span data-ar="إشارة حمراء · قضايا عاجلة" data-en="Red Light · Urgent">إشارة حمراء · قضايا عاجلة</span>
+        </button>
+        <button class="snav-item" data-sec="amber_numbers" type="button">
+          <i class="nav-dot amber"></i><span data-ar="إشارة صفراء · بالأرقام" data-en="Amber · Numbers">إشارة صفراء · بالأرقام</span>
+        </button>
+        <button class="snav-item" data-sec="noentry_culture_city" type="button">
+          <i class="nav-dot dark"></i><span data-ar="ممنوع الدخول · ثقافة ومدينة" data-en="No Entry · Culture & City">ممنوع الدخول · ثقافة ومدينة</span>
+        </button>
+        <button class="snav-item" data-sec="green_alternatives" type="button">
+          <i class="nav-dot green"></i><span data-ar="إشارة خضراء · تجارب نجحت" data-en="Green · What Works">إشارة خضراء · تجارب نجحت</span>
+        </button>
+        <button class="snav-item" data-sec="video_audio" type="button" data-ar="فيديو وصوت" data-en="Video & Audio">فيديو وصوت</button>
+        <a href="#send-signal" class="snav-cta" data-ar="ابعتلنا إشارة" data-en="Send a Tip">ابعتلنا إشارة</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Front Page Broadsheet Spread -->
-    <section id="frontpage" class="frontpage">
-      <div class="container front-grid">
-        <!-- Lead Story (7 cols) -->
-        <article class="lead-story">
-          <div class="story-signal-line">
-            <span class="signal-stamp red" data-ar="إشارة حمراء — قِف" data-en="RED LIGHT — STOP">إشارة حمراء — قِف</span>
-            <span class="story-deck-code">SIG-01 / ملف الغلاء المفتوح v0.9</span>
-          </div>
-
-          <h1 class="display-milan" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Stop Being a Wave and Become the System?">
-            لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟
-          </h1>
-          <p class="bilingual-subhead" dir="ltr">
-            WHEN DID RISING PRICES STOP BEING A "WAVE" AND BECOME <em>the system?</em>
-          </p>
-
-          <figure class="lead-figure">
-            <img src="assets/art_receipt_loupe.jpg" alt="كولاج المكبّر وفاتورة السوق — ملف الاقتصاد اليومي" />
-            <figcaption data-ar="ملف الاقتصاد اليومي: تفكيك فجوة السعر والوزن (التضخم الانكماشي) مقابل الأجور الاسمية الثابتة." data-en="Everyday Economy Dossier: Dissecting shrinkflation and shelf weights against frozen nominal wages.">
-              ملف الاقتصاد اليومي: تفكيك فجوة السعر والوزن (التضخم الانكماشي) مقابل الأجور الاسمية الثابتة.
-            </figcaption>
-          </figure>
-
-          <p class="lead-standfirst" data-ar="الموجة تمرّ ثم تستقر الأسعار. حين يقفز الرقم كل شهر ولا يعود أبدًا، ويصغر حجم العبوة داخل نفس الغلاف، فنحن أمام إعادة هندسة كاملة لقواعد البقاء اليومي — لا أزمة طارئة تُحل بنصيحة «وفّر كوب القهوة»." data-en="A wave passes and prices settle. When a new number arrives every month and never retreats—while portions quietly shrink inside the same wrapper—we are living through a structural redesign of everyday survival.">
-            الموجة تمرّ ثم تستقر الأسعار. حين يقفز الرقم كل شهر ولا يعود أبدًا، ويصغر حجم العبوة داخل نفس الغلاف، فنحن أمام إعادة هندسة كاملة لقواعد البقاء اليومي — لا أزمة طارئة تُحل بنصيحة «وفّر كوب القهوة».
-          </p>
-
-          <div class="lead-actions">
-            <button class="ink-btn primary" type="button" data-open-dossier="shrinkflation" data-ar="اقرأ الملف الحي وعاين الشرائح" data-en="Open Living Dossier & Slides">اقرأ الملف الحي وعاين الشرائح</button>
-            <a href="#evidence-room" class="ink-btn ghost" data-ar="تصفح الأدلة الخام (CSV / JSON)" data-en="Inspect Raw Evidence (CSV / JSON)">تصفح الأدلة الخام (CSV / JSON)</a>
-          </div>
-        </article>
-
-        <!-- Secondary Editorial Column (5 cols) -->
-        <aside class="side-column">
-          <!-- Dispatch 1 -->
-          <article class="dispatch-item">
-            <div class="dispatch-media">
-              <img src="assets/art_tv_remote.jpg" alt="كولاج الريموت وإشارة الطريق — ملف التلفزيون الوطني" />
-            </div>
-            <div class="dispatch-copy">
-              <span class="signal-stamp red" data-ar="ممنوع الدخول" data-en="NO ENTRY">ممنوع الدخول</span>
-              <h2 class="display-zain" data-ar="لماذا يطفئ الناس جهاز التحكم؟ التلفزيون الذي لم يعد يراه أحد" data-en="Why Do People Turn Off the Remote? The National TV Nobody Watches">
-                لماذا يطفئ الناس جهاز التحكم؟ التلفزيون الذي لم يعد يراه أحد
-              </h2>
-              <p data-ar="أنت تدفع فاتورته مرتين عبر الموازنة العامة ورسوم الكهرباء، ثم تهرب إلى منصات تجارية تبيع ساعات مسائك خلف جدران اشتراك متصاعدة." data-en="You pay for it twice through public taxes and electricity levies, then flee to commercial algorithms locking culture behind rising paywalls.">
-                أنت تدفع فاتورته مرتين عبر الموازنة العامة ورسوم الكهرباء، ثم تهرب إلى منصات تجارية تبيع ساعات مسائك خلف جدران اشتراك متصاعدة.
-              </p>
-              <button class="text-link-btn" type="button" data-open-dossier="national-tv" data-ar="افتح مسودة الملف والسكريبت الكامل ←" data-en="Read Full Dossier & Script →">افتح مسودة الملف والسكريبت الكامل ←</button>
-            </div>
-          </article>
-
-          <!-- Dispatch 2 -->
-          <article class="dispatch-item">
-            <div class="dispatch-media">
-              <img src="assets/art_traffic_signal.jpg" alt="كولاج إشارة المرور — دليل إشارات إشارة" />
-            </div>
-            <div class="dispatch-copy">
-              <span class="signal-stamp amber" data-ar="دليل القراءة المثبّت" data-en="PINNED FIELD GUIDE">دليل القراءة المثبّت</span>
-              <h2 class="display-lifta" data-ar="12 إشارة مرور لقراءة الاقتصاد والسياسة والشارع في ثانية واحدة" data-en="12 Journalistic Traffic Signs to Decode Everyday Power">
-                12 إشارة مرور لقراءة الاقتصاد والسياسة والشارع في ثانية واحدة
-              </h2>
-              <p data-ar="من الإشارة الحمراء إلى «تحويلة» و«انعطف يسارًا» و«طريق مغلق» و«منطقة عمل»: نظام بصري متفرد يميّز كل ملف في إشارة." data-en="From Red Stop to Detour, Turn Left, Dead End, and Under Construction: our visual grammar for investigative clarity.">
-                من الإشارة الحمراء إلى «تحويلة» و«انعطف يسارًا» و«طريق مغلق» و«منطقة عمل»: نظام بصري متفرد يميّز كل ملف في إشارة.
-              </p>
-              <a href="#signs-atlas" class="text-link-btn" data-ar="تصفح أطلس الإشارات الـ 12 ←" data-en="Explore the 12-Sign Atlas →">تصفح أطلس الإشارات الـ 12 ←</a>
-            </div>
-          </article>
-
-          <!-- Dispatch 3 -->
-          <article class="dispatch-item compact">
-            <div class="dispatch-media small">
-              <img src="assets/art_receipt_loupe.jpg" alt="المكبّر والفاتورة — غرفة الأدلة المفتوحة" />
-            </div>
-            <div class="dispatch-copy">
-              <span class="signal-stamp green" data-ar="منطقة عمل مفتوحة" data-en="OPEN EVIDENCE LAB">منطقة عمل مفتوحة</span>
-              <h3 class="display-palestine" data-ar="لا أرقام يتيمة.. ولا محو صامت" data-en="Zero Orphan Numbers. Zero Silent Edits.">لا أرقام يتيمة.. ولا محو صامت</h3>
-              <p data-ar="كل رقم منشور في إشارة مربوط بوثيقة في غرفة الأدلة المفتوحة ومتاح للتنزيل والاقتباس الأكاديمي." data-en="Every published figure links to an open, downloadable, citable source record.">
-                كل رقم منشور في إشارة مربوط بوثيقة في غرفة الأدلة المفتوحة ومتاح للتنزيل والاقتباس الأكاديمي.
-              </p>
-            </div>
-          </article>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Torn-Paper Editorial Quote Strip (Obsidian Signature from Slide 02) -->
-    <div class="torn-band dark-band">
-      <div class="container torn-inner">
-        <blockquote class="punchline-ar" data-ar="«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»" data-en="“The market shields those who set prices and crushes those who sell their time.”">
-          «السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»
-        </blockquote>
-        <p class="punchline-en" dir="ltr">“The market shields those who set prices and crushes those who sell their time.”</p>
+  <main id="top">
+    <!-- Active Section Banner (explains the traffic sign in warm everyday Arabic when filtering) -->
+    <div id="sectionContextBar" class="context-bar hidden">
+      <div class="container context-inner">
+        <strong id="contextTitle"></strong>
+        <span id="contextDesc"></span>
       </div>
     </div>
 
-    <!-- Signature Interactive Feature: Statistical Discrepancy Visual Lab (FT Visual Vocabulary) -->
-    <section id="discrepancy-lab" class="editorial-section">
+    <!-- Front Page Broadsheet (Lead Feature + Balanced Multi-Domain Dispatches) -->
+    <section class="frontpage-wrap">
       <div class="container">
-        <div class="sec-header">
-          <div>
-            <span class="signal-stamp amber" data-ar="إشارة صفراء — تدقيق وتضارب أرقام" data-en="AMBER LIGHT — STATISTICAL DISPUTE">إشارة صفراء — تدقيق وتضارب أرقام</span>
-            <h2 class="display-milan" data-ar="مختبر التضارب الإحصائي: الرقم الرسمي مقابل واقع الفاتورة" data-en="Statistical Discrepancy Lab: Official Figures vs. Household Reality">
-              مختبر التضارب الإحصائي: الرقم الرسمي مقابل واقع الفاتورة
-            </h2>
-          </div>
-          <div class="tab-switcher" id="disputeTabs" role="tablist">
-            <button class="tab-btn active" data-dispute="food" role="tab" data-ar="حصة الغذاء والطاقة" data-en="Food & Energy Share">حصة الغذاء والطاقة</button>
-            <button class="tab-btn" data-dispute="shrinkflation" role="tab" data-ar="الانكماش الخفي للوزن" data-en="Hidden Shrinkflation">الانكماش الخفي للوزن</button>
-            <button class="tab-btn" data-dispute="broadcast" role="tab" data-ar="فاتورة البث العام" data-en="Public Broadcast Levy">فاتورة البث العام</button>
-          </div>
+        <div id="frontLeadSpread" class="lead-spread"></div>
+        <div class="section-divider">
+          <span data-ar="في العدد الآن — من الشارع والمدينة والثقافة والعالم" data-en="IN THIS EDITION — STREET, CULTURE, WORK & WORLD">في العدد الآن — من الشارع والمدينة والثقافة والعالم</span>
         </div>
-
-        <div class="discrepancy-stage" id="discrepancyStage"></div>
+        <div id="storiesGrid" class="stories-grid"></div>
       </div>
     </section>
 
-    <!-- Interactive 12 Traffic-Signs Atlas + Typography Showcase -->
-    <section id="signs-atlas" class="editorial-section obsidian-section">
+    <!-- Signature Torn-Paper Pull Quote Strip (Unified Palestine Display + Playfair Italic) -->
+    <div class="torn-quote-strip">
+      <div class="container torn-inner">
+        <blockquote class="pull-quote-ar" data-ar="«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»" data-en="“The market shields those who set prices and crushes those who sell their time.”">
+          «السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»
+        </blockquote>
+        <p class="pull-quote-en" dir="ltr">“The market shields those who set prices and crushes those who sell their time.”</p>
+      </div>
+    </div>
+
+    <!-- Story By The Numbers (Street-friendly interactive visual comparison, NOT dry lab jargon) -->
+    <section id="numbers-feature" class="editorial-band">
       <div class="container">
-        <div class="sec-header">
+        <div class="band-head">
           <div>
-            <span class="signal-stamp red" data-ar="البصمة البصرية لإشارة" data-en="ISHARA VISUAL GRAMMAR">البصمة البصرية لإشارة</span>
-            <h2 class="display-kafa" data-ar="أطلس إشارات المرور الصحفية — وتنوّع الخطوط لكل سلسلة" data-en="Journalistic Traffic Signs Atlas & Editorial Type System">
-              أطلس إشارات المرور الصحفية — وتنوّع الخطوط لكل سلسلة
-            </h2>
-            <p class="sec-lead" data-ar="كل علامة مرورية تحدد زاوية التفكيك ونمطها الخطي والبصري حتى لا يشعر القارئ بالملل من قالب واحد جامد." data-en="Each road sign pairs an investigative lens with its own expressive Arabic display typeface from our library.">
-              كل علامة مرورية تحدد زاوية التفكيك ونمطها الخطي والبصري حتى لا يشعر القارئ بالملل من قالب واحد جامد.
-            </p>
+            <span class="sign-badge amber" data-ar="إشارة صفراء · الحكاية بالأرقام" data-en="AMBER LIGHT · BY THE NUMBERS">إشارة صفراء · الحكاية بالأرقام</span>
+            <h2 class="h-milan" data-ar="بين الكلام الرسمي والواقع اللي بنعيشه" data-en="Between Official Claims and Everyday Reality">بين الكلام الرسمي والواقع اللي بنعيشه</h2>
           </div>
-          <div class="atlas-filter" id="atlasFilter">
-            <button class="filter-link active" data-cat="all" data-ar="الكل (12)" data-en="All (12)">الكل (12)</button>
-            <button class="filter-link" data-cat="traffic_light" data-ar="الأضواء الثلاثة" data-en="3 Core Lights">الأضواء الثلاثة</button>
-            <button class="filter-link" data-cat="directional" data-ar="الاتجاهات" data-en="Directional">الاتجاهات</button>
-            <button class="filter-link" data-cat="regulatory" data-ar="المنع والإغلاق" data-en="Regulatory">المنع والإغلاق</button>
-            <button class="filter-link" data-cat="warning" data-ar="التحذير والعمل" data-en="Warning & Open">التحذير والعمل</button>
+          <div class="num-tabs" id="numTabs">
+            <button class="ntab active" data-key="food" type="button" data-ar="الغذاء والطاقة" data-en="Food & Energy">الغذاء والطاقة</button>
+            <button class="ntab" data-key="broadcast" type="button" data-ar="الشاشة والتلفزيون" data-en="Public TV">الشاشة والتلفزيون</button>
+            <button class="ntab" data-key="commute" type="button" data-ar="ساعات الطريق" data-en="Lost Commute">ساعات الطريق</button>
           </div>
         </div>
-
-        <div class="atlas-grid" id="atlasGrid"></div>
+        <div id="numbersStage" class="numbers-stage"></div>
       </div>
     </section>
 
-    <!-- Open Evidence & Data Repository (Live Supabase + CSV/JSON + Cite) -->
-    <section id="evidence-room" class="editorial-section">
+    <!-- Video & Audio Newsroom Hub (Reels + Egyptian Male/Female Voiceover Slots) -->
+    <section id="media-hub" class="editorial-band dark-band">
       <div class="container">
-        <div class="sec-header">
+        <div class="band-head">
           <div>
-            <span class="signal-stamp green" data-ar="مستودع البيانات المفتوح" data-en="OPEN DATA & EVIDENCE LAB">مستودع البيانات المفتوح</span>
-            <h2 class="display-milan" data-ar="غرفة الأدلة المفتوحة — قابلة للتدقيق والتنزيل والاقتباس" data-en="Open Evidence Room — Auditable, Downloadable, Citable">
-              غرفة الأدلة المفتوحة — قابلة للتدقيق والتنزيل والاقتباس
-            </h2>
-          </div>
-          <div class="repo-actions">
-            <button id="downloadCsvBtn" class="ink-btn ghost sm" type="button" data-ar="تنزيل CSV" data-en="Export CSV">تنزيل CSV</button>
-            <button id="downloadJsonBtn" class="ink-btn ghost sm" type="button" data-ar="تنزيل JSON" data-en="Export JSON">تنزيل JSON</button>
-            <button id="citeBtn" class="ink-btn primary sm" type="button" data-ar="اقتبس هذا المستودع (APA / BibTeX)" data-en="Cite This Lab">اقتبس هذا المستودع (APA / BibTeX)</button>
+            <span class="sign-badge red" data-ar="فيديو وصوت" data-en="VIDEO & AUDIO">فيديو وصوت</span>
+            <h2 class="h-milan" data-ar="إشارة في دقيقة — ريلز وحكايات مسموعة بصوت مصري" data-en="ISHARA in 60 Seconds — Reels & Spoken Stories">إشارة في دقيقة — ريلز وحكايات مسموعة بصوت مصري</h2>
           </div>
         </div>
+        <div class="media-grid">
+          <article class="reel-card">
+            <div class="reel-thumb">
+              <img src="assets/art_tv_remote.jpg" alt="ريل التلفزيون الوطني" />
+              <span class="reel-duration">0:50 · صوت رجالي مصري</span>
+            </div>
+            <h3 class="h-milan" data-ar="أنت مش فاكر آخر مرة فتحت فيها التلفزيون.. بس لسه بتدفع تمنه" data-en="You Don't Remember Turning on Public TV—Yet You Still Pay for It">أنت مش فاكر آخر مرة فتحت فيها التلفزيون.. بس لسه بتدفع تمنه</h3>
+            <p data-ar="سكريبت الريل الأول + ترجمة إنجليزية محروقة جاهزة للمونتاج والنشر على إنستغرام وتيك توك وشورتس." data-en="First vertical Reel script with burned-in English subtitles ready for social release.">سكريبت الريل الأول + ترجمة إنجليزية محروقة جاهزة للمونتاج والنشر على إنستغرام وتيك توك وشورتس.</p>
+            <button class="link-action" type="button" data-open-story="national-tv" data-ar="اقرأ سكريبت الريل كاملًا ←" data-en="Read Full Reel Script →">اقرأ سكريبت الريل كاملًا ←</button>
+          </article>
 
-        <div class="evidence-controls">
-          <input id="evidenceSearch" type="search" placeholder="ابحث برقم الدليل (EV-001) أو اسم الملف أو المصدر..." />
-          <select id="statusFilter" aria-label="تصفية حسب حالة التحقق">
-            <option value="ALL">كل حالات التحقق / All Statuses</option>
-            <option value="verified">مؤكد بالوثيقة / Verified</option>
-            <option value="pending">قيد التحقق / Under Verification</option>
-            <option value="estimate">تقدير أولي / Estimate</option>
-          </select>
-          <span class="sync-indicator" id="dbStatus" data-ar="متصل بقاعدة بيانات Supabase الحية" data-en="Connected to Live Supabase">متصل بقاعدة بيانات Supabase الحية</span>
+          <article class="reel-card">
+            <div class="reel-thumb">
+              <img src="assets/art_traffic_signal.jpg" alt="ريل دليل إشارات إشارة" />
+              <span class="reel-duration">0:45 · صوت نسائي مصري</span>
+            </div>
+            <h3 class="h-milan" data-ar="إزاي تقرأ صفحتنا في ثانية؟ 12 إشارة مرور لقراءة حياتك اليومية" data-en="How to Read Our Page in 1 Second: 12 Journalistic Road Signs">إزاي تقرأ صفحتنا في ثانية؟ 12 إشارة مرور لقراءة حياتك اليومية</h3>
+            <p data-ar="الريل التعريفي المثبّت يشرح للجمهور معنى الإشارة الحمراء والصفراء والخضراء و«تحويلة» و«ممنوع الدخول»." data-en="Pinned launch Reel introducing our road-sign grammar in 45 seconds.">الريل التعريفي المثبّت يشرح للجمهور معنى الإشارة الحمراء والصفراء والخضراء و«تحويلة» و«ممنوع الدخول».</p>
+            <button class="link-action" type="button" id="openGuideModalBtn" data-ar="اعرض دليل الإشارات الـ 12 ←" data-en="View All 12 Road Signs →">اعرض دليل الإشارات الـ 12 ←</button>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-thumb">
+              <img src="assets/art_receipt_loupe.jpg" alt="ريل الانكماش الخفي للوزن" />
+              <span class="reel-duration">0:35 · الحكاية بالأرقام</span>
+            </div>
+            <h3 class="h-milan" data-ar="نفس العلبة.. وزن أقل وسعر أعلى: ليه الراتب بيخلص في أول أسبوع؟" data-en="Same Package, Lighter Weight, Higher Bill: Where Did the Salary Go?">نفس العلبة.. وزن أقل وسعر أعلى: ليه الراتب بيخلص في أول أسبوع؟</h3>
+            <p data-ar="فيديو بيانات سريع يكشف فخ «الانكماش الخفي للوزن» بالوثيقة والرقم." data-en="Fast kinetic data story unpacking shrinkflation on everyday goods.">فيديو بيانات سريع يكشف فخ «الانكماش الخفي للوزن» بالوثيقة والرقم.</p>
+            <button class="link-action" type="button" data-open-story="shrinkflation" data-ar="افتح الملف الكامل والشرائح ←" data-en="Open Full Dossier →">افتح الملف الكامل والشرائح ←</button>
+          </article>
         </div>
-
-        <div id="citePanel" class="cite-panel hidden">
-          <div class="cite-top">
-            <strong data-ar="صيغة الاقتباس الأكاديمي والصحفي (نُسخت للحافظة):" data-en="Journalistic & Academic Citation (Copied):">صيغة الاقتباس الأكاديمي والصحفي (نُسخت للحافظة):</strong>
-            <button id="closeCite" type="button" class="text-link-btn">إغلاق ×</button>
-          </div>
-          <pre id="citeText"></pre>
-        </div>
-
-        <div class="evidence-ledger" id="evidenceLedger"></div>
       </div>
     </section>
 
-    <!-- Changelog & Editorial Firewall -->
-    <section id="changelog" class="editorial-section tinted-section">
-      <div class="container split-ledger">
+    <!-- All-Domains Citizen Story Submission ("ابعتلنا إشارة" — NOT just grocery bills!) -->
+    <section id="send-signal" class="editorial-band tinted-band">
+      <div class="container two-split">
         <div>
-          <h2 class="display-panorama" data-ar="سجل التصحيحات والتعديلات وحق الرد" data-en="Public Changelog & Right of Reply">
-            سجل التصحيحات والتعديلات وحق الرد
+          <span class="sign-badge green" data-ar="ابعتلنا إشارة" data-en="SEND US A SIGNAL">ابعتلنا إشارة</span>
+          <h2 class="h-milan" data-ar="عندك قصة من حيك أو شغلك أو جامعتك؟ احكيلنا بأمان" data-en="Have a Story from Your Street, Workplace, or City? Tell Us Safely">
+            عندك قصة من حيك أو شغلك أو جامعتك؟ احكيلنا بأمان
           </h2>
-          <p class="sec-lead" data-ar="نلتزم بسياسة «منع المحو الصامت»: كل تعديل رقمي أو وثائقي أو رد رسمي موثق يُسجَّل هنا بالتاريخ والسبب." data-en="Zero silent edits: every numeric correction, source update, or documented right of reply is logged publicly.">
-            نلتزم بسياسة «منع المحو الصامت»: كل تعديل رقمي أو وثائقي أو رد رسمي موثق يُسجَّل هنا بالتاريخ والسبب.
+          <p class="band-lead" data-ar="«إشارة» بتكتب عن كل ما يمس حياتنا اليومية: الشغل والأجور، المدينة والمواصلات، التعليم والصحة، الثقافة والسينما والرياضة، البيئة، أو أي تجربة ومبادرة ناجحة تستحق تتشاف." data-en="ISHARA covers every corner of daily life: work, city transit, education, health, cinema, football, climate, and community initiatives.">
+            «إشارة» بتكتب عن كل ما يمس حياتنا اليومية: الشغل والأجور، المدينة والمواصلات، التعليم والصحة، الثقافة والسينما والرياضة، البيئة، أو أي تجربة ومبادرة ناجحة تستحق تتشاف.
           </p>
-          <div id="changelogList" class="ledger-list"></div>
-        </div>
-
-        <aside class="firewall-manifesto">
-          <img class="stamp-badge" src="assets/ISHARA_Avatar_Stamp_1024.png" alt="ختم إشارة الصحفي" />
-          <h3 class="display-milan" data-ar="الجدار الناري التحريري" data-en="The Editorial Firewall">الجدار الناري التحريري</h3>
-          <ol class="firewall-rules">
-            <li data-ar="استقلال تحريري مطلق: لا يحق لأي مانح أو شريك الاطلاع على أي نص أو عنوان أو فرضية قبل النشر." data-en="Absolute editorial independence: zero pre- or post-publication review by any funder.">استقلال تحريري مطلق: لا يحق لأي مانح أو شريك الاطلاع على أي نص أو عنوان أو فرضية قبل النشر.</li>
-            <li data-ar="حظر التمويل المشروط أو الحكومي أو تبرعات الشركات الخاضعة لتحقيقات المنصة." data-en="Zero conditional, state-propaganda, or corporate-subject funding.">حظر التمويل المشروط أو الحكومي أو تبرعات الشركات الخاضعة لتحقيقات المنصة.</li>
-            <li data-ar="سقف التنويع المالي: لا تتجاوز جهة مانحة واحدة 40% من الميزانية السنوية بعد عام التأسيس." data-en="Diversification cap: no single funder exceeds 40% of annual budget after year one.">سقف التنويع المالي: لا تتجاوز جهة مانحة واحدة 40% من الميزانية السنوية بعد عام التأسيس.</li>
-            <li data-ar="حق الرد مكفول لكل جهة ورد ذكرها متى استندت لوثائق ملموسة، ويُنشر موثقًا في هذا السجل." data-en="Documented right of reply is published transparently inside the living file.">حق الرد مكفول لكل جهة ورد ذكرها متى استندت لوثائق ملموسة، ويُنشر موثقًا في هذا السجل.</li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Safe Citizen Receipt & Testimony Portal -->
-    <section id="citizen-portal" class="editorial-section">
-      <div class="container split-ledger">
-        <div>
-          <span class="signal-stamp amber" data-ar="🚧 منطقة عمل مفتوحة" data-en="🚧 UNDER CONSTRUCTION — OPEN TIP LINE">🚧 منطقة عمل مفتوحة</span>
-          <h2 class="display-zain" data-ar="شاركنا فاتورتك أو شهادتك بأمان تام" data-en="Contribute a Redacted Receipt or Testimony Safely">
-            شاركنا فاتورتك أو شهادتك بأمان تام
-          </h2>
-          <p class="sec-lead" data-ar="ملفات «إشارة» لا تُغلق بعد النشر. أرسل فرق وزن سلعة، فاتورة خدمة، أو شهادة ميدانية لتحديث المؤشر الشعبي — دون تسجيل دخول وبحماية كاملة لهويتك." data-en="ISHARA dossiers stay alive. Submit shelf-weight drops, utility bills, or field testimonies anonymously—zero login required.">
-            ملفات «إشارة» لا تُغلق بعد النشر. أرسل فرق وزن سلعة، فاتورة خدمة، أو شهادة ميدانية لتحديث المؤشر الشعبي — دون تسجيل دخول وبحماية كاملة لهويتك.
-          </p>
-          <div class="opsec-notice">
-            <h4 data-ar="بروتوكول حماية المصدر قبل الإرسال:" data-en="Source Protection Protocol:">بروتوكول حماية المصدر قبل الإرسال:</h4>
-            <ul>
-              <li data-ar="لا تكتب اسمك أو رقم هاتفك أو رقم العداد أو العنوان الدقيق." data-en="Never include your name, phone number, meter ID, or exact address.">لا تكتب اسمك أو رقم هاتفك أو رقم العداد أو العنوان الدقيق.</li>
-              <li data-ar="تُحفظ المساهمة في جدول Supabase محمي بسياسة RLS (إدخال فقط للجمهور، صفر قراءة عامة)." data-en="Stored in an insert-only RLS-protected Supabase table—zero public readability.">تُحفظ المساهمة في جدول Supabase محمي بسياسة RLS (إدخال فقط للجمهور، صفر قراءة عامة).</li>
-              <li data-ar="أي صور فواتير تُرسل عبر القنوات الملحقة يُزال منها كامل بيانات EXIF قبل المراجعة." data-en="All receipt attachments have EXIF/GPS metadata stripped via ExifTool before review.">أي صور فواتير تُرسل عبر القنوات الملحقة يُزال منها كامل بيانات EXIF قبل المراجعة.</li>
-            </ul>
+          <div class="safety-note">
+            <strong data-ar="خصوصيتك خط أحمر:" data-en="Your privacy comes first:">خصوصيتك خط أحمر:</strong>
+            <span data-ar="لا نطلب تسجيل دخول أو بريدًا إلكترونيًا، وننصحك بعدم كتابة اسمك أو رقم هاتفك. تُحفظ رسالتك في قناة مشفرة لا يطلع عليها الجمهور." data-en="Zero login or email required. Never share personal identifiers—submissions go to an encrypted, non-public desk.">
+              لا نطلب تسجيل دخول أو بريدًا إلكترونيًا، وننصحك بعدم كتابة اسمك أو رقم هاتفك. تُحفظ رسالتك في قناة مشفرة لا يطلع عليها الجمهور.
+            </span>
           </div>
         </div>
 
-        <form id="tipForm" class="editorial-form">
+        <form id="tipForm" class="clean-form">
           <label>
-            <span data-ar="تصنيف المساهمة" data-en="Submission Type">تصنيف المساهمة</span>
+            <span data-ar="موضوع القصة أو الإشارة" data-en="Story Topic">موضوع القصة أو الإشارة</span>
             <select name="category" required>
-              <option value="receipt_price">فاتورة سوق / فرق وزن وسعر (تضخم انكماشي)</option>
-              <option value="public_service">فواتير كهرباء ومياه ومواصلات وخدمات عامة</option>
-              <option value="workplace_testimony">شهادة عمل / أجور / اقتصاد المنصات</option>
-              <option value="document_tip">وثيقة أو قرار رسمي للتدقيق</option>
+              <option value="workplace_testimony">الشغل والأجور وظروف العمل</option>
+              <option value="city_services">المدينة، المواصلات، السكن، التعليم والصحة</option>
+              <option value="culture_sports">الثقافة، السينما، الرياضة، والفضاء العام</option>
+              <option value="environment_climate">البيئة، التلوث، والمناخ</option>
+              <option value="receipt_price">الأسعار والمعيشة اليومية</option>
+              <option value="community_alternative">مبادرة ناجحة أو بديل جماعي يستحق النشر</option>
               <option value="right_of_reply">طلب تصحيح أو حق رد موثق</option>
             </select>
           </label>
           <label>
-            <span data-ar="المدينة أو المحافظة (اختياري)" data-en="City / Governorate (Optional)">المدينة أو المحافظة (اختياري)</span>
-            <input type="text" name="city_region" placeholder="مثال: القاهرة / الإسكندرية / أسيوط" />
+            <span data-ar="المدينة أو المنطقة (اختياري)" data-en="City / Area (Optional)">المدينة أو المنطقة (اختياري)</span>
+            <input type="text" name="city_region" placeholder="مثال: القاهرة / الإسكندرية / طنطا / أسوان" />
           </label>
           <label>
-            <span data-ar="البيانات الميدانية أو الملاحظة" data-en="Field Observation / Data">البيانات الميدانية أو الملاحظة</span>
-            <textarea name="submission_text" rows="5" required placeholder="مثال: علبة شاي/مناديل انخفض وزنها من 250 جم إلى 200 جم وارتفع سعرها من X إلى Y في شهر..."></textarea>
+            <span data-ar="احكيلنا التفاصيل أو فكرة التحقيق" data-en="Share the details or story lead">احكيلنا التفاصيل أو فكرة التحقيق</span>
+            <textarea name="submission_text" rows="5" required placeholder="اكتب ما يحدث حولك بوضوح، بدون ذكر بيانات تكشف هويتك الشخصية..."></textarea>
           </label>
-          <label class="consent-line">
+          <label class="check-line">
             <input type="checkbox" name="metadata_scrubbed" required />
-            <span data-ar="أؤكد خلو الرسالة من أي بيانات شخصية تكشف هويتي" data-en="I confirm this message contains zero personal identifying information">أؤكد خلو الرسالة من أي بيانات شخصية تكشف هويتي</span>
+            <span data-ar="أؤكد خلو الرسالة من بياناتي الشخصية المباشرة" data-en="I confirm no personal identifying info is included">أؤكد خلو الرسالة من بياناتي الشخصية المباشرة</span>
           </label>
-          <button type="submit" class="ink-btn primary" data-ar="إرسال المساهمة إلى غرفة التحقق" data-en="Send to Verification Desk">إرسال المساهمة إلى غرفة التحقق</button>
-          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+          <button type="submit" class="solid-btn" data-ar="ابعت الإشارة لغرفة التحرير" data-en="Send to Newsroom">ابعت الإشارة لغرفة التحرير</button>
+          <p id="formFeedback" class="form-msg" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="broadsheet-footer">
-    <div class="container footer-grid">
-      <div>
-        <img class="footer-wordmark" src="assets/ISHARA_Wordmark_WhiteInk_Transparent.png" alt="إشارة | ISHARA" />
-        <p data-ar="مختبر صحفي استقصائي تحليلي مستقل — البيانات المفتوحة مرخّصة بـ CC-BY-4.0" data-en="Independent Investigative Media Lab — Open Evidence Licensed under CC-BY-4.0">
-          مختبر صحفي استقصائي تحليلي مستقل — البيانات المفتوحة مرخّصة بـ CC-BY-4.0
-        </p>
+  <!-- Layer 2: Clean Institutional Footer (Transparency, Open Data, Changelog, CMS) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand-col">
+          <div class="concept-c-lockup footer-lockup">
+            <img class="emblem-svg" src="assets/ishara-sign-emblem-light.svg" alt="" />
+            <div class="wordmark-stack">
+              <span class="wm-ar">إشارة</span>
+              <span class="wm-en">ISHARA</span>
+            </div>
+          </div>
+          <p class="footer-slogan" data-ar="إشارة.. طريقك على فين؟ — منصة صحفية شعبية مستقلة." data-en="ISHARA — Where does the road lead? Independent public-interest journalism.">
+            إشارة.. طريقك على فين؟ — منصة صحفية شعبية مستقلة.
+          </p>
+        </div>
+
+        <div>
+          <h4 data-ar="أقسام إشارة" data-en="Sections">أقسام إشارة</h4>
+          <ul>
+            <li><a href="#top" data-sec-jump="red_urgent" data-ar="إشارة حمراء · قضايا لا تنتظر" data-en="Red Light · Urgent">إشارة حمراء · قضايا لا تنتظر</a></li>
+            <li><a href="#top" data-sec-jump="amber_numbers" data-ar="إشارة صفراء · الحكاية بالأرقام" data-en="Amber · Numbers">إشارة صفراء · الحكاية بالأرقام</a></li>
+            <li><a href="#top" data-sec-jump="noentry_culture_city" data-ar="ممنوع الدخول · ثقافة ورياضة ومدينة" data-en="Culture & City">ممنوع الدخول · ثقافة ورياضة ومدينة</a></li>
+            <li><a href="#top" data-sec-jump="green_alternatives" data-ar="إشارة خضراء · تجارب نجحت" data-en="What Works">إشارة خضراء · تجارب نجحت</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-ar="الشفافية والبيانات المفتوحة (للباحثين والمانحين)" data-en="Transparency & Open Data">الشفافية والبيانات المفتوحة (للباحثين والمانحين)</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="openEvidenceDrawer" data-ar="غرفة الأدلة والبيانات المفتوحة (CSV / JSON)" data-en="Open Evidence Room (CSV / JSON)">غرفة الأدلة والبيانات المفتوحة (CSV / JSON)</button></li>
+            <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="من نحن · ميثاق الاستقلال والجدار الناري" data-en="About & Editorial Firewall">من نحن · ميثاق الاستقلال والجدار الناري</button></li>
+            <li><button type="button" class="footer-link-btn" id="openChangelogDrawer" data-ar="سجل التصحيحات وحق الرد (Changelog)" data-en="Public Changelog & Corrections">سجل التصحيحات وحق الرد (Changelog)</button></li>
+            <li><a href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener">مستودع البيانات على GitHub</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-ar="غرفة التحرير" data-en="Newsroom">غرفة التحرير</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn cms-trigger" id="openCmsBtn" data-ar="لوحة التحكم والنشر (CMS + WordPress)" data-en="Editorial CMS + WordPress">لوحة التحكم والنشر (CMS + WordPress)</button></li>
+            <li><button type="button" class="footer-link-btn" id="openGuideFooterBtn" data-ar="دليل إشارات المرور الصحفية الـ 12" data-en="12 Traffic Signs Guide">دليل إشارات المرور الصحفية الـ 12</button></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#frontpage" data-ar="الصفحة الأولى" data-en="Front Page">الصفحة الأولى</a>
-        <a href="#signs-atlas" data-ar="أطلس الإشارات" data-en="Signs Atlas">أطلس الإشارات</a>
-        <a href="#evidence-room" data-ar="غرفة الأدلة" data-en="Evidence Room">غرفة الأدلة</a>
-        <a href="#changelog" data-ar="سجل التصحيحات" data-en="Changelog">سجل التصحيحات</a>
+
+      <div class="footer-bottom">
+        <span>© 2026 إشارة | ISHARA</span>
+        <span class="mono-dim">Open Data CC-BY-4.0 · Cloudflare Edge + Supabase RLS</span>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Living Dossier Reader Modal -->
-  <div id="dossierModal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-sheet">
-      <div class="modal-bar">
-        <span id="modalSignal" class="signal-stamp red">RED-STOP</span>
-        <button id="closeModal" class="util-btn" type="button" data-ar="إغلاق الملف ×" data-en="Close Dossier ×">إغلاق الملف ×</button>
+  <!-- Full Magazine Article Reader Modal (Layer 1 Story + Layer 2 Researcher Evidence Drawer) -->
+  <div id="readerModal" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-container reader-sheet">
+      <div class="modal-header">
+        <div class="reader-controls">
+          <span id="readerBadge" class="sign-badge red">إشارة حمراء</span>
+          <button id="fontDown" class="tool-btn" type="button" aria-label="تصغير الخط">A-</button>
+          <button id="fontUp" class="tool-btn" type="button" aria-label="تكبير الخط">A+</button>
+          <button id="copyStoryLink" class="tool-btn" type="button" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
+        </div>
+        <button class="tool-btn" type="button" data-close-modal data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
       </div>
-      <div id="modalBody" class="modal-body"></div>
+      <article id="readerContent" class="reader-article"></article>
+    </div>
+  </div>
+
+  <!-- Layer 2 Utility Modal (Evidence Room / Transparency / Changelog / 12 Signs Guide / CMS + WordPress) -->
+  <div id="utilityModal" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-overlay" data-close-utility></div>
+    <div class="modal-container utility-sheet">
+      <div class="modal-header">
+        <strong id="utilityTitle">غرفة التحرير</strong>
+        <button class="tool-btn" type="button" data-close-utility data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
+      </div>
+      <div id="utilityBody" class="utility-body"></div>
     </div>
   </div>
 
