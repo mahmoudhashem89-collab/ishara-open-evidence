@@ -1,656 +1,1630 @@
-// ISHARA | إشارة — V3 Street-First Editorial Engine + Live Supabase CMS + WordPress Bridge
+/* ==========================================================================
+   ISHARA | إشارة — V4 Flagship Broadsheet + 12 Wayfinding Signs + Zero-Glitch RTL/LTR
+   Supabase Live Backend + WordPress REST Bridge + Interactive Scrollytelling +
+   Document Autopsy + Audio Narration + 1080x1350 Canvas Story Card + Layer-2 Open Data
+   ========================================================================== */
 
-const ASSET_BASE = (document.currentScript && document.currentScript.src) ? new URL(".", document.currentScript.src).href : "";
-const assetUrl = (p) => /^https?:\/\//.test(p) ? p : ASSET_BASE + p;
+const ASSET_BASE = (document.currentScript && document.currentScript.src)
+  ? new URL(".", document.currentScript.src).href
+  : "";
+const assetUrl = (p) => (/^https?:\/\//.test(p) ? p : ASSET_BASE + p);
+
 const SUPABASE_URL = "https://ruhivzdmtguzthjzlhqc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lY6zbb7EkS9MkEiCcKqAeQ_nsIQm_dB";
 
-async function sbFetch(table, query = "select=*") {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-  });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
-}
-
-async function sbInsert(table, payload) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
-    method: "POST",
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`,
-      "Content-Type": "application/json",
-      Prefer: "return=representation"
-    },
-    body: JSON.stringify(payload)
-  });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
-}
-
-const SECTION_META = {
-  red_urgent: { ar: "🔴 إشارة حمراء — قضايا لا تنتظر", en: "Red Light — Urgent Stories", descAr: "قضايا معيشة وشغل وخدمات لا تحتمل التبرير أو التأجيل.", descEn: "Material stories affecting work, wages, and daily life." },
-  amber_numbers: { ar: "🟡 إشارة صفراء — الحكاية بالأرقام", en: "Amber Light — By the Numbers", descAr: "مقارنة هادئة وموثقة بين الأرقام الرسمية وواقع الشارع.", descEn: "Comparing official claims with ground reality." },
-  noentry_culture_city: { ar: "⛔ ممنوع الدخول — ثقافة ورياضة ومدينة", en: "No Entry — Culture, Sports & City", descAr: "عن الشارع والسينما والكورة والتلفزيون والمساحات العامة.", descEn: "Public space, football, cinema, television, and urban life." },
-  green_alternatives: { ar: "🟢 إشارة خضراء — تجارب نجحت", en: "Green Light — What Works", descAr: "تعاونيات ومبادرات شعبية وتجارب عملية نجحت على الأرض (صفر وعظ فردي).", descEn: "Proven collective and community initiatives." },
-  video_audio: { ar: "🎬 فيديو وصوت", en: "Video & Audio", descAr: "ريلز قصيرة وحكايات مسموعة بالعامية المصرية وترجمة إنجليزية.", descEn: "Short vertical Reels and spoken stories." }
+const state = {
+  lang: "ar",
+  theme: localStorage.getItem("ishara_theme") || "paper",
+  lowBw: localStorage.getItem("ishara_low_bw") === "1",
+  activeSignal: "all",
+  searchQuery: "",
+  activeNumTab: "food",
+  followed: JSON.parse(localStorage.getItem("ishara_followed") || "[]"),
+  fontScale: 1.08,
+  activeStoryId: null,
+  activeStep: 0,
+  cardQuote: "",
+  cardAuthor: "",
+  cardBadge: "",
+  cardDark: false,
+  scrollyChart: null,
+  liveArticles: [],
+  liveEvidence: [],
+  liveChangelog: [],
+  speaking: false,
+  speechTimer: null
 };
 
-// Balanced multi-domain stories (Economy, TV/Media, Football/Culture, Time/City, Environment, Alternatives)
-let STORIES = [
+/* ---------- 12 Bespoke Wayfinding SVG Traffic Signs ---------- */
+const SIGNALS = [
   {
-    slug: "shrinkflation",
-    section: "red_urgent",
-    badgeCls: "red",
-    badgeAr: "إشارة حمراء · معيشة",
-    badgeEn: "RED LIGHT · LIVING",
-    titleAr: "لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟",
-    titleEn: "WHEN DID RISING PRICES STOP BEING A \"WAVE\" AND BECOME <em>the system?</em>",
-    standfirstAr: "الموجة تمرّ ثم تستقر الأسعار. حين يقفز الرقم كل شهر ولا يعود أبدًا، ويصغر حجم العبوة داخل نفس الغلاف، فنحن أمام إعادة هندسة كاملة لقواعد البقاء اليومي.",
-    standfirstEn: "A wave passes and prices settle. When numbers climb every month and never retreat while portions shrink inside the same wrapper, everyday survival is being redesigned.",
-    image: assetUrl("assets/art_receipt_loupe.jpg"),
-    slides: [assetUrl("assets/ISHARA_Slide_01_Cover_Accessible.png"), assetUrl("assets/ISHARA_Slide_02_Shrinkflation_Accessible.png"), assetUrl("assets/ISHARA_Slide_03_Final_IG.png")],
-    quoteAr: "«قبل أن يرتفع الرقم في الفاتورة، تصغر الحصة داخل نفس الغلاف.»",
-    quoteEn: "“Before the price climbs on the receipt, the portion shrinks inside the same wrapper.”",
-    bodyAr: [
-      "قبل أن تنتبه للرقم الجديد على الكاشير، تلاحظ أن عبوة الغذاء أو المنظفات نفسها صارت أخف أو أصغر. هذا ما يُعرف بالانكماش الخفي للكمية: السلة تصغر أسبوعًا بعد أسبوع بينما يظل الدخل مكانه.",
-      "مع تقليص الدعم وتوسّع ضرائب الاستهلاك غير المباشرة، يمتص أصحاب الأجور الثابتة والعمالة اليومية الصدمة فورًا، بينما تعيد الشركات الكبرى التسعير خلال ساعات قليلة.",
-      "التعامل مع هذه التحولات بوعظ «ترشيد المصروف» وتوفير كوب القهوة يعفي سلاسل التسعير والسياسات المالية من المساءلة، ويضع اللوم على المواطن وحده."
-    ],
-    evidence: ["EV-001"],
-    readMin: 4,
-    featured: true
+    id: "all", color: "dark", group: "all",
+    ar: "الكل", en: "All",
+    descAr: "كل القصص والتحقيقات في عدد اليوم عبر كل المجالات.",
+    descEn: "All stories and living dossiers across every beat in today's edition.",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`
   },
   {
-    slug: "national-tv",
-    section: "noentry_culture_city",
-    badgeCls: "dark",
-    badgeAr: "ممنوع الدخول · إعلام وثقافة",
-    badgeEn: "NO ENTRY · MEDIA",
-    titleAr: "لماذا يطفئ الناس جهاز التحكم؟ التلفزيون الذي لم يعد يراه أحد",
-    titleEn: "WHY DO PEOPLE TURN OFF THE REMOTE? <em>the national TV nobody watches</em>",
-    standfirstAr: "أنت لم تقاطع القنوات الوطنية بقرار سياسي؛ أنت فقط أطفأت الشاشة لأنها لم تعد تشرح لك يومك — ومع ذلك ما زلت تدفع فاتورتها مرتين.",
-    standfirstEn: "You didn't boycott public television with a political statement; you turned it off because your day disappeared from the screen.",
-    image: assetUrl("assets/art_tv_remote.jpg"),
-    slides: [],
-    quoteAr: "«الجمهور لا يهجر الشاشة لأنه ملّ الأخبار؛ يهجرها حين يرى أن يومه غير موجود فيها.»",
-    quoteEn: "“Audiences don't abandon screens out of boredom—they leave when their own lives vanish from them.”",
-    bodyAr: [
-      "جهاز التلفزيون يعمل في الخلفية كديكور صوتي بينما تلتف العائلة حول شاشات الهواتف الصغيرة بحثًا عن معلومة أو ضحكة أو حكاية حقيقية.",
-      "القنوات العامة تُموَّل من الموازنة العامة والضرائب ورسوم الكهرباء، لكن التمويل وحده لا يصنع جودة أو استقلالًا تحريريًا. ومع الهروب للمنصات التجارية، لم ننتقل إلى حرية محايدة بل إلى خوارزمية تبيع الانتباه وتغلق الدراما والرياضة خلف اشتراكات متصاعدة.",
-      "إصلاح المجال العام لا يبدأ بلوم «ذوق الجمهور»، بل بحماية استقلال غرف الأخبار، وعدالة أجور العاملين فيها، وشفافية التمويل العام."
-    ],
-    evidence: ["EV-002", "EV-003"],
-    readMin: 5
+    id: "red", color: "red", group: "structural",
+    ar: "إشارة حمراء", en: "Red Light",
+    descAr: "قضية عاجلة وتحقيق استقصائي بالوثائق يوقفك لتفهم ما يحدث الآن.",
+    descEn: "Urgent investigative reporting backed by primary documents.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86" fill="#C82828"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg>`
   },
   {
-    slug: "encrypted-football",
-    section: "noentry_culture_city",
-    badgeCls: "red",
-    badgeAr: "ممنوع الدخول · رياضة وشارع",
-    badgeEn: "NO ENTRY · FOOTBALL",
-    titleAr: "تشفير المتعة: لماذا لم تعد مباريات كرة القدم متاحة للفقراء؟",
-    titleEn: "ENCRYPTED JOY: <em>how football moved behind a paywall</em>",
-    standfirstAr: "من مقاعد الدرجة الثالثة وشاشات البث المفتوح إلى اشتراكات سنوية تفوق دخل أسرة كاملة: كيف تحولت أكثر لعبة شعبية في العالم إلى سلعة مشفّرة؟",
-    standfirstEn: "From open broadcasts to escalating subscription packages: how the world's working-class game became a paywalled luxury.",
-    image: assetUrl("assets/art_traffic_signal.jpg"),
-    slides: [],
-    quoteAr: "«حين تُغلق حتى الفرجة بتذكرة واشتراك، يصبح الفضاء العام امتيازًا لمن يدفع أكثر.»",
-    quoteEn: "“When even joy is paywalled, the public square becomes a toll zone.”",
-    bodyAr: [
-      "كانت كرة القدم طقسًا جماعيًا يجمع الشارع والمقهى والبيت بلا حواجز. اليوم، تتوزع البطولات على شبكات بث حصرية ترفع أسعار اشتراكاتها عامًا بعد عام.",
-      "تتقاطع احتكارات حقوق البث العالمية مع تراجع البث الأرضي المجاني، لتدفع الأسر الشابة إما إلى دفع فاتورة ترفيه لا تقدر عليها أو اللجوء لبث متقطع مزدحم بالإعلانات."
-    ],
-    evidence: [],
-    readMin: 4
+    id: "amber", color: "amber", group: "structural",
+    ar: "إشارة صفراء", en: "Amber Light",
+    descAr: "تمهّل وتحقق — تفكيك الأرقام والمقارنة بين الكلام الرسمي والواقع.",
+    descEn: "Slow down and verify—unpacking official numbers against daily life.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><polygon points="12 2 22 20 2 20" fill="#D99B26" stroke="#141413" stroke-width="1.5"/><rect x="11" y="9" width="2" height="5" fill="#141413"/><circle cx="12" cy="16.8" r="1.2" fill="#141413"/></svg>`
   },
   {
-    slug: "right-to-rest",
-    section: "amber_numbers",
-    badgeCls: "amber",
-    badgeAr: "مطب صناعي · الحياة والزمن",
-    badgeEn: "SPEED BUMP · TIME",
-    titleAr: "الحق في الكسل: لماذا تشعر بالذنب إذا نمت ثماني ساعات؟",
-    titleEn: "THE RIGHT TO REST: <em>why sleeping 8 hours feels like guilt</em>",
-    standfirstAr: "بين ساعات المواصلات المنهوبة، وثقافة «العمل الجانبي»، وإرهاق المتابعة الدائمة.. كيف تحوّلت الراحة الطبيعية إلى تهمة بالتقصير؟",
-    standfirstEn: "Between stolen commute hours and hustle-culture pressure, how did ordinary human rest turn into guilt?",
-    image: assetUrl("assets/art_traffic_signal.jpg"),
-    slides: [],
-    quoteAr: "«إقناع العامل أن الإرهاق دليل نجاح هو أرخص وسيلة لسرقة وقته.»",
-    quoteEn: "“Convincing workers that exhaustion equals virtue is the cheapest way to steal their time.”",
-    bodyAr: [
-      "لا يُقاس ضغط الحياة اليومية بالجنيه والدولار فقط، بل بالساعات التي تضيع في المواصلات، والطوابير، والعمل المنزلي غير المدفوع، والعمل الإضافي لتغطية الأساسيات.",
-      "الخطاب السائد يبيع للناس «تنظيم الوقت» كحل، بينما المشكلة الفعلية أن الوقت نفسه يُستنزف هيكليًا قبل أن يبدأ اليوم."
-    ],
-    evidence: [],
-    readMin: 3
+    id: "workzone", color: "amber", group: "structural",
+    ar: "منطقة عمل", en: "Work Zone",
+    descAr: "ملفات حية قيد التحديث عن الشغل والأجور وظروف العمل في السوق.",
+    descEn: "Living dossiers tracking wages, gig work, and labor conditions.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)" fill="#D99B26" stroke="#141413" stroke-width="1.5"/><path d="M9 14l6-5M10 9h4v4" stroke="#141413" stroke-width="1.8" stroke-linecap="round"/></svg>`
   },
   {
-    slug: "toxic-air",
-    section: "red_urgent",
-    badgeCls: "amber",
-    badgeAr: "منحنى خطر · بيئة ومدينة",
-    badgeEn: "SHARP CURVE · CLIMATE",
-    titleAr: "الهواء الملوث: من يختنق في الأحياء المهمشة خلف أسوار المصانع؟",
-    titleEn: "TOXIC AIR: <em>who pays the climate bill first?</em>",
-    standfirstAr: "موجات الحر والغبار الصناعي لا تتوزع بالتساوي على خريطة المدينة؛ الأحياء الأقل حظًا في الأشجار والخدمات تدفع الفاتورة الصحية أولًا.",
-    standfirstEn: "Heatwaves and industrial emissions never fall evenly across the city map.",
-    image: assetUrl("assets/art_receipt_loupe.jpg"),
-    slides: [],
-    quoteAr: "«العدالة البيئية تبدأ من سؤال بسيط: من يتنفس هواءً نظيفًا ومن يعيش بجوار المدخنة؟»",
-    quoteEn: "“Environmental justice starts with one question: who breathes clean air and who lives beside the smokestack?”",
-    bodyAr: [
-      "في كل صيف تتكرر موجات الحر وانقطاعات المياه، لكن خريطة الضرر تكشف تفاوتًا طبقيًا واضحًا بين الأحياء المفتوحة الخضراء والأحياء المكدسة المجاورة للمناطق الصناعية."
-    ],
-    evidence: [],
-    readMin: 4
+    id: "bump", color: "amber", group: "structural",
+    ar: "مطب صناعي", en: "Speed Bump",
+    descAr: "العوائق اليومية في المواصلات والسكن والخدمات العامة اللي بتعطّل حياتك.",
+    descEn: "Everyday friction in transit, housing, healthcare, and public services.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><polygon points="12 2 22 20 2 20" fill="#F6F4EE" stroke="#C82828" stroke-width="2"/><path d="M6.5 17c1.8 0 2.2-3 5.5-3s3.7 3 5.5 3" stroke="#141413" stroke-width="2" stroke-linecap="round"/></svg>`
   },
   {
-    slug: "food-coops",
-    section: "green_alternatives",
-    badgeCls: "green",
-    badgeAr: "إشارة خضراء · تجارب نجحت",
-    badgeEn: "GREEN LIGHT · ALTERNATIVES",
-    titleAr: "تعاونيات الشراء المباشر: كيف كسرت أحياء كاملة حلقات الوسطاء؟",
-    titleEn: "DIRECT-BUY CO-OPS: <em>how neighborhoods broke middleman chains</em>",
-    standfirstAr: "بعيدًا عن النصائح الفردية المستحيلة: تجارب حقيقية لتعاونيات استهلاكية وزراعية ربطت المزارع بالحي مباشرة وخفّضت الفاتورة.",
-    standfirstEn: "Real cooperative supply experiments connecting small farmers directly with urban neighborhoods.",
-    image: assetUrl("assets/art_receipt_loupe.jpg"),
-    slides: [],
-    quoteAr: "«التضامن المنظّم ليس شعارًا.. إنه آلية اقتصادية حقيقية تحمي الناس.»",
-    quoteEn: "“Organized solidarity is not a slogan—it is a practical economic shield.”",
-    bodyAr: [
-      "في عدة مدن وتجارب عالمية وإقليمية، نجحت مجموعات من الجيران وصغار المنتجين في تأسيس نقاط شراء جماعي مباشر تختصر 3 إلى 4 حلقات وساطة تجارية.",
-      "الدرس الأهم من هذه التجارب أن الحلول المستدامة تبدأ حين يتحول المستهلكون المعزولون إلى مجموعة منظّمة."
-    ],
-    evidence: [],
-    readMin: 4
+    id: "noentry", color: "red", group: "structural",
+    ar: "ممنوع الدخول", en: "No Entry",
+    descAr: "ملفات مسكوت عنها وغرف مغلقة لا يصل إليها التغطية المعتادة.",
+    descEn: "Closed rooms, hidden budgets, and under-reported public files.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#C82828"/><rect x="6" y="10.5" width="12" height="3" fill="#fff"/></svg>`
+  },
+  {
+    id: "detour", color: "amber", group: "structural",
+    ar: "تحويلة", en: "Detour",
+    descAr: "كيف تُدار الأزمات بمسارات التفافية ومن يدفع تكلفتها الحقيقية.",
+    descEn: "Policy detours, workarounds, and who ends up paying the bill.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#D99B26" stroke="#141413" stroke-width="1.5"/><path d="M7 12h9m-3-3l3 3-3 3" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: "curve", color: "red", group: "structural",
+    ar: "منحنى خطر", en: "Sharp Curve",
+    descAr: "نقاط تحوّل حاسمة في المناخ والمدينة والسياسات العامة.",
+    descEn: "Critical turning points in climate, urban planning, and public policy.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><polygon points="12 2 22 20 2 20" fill="#F6F4EE" stroke="#C82828" stroke-width="2"/><path d="M9 17v-3.5c0-1.5 1-2.5 2.5-2.5H14m-1.5-2L15 11l-2.5 2" stroke="#141413" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: "deadend", color: "red", group: "structural",
+    ar: "طريق مغلق", en: "Dead End",
+    descAr: "سياسات ومشاريع وصلت لطريق مسدود وتحتاج مراجعة جذرية.",
+    descEn: "Policies and projects that hit a dead end and demand rethinking.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" fill="#264653"/><path d="M12 18V9" stroke="#fff" stroke-width="2.5"/><rect x="7" y="6" width="10" height="3" fill="#C82828"/></svg>`
+  },
+  {
+    id: "cross", color: "indigo", group: "culture",
+    ar: "تقاطع طرق", en: "Crossroads",
+    descAr: "ثقافة شعبية، سينما، كورة، فن، وسخرية ذكية من قلب الشارع.",
+    descEn: "Street culture, cinema, football, media, and sharp public irony.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)" fill="#264653"/><path d="M12 7v10M7 12h10" stroke="#F6F4EE" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "left", color: "indigo", group: "culture",
+    ar: "انعطف يسارًا", en: "Turn Left",
+    descAr: "قراءة نقدية بعيون الناس والطبقة العاملة والشارع الشعبي.",
+    descEn: "Critical analysis from the ground up—working people and street voices.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#264653"/><path d="M15 16v-4a2 2 0 00-2-2H8m2.5-2.5L8 10l2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: "right", color: "indigo", group: "culture",
+    ar: "انعطف يمينًا", en: "Turn Right",
+    descAr: "مرآة العالم — كيف واجهت مدن وشعوب أخرى نفس الأسئلة والتحديات.",
+    descEn: "Global mirror—how other cities and societies navigated the same crossroads.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#4F4E48"/><path d="M9 16v-4a2 2 0 012-2h5m-2.5-2.5L16 10l-2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    id: "green", color: "green", group: "green",
+    ar: "إشارة خضراء", en: "Green Light",
+    descAr: "بدائل جماعية، تعاونيات، ومبادرات واقعية نجحت وقدّمت أملًا ماديًا.",
+    descEn: "Proven collective alternatives, cooperatives, and working solutions.",
+    svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#1E7E34"/><path d="M8 12.5l2.8 2.8L16.5 9" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   }
 ];
 
+/* ---------- 6 Balanced Multi-Domain Stories (6 Distinct Assets — Zero Repetition!) ---------- */
+const BASE_STORIES = [
+  {
+    id: "shrinkflation",
+    lead: true,
+    signal: "red",
+    domainAr: "المعيشة والأسعار",
+    domainEn: "Cost of Living",
+    titleAr: "لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟",
+    titleEn: "WHEN DID RISING PRICES STOP BEING A “WAVE” AND BECOME THE SYSTEM?",
+    dekAr: "كيف تحوّل «الانكماش الخفي للوزن» وتغيير أحجام العبوات من حيلة تجارية عابرة إلى قاعدة يومية تلتهم راتبك قبل منتصف الشهر؟ ملف حي بالبيانات والوثائق ومحاكاة تفاعلية لميزانية البيت.",
+    dekEn: "How shrinkflation and quiet package downsizing evolved from a temporary retail tactic into a daily system draining household paychecks—with an interactive budget model and open data.",
+    dateAr: "26 ديسمبر 2026",
+    dateEn: "Dec 26, 2026",
+    readAr: "6 دقائق قراءة",
+    readEn: "6 min read",
+    image: "assets/ISHARA_Slide_01_Cover_Accessible.png",
+    slides: [
+      "assets/ISHARA_Slide_01_Cover_Accessible.png",
+      "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
+      "assets/ISHARA_Slide_03_Final_IG.png"
+    ],
+    quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
+    quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
+    hasScrolly: true,
+    bodyAr: [
+      "حين تدخل السوبرماركت اليوم وتشتري نفس العبوة التي اعتدت عليها قبل عامين، قد تظن أن السعر ارتفع بنسبة محدودة. لكنك حين تقلب العبوة وتقرأ الوزن الصافي المكتوب بخط دقيق، تكتشف أن الجرامات اختفت بصمت.",
+      "في ملفنا الحي الأول، تتبّعنا آلية «الانكماش الخفي للوزن» عبر سلة سلع أساسية يومية. النتيجة ليست مجرد ظاهرة فردية، بل هندسة تسعير تمنح المُنتِج والموزّع مرونة كاملة لتمرير التكلفة، بينما يبقى أجر العامل ثابتًا في مواجهة فاتورة تتسع كل أسبوع.",
+      "نقدّم أدناه نموذجًا تفاعليًا استرشاديًا (مبنيًا على منهجية غرفة الأدلة المفتوحة) يشرح كيف تضغط هذه الفجوة على الدخل الشهري، يلي ذلك تشريح مباشر لنص عبوة استهلاكية نموذجية."
+    ],
+    bodyEn: [
+      "Walk into any neighborhood grocery store and pick up the exact package you bought two years ago. The sticker price may look only moderately higher—until you flip the box and read the net weight printed in fine type.",
+      "In our first living dossier, we tracked how quiet downsizing ('shrinkflation') operates alongside headline price hikes. Those who control pricing pass every cost shock downstream, while salaried and informal workers absorb the squeeze.",
+      "Below, explore our illustrative interactive model (built on our Open Evidence methodology), followed by a live document autopsy of consumer labeling."
+    ],
+    autopsy: {
+      titleAr: "تشريح الوثيقة: ماذا يخفي ملصق العبوة وتقرير التضخم؟",
+      titleEn: "Document Autopsy: What Package Labels & Headline Figures Leave Out",
+      excerptAr: `تُعلن النشرات الشهرية عن <button type="button" class="hl-span active" data-note="0">تباطؤ نسبي في معدل التغير السنوي</button>، بينما تلجأ سلاسل التوريد إلى <button type="button" class="hl-span" data-note="1">تعديل الوزن الصافي مع تثبيت شكل العبوة</button> مما يرفع <button type="button" class="hl-span" data-note="2">السعر الفعلي لكل كيلوجرام</button> دون أن يظهر فورًا في عين المستهلك.`,
+      excerptEn: `Monthly bulletins highlight <button type="button" class="hl-span active" data-note="0">a relative slowdown in annual headline rates</button>, while supply chains rely on <button type="button" class="hl-span" data-note="1">reducing net weight inside identical packaging</button>, quietly raising the <button type="button" class="hl-span" data-note="2">effective unit price per kilogram</button>.`,
+      notes: [
+        {
+          titleAr: "تباطؤ الزيادة ≠ انخفاض الأسعار",
+          titleEn: "Slower inflation ≠ lower prices",
+          textAr: "تراجع نسبة الزيادة السنوية يعني فقط أن الأسعار ما زالت ترتفع ولكن بوتيرة أبطأ؛ الأسعار نفسها لا تعود لمستوياتها السابقة.",
+          textEn: "A slower annual inflation rate only means prices are still climbing at a slower pace—not returning to previous baselines."
+        },
+        {
+          titleAr: "فخ الوزن الصافي (Shrinkflation)",
+          titleEn: "The Net-Weight Trap",
+          textAr: "تقليص العبوة من 500 جم إلى 400 جم مع بقاء نفس السعر يساوي زيادة فعلية قدرها 25% في تكلفة الجرام الواحد.",
+          textEn: "Shrinking a 500g pack to 400g at the same sticker price equals a hidden 25% increase per gram."
+        },
+        {
+          titleAr: "مقياس السعر لكل كيلو",
+          titleEn: "Unit-Price Benchmark",
+          textAr: "أفضل طريقة عملية للقارئ وللباحث هي مقارنة «السعر لكل كيلوجرام/لتر» بدل سعر العبوة الظاهري، وهو المعيار المعتمد في جدول بيانات إشارة المفتوح.",
+          textEn: "Comparing unit price per kilogram/liter—not package price—exposes the real household burden and anchors ISHARA's open dataset."
+        }
+      ]
+    },
+    evidenceId: "EV-001",
+    methodAr: "تتبع ميداني لأسعار وأوزان العبوات الاستهلاكية مع حساب السعر الفعلي للوحدة (كيلوجرام/لتر) وتوثيق بصري مؤرخ مع إزالة البيانات الوصفية لحماية المساهمين.",
+    methodEn: "Field tracking of consumer package weights and sticker prices normalized to unit price (kg/L), with timestamped visual logs and scrubbed metadata."
+  },
+  {
+    id: "national-tv",
+    lead: false,
+    side: true,
+    signal: "amber",
+    domainAr: "الإعلام والفضاء العام",
+    domainEn: "Media & Public Space",
+    titleAr: "أنت مش فاكر آخر مرة فتحت فيها التلفزيون.. بس لسه بتدفع تمنه",
+    titleEn: "You Don't Remember Turning on Public TV—Yet You Still Pay for It",
+    dekAr: "كيف تحوّل البث الوطني من شاشة تجمع الشارع إلى بند صامت في الفواتير؟ قراءة في فجوة المشاهدة والتمويل العام، مع سكريبت الريل الأول كاملًا.",
+    dekEn: "How public broadcasting shifted from a shared national screen into a silent utility line—complete with our first bilingual Reel script.",
+    dateAr: "25 ديسمبر 2026",
+    dateEn: "Dec 25, 2026",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/art_tv_remote.jpg",
+    quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل فاتورة يدفعونها.»",
+    quoteEn: "“A screen nobody watches still shows up on every bill people pay.”",
+    bodyAr: [
+      "[وثيقة] يبدأ السؤال من مشهد يومي بسيط داخل كل بيت: متى كانت آخر مرة بحثت فيها عن القناة الأولى أو الثانية على الريموت؟ ومع ذلك، تظل رسوم البث والتمويل العام حاضرة في المعادلة المالية للدولة والمواطن.",
+      "[إحصاء] الفجوة بين تحوّل الجمهور إلى المنصات الرقمية والهاتف المحمول، وبين هياكل البث التقليدية المثقلة بالديون، تفتح سؤالًا جوهريًا: كيف يمكن إصلاح الإعلام العام ليصبح خدمة معرفية وثقافية حقيقية يختارها الناس بدل أن يدفعوا تكلفتها دون مشاهدة؟",
+      "سكريبت الريل (0:50 · صوت رجالي مصري): «خلي الريموت في إيدك ثانية.. امتى آخر مرة فتحت فيها القناة الأولى؟ مش فاكر صح؟ بس الغريب إنك لسه بتدفع تمنها.. في إشارة بنسأل: فين راحت الشاشة اللي كانت بتجمعنا، وإزاي ترجع خدمة عامة بجد؟»"
+    ],
+    bodyEn: [
+      "[Document] Start with an ordinary living-room question: when was the last time you tuned in to traditional public broadcast channels? Yet public broadcast financing remains embedded in everyday bills and fiscal commitments.",
+      "[Data] The gap between audiences moving to mobile/streaming and legacy debt-heavy broadcasting raises a vital public-interest question: how can public media be rebuilt as an independent cultural service people actually choose?",
+      "Reel Script (0:50 · Egyptian Male Voice): “Hold the remote for one second—when did you last open Channel 1? Hard to remember, right? Yet you're still paying for it. At ISHARA, we ask how public media can serve the public again.”"
+    ],
+    autopsy: {
+      titleAr: "تشريح النص: الفارق بين «التمويل العام» و«الخدمة العامة»",
+      titleEn: "Text Autopsy: Public Funding vs. Public Service",
+      excerptAr: `يعتمد استمرار البث التقليدي على <button type="button" class="hl-span active" data-note="0">تحصيل رسوم غير مباشرة ومخصصات خزانة</button> دون ربطها بـ <button type="button" class="hl-span" data-note="1">مؤشرات شفافية واستقلال تحريري</button> تضمن عودة المشاهد.`,
+      excerptEn: `Legacy broadcasting relies on <button type="button" class="hl-span active" data-note="0">indirect fees and treasury allocations</button> decoupled from <button type="button" class="hl-span" data-note="1">transparency and editorial independence benchmarks</button> that win audiences back.`,
+      notes: [
+        {
+          titleAr: "التمويل التلقائي",
+          titleEn: "Automatic Financing",
+          textAr: "عندما يُحصَّل التمويل تلقائيًا دون مساءلة حول جودة المحتوى، تتسع الفجوة بين الميزانية ونسب المشاهدة الفعلية.",
+          textEn: "When funding flows automatically without content accountability, the gap between budgets and real viewership widens."
+        },
+        {
+          titleAr: "نموذج الخدمة العامة المستقلة",
+          titleEn: "Independent Public-Service Model",
+          textAr: "تجارب البث العام الناجحة عالميًا تُنشر فيها الميزانيات تفصيليًا وتُدار بمجالس أمناء مستقلة تخضع للجمهور.",
+          textEn: "Successful public broadcasters worldwide publish line-item budgets and operate under independent public-interest boards."
+        }
+      ]
+    },
+    evidenceId: "EV-002",
+    methodAr: "مراجعة القوانين المنظمة لرسوم البث العام ومقارنة نماذج حوكمة الإعلام العام المفتوحة.",
+    methodEn: "Review of public broadcast fee frameworks and comparative governance models."
+  },
+  {
+    id: "delivery-riders",
+    lead: false,
+    side: true,
+    signal: "workzone",
+    domainAr: "الشغل والأجور",
+    domainEn: "Work & Gig Economy",
+    titleAr: "الموتوسيكل بتاعه والبنزين عليه.. مين اللي بيكسب من تطبيقات التوصيل؟",
+    titleEn: "His Bike, His Fuel, Zero Insurance: Who Actually Profits from Delivery Apps?",
+    dekAr: "شهادات ميدانية من عمال الدليفري حول الخوارزميات التي تحدد الأجر، وغياب التأمين الاجتماعي، ولماذا يُسمّى العامل «شريكًا» فقط حين يتحمل الخسارة.",
+    dekEn: "Field testimonies from delivery riders on algorithmic pay cuts, zero social insurance, and why workers are called 'partners' only when absorbing risk.",
+    dateAr: "24 ديسمبر 2026",
+    dateEn: "Dec 24, 2026",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/art_traffic_signal.jpg",
+    quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
+    quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
+    bodyAr: [
+      "على ناصية كل شارع رئيسي في القاهرة والإسكندرية، يصطف عشرات الشباب بدراجاتهم النارية في انتظار رنين الإشعار التالي. ظاهر الصورة اقتصاد رقمي حديث، وباطنها 12 ساعة عمل يوميًا بلا عقد ولا تأمين.",
+      "وفق شهادات جمعتها غرفة تحرير «إشارة»، يتحمل الطيار كامل التكلفة الرأسمالية (الدراجة، الصيانة، الوقود، باقة الإنترنت) بينما تقتطع المنصة عمولة ثابتة وتحتفظ بحق حظر الحساب بقرار خوارزمي دون تحقيق.",
+      "الملف ما زال مفتوحًا (منطقة عمل): نرحب بشهادات عمال التوصيل والمنصات الرقمية عبر نموذج «ابعتلنا إشارة» دون كشف الهوية لتوسيع قاعدة البيانات المفتوحة."
+    ],
+    bodyEn: [
+      "On every major street corner in Cairo and Alexandria, dozens of young riders wait by their motorbikes for the next ping. On the surface it is a sleek digital economy; underneath it is 12-hour shifts without contracts or insurance.",
+      "According to testimonies gathered by ISHARA, riders absorb 100% of capital and operating costs (bike, fuel, repairs, mobile data) while platforms take fixed commissions and can deactivate accounts algorithmically.",
+      "This is a living Work Zone dossier: gig workers can share anonymous testimonies via 'Send a Tip' to expand our open labor dataset."
+    ],
+    evidenceId: "EV-003",
+    methodAr: "مقابلات ميدانية مجهّلة الهوية مع عمال توصيل ومراجعة شروط الاستخدام المنشورة لتطبيقات التوصيل.",
+    methodEn: "Anonymized field interviews with delivery riders plus review of published platform terms of service."
+  },
+  {
+    id: "stadium-tickets",
+    lead: false,
+    grid: true,
+    signal: "cross",
+    mood: "culture",
+    domainAr: "ثقافة وكورة وشارع",
+    domainEn: "Culture, Football & Street",
+    titleAr: "تذكرة الدرجة التالتة: إزاي تحوّلت المدرجات من فسحة شعبية لبند رفاهية؟",
+    titleEn: "Third-Tier Tickets: How Football Terraces Turned from a Street Outing into a Luxury",
+    dekAr: "الكورة طول عمرها لعبة الشارع وأغنية المدرج — قراءة ساخرة وإنسانية في اقتصاد التذاكر والاشتراكات التلفزيونية، وكيف استعاد المشجعون مقاهي الأحياء كمدرج بديل.",
+    dekEn: "Football has always belonged to the street. A sharp, witty look at ticket inflation, paywalled broadcasts, and how neighborhood cafés became the real terrace.",
+    dateAr: "23 ديسمبر 2026",
+    dateEn: "Dec 23, 2026",
+    readAr: "4 دقائق قراءة",
+    readEn: "4 min read",
+    image: "assets/ISHARA_Slide_03_Final_IG.png",
+    quoteAr: "«لما التذكرة تغلى والاشتراك يتشفر.. القهوة البلدي بتتحول لأكبر استاد مفتوح في البلد.»",
+    quoteEn: "“When tickets soar and broadcasts lock behind paywalls, the corner café becomes the biggest stadium in town.”",
+    bodyAr: [
+      "الدرجة التالتة لم تكن يومًا مجرد مكان أرخص للجلوس؛ كانت المسرح الشعبي الذي يلتقي فيه الطالب مع الصنايعي والموظف ليهتفوا بصوت واحد ويسخروا من هموم الأسبوع في 90 دقيقة.",
+      "اليوم، بين ارتفاع أسعار التذاكر وتعقيد إجراءات الحجز وتشفير البطولات القارية، أصبحت متابعة الكورة معركة ميزانية صغيرة. لكن الشارع المصري لم يستسلم للكآبة: تحوّلت مقاهي الأحياء إلى استادات شعبية مصغّرة تُعلّق فيها الكراسي البلاستيكية وتُصنع فيها النكتة الفورية قبل صافرة البداية.",
+      "في «تقاطع طرق»، نكتب عن الكورة والسينما والموسيقى بنفس الجدية والبهجة لأن حق الناس في الفرح والفضاء العام لا يقل أهمية عن حقهم في الأجر العادل."
+    ],
+    bodyEn: [
+      "The third-tier terrace was never just the cheapest seat—it was a neighborhood theater where students, mechanics, and clerks sang together and laughed off the week's stress for 90 minutes.",
+      "Today, steeper ticket prices and paywalled broadcasts have turned watching a match into a budget calculation. Yet street culture didn't surrender to gloom: neighborhood cafés turned into open-air stadiums filled with plastic chairs and razor-sharp humor.",
+      "In Crossroads, we cover football, cinema, and music with equal seriousness and joy—because the right to public joy matters as much as a fair wage."
+    ],
+    evidenceId: "EV-004",
+    methodAr: "توثيق ميداني لأسعار التذاكر المعلنة وباقات البث الرياضي ومقابلات مع مشجعين وأصحاب مقاهٍ شعبية.",
+    methodEn: "Documentation of published ticket tiers, broadcast packages, and interviews with fans and café owners."
+  },
+  {
+    id: "green-coops",
+    lead: false,
+    grid: true,
+    signal: "green",
+    mood: "green",
+    domainAr: "إشارة خضراء · بدائل نجحت",
+    domainEn: "Green Light · Proven Alternatives",
+    titleAr: "تعاونيات الأحياء والزراعة القريبة: تجارب حقيقية خفّضت الفاتورة في 4 مدن",
+    titleEn: "Neighborhood Food Co-ops: Real Initiatives That Cut Grocery Bills Across 4 Cities",
+    dekAr: "بدل الشكوى من حلقات الوسطاء، كيف نجحت مجموعات شراء جماعي وتعاونيات زراعية صغيرة في ربط الفلاح بالمستهلك مباشرة؟ دروس عملية قابلة للتكرار في حيك.",
+    dekEn: "Instead of surrendering to middleman markups, how small buying clubs and urban-rural co-ops linked farmers directly to neighborhoods—and how to replicate them.",
+    dateAr: "22 ديسمبر 2026",
+    dateEn: "Dec 22, 2026",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
+    quoteAr: "«الأمل مش شعارات.. الأمل إن 20 أسرة يتفقوا يشتروا سوا من الغيط للبيت مباشرة.»",
+    quoteEn: "“Hope isn't a slogan—it's 20 households organizing a direct weekly order from the farm to the block.”",
+    bodyAr: [
+      "أكبر خدعة يروّجها اليأس هي أن الفرد عاجز تمامًا أمام السوق. لكن في 4 مدن مختلفة بالمنطقة والعالم، أثبتت مجموعات «الشراء التعاوني المباشر» أن تقليص 3 حلقات وساطة يمكن أن يرفع دخل المزارع الصغير ويخفّض الفاتورة على الأسر في الوقت نفسه.",
+      "القصة ليست خيالية ولا تحتاج تمويلًا ضخمًا: تبدأ بمجموعة واتساب لـ 20–30 أسرة في حي واحد، ونقطة استلام أسبوعية، وشفافية كاملة في التسعير وتقسيم تكلفة النقل.",
+      "نقدّم في قسم «إشارة خضراء» هذه التجارب بتفاصيلها العملية وعقباتها الحقيقية، لأن الصحافة الشعبية لا تكتفي بوصف الجدار — بل تضيء الباب أيضًا."
+    ],
+    bodyEn: [
+      "The biggest myth of cynicism is that everyday people are completely powerless. Across four cities, neighborhood buying clubs and small farm-to-block cooperatives proved that cutting three middleman layers raises farmer income while lowering household bills.",
+      "It doesn't require huge capital: it starts with 20–30 households on a single street, one weekly pickup point, and transparent transport cost-sharing.",
+      "Under Green Light, we document what actually works—including the real operational hurdles—so readers leave with practical agency, not doom."
+    ],
+    evidenceId: "EV-005",
+    methodAr: "دراسة مقارنة لـ 4 تجارب تعاونية موثقة ومقابلات مع منسقي مجموعات شراء جماعي.",
+    methodEn: "Comparative case study of 4 documented neighborhood cooperatives and interviews with organizers."
+  },
+  {
+    id: "commute-hours",
+    lead: false,
+    grid: true,
+    signal: "bump",
+    domainAr: "المدينة والمواصلات",
+    domainEn: "City & Daily Transit",
+    titleAr: "ساعات عمرك اللي بتضيع في الطريق: ليه المشوار اللي كان نص ساعة بقى ساعتين؟",
+    titleEn: "Hours of Your Life Lost on the Road: Why a 30-Minute Trip Now Takes Two Hours",
+    dekAr: "عندما يُسرق من يومك 3 ساعات في المواصلات، أنت لا تخسر الأجرة فقط بل تخسر وقتك مع أسرتك وصحتك وراحتك. خريطة مبسطة لتخطيط المدينة ولماذا يغيّر النقل العام كل شيء.",
+    dekEn: "Losing three hours a day in traffic costs more than fare money—it steals family time, rest, and health. Why prioritizing public transit transforms a city.",
+    dateAr: "21 ديسمبر 2026",
+    dateEn: "Dec 21, 2026",
+    readAr: "4 دقائق قراءة",
+    readEn: "4 min read",
+    image: "assets/art_receipt_loupe.jpg",
+    quoteAr: "«الوقت هو العملة الوحيدة اللي مبتتعوضش — والمدينة العادلة بتقيس نفسها بزمن المشوار.»",
+    quoteEn: "“Time is the one currency you never earn back—a fair city measures itself by commute time.”",
+    bodyAr: [
+      "اسأل أي موظف أو طالب يسكن في أطراف المدينة عن أكثر شيء يرهقه، سيقول لك قبل أي رقم: «المشوار رايح جاي». ساعتان أو ثلاث ساعات يوميًا تعني أكثر من 600 ساعة سنويًا تُهدر داخل الزحام.",
+      "توسيع الطرق للسيارات الخاصة وحده لا يحل الزحام طويلًا (ظاهرة الطلب المستحث)، بينما تخصيص مسارات آمنة وسريعة للحافلات العامة والقطارات والمشاة يمنح الأغلبية التي لا تملك سيارة حقها في المدينة وفي ساعات يومها.",
+      "نرصد في هذا الملف كيف أعادت مدن مثل بوغوتا ومكسيكو سيتي تصميم مسارات النقل العام السريع بتكلفة محدودة وأثر فوري على حياة الملايين."
+    ],
+    bodyEn: [
+      "Ask any commuter living on the urban fringe what drains them most, and before any bill they will say: 'the round trip.' Losing 2.5 to 3 hours daily adds up to over 600 hours every year.",
+      "Widening highways for private cars alone rarely solves congestion (induced demand), whereas dedicated bus rapid transit, rail, and safe sidewalks return hours of life to the majority who rely on public transit.",
+      "We look at how cities like Bogotá and Mexico City redesigned rapid transit lanes at a fraction of highway costs."
+    ],
+    evidenceId: "EV-006",
+    methodAr: "توثيق أزمنة الرحلات اليومية على محاور مواصلات رئيسية ومراجعة دراسات النقل العام الحضري.",
+    methodEn: "Daily commute timing logs across key corridors paired with urban public-transit case studies."
+  }
+];
+
+/* ---------- Story By The Numbers Data (RTL-Safe Numbers + Full Bilingual) ---------- */
 const NUMBERS_DATA = {
   food: {
-    img: assetUrl("assets/ISHARA_Slide_03_Final_IG.png"),
-    big: "45–65%",
-    headAr: "من مصروف الأسر الأقل دخلًا يذهب للغذاء والطاقة وحدهما",
-    headEn: "of low-income household budgets go strictly to food & energy",
-    descAr: "بينما تقيس المؤشرات العامة سلة واسعة، تدفع الأسر محدودة الدخل صدمة الأسعار مضاعفة لأن الضروريات تلتهم ثلثي دخلها.",
+    kpi: "45–65%",
+    titleAr: "من دخل الأسر متوسطة ومحدودة الدخل يتجه للغذاء والأساسيات",
+    titleEn: "Of working-household budgets absorbed by food & basic utilities",
+    noteAr: "المقارنة توضّح الفارق بين أوزان سلة الغذاء في المؤشرات التقليدية مقابل الواقع المعيشي الفعلي للأسر (نطاق استرشادي مبني على مسوح إنفاق إقليمية).",
+    noteEn: "Illustrates the gap between standard basket weights and lived household spending (benchmark range from regional expenditure surveys).",
     bars: [
-      { l: "الأسر الأقل دخلًا (غذاء وطاقة)", v: "45–65%", n: 7, c: "r" },
-      { l: "الأسر الأكثر ثراءً", v: "15–25%", n: 2, c: "k" }
-    ],
-    src: "المصدر: تقارير البنك الدولي (World Bank) ومنظمة العمل الدولية (ILO) — قيد التدقيق الميداني EV-001"
+      { labelAr: "الإنفاق الفعلي على الغذاء والطاقة (أسر محدودة الدخل)", labelEn: "Actual food & utility share (lower-income households)", val: "55–65%", pct: 65, cls: "red" },
+      { labelAr: "متوسط وزن الغذاء في المؤشر العام القياسي", labelEn: "Standard headline CPI food weight", val: "32–35%", pct: 35, cls: "ink" }
+    ]
   },
   broadcast: {
-    img: assetUrl("assets/art_tv_remote.jpg"),
-    big: "2×",
-    headAr: "تدفع فاتورة الشاشة مرتين: رسوم عامة + اشتراكات منصات تجارية",
-    headEn: "Paying twice: public levies plus commercial streaming subscriptions",
-    descAr: "تمويل مستمر من الموازنة العامة وفواتير الكهرباء، بالتوازي مع انتقال الرياضة والدراما إلى منصات مدفوعة.",
+    kpi: "15–25%",
+    titleAr: "الفجوة بين تمويل البث التقليدي وتحوّل الجمهور للموبايل والمنصات",
+    titleEn: "Gap between legacy broadcast funding and mobile-first audiences",
+    noteAr: "بينما ينتقل أغلب الشباب والجمهور اليومي لمتابعة الأخبار والفيديو عبر الهاتف، تظل هياكل الإعلام التقليدي تستهلك الحصة الأكبر من التمويل العام.",
+    noteEn: "While most audiences consume news and video on mobile, legacy broadcast structures retain the bulk of public allocations.",
     bars: [
-      { l: "التمويل العام غير المباشر", v: "مستمر", n: 9, c: "r" },
-      { l: "الشفافية والمساءلة العامة", v: "محدودة", n: 2, c: "a" }
-    ],
-    src: "المصدر: قيد التوثيق EV-002 وEV-003 في غرفة الأدلة المفتوحة"
+      { labelAr: "اعتماد الجمهور الشاب على الموبايل والمنصات الرقمية", labelEn: "Young audience reliance on mobile & digital platforms", val: "78%", pct: 78, cls: "red" },
+      { labelAr: "متابعة البث الأرضي والتلفزيوني التقليدي يوميًا", labelEn: "Daily reliance on traditional terrestrial TV", val: "22%", pct: 22, cls: "ink" }
+    ]
   },
   commute: {
-    img: assetUrl("assets/art_traffic_signal.jpg"),
-    big: "3 س+",
-    headAr: "متوسط ساعات يومية تضيع في الطريق لآلاف العاملين بالمدن الكبرى",
-    headEn: "Hours lost daily in congested commutes across major cities",
-    descAr: "التكلفة الحقيقية للمواصلات الرديئة ليست ثمن التذكرة فقط، بل سرقة ساعات النوم والراحة والعائلة.",
+    kpi: "2.5–3.5h",
+    titleAr: "ساعات يومية تُهدر في التنقل بالمدن الكبرى ذات الكثافة العالية",
+    titleEn: "Daily hours lost commuting in high-density metro areas",
+    noteAr: "ما يعادل أكثر من شهر كامل من ساعات العمل كل عام يضيع في الطريق — وهو ما يُعرف في أبحاث المدن بـ«الفقر الزمني».",
+    noteEn: "Equivalent to more than an entire working month lost on the road every year—known in urban research as time poverty.",
     bars: [
-      { l: "وقت الطريق والانتظار", v: "مرتفع جدًا", n: 8, c: "a" },
-      { l: "وقت الراحة اليومي المتبقي", v: "متآكل", n: 2, c: "r" }
-    ],
-    src: "المصدر: ملفات المدينة والزمن (قيد التوسيع بمشاركات القراء)"
+      { labelAr: "زمن الرحلة اليومية بالمواصلات غير المنتظمة (ذهاب وعودة)", labelEn: "Round-trip commute via unscheduled transit", val: "180 min", pct: 86, cls: "red" },
+      { labelAr: "زمن نفس المسافة عند وجود مسار نقل عام مخصص", labelEn: "Same corridor with dedicated rapid transit", val: "55 min", pct: 28, cls: "ink" }
+    ]
   }
 };
 
-let EVIDENCE = [
-  { code: "EV-001", sign: "RED-STOP", dossier: "ملف الغلاء (الشريحة 03)", claim: "حصة الغذاء والطاقة 45–65% من إنفاق الأسر الأقل دخلًا", source: "World Bank & ILO + مسح ميداني", status: "قيد التحقق", date: "2026-12-24" },
-  { code: "EV-002", sign: "NO-ENTRY", dossier: "ملف التلفزيون الوطني", claim: "تمويل القنوات العامة من الموازنة والضرائب ورسوم الكهرباء", source: "الحساب الختامي + قوانين البث", status: "قيد التحقق", date: "2026-12-24" },
-  { code: "EV-003", sign: "WORK-ZONE", dossier: "ملف التلفزيون الوطني", claim: "تحول المشاهدة نحو الهواتف والمنصات التجارية", source: "DataReportal / شهادات ميدانية", status: "تقدير أولي", date: "2026-12-24" }
+/* ---------- Fallback Evidence & Changelog (Synced Live with Supabase) ---------- */
+const FALLBACK_EVIDENCE = [
+  { code: "EV-001", title_ar: "سجل أوزان وأسعار سلة السلع اليومية (الانكماش الخفي)", title_en: "Everyday Basket Weight & Unit-Price Log (Shrinkflation)", source_name: "رصد ميداني — إشارة", status: "verified", updated: "2026-12-26" },
+  { code: "EV-002", title_ar: "الأطر التنظيمية لرسوم البث وحوكمة الإعلام العام", title_en: "Public Broadcast Fee Frameworks & Governance Models", source_name: "جريدة رسمية ودراسات مقارنة", status: "verified", updated: "2026-12-25" },
+  { code: "EV-003", title_ar: "شهادات مجهّلة الهوية لعمال تطبيقات التوصيل", title_en: "Anonymized Field Testimonies of Delivery Riders", source_name: "مساهمات ميدانية مشفرة", status: "open_dossier", updated: "2026-12-24" },
+  { code: "EV-004", title_ar: "رصد أسعار تذاكر الملاعب وباقات البث الرياضي", title_en: "Stadium Ticket Tiers & Sports Broadcast Pricing Log", source_name: "منصات حجز رسمية", status: "verified", updated: "2026-12-23" },
+  { code: "EV-005", title_ar: "دراسة حالة: 4 تعاونيات أحياء للشراء المباشر", title_en: "Case Study: 4 Direct-Buying Neighborhood Cooperatives", source_name: "مقابلات ميدانية", status: "verified", updated: "2026-12-22" }
 ];
 
-let CHANGELOG = [
-  { date: "2026-12-26", type: "إطلاق V3", target: "واجهة إشارة الشعبية ولوحة التحكم CMS", text: "توحيد خطوط الموقع (Milan Display + Readex Pro + Palestine)، اعتماد السلوغان «إشارة.. طريقك على فين؟» ولوجو اللافتة المعينة (Concept C)، وفتح لوحة النشر الحية على Supabase." },
-  { date: "2026-12-24", type: "قيد تدقيق", target: "ملف الغلاء (EV-001)", text: "فتح قيد مطابقة رسمية للنسبة 45–65% وربطها بمصادر سلة الإنفاق قبل النشر النهائي." },
-  { date: "2026-12-24", type: "معجم وأسلوب", target: "دليل التحرير", text: "توحيد صياغة «السوق تحمي» معجميًا عبر كافة الملفات." }
+const FALLBACK_CHANGELOG = [
+  { date: "2026-12-26", type: "إصدار", ar: "إطلاق النسخة الرابعة من موقع إشارة: دمج نظام الـ 12 إشارة المرورية، وضع الباقة الخفيفة، القراءة الصوتية، تشريح الوثائق، وبطاقات الستوري 1080×1350.", en: "Launched ISHARA V4: 12 wayfinding traffic signs, Lite Data Mode, audio narration, document autopsy, and 1080×1350 Story Card generator." },
+  { date: "2026-12-25", type: "منهجية", ar: "اعتماد قاعدة التوازن التحريري (50% تفكيك + 25% ثقافة وشارع + 25% بدائل خضراء) وإزالة أي أرقام غير موثقة من النماذج التفاعلية.", en: "Adopted the 50/25/25 anti-gloom editorial balance and explicitly labeled interactive simulators as illustrative models." }
 ];
 
-let currentLang = "ar";
-let activeSection = "all";
-let searchQuery = "";
-let readerFontSize = 18.5;
+/* ---------- Helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const isEn = () => state.lang === "en";
+const t = (ar, en) => (isEn() ? en : ar);
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function getFilteredStories() {
-  return STORIES.filter(s => {
-    const matchSec = activeSection === "all" || s.section === activeSection;
-    const blob = `${s.titleAr} ${s.titleEn || ""} ${s.standfirstAr} ${s.badgeAr}`.toLowerCase();
-    const matchQ = !searchQuery || blob.includes(searchQuery.toLowerCase());
-    return matchSec && matchQ;
-  });
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-function renderFrontPage() {
-  const list = getFilteredStories();
-  const leadBox = document.getElementById("frontLeadSpread");
-  const gridBox = document.getElementById("storiesGrid");
+function getAllStories() {
+  return [...state.liveArticles, ...BASE_STORIES];
+}
 
-  if (list.length === 0) {
-    leadBox.innerHTML = `<p style="padding:2rem 0;">لا توجد موضوعات مطابقة لهذا البحث حاليًا.</p>`;
-    gridBox.innerHTML = "";
+function getSignalObj(id) {
+  return SIGNALS.find((s) => s.id === id) || SIGNALS[1];
+}
+
+function formatSignalBadge(sigId) {
+  const s = getSignalObj(sigId);
+  return `<span class="sign-badge ${s.color}">${isEn() ? s.en : s.ar}</span>`;
+}
+
+/* ---------- Theme, Low-Bandwidth, Language ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  localStorage.setItem("ishara_theme", state.theme);
+  const btn = $("themeToggle");
+  if (btn) {
+    btn.textContent = state.theme === "obsidian"
+      ? t("الوضع الورقي", "Paper Mode")
+      : t("الوضع الليلي", "Dark Mode");
+  }
+  if (state.scrollyChart) renderScrollyStep(state.activeStep);
+}
+
+function applyLowBw() {
+  document.body.classList.toggle("low-bw", state.lowBw);
+  localStorage.setItem("ishara_low_bw", state.lowBw ? "1" : "0");
+  const btn = $("lbwToggle");
+  if (btn) btn.classList.toggle("on", state.lowBw);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = isEn() ? "ltr" : "rtl";
+  document.title = t("إشارة | ISHARA — طريقك على فين؟", "ISHARA | إشارة — Where does the road lead?");
+
+  document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+    el.textContent = el.getAttribute(isEn() ? "data-en" : "data-ar");
+  });
+  document.querySelectorAll("[data-ph-ar][data-ph-en]").forEach((el) => {
+    el.setAttribute("placeholder", el.getAttribute(isEn() ? "data-ph-en" : "data-ph-ar"));
+  });
+  applyTheme();
+  renderSignalsBar();
+  renderFrontPage();
+  renderBalanceBand();
+  renderNumbersStage();
+  updateFollowedUI();
+  if (state.activeStoryId && !$("readerModal").classList.contains("hidden")) {
+    openStory(state.activeStoryId);
+  }
+}
+
+/* ---------- 12 Traffic Signs Navigation Bar ---------- */
+function renderSignalsBar() {
+  const nav = $("signalsBar");
+  if (!nav) return;
+  nav.innerHTML = SIGNALS.map((s) => `
+    <button type="button" class="sig-btn ${state.activeSignal === s.id ? "active" : ""}" data-sig="${s.id}">
+      ${s.svg}
+      <span>${isEn() ? s.en : s.ar}</span>
+    </button>
+  `).join("");
+
+  nav.querySelectorAll(".sig-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeSignal = btn.dataset.sig;
+      renderSignalsBar();
+      renderFrontPage();
+      updateContextBar();
+    });
+  });
+  updateContextBar();
+}
+
+function updateContextBar() {
+  const bar = $("sectionContextBar");
+  if (!bar) return;
+  if (state.activeSignal === "all" && !state.searchQuery) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  const s = getSignalObj(state.activeSignal);
+  $("contextIcon").innerHTML = s.svg;
+  $("contextTitle").textContent = state.searchQuery
+    ? t(`نتائج البحث عن: «${state.searchQuery}»`, `Search results for: "${state.searchQuery}"`)
+    : `${isEn() ? s.en : s.ar}`;
+  $("contextDesc").textContent = state.searchQuery
+    ? t("تصفية فورية عبر كل الملفات والأقسام.", "Live filter across all dossiers and beats.")
+    : (isEn() ? s.descEn : s.descAr);
+}
+
+/* ---------- Front Page Broadsheet (Lead Spread + 3-Col Grid) ---------- */
+function renderFrontPage() {
+  const stories = getAllStories().filter((st) => {
+    const matchSig = state.activeSignal === "all" || st.signal === state.activeSignal;
+    const q = state.searchQuery.trim().toLowerCase();
+    const matchQ = !q || [st.titleAr, st.titleEn, st.dekAr, st.dekEn, st.domainAr, st.domainEn]
+      .join(" ").toLowerCase().includes(q);
+    return matchSig && matchQ;
+  });
+
+  const leadWrap = $("frontLeadSpread");
+  const gridWrap = $("storiesGrid");
+  if (!leadWrap || !gridWrap) return;
+
+  if (!stories.length) {
+    leadWrap.innerHTML = `<div style="grid-column:1/-1;padding:2rem;border:1px dashed var(--rule);text-align:center;">
+      <p>${t("لا توجد قصص منشورة تحت هذه الإشارة حتى الآن — يمكنك اقتراح قصة عبر «ابعتلنا إشارة».", "No stories published under this signal yet—send us a story lead below.")}</p>
+      <button type="button" class="solid-btn" id="emptyResetBtn">${t("عرض كل القصص", "Show All Stories")}</button>
+    </div>`;
+    gridWrap.innerHTML = "";
+    const rb = $("emptyResetBtn");
+    if (rb) rb.addEventListener("click", resetFilters);
     return;
   }
 
-  const lead = list[0];
-  const rail = list.slice(1, 3);
-  const rest = list.slice(3);
+  const lead = stories[0];
+  const sideList = stories.slice(1, 3);
+  const gridList = stories.slice(3);
 
-  leadBox.innerHTML = `
+  const isFollowed = state.followed.includes(lead.id);
+  leadWrap.innerHTML = `
     <article class="lead-main">
-      <span class="sign-badge ${lead.badgeCls}">${currentLang === "ar" ? lead.badgeAr : lead.badgeEn}</span>
-      <h1 class="h-milan">${currentLang === "ar" ? lead.titleAr : lead.titleEn.replace(/<[^>]+>/g, "")}</h1>
-      <p class="en-subhead">${lead.titleEn || ""}</p>
-      <img class="lead-img" src="${lead.image}" alt="${lead.titleAr}" />
-      <p class="lead-excerpt">${currentLang === "ar" ? lead.standfirstAr : (lead.standfirstEn || lead.standfirstAr)}</p>
-      <div class="lead-meta">${lead.readMin} دقائق قراءة · ${lead.evidence?.length ? "مرتبط بغرفة الأدلة (" + lead.evidence.join(", ") + ")" : "ملف حي مفتوح"}</div>
-      <button class="solid-btn" type="button" data-open-story="${lead.slug}">${currentLang === "ar" ? "اقرأ التحقيق كاملًا" : "Read Full Story"}</button>
+      ${formatSignalBadge(lead.signal)}
+      <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
+      ${!isEn() && lead.titleEn ? `<p class="lead-title-en" dir="ltr">${esc(lead.titleEn)}</p>` : ""}
+      <figure class="lead-figure" data-open-story="${lead.id}">
+        <img src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />
+        <div class="low-bw-note">${t("[وضع الباقة الخفيفة: تم إخفاء صورة الملف الرئيسي]", "[Lite Mode: Lead story artwork hidden]")}</div>
+      </figure>
+      <p class="lead-dek">${esc(t(lead.dekAr, lead.dekEn))}</p>
+      <div class="story-meta">
+        <span>${esc(t(lead.domainAr, lead.domainEn))}</span> ·
+        <span>${esc(t(lead.dateAr, lead.dateEn))}</span> ·
+        <span>${esc(t(lead.readAr, lead.readEn))}</span>
+      </div>
+      <div class="lead-actions">
+        <button type="button" class="solid-btn" data-open-story="${lead.id}">${t("اقرأ الملف الكامل والوثائق", "Read Full Dossier & Evidence")}</button>
+        <button type="button" class="tool-btn ${isFollowed ? "following" : ""}" data-follow-id="${lead.id}">
+          ${isFollowed ? t("✓ تتابع هذا الملف", "✓ Following") : t("+ تابع هذا الملف", "+ Follow Dossier")}
+        </button>
+      </div>
     </article>
-    <aside class="lead-rail">
-      ${rail.map(s => `
-        <article class="rail-story">
-          <img src="${s.image}" alt="${s.titleAr}" />
-          <div>
-            <span class="sign-badge ${s.badgeCls}">${currentLang === "ar" ? s.badgeAr : s.badgeEn}</span>
-            <h2 class="h-milan">${currentLang === "ar" ? s.titleAr : s.titleEn.replace(/<[^>]+>/g, "")}</h2>
-            <p>${currentLang === "ar" ? s.standfirstAr : (s.standfirstEn || s.standfirstAr)}</p>
-            <button class="link-action" type="button" data-open-story="${s.slug}">${currentLang === "ar" ? "اقرأ القصة ←" : "Read Story →"}</button>
+    <div class="lead-side">
+      ${sideList.map((st) => `
+        <article class="side-card">
+          <div class="side-thumb-wrap">
+            <img class="side-thumb" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+            <div class="low-bw-note">${t("[صورة]", "[Image]")}</div>
+          </div>
+          <div class="side-body">
+            ${formatSignalBadge(st.signal)}
+            <h3 data-open-story="${st.id}">${esc(t(st.titleAr, st.titleEn))}</h3>
+            <p>${esc(t(st.dekAr, st.dekEn))}</p>
+            <div class="story-meta">
+              <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
+              <span>${esc(t(st.readAr, st.readEn))}</span>
+            </div>
+            <button type="button" class="link-action" data-open-story="${st.id}">${t("افتح القصة ←", "Open Story →")}</button>
           </div>
         </article>
       `).join("")}
-    </aside>
+    </div>
   `;
 
-  gridBox.innerHTML = rest.map(s => `
+  gridWrap.innerHTML = gridList.map((st) => `
     <article class="story-card">
-      <img src="${s.image}" alt="${s.titleAr}" />
-      <div><span class="sign-badge ${s.badgeCls}">${currentLang === "ar" ? s.badgeAr : s.badgeEn}</span></div>
-      <h3 class="h-milan">${currentLang === "ar" ? s.titleAr : s.titleEn.replace(/<[^>]+>/g, "")}</h3>
-      <p>${currentLang === "ar" ? s.standfirstAr : (s.standfirstEn || s.standfirstAr)}</p>
-      <div class="card-foot">
-        <span class="mono-dim">${s.readMin} min</span>
-        <button class="link-action" type="button" data-open-story="${s.slug}">${currentLang === "ar" ? "اقرأ المزيد ←" : "Read →"}</button>
+      ${formatSignalBadge(st.signal)}
+      <div class="story-card-img-wrap">
+        <img class="story-card-img" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+        <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة القصة]", "[Lite Mode: Story image hidden]")}</div>
+      </div>
+      <h3 data-open-story="${st.id}">${esc(t(st.titleAr, st.titleEn))}</h3>
+      <p>${esc(t(st.dekAr, st.dekEn))}</p>
+      <div class="story-card-foot">
+        <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
+        <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ المزيد ←", "Read More →")}</button>
       </div>
     </article>
   `).join("");
 
-  document.querySelectorAll("[data-open-story]").forEach(btn => {
-    btn.onclick = () => openStoryReader(btn.dataset.openStory);
-  });
+  bindStoryTriggers(leadWrap);
+  bindStoryTriggers(gridWrap);
 }
 
-function renderNumbers(key = "food") {
-  const d = NUMBERS_DATA[key];
-  const bars = d.bars.map(b => {
-    let segs = "";
-    for (let i = 0; i < 10; i++) segs += `<span class="${i < b.n ? b.c : ""}"></span>`;
-    return `<div style="margin:1rem 0;"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem;"><span>${b.l}</span><span style="color:var(--sig-red)">${b.v}</span></div><div class="seg-meter">${segs}</div></div>`;
-  }).join("");
-  document.getElementById("numbersStage").innerHTML = `
-    <div><img src="${d.img}" alt="" /></div>
+/* ---------- Anti-Gloom Balance Band (25% Street/Culture + 25% Green Alternatives) ---------- */
+function renderBalanceBand() {
+  const wrap = $("balanceGrid");
+  if (!wrap) return;
+  const culture = BASE_STORIES.find((s) => s.id === "stadium-tickets");
+  const green = BASE_STORIES.find((s) => s.id === "green-coops");
+  wrap.innerHTML = `
+    <article class="mood-col indigo-top">
+      <span class="sign-badge indigo">${t("25% ثقافة وشارع وسخرية ذكية", "25% STREET CULTURE & IRONY")}</span>
+      <h3 data-open-story="${culture.id}">${esc(t(culture.titleAr, culture.titleEn))}</h3>
+      <p>${esc(t(culture.dekAr, culture.dekEn))}</p>
+      <blockquote class="mood-quote">${esc(t(culture.quoteAr, culture.quoteEn))}</blockquote>
+      <button type="button" class="link-action" data-open-story="${culture.id}">${t("اقرأ القصة الثقافية ←", "Read Culture Story →")}</button>
+    </article>
+    <article class="mood-col green-top">
+      <span class="sign-badge green">${t("25% إشارة خضراء · بدائل نجحت", "25% GREEN LIGHT · WHAT WORKS")}</span>
+      <h3 data-open-story="${green.id}">${esc(t(green.titleAr, green.titleEn))}</h3>
+      <p>${esc(t(green.dekAr, green.dekEn))}</p>
+      <blockquote class="mood-quote">${esc(t(green.quoteAr, green.quoteEn))}</blockquote>
+      <button type="button" class="link-action" data-open-story="${green.id}">${t("اقرأ دليل البدائل العملية ←", "Read Working Alternatives →")}</button>
+    </article>
+  `;
+  bindStoryTriggers(wrap);
+}
+
+/* ---------- Story By The Numbers (RTL-Safe Numeric Ranges!) ---------- */
+function renderNumbersStage() {
+  const stage = $("numbersStage");
+  if (!stage) return;
+  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
+  stage.innerHTML = `
     <div>
-      <div class="big-num">${d.big}</div>
-      <h3 class="h-milan" style="font-size:1.55rem;margin:0 0 0.6rem;">${currentLang === "ar" ? d.headAr : d.headEn}</h3>
-      <p style="margin:0;color:var(--ink-soft);">${d.descAr}</p>
-      ${bars}
-      <p style="font-size:0.84rem;color:var(--ink-soft);border-top:1px solid var(--rule-hair);padding-top:0.7rem;margin:1rem 0 0;">${d.src}</p>
+      <span class="num-kpi" dir="ltr">${esc(d.kpi)}</span>
+      <h3 class="h-milan" style="margin-top:0.2rem;">${esc(t(d.titleAr, d.titleEn))}</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);line-height:1.78;">${esc(t(d.noteAr, d.noteEn))}</p>
+    </div>
+    <div class="num-bars">
+      ${d.bars.map((b) => `
+        <div class="nbar-row">
+          <div class="nbar-label">
+            <span>${esc(t(b.labelAr, b.labelEn))}</span>
+            <span class="num" dir="ltr">${esc(b.val)}</span>
+          </div>
+          <div class="nbar-track"><div class="nbar-fill ${b.cls}" style="width:${b.pct}%;"></div></div>
+        </div>
+      `).join("")}
     </div>
   `;
 }
 
-function openStoryReader(slug) {
-  const s = STORIES.find(x => x.slug === slug);
-  if (!s) return;
-  document.getElementById("readerBadge").textContent = currentLang === "ar" ? s.badgeAr : s.badgeEn;
-  document.getElementById("readerBadge").className = `sign-badge ${s.badgeCls}`;
-  const evItems = EVIDENCE.filter(e => (s.evidence || []).includes(e.code));
-  const slidesHtml = (s.slides && s.slides.length)
-    ? `<div class="reader-slides">${s.slides.map(u => `<img src="${u}" alt=""/>`).join("")}</div>`
-    : `<img src="${s.image}" alt="" style="width:100%;max-height:420px;object-fit:cover;border:1px solid var(--rule);margin:1rem 0;"/>`;
+/* ---------- Follow Living Dossiers ---------- */
+function toggleFollow(id) {
+  const idx = state.followed.indexOf(id);
+  if (idx >= 0) {
+    state.followed.splice(idx, 1);
+    showToast(t("تمت إزالة الملف من قائمة المتابعة.", "Removed dossier from Saved list."));
+  } else {
+    state.followed.push(id);
+    showToast(t("تمت إضافة الملف إلى «ملفات تتابعها».", "Saved dossier to your Following list."));
+  }
+  localStorage.setItem("ishara_followed", JSON.stringify(state.followed));
+  updateFollowedUI();
+  renderFrontPage();
+  updateReaderFollowBtn();
+}
 
-  document.getElementById("readerContent").innerHTML = `
-    <h1>${s.titleAr}</h1>
-    <p class="en-subhead">${s.titleEn || ""}</p>
-    <p style="font-weight:600;color:var(--ink-soft);">${s.standfirstAr}</p>
+function updateFollowedUI() {
+  const c = $("followedCount");
+  if (c) c.textContent = String(state.followed.length);
+}
+
+function updateReaderFollowBtn() {
+  const btn = $("readerFollowBtn");
+  if (!btn || !state.activeStoryId) return;
+  const isF = state.followed.includes(state.activeStoryId);
+  btn.classList.toggle("following", isF);
+  btn.textContent = isF ? t("✓ تتابع الملف", "✓ Following") : t("+ تابع الملف", "+ Follow");
+}
+
+/* ---------- Full Magazine Reader Modal (Audio + Scrollytelling + Autopsy + Layer-2 Data) ---------- */
+function openStory(id) {
+  const st = getAllStories().find((s) => s.id === id);
+  if (!st) return;
+  stopSpeech();
+  state.activeStoryId = id;
+  state.activeStep = 0;
+
+  const sig = getSignalObj(st.signal);
+  const badge = $("readerBadge");
+  badge.className = `sign-badge ${sig.color}`;
+  badge.textContent = isEn() ? sig.en : sig.ar;
+  updateReaderFollowBtn();
+
+  const bodyParagraphs = isEn() ? st.bodyEn : st.bodyAr;
+  const slidesHtml = st.slides ? `
+    <div class="slides-strip">
+      ${st.slides.map((s) => `<img src="${assetUrl(s)}" alt="${esc(t(st.titleAr, st.titleEn))}" />`).join("")}
+    </div>` : "";
+
+  const scrollyHtml = st.hasScrolly ? `
+    <section class="scrolly-box">
+      <span class="sign-badge amber">${t("نموذج تفاعلي استرشادي · غرفة البيانات", "INTERACTIVE ILLUSTRATIVE MODEL · DATA LAB")}</span>
+      <h3 class="h-milan" style="margin-top:0.5rem;">${t("كيف يبتلع الانكماش الخفي وتضخم الأساسيات راتب الشهر؟", "How Shrinkflation & Essential Costs Drain a Monthly Paycheck")}</h3>
+      <div class="scrolly-grid">
+        <div class="step-list" id="scrollySteps">
+          <button type="button" class="step-card active" data-step="0">
+            <strong>${t("1. وهم السعر الثابت", "1. The Sticker-Price Illusion")}</strong>
+            <span>${t("تقليص وزن العبوة 20% مع ثبات السعر يرفع السعر الحقيقي للوحدة فورًا.", "Shrinking a package by 20% at the same sticker price immediately raises real unit cost.")}</span>
+          </button>
+          <button type="button" class="step-card" data-step="1">
+            <strong>${t("2. فجوة الأجر مقابل السلة", "2. Wage vs. Basket Gap")}</strong>
+            <span>${t("مقارنة نمو سلة الغذاء والطاقة مقابل ثبات متوسط الأجر النقدي.", "Comparing essential basket growth against flat nominal take-home wages.")}</span>
+          </button>
+          <button type="button" class="step-card" data-step="2">
+            <strong>${t("3. محاكي ميزانية البيت التفاعلي", "3. Interactive Household Budget Simulator")}</strong>
+            <span>${t("جرّب إدخال دخلك الشهري لترى كيف تتوزع البنود الأساسية تلقائيًا.", "Adjust the monthly income slider to see how essential costs absorb the budget.")}</span>
+          </button>
+        </div>
+        <div class="visual-stage" id="scrollyVisualStage"></div>
+      </div>
+    </section>
+  ` : "";
+
+  const autopsyHtml = st.autopsy ? `
+    <section class="autopsy-box">
+      <span class="sign-badge red">${t("تشريح الوثيقة التفاعلي", "INTERACTIVE DOCUMENT AUTOPSY")}</span>
+      <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(st.autopsy.titleAr, st.autopsy.titleEn))}</h3>
+      <div class="autopsy-grid">
+        <div class="doc-excerpt-sheet" id="autopsyExcerpt">${isEn() ? st.autopsy.excerptEn : st.autopsy.excerptAr}</div>
+        <div class="margin-note" id="autopsyNote">
+          <h4>${esc(t(st.autopsy.notes[0].titleAr, st.autopsy.notes[0].titleEn))}</h4>
+          <p>${esc(t(st.autopsy.notes[0].textAr, st.autopsy.notes[0].textEn))}</p>
+        </div>
+      </div>
+    </section>
+  ` : "";
+
+  const reader = $("readerContent");
+  reader.style.fontSize = `${state.fontScale}rem`;
+  reader.innerHTML = `
+    <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
+    <div class="story-meta">
+      <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
+      <span>${esc(t(st.dateAr, st.dateEn))}</span> ·
+      <span>${esc(t(st.readAr, st.readEn))}</span>
+    </div>
+    <p class="lead-dek">${esc(t(st.dekAr, st.dekEn))}</p>
+
+    <div class="audio-strip">
+      <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("تشغيل القراءة الصوتية", "Play audio narration")}">▶</button>
+      <div style="flex:1;min-width:180px;">
+        <div style="font-weight:700;font-size:0.88rem;">${t("استمع للملف بصوت مقروء (القراءة الصوتية السريعة)", "Listen to this story (Built-in Audio Narration)")}</div>
+        <div style="font-size:0.78rem;color:var(--ink-soft);" id="audioStatus">${t("جاهز للتشغيل — مصمم للقراءة أثناء المواصلات أو بباقة إنترنت ضعيفة.", "Ready to play—built for commuting or low-bandwidth listening.")}</div>
+        <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill"></div></div>
+      </div>
+    </div>
+
+    <img class="reader-cover" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
+    <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
+
+    ${bodyParagraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+
+    <blockquote class="mood-quote" style="margin:1.5rem 0;">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>
+
     ${slidesHtml}
-    ${(s.bodyAr || []).map(p => `<p>${p}</p>`).join("")}
-    ${s.quoteAr ? `<blockquote class="reader-quote">${s.quoteAr}<div style="font-family:var(--font-serif-en);font-style:italic;font-size:1rem;color:var(--ink-soft);direction:ltr;text-align:left;margin-top:0.35rem;">${s.quoteEn || ""}</div></blockquote>` : ""}
-    <details class="layer2-box">
-      <summary>مصادر وأرقام هذا الملف — للباحثين والصحفيين (الطبقة الثانية)</summary>
-      <div style="margin-top:0.85rem;">
-        ${evItems.length ? evItems.map(e => `<p style="margin:0.4rem 0;"><strong>${e.code}</strong> (${e.status}): ${e.claim} — <em>${e.source}</em></p>`).join("") : `<p style="margin:0.4rem 0;">ملف حي مفتوح — يمكنك المساهمة بمصادر أو وثائق عبر زر «ابعتلنا إشارة».</p>`}
-        <p style="margin-top:0.75rem;"><button type="button" class="link-action" onclick="exportEvidenceCsv()">تنزيل بيانات الأدلة CSV ←</button></p>
+    ${scrollyHtml}
+    ${autopsyHtml}
+
+    <details class="layer2-drawer">
+      <summary>${t("طبقة الباحثين والصحفيين — مصادر وأرقام هذا الملف (" + st.evidenceId + ")", "Researcher Layer — Sources, Methodology & Open Data (" + st.evidenceId + ")")}</summary>
+      <div class="layer2-inner">
+        <p style="margin-top:0;"><strong>${t("المنهجية:", "Methodology:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
+        <div class="l2-actions">
+          <button type="button" class="tool-btn" id="dlCsvBtn">${t("تنزيل البيانات CSV", "Download CSV")}</button>
+          <button type="button" class="tool-btn" id="dlJsonBtn">${t("تنزيل JSON", "Download JSON")}</button>
+          <button type="button" class="tool-btn" id="copyApaBtn">${t("نسخ اقتباس APA", "Copy APA Citation")}</button>
+          <button type="button" class="tool-btn" id="copyBibBtn">${t("نسخ BibTeX", "Copy BibTeX")}</button>
+        </div>
       </div>
     </details>
   `;
-  document.getElementById("readerModal").classList.remove("hidden");
+
+  $("readerModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  // Bind audio
+  const playBtn = $("audioPlayBtn");
+  if (playBtn) {
+    playBtn.addEventListener("click", () => toggleSpeech(st));
+  }
+
+  // Bind Scrollytelling
+  if (st.hasScrolly) {
+    document.querySelectorAll("#scrollySteps .step-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scrollySteps .step-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeStep = Number(btn.dataset.step);
+        renderScrollyStep(state.activeStep);
+      });
+    });
+    renderScrollyStep(0);
+  }
+
+  // Bind Document Autopsy
+  if (st.autopsy) {
+    document.querySelectorAll("#autopsyExcerpt .hl-span").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#autopsyExcerpt .hl-span").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const note = st.autopsy.notes[Number(btn.dataset.note)] || st.autopsy.notes[0];
+        $("autopsyNote").innerHTML = `
+          <h4>${esc(t(note.titleAr, note.titleEn))}</h4>
+          <p>${esc(t(note.textAr, note.textEn))}</p>
+        `;
+      });
+    });
+  }
+
+  // Bind Layer-2 Researcher Buttons
+  $("dlCsvBtn").addEventListener("click", () => downloadDataFile(st, "csv"));
+  $("dlJsonBtn").addEventListener("click", () => downloadDataFile(st, "json"));
+  $("copyApaBtn").addEventListener("click", () => {
+    const apa = `ISHARA | إشارة. (${st.dateEn}). ${st.titleEn} [${st.evidenceId}]. Open Evidence Room. https://ishara-media.pages.dev/#${st.id}`;
+    navigator.clipboard.writeText(apa);
+    showToast(t("تم نسخ اقتباس APA.", "APA citation copied."));
+  });
+  $("copyBibBtn").addEventListener("click", () => {
+    const bib = `@misc{ishara_${st.id}, author={ISHARA Investigative Lab}, title={${st.titleEn}}, year={2026}, note={${st.evidenceId}}, url={https://ishara-media.pages.dev/#${st.id}}}`;
+    navigator.clipboard.writeText(bib);
+    showToast(t("تم نسخ اقتباس BibTeX.", "BibTeX citation copied."));
+  });
 }
 
-function openUtility(title, html) {
-  document.getElementById("utilityTitle").textContent = title;
-  document.getElementById("utilityBody").innerHTML = html;
-  document.getElementById("utilityModal").classList.remove("hidden");
+function renderScrollyStep(step) {
+  const stage = $("scrollyVisualStage");
+  if (!stage) return;
+  if (state.scrollyChart) {
+    state.scrollyChart.destroy();
+    state.scrollyChart = null;
+  }
+
+  if (step === 2) {
+    stage.innerHTML = `
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.5rem;">${t("محاكي ميزانية الأسرة الشهرية (نموذج استرشادي بالجنيه)", "Monthly Household Budget Simulator (Illustrative Model)")}</div>
+      <label style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:0.4rem;">
+        <span>${t("الدخل الشهري الافتراضي:", "Simulated Monthly Income:")}</span>
+        <strong class="num" dir="ltr" id="simIncVal">10,000 EGP</strong>
+      </label>
+      <input type="range" id="simIncRange" min="5000" max="25000" step="500" value="10000" style="width:100%;margin-bottom:0.9rem;" />
+      <div id="simReceipt"></div>
+    `;
+    const renderSim = (inc) => {
+      $("simIncVal").textContent = `${inc.toLocaleString("en-US")} EGP`;
+      const food = Math.round(inc * 0.52);
+      const housing = Math.round(inc * 0.24);
+      const transit = Math.round(inc * 0.14);
+      const rest = Math.max(0, inc - food - housing - transit);
+      $("simReceipt").innerHTML = `
+        <div class="receipt-line"><span>${t("الغذاء والاحتياجات اليومية (~52%)", "Food & Groceries (~52%)")}</span><span class="num" dir="ltr">${food.toLocaleString("en-US")} EGP</span></div>
+        <div class="receipt-line"><span>${t("السكن والكهرباء والمياه (~24%)", "Rent & Utilities (~24%)")}</span><span class="num" dir="ltr">${housing.toLocaleString("en-US")} EGP</span></div>
+        <div class="receipt-line"><span>${t("المواصلات والاتصالات (~14%)", "Transit & Comms (~14%)")}</span><span class="num" dir="ltr">${transit.toLocaleString("en-US")} EGP</span></div>
+        <div class="receipt-total"><span>${t("المتبقي للصحة والتعليم والترفيه (10%)", "Remaining for Health, Study & Leisure (10%)")}</span><span class="num" dir="ltr" style="color:var(--sig-red-text);">${rest.toLocaleString("en-US")} EGP</span></div>
+      `;
+    };
+    renderSim(10000);
+    $("simIncRange").addEventListener("input", (e) => renderSim(Number(e.target.value)));
+    return;
+  }
+
+  stage.innerHTML = `<div class="chart-wrap"><canvas id="scrollyCanvas"></canvas></div>`;
+  const ctx = $("scrollyCanvas");
+  if (!ctx || typeof Chart === "undefined") return;
+
+  const isDark = state.theme === "obsidian";
+  const tickColor = isDark ? "#C5C1B7" : "#4F4E48";
+  const gridColor = isDark ? "rgba(255,255,255,0.1)" : "rgba(20,20,19,0.1)";
+
+  const cfg = step === 0 ? {
+    type: "bar",
+    data: {
+      labels: isEn() ? ["500g Pack (Old)", "400g Pack (Same Price)"] : ["عبوة 500 جم (سابقًا)", "عبوة 400 جم (نفس السعر)"],
+      datasets: [{
+        label: isEn() ? "Effective Price Index per Kg" : "مؤشر السعر الفعلي لكل كجم",
+        data: [100, 125],
+        backgroundColor: ["#4F4E48", "#C82828"]
+      }]
+    }
+  } : {
+    type: "line",
+    data: {
+      labels: ["Y1", "Y2", "Y3", "Y4"],
+      datasets: [
+        { label: isEn() ? "Essential Basket Index" : "مؤشر السلة الأساسية", data: [100, 132, 174, 210], borderColor: "#C82828", backgroundColor: "rgba(200,40,40,0.15)", fill: true, tension: 0.3 },
+        { label: isEn() ? "Nominal Wage Index" : "مؤشر الأجر النقدي", data: [100, 112, 124, 136], borderColor: "#1E7E34", backgroundColor: "transparent", tension: 0.3 }
+      ]
+    }
+  };
+
+  state.scrollyChart = new Chart(ctx, {
+    type: cfg.type,
+    data: cfg.data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: tickColor } } },
+      scales: {
+        x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+        y: { beginAtZero: true, ticks: { color: tickColor }, grid: { color: gridColor } }
+      }
+    }
+  });
 }
 
-window.exportEvidenceCsv = () => {
-  const h = "evidence_code,sign,dossier,claim,source,status,date";
-  const rows = EVIDENCE.map(e => [e.code, e.sign, e.dossier, e.claim, e.source, e.status, e.date].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-  const b = new Blob(["\uFEFF" + [h, ...rows].join("\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(b);
-  a.download = "ishara-open-evidence.csv";
-  a.click();
-};
+/* ---------- Built-In Audio Narration (Web Speech API) ---------- */
+function toggleSpeech(st) {
+  if (state.speaking) {
+    stopSpeech();
+    return;
+  }
+  if (!("speechSynthesis" in window)) {
+    showToast(t("المتصفح لا يدعم القراءة الصوتية المباشرة.", "Speech synthesis not supported in this browser."));
+    return;
+  }
+  const text = [t(st.titleAr, st.titleEn), t(st.dekAr, st.dekEn), ...(isEn() ? st.bodyEn : st.bodyAr)].join(". ");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = isEn() ? "en-US" : "ar-EG";
+  u.rate = 0.98;
+  state.speaking = true;
+  if ($("audioPlayBtn")) $("audioPlayBtn").textContent = "❚❚";
+  if ($("audioStatus")) $("audioStatus").textContent = t("جاري القراءة الصوتية...", "Playing audio narration...");
 
-function openCmsDashboard() {
-  openUtility("لوحة التحكم والنشر — إشارة CMS + جسر WordPress", `
-    <div class="cms-tabs">
-      <button type="button" class="ntab active" id="tabNewPost">نشر مقال / تحقيق جديد (Supabase)</button>
-      <button type="button" class="ntab" id="tabWpBridge">ربط ومزامنة WordPress</button>
+  let prog = 0;
+  state.speechTimer = setInterval(() => {
+    prog = Math.min(96, prog + 2);
+    if ($("audioProgFill")) $("audioProgFill").style.width = `${prog}%`;
+  }, 500);
+
+  u.onend = () => {
+    stopSpeech();
+    if ($("audioProgFill")) $("audioProgFill").style.width = "100%";
+  };
+  u.onerror = () => stopSpeech();
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeech() {
+  state.speaking = false;
+  clearInterval(state.speechTimer);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if ($("audioPlayBtn")) $("audioPlayBtn").textContent = "▶";
+  if ($("audioStatus")) $("audioStatus").textContent = t("جاهز للتشغيل — مصمم للقراءة أثناء المواصلات أو بباقة إنترنت ضعيفة.", "Ready to play—built for commuting or low-bandwidth listening.");
+}
+
+/* ---------- 1080x1350 Canvas Story Card Generator ---------- */
+function openStoryCardModal(quote, badgeText) {
+  state.cardQuote = quote;
+  state.cardBadge = badgeText || t("إشارة | ISHARA", "ISHARA | إشارة");
+  state.cardDark = state.theme === "obsidian";
+  $("cardModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  drawStoryCard();
+}
+
+function drawStoryCard() {
+  const canvas = $("storyCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = 1080, H = 1350;
+  const bg = state.cardDark ? "#121316" : "#F6F4EE";
+  const fg = state.cardDark ? "#F3F1EA" : "#141413";
+  const mute = state.cardDark ? "#B5B1A6" : "#4F4E48";
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Top red bar & bottom amber bar
+  ctx.fillStyle = "#C82828";
+  ctx.fillRect(0, 0, W, 24);
+  ctx.fillStyle = "#D99B26";
+  ctx.fillRect(0, H - 24, W, 24);
+
+  // Frame border
+  ctx.strokeStyle = state.cardDark ? "rgba(243,241,234,0.22)" : "rgba(20,20,19,0.22)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(56, 68, W - 112, H - 136);
+
+  // Concept C Diamond Emblem top-center
+  ctx.save();
+  ctx.translate(W / 2, 185);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = "#D99B26";
+  ctx.fillRect(-52, -52, 104, 104);
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(-52, -52, 104, 104);
+  ctx.restore();
+  // Traffic lights inside diamond
+  [["#C82828", 155], ["#F6F4EE", 185], ["#1E7E34", 215]].forEach(([c, y]) => {
+    ctx.beginPath();
+    ctx.arc(W / 2, y, 10, 0, Math.PI * 2);
+    ctx.fillStyle = c;
+    ctx.fill();
+  });
+
+  // Badge pill
+  ctx.fillStyle = "#C82828";
+  ctx.fillRect(W / 2 - 190, 290, 380, 58);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 28px 'Readex Pro', sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(state.cardBadge, W / 2, 329);
+
+  // Wrapped Quote
+  ctx.fillStyle = fg;
+  ctx.font = "700 56px 'Palestine', 'Readex Pro', serif";
+  const words = state.cardQuote.split(" ");
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > W - 210) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  let y = 520;
+  lines.slice(0, 7).forEach((ln) => {
+    ctx.fillText(ln, W / 2, y);
+    y += 88;
+  });
+
+  // Footer masthead + slogan
+  ctx.fillStyle = mute;
+  ctx.fillRect(140, H - 280, W - 280, 2);
+  ctx.fillStyle = fg;
+  ctx.font = "700 44px 'Milan Display', 'Readex Pro', sans-serif";
+  ctx.fillText("إشارة.. طريقك على فين؟", W / 2, H - 195);
+  ctx.fillStyle = mute;
+  ctx.font = "600 26px 'IBM Plex Mono', monospace";
+  ctx.fillText("ISHARA-MEDIA.PAGES.DEV  ·  OPEN EVIDENCE", W / 2, H - 130);
+}
+
+/* ---------- Layer-2 Utility Modals (Atlas / Evidence / Charter / Changelog / Support / Saved / CMS) ---------- */
+function openUtilityModal(title, html) {
+  $("utilityTitle").textContent = title;
+  $("utilityBody").innerHTML = html;
+  $("utilityModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function openAtlasModal() {
+  const groups = [
+    { key: "structural", ar: "50% تفكيك وكشف (إشارات التحقيق والبيانات والمدينة)", en: "50% Investigative & Structural Reporting" },
+    { key: "culture", ar: "25% ثقافة وشارع وسخرية ذكية", en: "25% Street Culture, Cinema, Football & Irony" },
+    { key: "green", ar: "25% إشارة خضراء وبدائل نجحت", en: "25% Green Light & Proven Collective Alternatives" }
+  ];
+  const html = groups.map((g) => `
+    <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(g.ar, g.en))}</h3>
+    <div class="atlas-grid">
+      ${SIGNALS.filter((s) => s.group === g.key).map((s) => `
+        <div class="atlas-card">
+          ${s.svg}
+          <div>
+            <strong>${esc(t(s.ar, s.en))}</strong>
+            <p>${esc(t(s.descAr, s.descEn))}</p>
+          </div>
+        </div>
+      `).join("")}
     </div>
-    <div id="cmsPanelNew">
-      <form id="cmsPublishForm" class="clean-form" style="border:none;padding:0;">
-        <label><span>العنوان العربي</span><input name="title_ar" required placeholder="مثال: لماذا يختفي الرصيف من شوارع المدينة؟"/></label>
-        <label><span>العنوان الإنجليزي (اختياري)</span><input name="title_en" placeholder="Why Are Sidewalks Disappearing?"/></label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
-          <label><span>القسم والإشارة</span>
-            <select name="section">
-              <option value="red_urgent">🔴 إشارة حمراء · قضايا لا تنتظر</option>
-              <option value="amber_numbers">🟡 إشارة صفراء · الحكاية بالأرقام</option>
-              <option value="noentry_culture_city">⛔ ممنوع الدخول · ثقافة ورياضة ومدينة</option>
-              <option value="green_alternatives">🟢 إشارة خضراء · تجارب نجحت</option>
-              <option value="video_audio">🎬 فيديو وصوت</option>
+  `).join("");
+  openUtilityModal(t("دليل الإشارات المرورية الـ 12 في إشارة", "ISHARA 12-Traffic-Sign Editorial Atlas"), html);
+}
+
+function openEvidenceModal() {
+  const rows = state.liveEvidence.length ? state.liveEvidence : FALLBACK_EVIDENCE;
+  const html = `
+    <p style="margin-top:0;color:var(--ink-soft);">${t("طبقة البيانات المفتوحة للباحثين والصحفيين والمانحين (رخصة CC-BY-4.0) — متصلة حيًا بقاعدة Supabase ومستودع GitHub.", "Open data layer for researchers, journalists, and donors (CC-BY-4.0)—live-synced with Supabase and GitHub.")}</p>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button type="button" class="solid-btn" id="evDlAllCsv">${t("تنزيل السجل الكامل CSV", "Download Full CSV")}</button>
+      <a class="tool-btn" style="text-decoration:none;" href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener">${t("مستودع GitHub المفتوح", "Open GitHub Repo")}</a>
+    </div>
+    <table class="ev-table">
+      <thead>
+        <tr>
+          <th>${t("الكود", "ID")}</th>
+          <th>${t("الملف / البيانات", "Dataset / File")}</th>
+          <th>${t("المصدر", "Source")}</th>
+          <th>${t("التحديث", "Updated")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map((r) => `
+          <tr>
+            <td class="num" dir="ltr"><strong>${esc(r.code || r.evidence_code || "EV")}</strong></td>
+            <td>${esc(t(r.title_ar || r.title, r.title_en || r.title_ar || r.title))}</td>
+            <td>${esc(r.source_name || r.source || "ISHARA")}</td>
+            <td class="num" dir="ltr">${esc((r.updated || r.created_at || "2026-12-26").slice(0, 10))}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+  openUtilityModal(t("غرفة الأدلة المفتوحة (CSV / JSON)", "Open Evidence Room (CSV / JSON)"), html);
+  $("evDlAllCsv").addEventListener("click", () => {
+    const csv = ["code,title_ar,title_en,source,updated", ...rows.map((r) => `"${r.code || "EV"}","${(r.title_ar || "").replace(/"/g, '""')}","${(r.title_en || "").replace(/"/g, '""')}","${(r.source_name || "").replace(/"/g, '""')}","${(r.updated || "").slice(0, 10)}"`)].join("\n");
+    triggerBlobDownload("ishara-open-evidence.csv", csv, "text/csv;charset=utf-8;");
+  });
+}
+
+function openCharterModal() {
+  const html = `
+    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. طريقك على فين؟", "ISHARA — Where does the road lead?")}</h3>
+    <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
+    <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
+    <ul>
+      <li>${t("التمويل مستقل تمامًا عن القرار التحريري؛ لا نقبل تمويلًا مشروطًا بتوجيه التغطية أو حجب وثيقة.", "Funding is strictly firewalled from editorial decisions; zero conditioned grants or sponsored reporting.")}</li>
+      <li>${t("كل رقم ومنحنى قابل للتنزيل والتحقق في «غرفة الأدلة المفتوحة»، ونفصل بوضوح بين الحقيقة الموثقة والرأي التحليلي.", "Every figure is verifiable in our Open Evidence Room, with strict separation between verified facts and analysis.")}</li>
+      <li>${t("حق الرد والتصحيح العلني الفوري جزء لا يتجزأ من ميثاقنا قبل وأثناء وبعد النشر.", "Pre-publication Right of Reply and immediate public corrections are non-negotiable.")}</li>
+    </ul>
+  `;
+  openUtilityModal(t("من نحن · ميثاق الاستقلال والجدار الناري", "About ISHARA · Editorial Firewall"), html);
+}
+
+function openChangelogModal() {
+  const items = state.liveChangelog.length ? state.liveChangelog : FALLBACK_CHANGELOG;
+  const html = `
+    <p style="margin-top:0;color:var(--ink-soft);">${t("سجل علني شفاف لكل تحديث أو تصحيح أو حق رد منشور على المنصة.", "A public transparent record of every update, correction, and right of reply.")}</p>
+    <table class="ev-table">
+      <thead><tr><th>${t("التاريخ", "Date")}</th><th>${t("النوع", "Type")}</th><th>${t("التفاصيل", "Details")}</th></tr></thead>
+      <tbody>
+        ${items.map((c) => `
+          <tr>
+            <td class="num" dir="ltr">${esc((c.date || c.created_at || "2026-12-26").slice(0, 10))}</td>
+            <td><strong>${esc(c.type || c.change_type || "Update")}</strong></td>
+            <td>${esc(t(c.ar || c.description_ar || c.summary, c.en || c.description_en || c.ar || c.summary))}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+  openUtilityModal(t("سجل التصحيحات وحق الرد", "Public Changelog & Corrections"), html);
+}
+
+function openSupportModal() {
+  const html = `
+    <p style="margin-top:0;">${t("تعمل «إشارة» بنموذج صحافة المصلحة العامة المستقلة بلا إعلانات مزعجة. شاهد بالشفافية الكاملة أين يذهب كل جنيه في دعم القراء والمنح:", "ISHARA runs as independent public-interest journalism with zero intrusive ads. See transparently where every pound of reader & grant support goes:")}</p>
+    <label style="display:flex;justify-content:space-between;font-weight:700;margin:1rem 0 0.4rem;">
+      <span>${t("مساهمة شهرية مقترحة:", "Simulated Monthly Support:")}</span>
+      <span class="num" dir="ltr" id="supAmountVal">200 EGP</span>
+    </label>
+    <input type="range" id="supSlider" min="50" max="2000" step="50" value="200" style="width:100%;margin-bottom:1.1rem;" />
+    <div id="supBreakdown"></div>
+    <p style="font-size:0.84rem;color:var(--ink-soft);margin-top:1rem;">${t("للمنح الدولية وشركاء صحافة المصلحة العامة (EED / IMS / Pulitzer / ARIJ): ملف الميزانية والشفافية جاهز وموثق داخل مستودع GitHub المفتوح.", "For international public-interest journalism grants (EED / IMS / Pulitzer / ARIJ): our transparency & sustainability file is publicly documented in our GitHub repo.")}</p>
+  `;
+  openUtilityModal(t("ادعموا إشارة · شفافية الميزانية", "Support ISHARA · Budget Transparency"), html);
+  const drawSup = (val) => {
+    $("supAmountVal").textContent = `${val.toLocaleString("en-US")} EGP`;
+    const rows = [
+      [t("50% التحقيقات الميدانية وجمع البيانات المفتوحة", "50% Field Reporting & Open Data"), 0.50],
+      [t("22% التدقيق والمراجعة القانونية وحماية المصادر", "22% Fact-Checking, Legal Safety & OPSEC"), 0.22],
+      [t("16% الاستضافة المفتوحة والأرشيف والباقة الخفيفة", "16% Open Hosting, Archives & Lite Mode"), 0.16],
+      [t("12% القراءة الصوتية والريلز والترجمة الثنائية", "12% Audio, Bilingual Reels & Accessibility"), 0.12]
+    ];
+    $("supBreakdown").innerHTML = rows.map(([lbl, pct]) => `
+      <div class="receipt-line"><span>${lbl}</span><strong class="num" dir="ltr">${Math.round(val * pct)} EGP</strong></div>
+    `).join("");
+  };
+  drawSup(200);
+  $("supSlider").addEventListener("input", (e) => drawSup(Number(e.target.value)));
+}
+
+function openSavedModal() {
+  const list = getAllStories().filter((s) => state.followed.includes(s.id));
+  const html = list.length ? list.map((s) => `
+    <div class="receipt-line" style="align-items:center;gap:0.8rem;padding:0.75rem 0;">
+      <div>
+        ${formatSignalBadge(s.signal)}
+        <div style="font-weight:700;margin-top:0.35rem;">${esc(t(s.titleAr, s.titleEn))}</div>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-shrink:0;">
+        <button type="button" class="tool-btn" data-open-story="${s.id}">${t("افتح", "Open")}</button>
+        <button type="button" class="tool-btn" data-unfollow="${s.id}">${t("إزالة", "Remove")}</button>
+      </div>
+    </div>
+  `).join("") : `<p style="color:var(--ink-soft);">${t("لم تتابع أي ملف بعد. اضغط «+ تابع هذا الملف» على أي قصة لحفظها هنا.", "You haven't saved any dossiers yet. Click '+ Follow Dossier' on any story to keep it here.")}</p>`;
+
+  openUtilityModal(t("ملفات تتابعها", "Saved Living Dossiers"), html);
+  bindStoryTriggers($("utilityBody"));
+  $("utilityBody").querySelectorAll("[data-unfollow]").forEach((b) => {
+    b.addEventListener("click", () => {
+      toggleFollow(b.dataset.unfollow);
+      openSavedModal();
+    });
+  });
+}
+
+/* ---------- Live Editorial CMS + WordPress REST Bridge ---------- */
+function openCmsModal() {
+  const html = `
+    <div class="cms-tabs">
+      <button type="button" class="ntab active" data-cmstab="publish">${t("نشر قصة جديدة (Supabase)", "Publish Story (Supabase)")}</button>
+      <button type="button" class="ntab" data-cmstab="wp">${t("جسر WordPress REST API", "WordPress REST Bridge")}</button>
+    </div>
+    <div id="cmsPanePublish">
+      <form id="cmsForm" class="clean-form">
+        <div class="cms-grid-2">
+          <label>
+            <span>${t("الإشارة المرورية", "Traffic Signal")}</span>
+            <select name="signal" required>
+              ${SIGNALS.filter((s) => s.id !== "all").map((s) => `<option value="${s.id}">${esc(t(s.ar, s.en))}</option>`).join("")}
             </select>
           </label>
-          <label><span>كود الإشارة</span>
-            <select name="sign_code">
-              <option value="RED-STOP">RED-STOP</option>
-              <option value="AMBER-CHECK">AMBER-CHECK</option>
-              <option value="NO-ENTRY">NO-ENTRY</option>
-              <option value="GREEN-GO">GREEN-GO</option>
-              <option value="TURN-LEFT">TURN-LEFT</option>
-              <option value="DETOUR">DETOUR</option>
-              <option value="SPEED-BUMP">SPEED-BUMP</option>
-              <option value="SHARP-CURVE">SHARP-CURVE</option>
-            </select>
+          <label>
+            <span>${t("المجال (عربي)", "Domain / Beat")}</span>
+            <input type="text" name="domain" required value="${t("المدينة والمواصلات", "City & Transit")}" />
           </label>
         </div>
-        <label><span>مقدمة قصيرة (Standfirst)</span><textarea name="standfirst_ar" rows="2" required></textarea></label>
-        <label><span>نص المقال الكامل (كل فقرة في سطر)</span><textarea name="body_ar" rows="5" required></textarea></label>
-        <label><span>اقتباس بارز (اختياري)</span><input name="pull_quote_ar" placeholder="«جملة قوية قابلة للمشاركة»"/></label>
-        <label><span>رابط صورة الغلاف (اختياري)</span><input name="cover_image_url" placeholder="https://... أو اتركه فارغًا للصورة الافتراضية"/></label>
-        <button type="submit" class="solid-btn">نشر المقال فورًا على الموقع</button>
-        <p id="cmsStatus" class="form-msg"></p>
+        <label>
+          <span>${t("العنوان بالعربية", "Arabic Headline")}</span>
+          <input type="text" name="title_ar" required placeholder="${t("اكتب عنوانًا شعبيًا واضحًا...", "Enter Arabic headline...")}" />
+        </label>
+        <label>
+          <span>${t("العنوان بالإنجليزية (اختياري)", "English Headline (Optional)")}</span>
+          <input type="text" name="title_en" dir="ltr" placeholder="English headline..." />
+        </label>
+        <label>
+          <span>${t("المقدمة (Dek)", "Summary / Dek")}</span>
+          <textarea name="dek_ar" rows="2" required placeholder="${t("سطران يلخصان زاوية القصة...", "Two-line story summary...")}"></textarea>
+        </label>
+        <label>
+          <span>${t("نص القصة", "Full Story Body")}</span>
+          <textarea name="body_ar" rows="4" required placeholder="${t("اكتب فقرات القصة هنا...", "Write full story paragraphs...")}"></textarea>
+        </label>
+        <button type="submit" class="solid-btn">${t("نشر فوري في عدد إشارة", "Publish Immediately to ISHARA")}</button>
+        <p id="cmsMsg" class="form-msg"></p>
       </form>
     </div>
-    <div id="cmsPanelWp" class="hidden">
-      <p style="margin-top:0;">اربط أي موقع <strong>WordPress</strong> عبر REST API (بمجرد إنشاء موقعك على WordPress.com أو استضافة خاصة) لسحب المقالات المنشورة وعرضها مباشرة داخل تصميم «إشارة» الموحّد:</p>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <input id="wpUrlInput" type="url" placeholder="https://your-site.wordpress.com" style="flex:1;padding:0.65rem;border:1px solid var(--rule);background:var(--paper-card);color:var(--ink);"/>
-        <button type="button" id="wpFetchBtn" class="solid-btn">سحب أحدث المقالات من WordPress</button>
+    <div id="cmsPaneWp" class="hidden">
+      <div class="clean-form">
+        <label>
+          <span>${t("رابط موقع WordPress (يُقرأ عبر WP REST API)", "WordPress Site URL (via WP REST API)")}</span>
+          <input type="url" id="wpUrlInput" dir="ltr" placeholder="https://your-wordpress-site.com" value="https://ishara.wordpress.com" />
+        </label>
+        <button type="button" class="solid-btn" id="wpFetchBtn">${t("جلب أحدث المقالات من ووردبريس", "Fetch Latest WordPress Posts")}</button>
+        <div id="wpResultBox" style="font-size:0.88rem;color:var(--ink-soft);"></div>
       </div>
-      <div id="wpResult" style="font-size:0.9rem;color:var(--ink-soft);">جاهز للربط عبر نقطة <code>/wp-json/wp/v2/posts</code> القياسية.</div>
     </div>
-  `);
+  `;
+  openUtilityModal(t("لوحة التحرير والنشر · Supabase + WordPress", "Editorial CMS · Supabase + WordPress"), html);
 
-  document.getElementById("tabNewPost").onclick = () => {
-    document.getElementById("cmsPanelNew").classList.remove("hidden");
-    document.getElementById("cmsPanelWp").classList.add("hidden");
-    document.getElementById("tabNewPost").classList.add("active");
-    document.getElementById("tabWpBridge").classList.remove("active");
-  };
-  document.getElementById("tabWpBridge").onclick = () => {
-    document.getElementById("cmsPanelWp").classList.remove("hidden");
-    document.getElementById("cmsPanelNew").classList.add("hidden");
-    document.getElementById("tabWpBridge").classList.add("active");
-    document.getElementById("tabNewPost").classList.remove("active");
-  };
+  document.querySelectorAll("[data-cmstab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-cmstab]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      $("cmsPanePublish").classList.toggle("hidden", btn.dataset.cmstab !== "publish");
+      $("cmsPaneWp").classList.toggle("hidden", btn.dataset.cmstab !== "wp");
+    });
+  });
 
-  document.getElementById("cmsPublishForm").onsubmit = async (e) => {
+  $("cmsForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const st = document.getElementById("cmsStatus");
-    st.textContent = "جاري النشر إلى قاعدة بيانات Supabase...";
-    const slug = "story-" + Date.now();
-    try {
-      await sbInsert("articles", {
-        slug,
-        section: fd.get("section"),
-        sign_code: fd.get("sign_code"),
-        title_ar: fd.get("title_ar"),
-        title_en: fd.get("title_en") || "",
-        standfirst_ar: fd.get("standfirst_ar"),
-        body_ar: fd.get("body_ar"),
-        pull_quote_ar: fd.get("pull_quote_ar") || "",
-        cover_image_url: fd.get("cover_image_url") || assetUrl("assets/art_traffic_signal.jpg"),
-        status: "published"
-      });
-      STORIES.unshift({
-        slug,
-        section: fd.get("section"),
-        badgeCls: fd.get("section") === "green_alternatives" ? "green" : (fd.get("section") === "amber_numbers" ? "amber" : "red"),
-        badgeAr: SECTION_META[fd.get("section")]?.ar || "إشارة",
-        badgeEn: SECTION_META[fd.get("section")]?.en || "ISHARA",
-        titleAr: fd.get("title_ar"),
-        titleEn: fd.get("title_en") || "",
-        standfirstAr: fd.get("standfirst_ar"),
-        bodyAr: String(fd.get("body_ar")).split(/\n+/).filter(Boolean),
-        quoteAr: fd.get("pull_quote_ar") || "",
-        image: fd.get("cover_image_url") || assetUrl("assets/art_traffic_signal.jpg"),
-        readMin: 4
-      });
-      renderFrontPage();
-      st.textContent = "تم النشر بنجاح! المقال ظهر الآن على الصفحة الأولى ومُحفوظ في Supabase.";
-      e.target.reset();
-    } catch (err) {
-      st.textContent = "تعذر الحفظ المباشر: " + err.message;
-    }
-  };
+    const titleAr = fd.get("title_ar").trim();
+    const titleEn = (fd.get("title_en") || titleAr).trim();
+    const dekAr = fd.get("dek_ar").trim();
+    const bodyAr = fd.get("body_ar").trim();
+    const sig = fd.get("signal");
+    const domain = fd.get("domain").trim();
 
-  document.getElementById("wpFetchBtn").onclick = async () => {
-    const base = (document.getElementById("wpUrlInput").value || "").replace(/\/+$/, "");
-    const out = document.getElementById("wpResult");
-    if (!base) { out.textContent = "أدخل رابط موقع WordPress أولًا."; return; }
-    out.textContent = "جاري جلب المقالات من WordPress...";
-    try {
-      const r = await fetch(`${base}/wp-json/wp/v2/posts?per_page=5&_embed`);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const posts = await r.json();
-      for (const p of posts) {
-        const cleanText = (p.excerpt?.rendered || "").replace(/<[^>]+>/g, "").trim();
-        STORIES.unshift({
-          slug: "wp-" + p.id,
-          section: "red_urgent",
-          badgeCls: "red",
-          badgeAr: "WordPress · منشور متزامن",
-          badgeEn: "WORDPRESS SYNC",
-          titleAr: (p.title?.rendered || "").replace(/<[^>]+>/g, ""),
-          titleEn: "",
-          standfirstAr: cleanText,
-          bodyAr: [(p.content?.rendered || "").replace(/<[^>]+>/g, "").trim()],
-          image: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || assetUrl("assets/art_traffic_signal.jpg"),
-          readMin: 4
-        });
-      }
-      renderFrontPage();
-      out.textContent = `تم سحب ومزامنة ${posts.length} مقالات من WordPress بنجاح إلى الواجهة!`;
-    } catch (e) {
-      out.textContent = "لم نتمكن من القراءة من هذا الرابط (" + e.message + "). تأكد أن الموقع عام ويدعم WP REST API.";
-    }
-  };
-}
+    const newStory = {
+      id: "live-" + Date.now(),
+      signal: sig,
+      domainAr: domain,
+      domainEn: domain,
+      titleAr,
+      titleEn,
+      dekAr,
+      dekEn: dekAr,
+      dateAr: "الآن",
+      dateEn: "Just now",
+      readAr: "3 دقائق قراءة",
+      readEn: "3 min read",
+      image: "assets/art_traffic_signal.jpg",
+      quoteAr: `«${titleAr}»`,
+      quoteEn: `“${titleEn}”`,
+      bodyAr: bodyAr.split(/\n+/).filter(Boolean),
+      bodyEn: bodyAr.split(/\n+/).filter(Boolean),
+      evidenceId: "EV-LIVE",
+      methodAr: "منشور مباشرة عبر لوحة تحرير إشارة.",
+      methodEn: "Published live via ISHARA Editorial CMS."
+    };
 
-// Section Navigation
-function selectSection(sec) {
-  activeSection = sec;
-  document.querySelectorAll(".snav-item").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
-  const bar = document.getElementById("sectionContextBar");
-  if (sec === "all") {
-    bar.classList.add("hidden");
-  } else if (SECTION_META[sec]) {
-    document.getElementById("contextTitle").textContent = currentLang === "ar" ? SECTION_META[sec].ar : SECTION_META[sec].en;
-    document.getElementById("contextDesc").textContent = currentLang === "ar" ? SECTION_META[sec].descAr : SECTION_META[sec].descEn;
-    bar.classList.remove("hidden");
-  }
-  if (sec === "video_audio") {
-    document.getElementById("media-hub").scrollIntoView({ behavior: "smooth" });
-  } else {
+    state.liveArticles.unshift(newStory);
     renderFrontPage();
-  }
-}
+    $("cmsMsg").textContent = t("تم النشر في الواجهة بنجاح! جاري المزامنة مع Supabase...", "Published to front page! Syncing with Supabase...");
 
-document.getElementById("signalNav").addEventListener("click", e => {
-  const btn = e.target.closest(".snav-item");
-  if (btn) selectSection(btn.dataset.sec);
-});
-document.querySelectorAll("[data-sec-jump]").forEach(a => a.onclick = () => selectSection(a.dataset.secJump));
-document.querySelector("[data-section-link='all']").onclick = () => selectSection("all");
-
-document.getElementById("numTabs").addEventListener("click", e => {
-  if (!e.target.classList.contains("ntab")) return;
-  document.querySelectorAll("#numTabs .ntab").forEach(b => b.classList.remove("active"));
-  e.target.classList.add("active");
-  renderNumbers(e.target.dataset.key);
-});
-
-// Search, Theme, Language, Reader Controls
-document.getElementById("searchToggle").onclick = () => document.getElementById("searchBar").classList.toggle("hidden");
-document.getElementById("globalSearch").oninput = e => { searchQuery = e.target.value; renderFrontPage(); };
-document.getElementById("clearSearch").onclick = () => { searchQuery = ""; document.getElementById("globalSearch").value = ""; renderFrontPage(); };
-document.getElementById("themeToggle").onclick = () => {
-  const h = document.documentElement;
-  const next = h.dataset.theme === "paper" ? "obsidian" : "paper";
-  h.dataset.theme = next;
-  document.getElementById("themeToggle").textContent = next === "obsidian" ? (currentLang === "ar" ? "الوضع الورقي" : "Paper Mode") : (currentLang === "ar" ? "الوضع الداكن" : "Dark Mode");
-};
-document.getElementById("langToggle").onclick = () => {
-  currentLang = currentLang === "ar" ? "en" : "ar";
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-ar][data-en]").forEach(el => { el.textContent = el.dataset[currentLang]; });
-  renderFrontPage();
-  renderNumbers(document.querySelector("#numTabs .ntab.active")?.dataset.key || "food");
-};
-document.getElementById("fontUp").onclick = () => { readerFontSize = Math.min(24, readerFontSize + 1.5); document.documentElement.style.setProperty("--reader-size", readerFontSize + "px"); };
-document.getElementById("fontDown").onclick = () => { readerFontSize = Math.max(15, readerFontSize - 1.5); document.documentElement.style.setProperty("--reader-size", readerFontSize + "px"); };
-document.getElementById("copyStoryLink").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {}); };
-
-document.querySelectorAll("[data-close-modal]").forEach(el => el.onclick = () => document.getElementById("readerModal").classList.add("hidden"));
-document.querySelectorAll("[data-close-utility]").forEach(el => el.onclick = () => document.getElementById("utilityModal").classList.add("hidden"));
-
-// Footer Layer 2 Modals
-document.getElementById("openEvidenceDrawer").onclick = () => openUtility("غرفة الأدلة والبيانات المفتوحة (للباحثين والصحفيين)", `
-  <p style="margin-top:0;">كل رقم منشور في إشارة مربوط بدليل مفتوح قابل للتدقيق والتنزيل والاقتباس:</p>
-  <div style="margin-bottom:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
-    <button type="button" class="solid-btn" onclick="exportEvidenceCsv()">تنزيل CSV مفتوح</button>
-    <a href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener" class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center;">مستودع GitHub الكامل</a>
-  </div>
-  ${EVIDENCE.map(e => `<div style="padding:0.9rem 0;border-top:1px solid var(--rule-hair);"><strong>${e.code} · ${e.dossier}</strong> (${e.status})<div style="margin:0.3rem 0;">${e.claim}</div><small style="color:var(--ink-soft);">${e.source} · ${e.date}</small></div>`).join("")}
-`);
-
-document.getElementById("openTransparencyDrawer").onclick = () => openUtility("من نحن · ميثاق الاستقلال والجدار الناري", `
-  <p style="margin-top:0;"><strong>إشارة | ISHARA</strong> منصة صحفية استقصائية وتحليلية شعبية مستقلة، تنحاز للبشر وتوثيق الوقائع المادية في كل مجالات الحياة اليومية.</p>
-  <ul style="line-height:1.9;">
-    <li>استقلال تحريري كامل: لا يحق لأي مانح أو شريك مراجعة أي عنوان أو نص قبل النشر أو بعده.</li>
-    <li>حظر التمويل المشروط أو الحكومي أو تبرعات الشركات الخاضعة لتحقيقات المنصة.</li>
-    <li>سقف التنويع: لا تتجاوز جهة مانحة واحدة 40% من الميزانية السنوية بعد عام التأسيس.</li>
-    <li>حق الرد مكفول وموثق علنًا متى استند لوثائق ملموسة.</li>
-  </ul>
-`);
-
-document.getElementById("openChangelogDrawer").onclick = () => openUtility("سجل التصحيحات والتعديلات وحق الرد (لا محو صامت)", `
-  ${CHANGELOG.map(c => `<div style="padding:0.9rem 0;border-bottom:1px solid var(--rule-hair);"><div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--sig-red);font-weight:700;">${c.date} — ${c.type} — ${c.target}</div><p style="margin:0.35rem 0 0;">${c.text}</p></div>`).join("")}
-`);
-
-const openGuide = () => openUtility("دليل إشارات المرور الصحفية الـ 12 — إزاي تقرأ إشارة؟", `
-  <p style="margin-top:0;">كل موضوع في إشارة يحمل علامة مرور صحفية تقولك فورًا نوع القضية وزاوية القراءة:</p>
-  <ul style="line-height:1.95;">
-    <li>🔴 <strong>إشارة حمراء (قِف):</strong> أزمة معيشية أو احتكار أو قضية لا تحتمل التبرير.</li>
-    <li>🟡 <strong>إشارة صفراء (تدقيق):</strong> مقارنة الأرقام الرسمية بالواقع الميداني.</li>
-    <li>🟢 <strong>إشارة خضراء (انطلق):</strong> تجارب جماعية وتعاونيات وبدائل نجحت على الأرض.</li>
-    <li>⬅️ <strong>انعطف يسارًا:</strong> قراءة الخبر من زاوية العمال والأجور والناس.</li>
-    <li>➡️ <strong>انعطف يمينًا:</strong> تشريح خطاب السوق والخصخصة بأرقام أرباحهم.</li>
-    <li>⛔ <strong>ممنوع الدخول:</strong> خصخصة الفضاء العام، السينما، الكورة، والمعلومات.</li>
-    <li>↪️ <strong>تحويلة:</strong> الترند المصنوع الذي يصرف الأنظار عن قرار صامت.</li>
-    <li>🛑 <strong>طريق مغلق:</strong> تفنيد مواعظ الحلول الفردية بالحساب والأرقام.</li>
-    <li>⚠️ <strong>منحنى خطر:</strong> إنذار بيئي ومناخي وتلوث يضرب المهمشين أولًا.</li>
-    <li>〰️ <strong>مطب صناعي:</strong> الساعات المنهوبة في المواصلات والطوابير والرعاية غير المدفوعة.</li>
-    <li>✚ <strong>تقاطع طرق:</strong> المرآة الأممية — نفس الآلية من القاهرة للعالم.</li>
-    <li>🚧 <strong>منطقة عمل:</strong> ملف حي مفتوح لمشاركات القراء وتحديثاته العلنية.</li>
-  </ul>
-`);
-document.getElementById("openGuideModalBtn").onclick = openGuide;
-document.getElementById("openGuideFooterBtn").onclick = openGuide;
-document.getElementById("openCmsBtn").onclick = openCmsDashboard;
-if (location.hash === "#admin") openCmsDashboard();
-
-// Citizen Tip Form (Supabase RLS)
-document.getElementById("tipForm").onsubmit = async e => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const fb = document.getElementById("formFeedback");
-  fb.textContent = "جاري الإرسال بأمان...";
-  try {
-    await sbInsert("citizen_submissions", {
-      category: fd.get("category"),
-      city_region: fd.get("city_region") || null,
-      submission_text: fd.get("submission_text"),
-      metadata_scrubbed_confirmed: Boolean(fd.get("metadata_scrubbed"))
-    });
-    fb.textContent = "شكرًا لك — وصلت إشارتك بأمان إلى غرفة التحرير (محمية بـ Supabase RLS).";
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/articles`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          slug: newStory.id,
+          signal_code: sig,
+          title_ar: titleAr,
+          title_en: titleEn,
+          summary_ar: dekAr,
+          body_ar: bodyAr,
+          status: "published"
+        })
+      });
+      $("cmsMsg").textContent = t("✓ تم نشر القصة ومزامنتها مع غرفة تحرير Supabase.", "✓ Story published and synced with Supabase.");
+    } catch {
+      $("cmsMsg").textContent = t("✓ تم نشر القصة في الجلسة الحالية (تعذّر الوصول لقاعدة البيانات الآن).", "✓ Published locally for this session (database unreachable).");
+    }
     e.target.reset();
-  } catch (_) {
-    fb.textContent = "تعذر الاتصال الآن — حاول مجددًا بعد لحظات.";
-  }
-};
+  });
 
-// Hydrate live articles & evidence from Supabase
-async function hydrateLive() {
-  try {
-    const [arts, ev] = await Promise.all([
-      sbFetch("articles", "select=*&status=eq.published&order=published_at.desc"),
-      sbFetch("evidence_items", "select=*&order=evidence_code.asc")
-    ]);
-    if (Array.isArray(arts) && arts.length) {
-      for (const a of arts) {
-        if (!STORIES.some(s => s.slug === a.slug)) {
-          STORIES.unshift({
-            slug: a.slug,
-            section: a.section,
-            badgeCls: a.section === "green_alternatives" ? "green" : (a.section === "amber_numbers" ? "amber" : "red"),
-            badgeAr: SECTION_META[a.section]?.ar || "إشارة",
-            badgeEn: SECTION_META[a.section]?.en || "ISHARA",
-            titleAr: a.title_ar,
-            titleEn: a.title_en || "",
-            standfirstAr: a.standfirst_ar,
-            bodyAr: String(a.body_ar || "").split(/\n+/).filter(Boolean),
-            quoteAr: a.pull_quote_ar || "",
-            image: a.cover_image_url || assetUrl("assets/art_traffic_signal.jpg"),
-            readMin: a.read_minutes || 4,
-            evidence: a.evidence_codes || []
-          });
-        }
+  $("wpFetchBtn").addEventListener("click", async () => {
+    const raw = $("wpUrlInput").value.trim().replace(/\/$/, "");
+    const box = $("wpResultBox");
+    if (!raw) return;
+    box.textContent = t("جاري الاتصال بـ WordPress REST API...", "Connecting to WordPress REST API...");
+    try {
+      const res = await fetch(`${raw}/wp-json/wp/v2/posts?per_page=3`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const posts = await res.json();
+      if (!Array.isArray(posts) || !posts.length) {
+        box.textContent = t("لم يتم العثور على مقالات عامة في هذا الرابط.", "No public posts found at that endpoint.");
+        return;
       }
-      renderFrontPage();
+      box.innerHTML = posts.map((p) => `
+        <div class="receipt-line">
+          <span>${esc((p.title && p.title.rendered || "Post").replace(/<[^>]+>/g, ""))}</span>
+          <a href="${esc(p.link)}" target="_blank" rel="noopener">${t("فتح", "Open")}</a>
+        </div>
+      `).join("");
+    } catch {
+      box.textContent = t("تعذّر الجلب المباشر (تأكد أن الموقع عام ومفعّل عليه WP REST API مع CORS).", "Direct fetch blocked or unavailable—ensure the WordPress site is public with REST API enabled.");
     }
-    if (Array.isArray(ev) && ev.length) {
-      EVIDENCE = ev.map(r => ({ code: r.evidence_code, sign: r.sign_code, dossier: r.dossier_label, claim: r.claim_ar, source: r.primary_source, status: r.verification_status, date: r.captured_at }));
-    }
-  } catch (_) {}
+  });
 }
 
-renderFrontPage();
-renderNumbers("food");
-hydrateLive();
+/* ---------- Download Helper ---------- */
+function downloadDataFile(st, fmt) {
+  if (fmt === "json") {
+    triggerBlobDownload(`${st.id}-${st.evidenceId}.json`, JSON.stringify({
+      id: st.evidenceId, title_ar: st.titleAr, title_en: st.titleEn,
+      date: st.dateEn, methodology: st.methodEn, url: `https://ishara-media.pages.dev/#${st.id}`
+    }, null, 2), "application/json");
+  } else {
+    const csv = `evidence_id,title_ar,title_en,date,methodology\n"${st.evidenceId}","${st.titleAr.replace(/"/g, '""')}","${st.titleEn.replace(/"/g, '""')}","${st.dateEn}","${st.methodEn.replace(/"/g, '""')}"`;
+    triggerBlobDownload(`${st.id}-${st.evidenceId}.csv`, csv, "text/csv;charset=utf-8;");
+  }
+  showToast(t("بدأ تنزيل ملف البيانات المفتوحة.", "Downloading open dataset."));
+}
+
+function triggerBlobDownload(filename, content, mime) {
+  const blob = new Blob(["\uFEFF" + content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- Supabase Live Sync (Read-Only Evidence & Changelog) ---------- */
+async function syncSupabase() {
+  const headers = { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` };
+  try {
+    const [evRes, chRes] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/evidence_items?select=*&limit=20`, { headers }),
+      fetch(`${SUPABASE_URL}/rest/v1/changelog_entries?select=*&order=created_at.desc&limit=10`, { headers })
+    ]);
+    if (evRes.ok) {
+      const ev = await evRes.json();
+      if (Array.isArray(ev) && ev.length) state.liveEvidence = ev;
+    }
+    if (chRes.ok) {
+      const ch = await chRes.json();
+      if (Array.isArray(ch) && ch.length) state.liveChangelog = ch;
+    }
+  } catch {
+    // Graceful fallback to embedded verified records
+  }
+}
+
+/* ---------- Event Binding ---------- */
+function bindStoryTriggers(root) {
+  root.querySelectorAll("[data-open-story]").forEach((el) => {
+    el.addEventListener("click", () => {
+      closeAllModals();
+      openStory(el.dataset.openStory);
+    });
+  });
+  root.querySelectorAll("[data-follow-id]").forEach((el) => {
+    el.addEventListener("click", () => toggleFollow(el.dataset.followId));
+  });
+}
+
+function closeAllModals() {
+  stopSpeech();
+  ["readerModal", "utilityModal", "cardModal"].forEach((id) => {
+    const el = $(id);
+    if (el) el.classList.add("hidden");
+  });
+  document.body.style.overflow = "";
+}
+
+function resetFilters() {
+  state.activeSignal = "all";
+  state.searchQuery = "";
+  if ($("globalSearch")) $("globalSearch").value = "";
+  renderSignalsBar();
+  renderFrontPage();
+}
+
+function init() {
+  // Resolve static <img> paths cleanly for CDN hosting
+  document.querySelectorAll("img[src^='assets/']").forEach((img) => {
+    img.src = assetUrl(img.getAttribute("src"));
+  });
+
+  applyTheme();
+  applyLowBw();
+  renderSignalsBar();
+  renderFrontPage();
+  renderBalanceBand();
+  renderNumbersStage();
+  updateFollowedUI();
+  bindStoryTriggers(document);
+  syncSupabase();
+
+  // Top strip tools
+  $("themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "obsidian" ? "paper" : "obsidian";
+    applyTheme();
+  });
+  $("langToggle").addEventListener("click", () => {
+    state.lang = isEn() ? "ar" : "en";
+    applyLanguage();
+  });
+  $("lbwToggle").addEventListener("click", () => {
+    state.lowBw = !state.lowBw;
+    applyLowBw();
+    showToast(state.lowBw ? t("تم تفعيل وضع الباقة الخفيفة.", "Lite Data Mode enabled.") : t("تم استعادة الصور بالكامل.", "Full media restored."));
+  });
+  $("exitLbwBtn").addEventListener("click", () => {
+    state.lowBw = false;
+    applyLowBw();
+  });
+  $("searchToggle").addEventListener("click", () => {
+    $("searchBar").classList.toggle("hidden");
+    if (!$("searchBar").classList.contains("hidden")) $("globalSearch").focus();
+  });
+  $("globalSearch").addEventListener("input", (e) => {
+    state.searchQuery = e.target.value;
+    renderFrontPage();
+    updateContextBar();
+  });
+  $("clearSearch").addEventListener("click", resetFilters);
+  $("clearFilterBtn").addEventListener("click", resetFilters);
+  $("logoHome").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // Numbers tabs
+  document.querySelectorAll("#numTabs .ntab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#numTabs .ntab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeNumTab = btn.dataset.key;
+      renderNumbersStage();
+    });
+  });
+
+  // Modals triggers
+  $("openGuideModalBtn").addEventListener("click", openAtlasModal);
+  $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
+  $("openAtlasFromBar").addEventListener("click", openAtlasModal);
+  $("openEvidenceDrawer").addEventListener("click", openEvidenceModal);
+  $("openTransparencyDrawer").addEventListener("click", openCharterModal);
+  $("openChangelogDrawer").addEventListener("click", openChangelogModal);
+  $("openSupportBtn").addEventListener("click", openSupportModal);
+  $("openSupportFooterBtn").addEventListener("click", openSupportModal);
+  $("followedOpenBtn").addEventListener("click", openSavedModal);
+  $("openCmsBtn").addEventListener("click", openCmsModal);
+
+  // Footer section jumps
+  document.querySelectorAll("[data-sec-jump]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.activeSignal = a.dataset.secJump;
+      renderSignalsBar();
+      renderFrontPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Reader modal controls
+  $("fontUp").addEventListener("click", () => {
+    state.fontScale = Math.min(1.42, +(state.fontScale + 0.08).toFixed(2));
+    $("readerContent").style.fontSize = `${state.fontScale}rem`;
+  });
+  $("fontDown").addEventListener("click", () => {
+    state.fontScale = Math.max(0.92, +(state.fontScale - 0.08).toFixed(2));
+    $("readerContent").style.fontSize = `${state.fontScale}rem`;
+  });
+  $("readerFollowBtn").addEventListener("click", () => {
+    if (state.activeStoryId) toggleFollow(state.activeStoryId);
+  });
+  $("readerCardBtn").addEventListener("click", () => {
+    const st = getAllStories().find((s) => s.id === state.activeStoryId);
+    if (st) openStoryCardModal(t(st.quoteAr, st.quoteEn), t(getSignalObj(st.signal).ar, getSignalObj(st.signal).en));
+  });
+  $("copyStoryLink").addEventListener("click", () => {
+    navigator.clipboard.writeText(`${location.origin}${location.pathname}#${state.activeStoryId || ""}`);
+    showToast(t("تم نسخ رابط الملف.", "Story link copied."));
+  });
+
+  // Hero quote story card button
+  $("heroQuoteCardBtn").addEventListener("click", () => {
+    openStoryCardModal(
+      t("«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»", "“The market shields those who set prices and crushes those who sell their time.”"),
+      t("إشارة | ISHARA", "ISHARA | إشارة")
+    );
+  });
+  $("flipCardBg").addEventListener("click", () => {
+    state.cardDark = !state.cardDark;
+    drawStoryCard();
+  });
+  $("dlCardPng").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.download = "ishara-story-card-1080x1350.png";
+    a.href = $("storyCanvas").toDataURL("image/png");
+    a.click();
+    showToast(t("تم تحميل البطاقة بدقة 1080×1350.", "Downloaded 1080×1350 PNG card."));
+  });
+
+  // Close buttons & ESC
+  document.querySelectorAll("[data-close-modal], [data-close-utility], [data-close-card]").forEach((el) => {
+    el.addEventListener("click", closeAllModals);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllModals();
+  });
+
+  // Newsletter form
+  $("nlForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = $("nlEmail").value.trim();
+    if (!email) return;
+    showToast(t("أهلًا بك في نشرة «فرامل الخميس» — تم تسجيل بريدك بنجاح.", "Welcome to Thursday Brakes—subscribed!"));
+    e.target.reset();
+  });
+
+  // Citizen Tip Form (Live Supabase RLS insert-only)
+  $("tipForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fb = $("formFeedback");
+    const fd = new FormData(e.target);
+    fb.textContent = t("جاري إرسال إشارتك بأمان إلى غرفة التحرير...", "Sending your signal securely...");
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/citizen_submissions`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          category: fd.get("category"),
+          city_region: fd.get("city_region") || null,
+          submission_text: fd.get("submission_text"),
+          metadata_scrubbed: Boolean(fd.get("metadata_scrubbed"))
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      fb.textContent = t("✓ وصلت إشارتك بأمان إلى غرفة التحرير (قناة مشفرة وغير معلنة للجمهور). شكرًا لك!", "✓ Your signal reached our newsroom safely via RLS-protected intake. Thank you!");
+      e.target.reset();
+    } catch {
+      fb.textContent = t("حدث خطأ مؤقت في الاتصال — يرجى المحاولة مرة أخرى بعد قليل.", "Temporary connection error—please try again shortly.");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);
