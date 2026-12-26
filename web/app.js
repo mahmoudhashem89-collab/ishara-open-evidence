@@ -148,14 +148,12 @@ const BASE_STORIES = [
     readEn: "6 min read",
     image: "assets/art_receipt_loupe.jpg",
     motionLoopUrl: "assets/video/loop_lead_street.mp4",
-    audioQuoteUrl: "assets/audio/quote_shrinkflation.mp3",
-    creditAr: "كولاج متحرك (MP4) · غرفة بصرية إشارة (CC-BY-4.0)",
-    creditEn: "Editorial MP4 motion loop · ISHARA Visual Desk (CC-BY-4.0)",
-    slides: [
-      "assets/ISHARA_Slide_01_Cover_Accessible.png",
-      "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
-      "assets/ISHARA_Slide_03_Final_IG.png"
-    ],
+    summaryAudioUrl: "assets/audio/quote_shrinkflation.mp3",
+    quoteAudioUrl: "assets/audio/quote_shrink_testimony.mp3",
+    embedReelUrl: "assets/video/reel_shrinkflation.mp4",
+    embedReelId: "reel_shrinkflation",
+    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
+    creditEn: "Visual: ISHARA Visual Desk",
     quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
     quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
     hasScrolly: true,
@@ -238,9 +236,11 @@ const BASE_STORIES = [
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
     image: "assets/art_tv_remote.jpg",
-    audioQuoteUrl: "assets/audio/reel_tv_voice.mp3",
-    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
-    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
+    summaryAudioUrl: "assets/audio/reel_tv_voice.mp3",
+    embedReelUrl: "assets/video/reel_national_tv.mp4",
+    embedReelId: "reel_national_tv",
+    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
+    creditEn: "Visual: ISHARA Visual Desk",
     quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل تسوية ديون وأصول عامة.»",
     quoteEn: "“A screen nobody watches still shows up in every public asset-for-debt swap.”",
     bodyAr: [
@@ -295,9 +295,9 @@ const BASE_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/cairo_delivery_rider.jpg",
-    audioQuoteUrl: "assets/audio/quote_riders.mp3",
-    creditAr: "تصوير تحريري وثائقي · وسط القاهرة عند الغسق · إشارة",
-    creditEn: "Editorial documentary photography · Downtown Cairo at dusk · ISHARA",
+    quoteAudioUrl: "assets/audio/quote_riders.mp3",
+    creditAr: "مصدر الصورة: تصوير وثائقي · وسط القاهرة · إشارة",
+    creditEn: "Photo: Documentary photography · Downtown Cairo · ISHARA",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
     quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
     bodyAr: [
@@ -673,8 +673,9 @@ function renderFrontPage() {
       ${sideList.map((st) => `
         <article class="side-card">
           <div class="side-thumb-wrap">
-            <img class="side-thumb" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+            <img class="side-thumb ishara-print-photo" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
             <div class="low-bw-note">${t("[صورة]", "[Image]")}</div>
+            ${st.creditAr ? `<div class="photo-credit" style="font-size:0.68rem;"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
           </div>
           <div class="side-body">
             ${formatSignalBadge(st.signal)}
@@ -813,31 +814,38 @@ function openStory(id) {
   updateReaderFollowBtn();
 
   const bodyParagraphs = isEn() ? st.bodyEn : st.bodyAr;
-  const slidesHtml = st.slides ? `
-    <div class="slides-strip">
-      ${st.slides.map((s) => `<img src="${assetUrl(s)}" alt="${esc(t(st.titleAr, st.titleEn))}" />`).join("")}
-    </div>` : "";
 
   const scrollyHtml = st.hasScrolly ? `
     <section class="scrolly-box">
-      <span class="kicker amber">${t("نموذج تفاعلي استرشادي · غرفة البيانات", "INTERACTIVE ILLUSTRATIVE MODEL · DATA LAB")}</span>
+      <span class="kicker amber">${t("قراءة تفاعلية · مرّر للأسفل لتتغيّر البيانات", "INTERACTIVE SCROLLYTELLING · SCROLL TO EXPLORE")}</span>
       <h3 class="h-milan" style="margin-top:0.5rem;">${t("كيف يبتلع الانكماش الخفي وتضخم الأساسيات راتب الشهر؟", "How Shrinkflation & Essential Costs Drain a Monthly Paycheck")}</h3>
       <div class="scrolly-grid">
         <div class="step-list" id="scrollySteps">
           <button type="button" class="step-card active" data-step="0">
             <strong>${t("1. وهم السعر الثابت", "1. The Sticker-Price Illusion")}</strong>
-            <span>${t("تقليص وزن العبوة 20% مع ثبات السعر يرفع السعر الحقيقي للوحدة فورًا.", "Shrinking a package by 20% at the same sticker price immediately raises real unit cost.")}</span>
+            <span>${t("تقليص وزن العبوة 20% مع ثبات السعر يرفع السعر الحقيقي للوحدة فورًا بمقدار 25%.", "Shrinking a package by 20% at the same sticker price immediately raises real unit cost by 25%.")}</span>
           </button>
           <button type="button" class="step-card" data-step="1">
             <strong>${t("2. فجوة الأجر مقابل السلة", "2. Wage vs. Basket Gap")}</strong>
-            <span>${t("مقارنة نمو سلة الغذاء والطاقة مقابل ثبات متوسط الأجر النقدي.", "Comparing essential basket growth against flat nominal take-home wages.")}</span>
+            <span>${t("مقارنة نمو سلة الغذاء والطاقة مقابل ثبات متوسط الأجر النقدي للغالبية.", "Comparing essential basket growth against flat nominal take-home wages.")}</span>
           </button>
           <button type="button" class="step-card" data-step="2">
-            <strong>${t("3. محاكي ميزانية البيت التفاعلي", "3. Interactive Household Budget Simulator")}</strong>
-            <span>${t("جرّب إدخال دخلك الشهري لترى كيف تتوزع البنود الأساسية تلقائيًا.", "Adjust the monthly income slider to see how essential costs absorb the budget.")}</span>
+            <strong>${t("3. محاكي ميزانية البيت", "3. Household Budget Calculator")}</strong>
+            <span>${t("حرّك مؤشر الدخل الشهري لترى كيف تتوزع البنود الأساسية تلقائيًا وفق نسب مسح CAPMAS.", "Move the monthly income slider to see how essential costs absorb the budget.")}</span>
           </button>
         </div>
         <div class="visual-stage" id="scrollyVisualStage"></div>
+      </div>
+    </section>
+  ` : "";
+
+  const embedVideoHtml = st.embedReelUrl ? `
+    <section class="crossmedia-video-band">
+      <video data-reel-id="${esc(st.embedReelId)}" controls playsinline preload="metadata" poster="${assetUrl(st.image)}" src="${assetUrl(st.embedReelUrl)}"></video>
+      <div>
+        <span class="kicker red-light">${t("ملخص مرئي · ع الماشي", "VIDEO BRIEFING · ON THE MOVE")}</span>
+        <h3 class="h-milan" style="color:#F7F5EF;margin-top:0.35rem;">${esc(t(st.titleAr, st.titleEn))}</h3>
+        <p style="margin:0;color:#C9C5BB;font-size:0.92rem;line-height:1.7;">${esc(t("شاهد خلاصة هذا التحقيق في دقيقة واحدة بالرسوم البيانية المتحركة والوثيقة.", "Watch the one-minute motion-graphics briefing for this investigation right inside the dossier."))}</p>
       </div>
     </section>
   ` : "";
@@ -890,32 +898,58 @@ function openStory(id) {
     </section>
   ` : "";
 
-  const inlineQuoteHtml = `
+  const inlineQuoteHtml = st.quoteAudioUrl ? `
     <div class="inline-audio-quote" id="inlineAudioQuote">
-      <button type="button" class="play-btn" id="inlineQuotePlayBtn" aria-label="${t("تشغيل الاقتباس الصوتي", "Play quote clip")}">▶</button>
+      <button type="button" class="play-btn" id="inlineQuotePlayBtn" aria-label="${t("تشغيل الشهادة الصوتية", "Play audio quote")}">▶</button>
       <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:180px;">
-        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("لقطة صوتية حقيقية من الملف (MP3)", "REAL AUDIO QUOTE CLIP (MP3)")}</div>
+        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("شهادة صوتية", "AUDIO TESTIMONY")}</div>
         <div class="inline-quote-text">${esc(t(st.quoteAr, st.quoteEn))}</div>
       </div>
-      <audio id="inlineQuoteAudio" preload="none" src="${assetUrl(st.audioQuoteUrl || "assets/audio/quote_shrinkflation.mp3")}"></audio>
+      <audio id="inlineQuoteAudio" preload="none" src="${assetUrl(st.quoteAudioUrl)}"></audio>
     </div>
-  `;
+  ` : "";
+
+  const formatDropCap = (text) => {
+    if (isEn()) return esc(text);
+    const nonJoiners = new Set(["أ", "إ", "ا", "آ", "د", "ذ", "ر", "ز", "و", "ؤ"]);
+    if (nonJoiners.has(text[0])) {
+      return `<span class="ar-mag-initial">${esc(text[0])}</span>${esc(text.slice(1))}`;
+    }
+    const sp = text.indexOf(" ");
+    if (sp > 0 && sp <= 6) {
+      return `<span class="ar-mag-initial">${esc(text.slice(0, sp))}</span> ${esc(text.slice(sp + 1))}`;
+    }
+    return esc(text);
+  };
 
   const reader = $("readerContent");
   reader.style.fontSize = `${state.fontScale}rem`;
   const midIdx = Math.max(1, Math.floor(bodyParagraphs.length / 2));
   const renderedBody = bodyParagraphs.map((p, idx) => {
-    const pHtml = `<p class="${idx === 0 ? "drop-cap" : ""}">${esc(p)}</p>`;
+    const pHtml = idx === 0
+      ? `<p class="drop-cap">${formatDropCap(p)}</p>`
+      : `<p>${esc(p)}</p>`;
     if (idx === midIdx - 1) {
       return pHtml + `<blockquote class="magazine-ribbon-quote">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>`;
     }
     return pHtml;
   }).join("");
 
+  const summaryAudioHtml = st.summaryAudioUrl ? `
+    <div class="audio-strip">
+      <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("استمع للملخص", "Listen to summary")}">▶</button>
+      <div style="flex:1;min-width:180px;">
+        <div style="font-weight:700;font-size:0.9rem;">${t("استمع للملخص", "Listen to Summary")}</div>
+        <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill"></div></div>
+      </div>
+      <audio id="summaryAudio" preload="none" src="${assetUrl(st.summaryAudioUrl)}"></audio>
+    </div>
+  ` : "";
+
   reader.innerHTML = `
     <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
-    <p class="reader-sign-note"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
+    <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
     <div class="story-meta">
       <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
       <span>${esc(t(st.dateAr, st.dateEn))}</span> ·
@@ -923,14 +957,7 @@ function openStory(id) {
     </div>
     <p class="lead-dek">${esc(t(st.dekAr, st.dekEn))}</p>
 
-    <div class="audio-strip">
-      <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("تشغيل القراءة الصوتية", "Play audio narration")}">▶</button>
-      <div style="flex:1;min-width:180px;">
-        <div style="font-weight:700;font-size:0.88rem;">${t("استمع لملخص الملف الصوتي (MP3 جاهز للمواصلات)", "Listen to the Audio Briefing (MP3)")}</div>
-        <div style="font-size:0.78rem;color:var(--ink-soft);" id="audioStatus">${t("صوت عربي جاهز للتشغيل المباشر.", "Real Arabic audio briefing ready to play.")}</div>
-        <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill"></div></div>
-      </div>
-    </div>
+    ${summaryAudioHtml}
 
     <figure style="margin:1.2rem 0;border:1px solid var(--rule-hair);">
       ${st.motionLoopUrl
@@ -938,7 +965,7 @@ function openStory(id) {
         : `<img class="reader-cover ishara-print-photo" style="margin:0;border:none;" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />`}
       <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
       <figcaption class="photo-credit">
-        <span>${esc(t(st.creditAr || "غرفة بصرية إشارة · CC-BY-4.0", st.creditEn || "ISHARA Visual Desk · CC-BY-4.0"))}</span>
+        <span>${esc(t(st.creditAr || "مصدر الصورة: أرشيف إشارة", st.creditEn || "Visual: ISHARA Archive"))}</span>
         <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
       </figcaption>
     </figure>
@@ -947,13 +974,13 @@ function openStory(id) {
 
     ${inlineQuoteHtml}
     ${baHtml}
-    ${slidesHtml}
     ${scrollyHtml}
+    ${embedVideoHtml}
     ${timelineHtml}
     ${autopsyHtml}
 
     <details class="layer2-drawer">
-      <summary>${t("طبقة الباحثين والصحفيين — مصادر وأرقام هذا الملف (" + st.evidenceId + ")", "Researcher Layer — Sources, Methodology & Open Data (" + st.evidenceId + ")")}</summary>
+      <summary>${t("المنهجية وقائمة المراجع (" + st.evidenceId + ")", "Methodology & References (" + st.evidenceId + ")")}</summary>
       <div class="layer2-inner">
         <p style="margin-top:0;"><strong>${t("المنهجية:", "Methodology:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
         <div class="l2-actions">
@@ -968,39 +995,45 @@ function openStory(id) {
 
   $("readerModal").classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  attachReelSubtitles();
 
-  // Bind REAL MP3 audio (top strip + inline quote clip)
-  const audioEl = $("inlineQuoteAudio");
-  const playBtn = $("audioPlayBtn");
+  // Bind SEPARATE Summary Audio (#summaryAudio) & Inline Quote Audio (#inlineQuoteAudio)
+  const sumAudio = $("summaryAudio");
+  const sumBtn = $("audioPlayBtn");
+  const iqAudio = $("inlineQuoteAudio");
   const iqBtn = $("inlineQuotePlayBtn");
-  const syncAudioUI = (playing) => {
-    const box = $("inlineAudioQuote");
-    if (box) box.classList.toggle("playing", playing);
-    if (playBtn) playBtn.textContent = playing ? "❚❚" : "▶";
-    if (iqBtn) iqBtn.textContent = playing ? "❚❚" : "▶";
-    if ($("audioStatus")) $("audioStatus").textContent = playing
-      ? t("جاري تشغيل المقطع الصوتي (MP3)...", "Playing real Arabic MP3 briefing...")
-      : t("صوت عربي جاهز للتشغيل المباشر.", "Real Arabic audio briefing ready to play.");
-  };
-  const toggleRealAudio = () => {
-    if (!audioEl) return;
-    if (audioEl.paused) {
-      audioEl.play().then(() => syncAudioUI(true)).catch(() => showToast(t("اضغط مرة أخرى لتشغيل الصوت.", "Tap again to play audio.")));
-    } else {
-      audioEl.pause();
-      syncAudioUI(false);
-    }
-  };
-  if (audioEl) {
-    audioEl.addEventListener("timeupdate", () => {
-      if (audioEl.duration && $("audioProgFill")) {
-        $("audioProgFill").style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
+
+  if (sumAudio && sumBtn) {
+    sumBtn.addEventListener("click", () => {
+      if (iqAudio && !iqAudio.paused) { iqAudio.pause(); if (iqBtn) iqBtn.textContent = "▶"; $("inlineAudioQuote")?.classList.remove("playing"); }
+      if (sumAudio.paused) {
+        sumAudio.play().then(() => { sumBtn.textContent = "❚❚"; }).catch(() => {});
+      } else {
+        sumAudio.pause();
+        sumBtn.textContent = "▶";
       }
     });
-    audioEl.addEventListener("ended", () => syncAudioUI(false));
+    sumAudio.addEventListener("timeupdate", () => {
+      if (sumAudio.duration && $("audioProgFill")) {
+        $("audioProgFill").style.width = `${(sumAudio.currentTime / sumAudio.duration) * 100}%`;
+      }
+    });
+    sumAudio.addEventListener("ended", () => { sumBtn.textContent = "▶"; });
   }
-  if (playBtn) playBtn.addEventListener("click", toggleRealAudio);
-  if (iqBtn) iqBtn.addEventListener("click", toggleRealAudio);
+
+  if (iqAudio && iqBtn) {
+    iqBtn.addEventListener("click", () => {
+      if (sumAudio && !sumAudio.paused) { sumAudio.pause(); if (sumBtn) sumBtn.textContent = "▶"; }
+      if (iqAudio.paused) {
+        iqAudio.play().then(() => { iqBtn.textContent = "❚❚"; $("inlineAudioQuote")?.classList.add("playing"); }).catch(() => {});
+      } else {
+        iqAudio.pause();
+        iqBtn.textContent = "▶";
+        $("inlineAudioQuote")?.classList.remove("playing");
+      }
+    });
+    iqAudio.addEventListener("ended", () => { iqBtn.textContent = "▶"; $("inlineAudioQuote")?.classList.remove("playing"); });
+  }
 
   // Bind Before / After Slider
   const baRange = $("baRange");
@@ -1014,17 +1047,28 @@ function openStory(id) {
     baRange.addEventListener("input", (e) => syncBa(e.target.value));
   }
 
-  // Bind Scrollytelling
+  // Bind TRUE Scroll-Driven Scrollytelling (IntersectionObserver + Click)
   if (st.hasScrolly) {
-    document.querySelectorAll("#scrollySteps .step-card").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#scrollySteps .step-card").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.activeStep = Number(btn.dataset.step);
-        renderScrollyStep(state.activeStep);
+    const activateStep = (stepIdx) => {
+      if (state.activeStep === stepIdx && $("scrollyVisualStage")?.children.length) return;
+      document.querySelectorAll("#scrollySteps .step-card").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.step) === stepIdx);
       });
+      state.activeStep = stepIdx;
+      renderScrollyStep(stepIdx);
+    };
+    document.querySelectorAll("#scrollySteps .step-card").forEach((btn) => {
+      btn.addEventListener("click", () => activateStep(Number(btn.dataset.step)));
     });
     renderScrollyStep(0);
+    if ("IntersectionObserver" in window) {
+      const scObserver = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) activateStep(Number(en.target.dataset.step));
+        });
+      }, { root: $("readerModal").querySelector(".reader-sheet"), rootMargin: "-28% 0px -42% 0px", threshold: 0.25 });
+      document.querySelectorAll("#scrollySteps .step-card").forEach((el) => scObserver.observe(el));
+    }
   }
 
   // Bind Document Autopsy
@@ -1172,6 +1216,8 @@ function toggleSpeech(st) {
 function stopSpeech() {
   state.speaking = false;
   clearInterval(state.speechTimer);
+  const sumEl = $("summaryAudio");
+  if (sumEl && !sumEl.paused) sumEl.pause();
   const audioEl = $("inlineQuoteAudio");
   if (audioEl && !audioEl.paused) audioEl.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -1892,11 +1938,22 @@ function init() {
   window.addEventListener("scroll", updateRoadProgress, { passive: true });
   updateRoadProgress();
 
-  // Living-Street Scrollytelling band init
+  // Living-Street TRUE Scroll-Driven Scrollytelling Band (IntersectionObserver + Click)
   renderStreetWalk(0);
   document.querySelectorAll("#streetWalkStops .sw-stop").forEach((btn) => {
     btn.addEventListener("click", () => renderStreetWalk(Number(btn.dataset.sw)));
   });
+  if ("IntersectionObserver" in window) {
+    const swObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          const idx = Number(en.target.dataset.sw);
+          if (state.streetWalkIdx !== idx) renderStreetWalk(idx);
+        }
+      });
+    }, { rootMargin: "-32% 0px -45% 0px", threshold: 0.25 });
+    document.querySelectorAll("#streetWalkStops .sw-stop").forEach((el) => swObserver.observe(el));
+  }
 
   // Top strip tools
   $("themeToggle").addEventListener("click", () => {
