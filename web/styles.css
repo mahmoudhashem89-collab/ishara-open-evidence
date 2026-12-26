@@ -97,15 +97,15 @@ body.low-bw .low-bw-bar { display: block; }
 .low-bw-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .link-inline-white { background: none; border: none; color: #fff; text-decoration: underline; font-weight: 700; }
 
-/* ALWAYS-STICKY Shell (Top Utility Bar + Search + Signals Bar + Road Progress) */
-.sticky-shell {
-  position: sticky; top: 0; z-index: 90;
-  box-shadow: 0 1px 0 var(--rule-hair);
+/* ALWAYS-STICKY Slim Top Utility Bar (Masthead sits cleanly BELOW it, Nav sits BELOW Masthead!) */
+.sticky-top-bar {
+  position: sticky; top: 0; z-index: 95;
+  background: #141518; color: #ECE9E1; font-size: 0.8rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
 }
-.top-strip { background: #141518; color: #ECE9E1; font-size: 0.8rem; }
 .top-strip-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 0.75rem; padding: 0.46rem 0;
+  gap: 0.75rem; padding: 0.48rem 0;
 }
 .top-brand-mini { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; flex-shrink: 0; }
 .mini-home { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; color: #F7F5EF; font-weight: 700; }
@@ -136,29 +136,60 @@ html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700;
   color: var(--ink); font-family: inherit; font-size: 0.92rem; min-width: 0;
 }
 
-.signals-bar-wrap { background: var(--paper); border-bottom: 1px solid var(--rule); }
+/* Dark-Asphalt Street Navigation Strip (BELOW Masthead + Clean Curb + Fade Edge so Words Never Look Broken!) */
+.signals-bar-wrap {
+  background: #1A1B20; color: #F2F0E8;
+  border-top: 2px solid #121211;
+  border-bottom: 4px dashed #E9C46A;
+}
 .signals-bar-container {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding-top: 0.3rem; padding-bottom: 0.3rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.36rem; padding-bottom: 0.36rem;
 }
 .signals-bar {
-  display: flex; align-items: center; gap: 0.15rem; overflow-x: auto; flex: 1;
+  display: flex; align-items: center; gap: 0.25rem; overflow-x: auto; flex: 1;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding-inline-end: 14px;
 }
 .signals-bar::-webkit-scrollbar { display: none; }
 .sig-btn {
-  display: inline-flex; align-items: center; gap: 0.38rem; background: none; border: none;
-  border-bottom: 2px solid transparent; padding: 0.38rem 0.55rem; font-size: 0.82rem;
-  font-weight: 600; color: var(--ink-soft); white-space: nowrap; flex-shrink: 0;
-  transition: color 0.15s, border-color 0.15s;
+  display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: none;
+  border-bottom: 2px solid transparent; padding: 0.4rem 0.62rem; font-size: 0.83rem;
+  font-weight: 600; color: #C9C5BB; white-space: nowrap; flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 .sig-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-.sig-btn:hover { color: var(--ink); }
-.sig-btn.active { color: var(--ink); border-bottom-color: var(--sig-red); font-weight: 700; }
+.sig-btn:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+.sig-btn.active { color: #FFFFFF; border-bottom-color: #E9C46A; background: rgba(255,255,255,0.08); font-weight: 700; }
 .snav-cta {
-  text-decoration: none; background: var(--ink); color: var(--paper); font-weight: 700;
-  font-size: 0.8rem; padding: 0.38rem 0.8rem; white-space: nowrap; flex-shrink: 0; text-align: center;
+  text-decoration: none; background: #E9C46A; color: #121211; font-weight: 700;
+  font-size: 0.82rem; padding: 0.42rem 0.9rem; white-space: nowrap; flex-shrink: 0; text-align: center;
 }
 .snav-cta:hover { background: var(--sig-red); color: #fff; }
+
+/* Living-Street Interactive Side Rail (Real Traffic Light + Road Milestones on Wide Desktop!) */
+.street-rail {
+  position: fixed; top: 50%; inset-inline-end: 14px; transform: translateY(-50%);
+  z-index: 80; display: none;
+}
+@media (min-width: 1380px) { .street-rail { display: block; } }
+.rail-pole {
+  background: #141518; color: #ECE9E1; border: 1.5px solid rgba(233,196,106,0.45);
+  padding: 0.65rem 0.48rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+}
+.rail-signal-head { display: flex; flex-direction: column; gap: 5px; padding: 4px; background: #0B0C0E; border: 1px solid rgba(255,255,255,0.16); }
+.rl-lamp { width: 10px; height: 10px; border-radius: 50%; opacity: 0.25; transition: all 0.25s ease; }
+.rl-r { background: #E63946; }
+.rl-a { background: #E9C46A; }
+.rl-g { background: #2ECC71; }
+.rl-lamp.active { opacity: 1; box-shadow: 0 0 8px currentColor; }
+.rail-road-line { width: 2px; height: 16px; border-inline-start: 2px dashed #E9C46A; }
+.rail-stops { display: flex; flex-direction: column; gap: 0.35rem; align-items: center; }
+.rail-stop {
+  text-decoration: none; color: #9A968C; font-size: 0.68rem; font-weight: 700;
+  padding: 0.22rem 0.38rem; text-align: center; white-space: nowrap; border-inline-start: 2px solid transparent;
+}
+.rail-stop:hover, .rail-stop.active { color: #F7F5EF; border-inline-start-color: #E9C46A; background: rgba(255,255,255,0.08); }
 
 /* Dashed Road-Line Scroll Progress Bar */
 .road-progress-track { width: 100%; height: 4px; background: #1B1C20; overflow: hidden; }
@@ -408,8 +439,8 @@ html[lang="en"] .mood-quote { font-family: var(--font-head-en); font-style: ital
 .ba-box { padding-top: 1.1rem; border-top: 2px solid var(--sig-red); }
 .ba-stage { position: relative; height: 185px; margin: 0.9rem 0 0.7rem; overflow: hidden; border: 1px solid var(--rule); background: var(--paper-card); }
 .ba-panel { position: absolute; inset: 0; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; }
-.ba-after { background: #141518; color: #F7F5EF; align-items: flex-end; text-align: end; padding-inline-start: 44%; }
-.ba-before { background: var(--paper-card); color: var(--ink); align-items: flex-start; text-align: start; padding-inline-end: 44%; clip-path: inset(0 50% 0 0); border-inline-end: 3px solid var(--sig-red); }
+.ba-after { background: #141518; color: #F7F5EF; align-items: flex-end; text-align: end; padding-inline-start: 53%; }
+.ba-before { background: var(--paper-card); color: var(--ink); align-items: flex-start; text-align: start; padding-inline-end: 53%; clip-path: inset(0 50% 0 0); border-inline-end: 3px solid var(--sig-red); }
 html[dir="rtl"] .ba-before { clip-path: inset(0 0 0 50%); }
 .ba-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.82; }
 .ba-big { font-family: var(--font-head-en); font-size: 1.95rem; font-weight: 700; line-height: 1.1; }
@@ -560,6 +591,8 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
    TABLET (641px – 1023px, tested at 768×1024)
    ========================================================================== */
 @media (max-width: 1023px) {
+  .signals-bar-container { flex-direction: column; align-items: stretch; gap: 0.45rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .snav-cta { width: 100%; }
   .lead-spread { grid-template-columns: 1fr; gap: 2rem; }
   .lead-main { border-inline-end: none; padding-inline-end: 0; border-bottom: 1px solid var(--rule-hair); padding-bottom: 1.8rem; }
   .lead-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
