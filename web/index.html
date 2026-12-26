@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إشارة | ISHARA — رايحين لفين؟</title>
-  <meta name="description" content="إشارة.. رايحين لفين؟ منصة صحفية شعبية مستقلة تقرأ الحياة اليومية والشارع والثقافة والاقتصاد والمدينة — بالقصص والوثائق والبيانات المفتوحة." />
+  <title>إشارة | ISHARA — الشارع لمين؟</title>
+  <meta name="description" content="إشارة.. الشارع لمين؟ بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة بالصورة والرقم والوثيقة." />
   <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-dark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,8 +60,8 @@
     </div>
   </div>
 
-  <!-- Living-Street Interactive Side Rail (Desktop: Real Traffic-Light + Road Milestones as You Walk the Page!) -->
-  <aside class="street-rail" id="streetRail" aria-label="محطات الشارع">
+  <!-- Living-Street Interactive Side Rail (Desktop: Real Street-Pole + Clickable "الإشارات" Atlas!) -->
+  <aside class="street-rail" id="streetRail" aria-label="عمود إشارة الشارع">
     <div class="rail-pole">
       <div class="rail-signal-head" aria-hidden="true">
         <span class="rl-lamp rl-r active" id="lampRed"></span>
@@ -70,11 +70,12 @@
       </div>
       <div class="rail-road-line"></div>
       <nav class="rail-stops">
-        <a href="#top" class="rail-stop active" data-stop="top" data-lamp="red" data-ar="الصفحة الأولى" data-en="Front Page">الصفحة الأولى</a>
-        <a href="#street-culture" class="rail-stop" data-stop="street-culture" data-lamp="green" data-ar="من الشارع" data-en="Street">من الشارع</a>
-        <a href="#numbers-feature" class="rail-stop" data-stop="numbers-feature" data-lamp="amber" data-ar="بالأرقام" data-en="Data">بالأرقام</a>
+        <button type="button" class="rail-stop rail-signs-btn" id="railSignsBtn" data-ar="الإشارات ▾" data-en="Signs ▾">الإشارات ▾</button>
+        <a href="#walk-the-street" class="rail-stop" data-stop="walk-the-street" data-lamp="red" data-ar="الشارع لمين؟" data-en="The Street">الشارع لمين؟</a>
+        <a href="#street-culture" class="rail-stop" data-stop="street-culture" data-lamp="green" data-ar="تقاطع وخضراء" data-en="Cross & Green">تقاطع وخضراء</a>
+        <a href="#numbers-feature" class="rail-stop" data-stop="numbers-feature" data-lamp="amber" data-ar="رادار الأرقام" data-en="Data Radar">رادار الأرقام</a>
         <a href="#media-hub" class="rail-stop" data-stop="media-hub" data-lamp="red" data-ar="الريلز" data-en="Reels">الريلز</a>
-        <a href="#send-signal" class="rail-stop" data-stop="send-signal" data-lamp="green" data-ar="منطقة عمل" data-en="Send Tip">منطقة عمل</a>
+        <a href="#send-signal" class="rail-stop" data-stop="send-signal" data-lamp="green" data-ar="منطقة عمل" data-en="Work Zone">منطقة عمل</a>
       </nav>
     </div>
   </aside>
@@ -94,14 +95,14 @@
             </div>
             <div class="wm-slogan-line">
               <span class="traffic-dots" aria-hidden="true"><i class="td-r"></i><i class="td-a"></i><i class="td-g"></i></span>
-              <span class="brand-slogan-sub" data-ar="رايحين لفين؟" data-en="Which way out?">رايحين لفين؟</span>
+              <span class="brand-slogan-sub" data-ar="الشارع لمين؟" data-en="Who owns the street?">الشارع لمين؟</span>
             </div>
           </div>
         </a>
 
         <div class="masthead-right-meta">
-          <p class="masthead-note" data-ar="صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد بالوثائق والبيانات المفتوحة." data-en="Independent public-interest journalism covering street life, cities, culture & economy with open data.">
-            صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد بالوثائق والبيانات المفتوحة.
+          <p class="masthead-note" data-ar="بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة.. بالصورة والرقم والوثيقة." data-en="We stop at what everyone rushes past—telling the stories of people and the city through images, data, and documents.">
+            بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة.. بالصورة والرقم والوثيقة.
           </p>
           <button id="openAtlasMasthead" class="text-rule-btn" type="button" data-ar="دليل الإشارات الـ 12 ←" data-en="12 Road Signs Guide →">دليل الإشارات الـ 12 ←</button>
         </div>
@@ -151,8 +152,8 @@
             <span class="sw-lamp sw-g" id="swLampGreen"></span>
           </div>
           <div>
-            <span class="kicker amber" data-ar="تجربة الشارع الحي · اسكرول وتفاعل" data-en="WALK THE LIVING STREET · INTERACTIVE SCROLLYTELLING">تجربة الشارع الحي · اسكرول وتفاعل</span>
-            <h2 class="h-milan" style="color:#F7F5EF;margin-bottom:0;" data-ar="امشِ في شارع إشارة: 3 محطات تلخّص المشهد بالوثيقة والرقم" data-en="Walk Down ISHARA Street: 3 Verified Stops from Red to Green">امشِ في شارع إشارة: 3 محطات تلخّص المشهد بالوثيقة والرقم</h2>
+            <span class="kicker amber" data-ar="الشارع لمين؟ · 6 محطات تفاعلية" data-en="WHO OWNS THE STREET? · 6 INTERACTIVE STOPS">الشارع لمين؟ · 6 محطات تفاعلية</span>
+            <h2 class="h-milan" style="color:#F7F5EF;margin-bottom:0;" data-ar="امشِ في شارع إشارة: 6 إشارات تحكي حكاية اليوم بالوثيقة والرقم" data-en="Walk the Street: 6 Road Signs Telling Today's Story with Data">امشِ في شارع إشارة: 6 إشارات تحكي حكاية اليوم بالوثيقة والرقم</h2>
           </div>
         </div>
 
@@ -161,19 +162,34 @@
         <div class="street-walk-grid">
           <div class="street-stops-col" id="streetWalkStops">
             <button type="button" class="sw-stop active" data-sw="0" data-color="red">
-              <span class="sw-num num" dir="ltr">01 · RED</span>
+              <span class="sw-num num" dir="ltr">01 · RED LIGHT</span>
               <strong data-ar="إشارة حمراء · توقّف عند الفاتورة" data-en="Red Light · Stop at the Grocery Bill">إشارة حمراء · توقّف عند الفاتورة</strong>
-              <span data-ar="أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (مسح CAPMAS 2023/24)." data-en="Egypt's poorest 20% spend 50.6% on food alone (CAPMAS 2023/24).">أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (مسح CAPMAS 2023/24).</span>
+              <span data-ar="أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (المصدر: CAPMAS 2023/24)." data-en="Poorest 20% spend 50.6% on food alone (Source: CAPMAS 2023/24).">أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (المصدر: CAPMAS 2023/24).</span>
             </button>
             <button type="button" class="sw-stop" data-sw="1" data-color="amber">
-              <span class="sw-num num" dir="ltr">02 · AMBER</span>
-              <strong data-ar="إشارة صفراء · تمهّل في الزحام" data-en="Amber Light · Slow Down in Traffic">إشارة صفراء · تمهّل في الزحام</strong>
-              <span data-ar="زحام القاهرة يكلف 4% من الناتج المحلي، ونصف الخسارة (50%) وقت مهدر على الأسفلت (البنك الدولي)." data-en="Cairo traffic costs 4% of GDP, and 50% of that toll is wasted time (World Bank).">زحام القاهرة يكلف 4% من الناتج المحلي، ونصف الخسارة (50%) وقت مهدر على الأسفلت (البنك الدولي).</span>
+              <span class="sw-num num" dir="ltr">02 · AMBER LIGHT</span>
+              <strong data-ar="إشارة صفراء · الشاشة وديون 88.3 مليار" data-en="Amber Light · Public TV & EGP 88.3B Debt">إشارة صفراء · الشاشة وديون 88.3 مليار</strong>
+              <span data-ar="تسوية ديون ماسبيرو بمبادلة أصول ومبانٍ عامة لصالح بنك الاستثمار القومي." data-en="Maspero's EGP 88.3B liabilities settled via public real-estate asset swap.">تسوية ديون ماسبيرو بمبادلة أصول ومبانٍ عامة لصالح بنك الاستثمار القومي.</span>
             </button>
-            <button type="button" class="sw-stop" data-sw="2" data-color="green">
-              <span class="sw-num num" dir="ltr">03 · GREEN</span>
-              <strong data-ar="إشارة خضراء · امشِ نحو البديل" data-en="Green Light · Move Toward Solutions">إشارة خضراء · امشِ نحو البديل</strong>
-              <span data-ar="تعاونيات الشراء المباشر من المزرعة للحي أثبتت إمكانية تقليص حلقات الوسطاء وتخفيض الفاتورة." data-en="Farm-to-block buying co-ops cut middleman layers and lowered household grocery bills.">تعاونيات الشراء المباشر من المزرعة للحي أثبتت إمكانية تقليص حلقات الوسطاء وتخفيض الفاتورة.</span>
+            <button type="button" class="sw-stop" data-sw="2" data-color="amber">
+              <span class="sw-num num" dir="ltr">03 · WORK ZONE</span>
+              <strong data-ar="منطقة عمل · عمال التوصيل بلا تأمين" data-en="Work Zone · Delivery Riders Without Insurance">منطقة عمل · عمال التوصيل بلا تأمين</strong>
+              <span data-ar="تقييم Fairwork Egypt (أكسفورد / AUC): كبرى تطبيقات التوصيل حصدت 1 من 10 في معايير العمل العادل." data-en="Fairwork Egypt (Oxford / AUC): Major delivery apps scored 1/10 on fair work standards.">تقييم Fairwork Egypt (أكسفورد / AUC): كبرى تطبيقات التوصيل حصدت 1 من 10 في معايير العمل العادل.</span>
+            </button>
+            <button type="button" class="sw-stop" data-sw="3" data-color="amber">
+              <span class="sw-num num" dir="ltr">04 · SPEED BUMP</span>
+              <strong data-ar="مطب صناعي · 4% من الناتج يضيع في الزحام" data-en="Speed Bump · 4% of GDP Lost in Traffic">مطب صناعي · 4% من الناتج يضيع في الزحام</strong>
+              <span data-ar="نصف كلفة زحام القاهرة (50%) وقت مهدر على الأسفلت (المصدر: البنك الدولي)." data-en="50% of Cairo congestion cost is wasted time (Source: World Bank).">نصف كلفة زحام القاهرة (50%) وقت مهدر على الأسفلت (المصدر: البنك الدولي).</span>
+            </button>
+            <button type="button" class="sw-stop" data-sw="4" data-color="green">
+              <span class="sw-num num" dir="ltr">05 · CROSSROADS</span>
+              <strong data-ar="تقاطع طرق · الدرجة التالتة ومقاهي الأحياء" data-en="Crossroads · Football Terraces & Cafés">تقاطع طرق · الدرجة التالتة ومقاهي الأحياء</strong>
+              <span data-ar="حين تغلو التذكرة وتُشفر الشاشة، تتحول القهوة الشعبية إلى أكبر مدرج مفتوح." data-en="When tickets soar and matches lock behind paywalls, corner cafés become the stadium.">حين تغلو التذكرة وتُشفر الشاشة، تتحول القهوة الشعبية إلى أكبر مدرج مفتوح.</span>
+            </button>
+            <button type="button" class="sw-stop" data-sw="5" data-color="green">
+              <span class="sw-num num" dir="ltr">06 · GREEN LIGHT</span>
+              <strong data-ar="إشارة خضراء · تعاونيات الأحياء نجحت" data-en="Green Light · Neighborhood Co-ops Worked">إشارة خضراء · تعاونيات الأحياء نجحت</strong>
+              <span data-ar="ربط الفلاح بالبيت مباشرة يقلّص حلقات الوسطاء ويخفّض فاتورة الغذاء." data-en="Direct farm-to-block buying clubs cut middlemen and lower grocery bills.">ربط الفلاح بالبيت مباشرة يقلّص حلقات الوسطاء ويخفّض فاتورة الغذاء.</span>
             </button>
           </div>
           <div class="street-stage-card" id="streetWalkStage"></div>
@@ -196,12 +212,12 @@
     <!-- Zebra Crosswalk Architectural Divider -->
     <div class="zebra-crosswalk" aria-hidden="true"></div>
 
-    <!-- Street Culture & Proven Solutions -->
+    <!-- Crossroads & Green Light (Mapped Directly to Traffic-Sign Grammar!) -->
     <section id="street-culture" class="editorial-band">
       <div class="container">
         <div class="band-head">
           <div>
-            <span class="kicker green" data-ar="من قلب الشارع" data-en="FROM THE STREET">من قلب الشارع</span>
+            <span class="kicker green" data-ar="تقاطع طرق وإشارة خضراء" data-en="CROSSROADS & GREEN LIGHT">تقاطع طرق وإشارة خضراء</span>
             <h2 class="h-milan" data-ar="ثقافة، كورة، وتجارب نجحت بالفعل" data-en="Street Culture, Football & Solutions That Worked">ثقافة، كورة، وتجارب نجحت بالفعل</h2>
           </div>
         </div>
@@ -209,12 +225,12 @@
       </div>
     </section>
 
-    <!-- Interactive Cross-Media Lab Right on Homepage -->
+    <!-- Speed Radar · Verified Numbers with Primary Source Citations -->
     <section id="numbers-feature" class="editorial-band tinted-band">
       <div class="container">
         <div class="band-head">
           <div>
-            <span class="kicker amber" data-ar="إشارة صفراء · بالأرقام الموثّقة" data-en="AMBER LIGHT · VERIFIED DATA">إشارة صفراء · بالأرقام الموثّقة</span>
+            <span class="kicker amber" data-ar="رادار الأرقام · موثّق بالمصدر" data-en="DATA RADAR · CITED PRIMARY SOURCES">رادار الأرقام · موثّق بالمصدر</span>
             <h2 class="h-milan" data-ar="بين الكلام الرسمي والواقع اللي بنعيشه" data-en="Between Official Claims and Everyday Reality">بين الكلام الرسمي والواقع اللي بنعيشه</h2>
           </div>
           <div class="num-tabs" id="numTabs">
@@ -308,19 +324,19 @@
       </div>
     </section>
 
-    <!-- Thursday Brakes Weekly Newsletter -->
+    <!-- Hit the Brakes Weekly Newsletter -->
     <section class="editorial-band">
       <div class="container newsletter-sec">
         <div>
-          <span class="kicker amber" data-ar="النشرة البريدية الأسبوعية · Substack" data-en="WEEKLY NEWSLETTER · SUBSTACK">النشرة البريدية الأسبوعية · Substack</span>
-          <h2 class="h-milan" data-ar="نشرة «فرامل الخميس»" data-en="“Thursday Brakes” Weekly Briefing">نشرة «فرامل الخميس»</h2>
-          <p class="nl-slogan" data-ar="«قبل ما الأسبوع يجري.. تحقيق واحد مكتمل، وثيقة مشرّحة، وبديل واحد يدّيك أمل — كل خميس في بريدك بلا خوارزميات.»" data-en="“Before the week rushes past—one complete investigation, one dissected document, and one proven alternative, every Thursday.”">
-            «قبل ما الأسبوع يجري.. تحقيق واحد مكتمل، وثيقة مشرّحة، وبديل واحد يدّيك أمل — كل خميس في بريدك بلا خوارزميات.»
+          <span class="kicker amber" data-ar="النشرة الأسبوعية · كل خميس" data-en="WEEKLY BRIEFING · EVERY THURSDAY">النشرة الأسبوعية · كل خميس</span>
+          <h2 class="h-milan" data-ar="دوس فرامل" data-en="Hit the Brakes">دوس فرامل</h2>
+          <p class="nl-slogan" data-ar="وقفة أسبوعية هادية وسط زحمة الأخبار: قصة واحدة مكتملة، رقم يكشف المستخبي، وتجربة تدّيك أمل — كل خميس في بريدك." data-en="A calm weekly pause amid the noise: one complete story, one number that cuts through spin, and one real alternative—every Thursday.">
+            وقفة أسبوعية هادية وسط زحمة الأخبار: قصة واحدة مكتملة، رقم يكشف المستخبي، وتجربة تدّيك أمل — كل خميس في بريدك.
           </p>
         </div>
         <form id="nlForm" class="nl-form">
           <input id="nlEmail" type="email" required data-ph-ar="بريدك الإلكتروني..." data-ph-en="Your email address..." placeholder="بريدك الإلكتروني..." />
-          <button type="submit" data-ar="اشترك في «فرامل الخميس»" data-en="Subscribe">اشترك في «فرامل الخميس»</button>
+          <button type="submit" data-ar="اشترك في «دوس فرامل»" data-en="Subscribe">اشترك في «دوس فرامل»</button>
         </form>
       </div>
     </section>
@@ -392,11 +408,11 @@
                 <span class="wm-sep">/</span>
                 <span class="wm-en" dir="ltr">ISHARA</span>
               </div>
-              <span class="brand-slogan-sub" data-ar="رايحين لفين؟" data-en="Which way out?">رايحين لفين؟</span>
+              <span class="brand-slogan-sub" data-ar="الشارع لمين؟" data-en="Who owns the street?">الشارع لمين؟</span>
             </div>
           </div>
-          <p class="footer-slogan" data-ar="منصة صحفية شعبية مستقلة — بالقصص والوثائق والبيانات المفتوحة." data-en="Independent public-interest journalism—stories, documents & open data.">
-            منصة صحفية شعبية مستقلة — بالقصص والوثائق والبيانات المفتوحة.
+          <p class="footer-slogan" data-ar="بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة." data-en="Stopping at what everyone rushes past—telling the stories of people and the city.">
+            بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة.
           </p>
         </div>
 
@@ -404,19 +420,18 @@
           <h4 data-ar="أقسام إشارة" data-en="Sections">أقسام إشارة</h4>
           <ul>
             <li><a href="#top" data-sec-jump="red" data-ar="إشارة حمراء · قضايا عاجلة" data-en="Red Light · Urgent">إشارة حمراء · قضايا عاجلة</a></li>
-            <li><a href="#top" data-sec-jump="amber" data-ar="إشارة صفراء · بالأرقام" data-en="Amber · Numbers">إشارة صفراء · بالأرقام</a></li>
+            <li><a href="#top" data-sec-jump="amber" data-ar="إشارة صفراء · رادار الأرقام" data-en="Amber · Data Radar">إشارة صفراء · رادار الأرقام</a></li>
             <li><a href="#top" data-sec-jump="cross" data-ar="تقاطع طرق · ثقافة ومدينة" data-en="Crossroads · Culture & City">تقاطع طرق · ثقافة ومدينة</a></li>
             <li><a href="#top" data-sec-jump="green" data-ar="إشارة خضراء · تجارب نجحت" data-en="Green · What Works">إشارة خضراء · تجارب نجحت</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 data-ar="الشفافية والبيانات المفتوحة" data-en="Transparency & Open Data">الشفافية والبيانات المفتوحة</h4>
+          <h4 data-ar="عن إشارة والمصادر" data-en="About & Sources">عن إشارة والمصادر</h4>
           <ul>
-            <li><button type="button" class="footer-link-btn" id="openEvidenceDrawer" data-ar="غرفة الأدلة المفتوحة (CSV / JSON)" data-en="Open Evidence Room (CSV / JSON)">غرفة الأدلة المفتوحة (CSV / JSON)</button></li>
-            <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="من نحن · ميثاق الاستقلال والجدار الناري" data-en="About & Editorial Firewall">من نحن · ميثاق الاستقلال والجدار الناري</button></li>
-            <li><button type="button" class="footer-link-btn" id="openChangelogDrawer" data-ar="سجل التصحيحات وحق الرد" data-en="Public Changelog & Corrections">سجل التصحيحات وحق الرد</button></li>
-            <li><a href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener" data-ar="مستودع البيانات على GitHub" data-en="Open Data Repo on GitHub">مستودع البيانات على GitHub</a></li>
+            <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="إحنا مين؟ وإزاي بنشتغل" data-en="Who We Are & How We Work">إحنا مين؟ وإزاي بنشتغل</button></li>
+            <li><button type="button" class="footer-link-btn" id="openEvidenceDrawer" data-ar="المصادر والأرقام (للباحثين)" data-en="Sources & Open Data (Researchers)">المصادر والأرقام (للباحثين)</button></li>
+            <li><button type="button" class="footer-link-btn" id="openChangelogDrawer" data-ar="سجل التصحيحات وحق الرد" data-en="Corrections & Right of Reply">سجل التصحيحات وحق الرد</button></li>
           </ul>
         </div>
 
