@@ -716,6 +716,11 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+.sources-list { margin: 0.6rem 0 0; padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.sources-list li { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.65; }
+.sources-list a { color: var(--sig-red-text); font-weight: 600; text-decoration: underline; }
+.sources-list a:hover { color: var(--ink); }
+
 /* ==========================================================================
    TABLET (641px – 1023px, tested at 768×1024)
    ========================================================================== */
@@ -730,6 +735,8 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
   .stories-grid { grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
   .media-grid { grid-template-columns: repeat(2, 1fr); }
   .numbers-stage, .home-crossmedia-row, .street-walk-grid, .newsletter-sec, .two-split, .scrolly-grid, .autopsy-grid { grid-template-columns: 1fr; }
+  .street-stage-card, .visual-stage { position: static; top: auto; }
+  .sw-stop, .step-card { min-height: auto; opacity: 1; padding: 0.95rem 1rem; }
   .footer-columns { grid-template-columns: repeat(2, 1fr); }
   .masthead-right-meta { align-items: flex-start; }
   .masthead-note { text-align: start; }
@@ -741,22 +748,36 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
 @media (max-width: 640px) {
   .container { padding: 0 14px; }
   .edition-date-mini, .mini-name { display: none; }
-  .top-strip-inner { gap: 0.4rem; padding: 0.4rem 0; }
-  .top-tools { gap: 0.25rem; flex: 1; justify-content: space-between; }
+  .top-strip-inner { gap: 0.35rem; padding: 0.38rem 0; }
+  .top-tools { gap: 0.22rem; flex: 1; justify-content: flex-end; }
   .t-btn { padding: 0.2rem 0.42rem; font-size: 0.7rem; }
-  .ba-after { padding-inline-start: 28%; }
-  .ba-before { padding-inline-end: 28%; }
-  .ba-big { font-size: 1.35rem; }
+  .reader-fullpage { top: 40px; height: calc(100dvh - 40px); }
+  .modal-header { padding: 0.55rem 0.85rem; flex-wrap: nowrap; gap: 0.45rem; }
+  .reader-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .reader-controls::-webkit-scrollbar { display: none; }
+  .reader-controls .tool-btn, .reader-controls .kicker { white-space: nowrap; flex-shrink: 0; font-size: 0.74rem; padding: 0.26rem 0.52rem; }
+  .ar-mag-initial { font-size: 2.15rem; padding: 0.15rem 0 0.08rem 0.45rem; margin: 0.08rem 0 0.1rem 0.4rem; }
+  .ba-stage { height: 215px; }
+  .ba-panel { padding: 0.85rem 0.75rem; }
+  .ba-after { padding-inline-start: 44%; }
+  .ba-before { padding-inline-end: 44%; }
+  .ba-big { font-size: 1.25rem; }
+  .ba-panel p { font-size: 0.76rem !important; line-height: 1.45; }
+  .crossmedia-video-band { grid-template-columns: 1fr; padding: 1rem; gap: 1rem; }
+  .crossmedia-video-band video { max-width: 240px; margin: 0 auto; }
+  .torn-inner { padding-inline-start: 1.2rem; }
+  .quote-giant-mark { font-size: 4.5rem; }
   .wm-ar { font-size: 2.15rem; }
   .wm-en { font-size: 1.4rem; }
   .emblem-svg { width: 46px; height: 46px; }
   .lead-side, .stories-grid, .balance-grid, .media-grid, .atlas-grid, .slides-strip, .cms-grid-2, .footer-columns {
     grid-template-columns: 1fr;
   }
-  .side-card { grid-template-columns: 92px 1fr; border-bottom: 1px solid var(--rule-hair); padding-bottom: 1.25rem; }
-  .side-thumb-wrap, .side-thumb { width: 92px; height: 92px; }
-  .reader-article { padding: 1.3rem 1rem 3rem; }
-  .magazine-ribbon-quote { margin: 1.5rem 0; padding: 1.15rem 1.2rem; font-size: 1.25rem; }
+  .side-card { grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--rule-hair); padding-bottom: 1.25rem; }
+  .side-thumb-wrap, .side-thumb { width: 96px; height: 96px; }
+  .side-thumb-wrap .photo-credit { font-size: 0.62rem !important; }
+  .reader-article { padding: 1.25rem 0.95rem 3rem; }
+  .magazine-ribbon-quote { margin: 1.6rem 0; padding: 1rem 0.5rem 1rem 1.1rem; padding-inline-start: 1.1rem; font-size: 1.25rem; }
   .nl-form { flex-direction: column; }
   .nl-form button { width: 100%; }
 }
