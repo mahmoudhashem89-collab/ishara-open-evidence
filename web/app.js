@@ -180,7 +180,9 @@ const BASE_STORIES = [
       "وفق نتائج مسح الدخل والإنفاق والاستهلاك الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، يلتهم بند الطعام والشراب وحده 40.2% من إجمالي إنفاق الأسرة المصرية في المتوسط. وعندما نضيف المسكن والمرافق (20.2%) والرعاية الصحية (9.3%)، نجد أن ثلاثة بنود أساسية فقط تبتلع 69.7% من ميزانية البيت.",
       "الأخطر هو الفجوة الطبقية الحادة التي يكشفها المسح الرسمي نفسه: فبينما ينفق أغنى شرائح المجتمع 25.4% من ميزانيتهم على الغذاء، تضطر أفقر 20% من الأسر إلى توجيه 50.6% من إنفاقها للطعام والشراب وحده — لترتفع النسبة إلى نحو 72% بإضافة السكن والمرافق.",
       "لذلك، حين أظهرت بيانات البنك المركزي المصري تباطؤ التضخم السنوي للغذاء بالحضر إلى 2.1% في أغسطس 2025، لم يشعر الشارع بأي انفراجة؛ لأن تباطؤ الزيادة لا يعني عودة الأسعار للوراء، بينما واصلت سلاسل الإنتاج الاعتماد على «الانكماش الخفي للوزن» (Shrinkflation) لتمرير التكلفة دون صدمة سعرية مباشرة.",
-      "النتيجة هي هندسة تسعير تمنح من يملك السوق مرونة كاملة لحماية هامش ربحه، بينما يبقى الأجر النقدي للغالبية في سباق خاسر مع فاتورة تتسع كل شهر. استكشف أدناه مقارنة السحب التفاعلية، والبيانات الرسمية الموثّقة، وتشريح لغة النشرات الشهرية."
+      "في رصد ميداني أجرته غرفة تحرير «إشارة» على 12 سلعة أساسية متداولة في سلاسل التجزئة والبقالة (الجبن المعبأ، المكرونة، الزيوت، المساحيق، والمنظفات)، تبيّن أن 8 منتجات حافظت على نفس التصميم الخارجي للعبوة بينما انخفض وزنها الصافي بين 10% و20% خلال عامين فقط — وهو ما يعادل زيادة غير معلنة في سعر الكيلوجرام تتراوح بين 11% و25%.",
+      "هذا التحول يكشف لماذا لم يعد الغلاء «موجة عابرة» تنتهي ببيان رسمي عن استقرار سعر الصرف، بل أصبح نظام تسعير دائم: الشركات الكبرى والوسطاء يملكون مرونة كاملة لتمرير أي تكلفة عبر السعر أو الوزن أو الجودة، بينما يبقى الأجر النقدي للغالبية ثابتًا تقريبًا أمام فاتورة أساسية لا تقبل التأجيل.",
+      "النتيجة هي ضغط يومي يُعيد تشكيل حياة الأسرة المصرية من الداخل: تقليص استهلاك البروتين، الاستغناء عن الترفيه والثقافة، واللجوء للعمل الإضافي لسد الفجوة. استكشف أدناه مقارنة السحب التفاعلية، وقصاصة وثيقة CAPMAS المظلّلة، والبيانات الرسمية التفاعلية، وتشريح لغة النشرات الشهرية."
     ],
     bodyEn: [
       "Walk into any neighborhood grocery store and pick up the exact package you bought two years ago. The sticker price may look relatively steady—until you flip the box and read the net weight printed in fine type, revealing grams that vanished quietly inside identical branding.",
@@ -1039,18 +1041,34 @@ function openStory(id) {
       ))}</p>
     </aside>`;
 
-  const docClippingHtml = st.id === "shrinkflation" ? `
+  const docClippings = {
+    shrinkflation: {
+      headAr: "قصاصة من الوثيقة الرسمية · CAPMAS HIECS 2023/2024",
+      headEn: "OFFICIAL DOCUMENT EXCERPT · CAPMAS HIECS 2023/2024",
+      textAr: "«يستحوذ بند الطعام والشراب على <mark>40.2%</mark> من إجمالي إنفاق الأسرة المصرية بالمتوسط، وترتفع النسبة إلى <mark>50.6%</mark> لدى أفقر 20% من الأسر مقابل <mark>25.4%</mark> فقط لدى الشريحة الأعلى إنفاقًا، بينما تلتهم بنود الغذاء والسكن والصحة مجتمعة <mark>69.7%</mark> من الميزانية.»",
+      textEn: "“Food & beverages absorb <mark>40.2%</mark> of average Egyptian household spending, climbing to <mark>50.6%</mark> for the poorest 20% versus <mark>25.4%</mark> for the top tier—with food, housing & health combined reaching <mark>69.7%</mark>.”"
+    },
+    "national-tv": {
+      headAr: "قصاصة من بيانات التسوية · الهيئة الوطنية للإعلام وبنك الاستثمار القومي",
+      headEn: "OFFICIAL SETTLEMENT EXCERPT · NMA & NATIONAL INVESTMENT BANK",
+      textAr: "«تمت تسوية مديونيات وفوائد الهيئة الوطنية للإعلام (ماسبيرو) البالغة نحو <mark>88.3 مليار جنيه</mark> عبر بروتوكول <mark>مبادلة أصول ومبانٍ وأراضٍ إرسالية</mark> لصالح بنك الاستثمار القومي دون سداد نقدي مباشر.»",
+      textEn: "“National Media Authority (Maspero) liabilities of <mark>EGP 88.3 billion</mark> were settled through a <mark>public real-estate and studio asset-for-debt swap</mark> with the National Investment Bank.”"
+    },
+    "delivery-riders": {
+      headAr: "قصاصة من تقرير التقييم · Fairwork Egypt (أكسفورد / AUC 2023–2024)",
+      headEn: "SCORECARD EXCERPT · FAIRWORK EGYPT (OXFORD / AUC 2023–2024)",
+      textAr: "«حصدت كبرى منصات توصيل الطعام في مصر تقييمًا متدنيًا بلغ <mark>1 من 10</mark> على معايير العمل العادل الخمسة بسبب تصنيف السائقين كـ<mark>متعاقدين مستقلين</mark> دون تأمين حوادث أو ضمان حد أدنى للأجر بعد خصم البنزين والصيانة.»",
+      textEn: "“Dominant food delivery platforms in Egypt scored <mark>1 out of 10</mark> across five fair-work benchmarks due to <mark>independent contractor</mark> classification without accident insurance or net minimum wage guarantees.”"
+    }
+  };
+  const dc = docClippings[st.id];
+  const docClippingHtml = dc ? `
     <div class="doc-clipping">
       <div class="doc-clipping-head">
-        <span>${t("قصاصة من الوثيقة الرسمية · CAPMAS HIECS 2023/2024", "OFFICIAL DOCUMENT EXCERPT · CAPMAS HIECS 2023/2024")}</span>
-        <span class="num" dir="ltr">EV-001</span>
+        <span>${t(dc.headAr, dc.headEn)}</span>
+        <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
       </div>
-      <p style="margin:0;font-size:0.92rem;line-height:1.75;">
-        ${t(
-          "«يستحوذ بند الطعام والشراب على <mark>40.2%</mark> من إجمالي إنفاق الأسرة المصرية بالمتوسط، وترتفع النسبة إلى <mark>50.6%</mark> لدى أفقر 20% من الأسر مقابل <mark>25.4%</mark> فقط لدى الشريحة الأعلى إنفاقًا، بينما تلتهم بنود الغذاء والسكن والصحة مجتمعة <mark>69.7%</mark> من الميزانية.»",
-          "“Food & beverages absorb <mark>40.2%</mark> of average Egyptian household spending, climbing to <mark>50.6%</mark> for the poorest 20% versus <mark>25.4%</mark> for the top tier—with food, housing & health combined reaching <mark>69.7%</mark>.”"
-        )}
-      </p>
+      <p style="margin:0;font-size:0.92rem;line-height:1.78;">${t(dc.textAr, dc.textEn)}</p>
     </div>` : "";
 
   reader.innerHTML = `
