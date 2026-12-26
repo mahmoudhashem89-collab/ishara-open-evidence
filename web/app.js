@@ -1366,10 +1366,10 @@ function drawStoryCard() {
   ctx.fillRect(120, H - 255, W - 240, 2);
   ctx.fillStyle = fg;
   ctx.font = "700 44px 'Milan Display', 'Readex Pro', sans-serif";
-  ctx.fillText("إشارة · الشارع لمين؟", W / 2, H - 175);
+  ctx.fillText("إشارة · الشارع لنا", W / 2, H - 175);
   ctx.fillStyle = "#C82828";
   ctx.font = "italic 600 28px 'Newsreader', Georgia, serif";
-  ctx.fillText("ISHARA — Who owns the street?", W / 2, H - 120);
+  ctx.fillText("ISHARA — The Street Is Ours", W / 2, H - 120);
   ctx.fillStyle = mute;
   ctx.font = "600 22px 'IBM Plex Mono', monospace";
   ctx.fillText("ISHARA-MEDIA.PAGES.DEV", W / 2, H - 76);
@@ -1458,7 +1458,7 @@ function openEvidenceModal() {
 
 function openCharterModal() {
   const html = `
-    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. الشارع لمين؟", "ISHARA — Who owns the street?")}</h3>
+    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. الشارع لنا", "ISHARA — The Street Is Ours")}</h3>
     <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
     <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
     <ul>
