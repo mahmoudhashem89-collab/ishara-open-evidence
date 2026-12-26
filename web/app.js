@@ -149,7 +149,6 @@ const BASE_STORIES = [
     image: "assets/art_receipt_loupe.jpg",
     motionLoopUrl: "assets/video/loop_lead_street.mp4",
     summaryAudioUrl: "assets/audio/quote_shrinkflation.mp3",
-    quoteAudioUrl: "assets/audio/quote_shrink_testimony.mp3",
     embedReelUrl: "assets/video/reel_shrinkflation.mp4",
     embedReelId: "reel_shrinkflation",
     creditAr: "مصدر الصورة: غرفة إشارة البصرية",
@@ -305,7 +304,7 @@ const BASE_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/cairo_delivery_rider.jpg",
-    quoteAudioUrl: "assets/audio/quote_riders.mp3",
+    summaryAudioUrl: "assets/audio/quote_riders.mp3",
     creditAr: "مصدر الصورة: تصوير وثائقي · وسط القاهرة · إشارة",
     creditEn: "Photo: Documentary photography · Downtown Cairo · ISHARA",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
@@ -928,18 +927,6 @@ function openStory(id) {
     </section>
   ` : "";
 
-  const inlineQuoteHtml = st.quoteAudioUrl ? `
-    <div class="inline-audio-quote" id="inlineAudioQuote">
-      <button type="button" class="play-btn" id="inlineQuotePlayBtn" aria-label="${t("تشغيل الشهادة الصوتية", "Play audio quote")}">▶</button>
-      <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div style="flex:1;min-width:180px;">
-        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("شهادة صوتية", "AUDIO TESTIMONY")}</div>
-        <div class="inline-quote-text">${esc(t(st.quoteAr, st.quoteEn))}</div>
-      </div>
-      <audio id="inlineQuoteAudio" preload="none" src="${assetUrl(st.quoteAudioUrl)}"></audio>
-    </div>
-  ` : "";
-
   const formatDropCap = (text) => {
     if (isEn()) return esc(text);
     const nonJoiners = new Set(["أ", "إ", "ا", "آ", "د", "ذ", "ر", "ز", "و", "ؤ"]);
@@ -967,11 +954,13 @@ function openStory(id) {
   }).join("");
 
   const summaryAudioHtml = st.summaryAudioUrl ? `
-    <div class="audio-strip">
+    <div class="inline-audio-quote" id="summaryAudioBox">
       <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("استمع للملخص", "Listen to summary")}">▶</button>
+      <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:180px;">
-        <div style="font-weight:700;font-size:0.9rem;">${t("استمع للملخص", "Listen to Summary")}</div>
-        <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill"></div></div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--sig-green);margin-bottom:0.15rem;">${t("استمع للملخص", "Listen to Summary")}</div>
+        <div class="inline-quote-text">${esc(t(st.quoteAr, st.quoteEn))}</div>
+        <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill" style="background:var(--sig-green);"></div></div>
       </div>
       <audio id="summaryAudio" preload="none" src="${assetUrl(st.summaryAudioUrl)}"></audio>
     </div>
@@ -1002,7 +991,6 @@ function openStory(id) {
 
     ${renderedBody}
 
-    ${inlineQuoteHtml}
     ${baHtml}
     ${scrollyHtml}
     ${embedVideoHtml}
@@ -1034,20 +1022,21 @@ function openStory(id) {
   document.body.style.overflow = "hidden";
   attachReelSubtitles();
 
-  // Bind SEPARATE Summary Audio (#summaryAudio) & Inline Quote Audio (#inlineQuoteAudio)
+  // Bind single unified green-waveform Summary Audio (#summaryAudio)
   const sumAudio = $("summaryAudio");
   const sumBtn = $("audioPlayBtn");
-  const iqAudio = $("inlineQuoteAudio");
-  const iqBtn = $("inlineQuotePlayBtn");
-
+  const sumBox = $("summaryAudioBox");
   if (sumAudio && sumBtn) {
     sumBtn.addEventListener("click", () => {
-      if (iqAudio && !iqAudio.paused) { iqAudio.pause(); if (iqBtn) iqBtn.textContent = "▶"; $("inlineAudioQuote")?.classList.remove("playing"); }
       if (sumAudio.paused) {
-        sumAudio.play().then(() => { sumBtn.textContent = "❚❚"; }).catch(() => {});
+        sumAudio.play().then(() => {
+          sumBtn.textContent = "❚❚";
+          if (sumBox) sumBox.classList.add("playing");
+        }).catch(() => {});
       } else {
         sumAudio.pause();
         sumBtn.textContent = "▶";
+        if (sumBox) sumBox.classList.remove("playing");
       }
     });
     sumAudio.addEventListener("timeupdate", () => {
@@ -1055,21 +1044,10 @@ function openStory(id) {
         $("audioProgFill").style.width = `${(sumAudio.currentTime / sumAudio.duration) * 100}%`;
       }
     });
-    sumAudio.addEventListener("ended", () => { sumBtn.textContent = "▶"; });
-  }
-
-  if (iqAudio && iqBtn) {
-    iqBtn.addEventListener("click", () => {
-      if (sumAudio && !sumAudio.paused) { sumAudio.pause(); if (sumBtn) sumBtn.textContent = "▶"; }
-      if (iqAudio.paused) {
-        iqAudio.play().then(() => { iqBtn.textContent = "❚❚"; $("inlineAudioQuote")?.classList.add("playing"); }).catch(() => {});
-      } else {
-        iqAudio.pause();
-        iqBtn.textContent = "▶";
-        $("inlineAudioQuote")?.classList.remove("playing");
-      }
+    sumAudio.addEventListener("ended", () => {
+      sumBtn.textContent = "▶";
+      if (sumBox) sumBox.classList.remove("playing");
     });
-    iqAudio.addEventListener("ended", () => { iqBtn.textContent = "▶"; $("inlineAudioQuote")?.classList.remove("playing"); });
   }
 
   // Bind Before / After Slider
@@ -2012,8 +1990,21 @@ function init() {
     $("searchBar").classList.add("hidden");
   });
   $("clearFilterBtn").addEventListener("click", resetFilters);
-  $("logoHome").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-  if ($("miniHome")) $("miniHome").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("logoHome").addEventListener("click", (e) => {
+    e.preventDefault();
+    closeAllModals();
+    resetFilters();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  if ($("miniHome")) $("miniHome").addEventListener("click", (e) => {
+    e.preventDefault();
+    closeAllModals();
+    resetFilters();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.querySelectorAll(".rail-stops a.rail-stop").forEach((a) => {
+    a.addEventListener("click", () => closeAllModals());
+  });
 
   // Numbers tabs
   document.querySelectorAll("#numTabs .ntab").forEach((btn) => {
