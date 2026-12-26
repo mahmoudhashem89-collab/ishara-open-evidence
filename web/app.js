@@ -217,8 +217,13 @@ const BASE_STORIES = [
       ]
     },
     evidenceId: "EV-001",
-    methodAr: "تتبع ميداني لأسعار وأوزان العبوات الاستهلاكية مع حساب السعر الفعلي للوحدة (كيلوجرام/لتر) وتوثيق بصري مؤرخ مع إزالة البيانات الوصفية لحماية المساهمين.",
-    methodEn: "Field tracking of consumer package weights and sticker prices normalized to unit price (kg/L), with timestamped visual logs and scrubbed metadata."
+    methodAr: "اعتمدنا في هذا التحقيق على تحليل بيانات مسح الدخل والإنفاق والاستهلاك الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، ومقارنته بنشرات التضخم الشهرية للبنك المركزي المصري، مع رصد ميداني لأوزان وأسعار عبوات السلع الغذائية الأساسية وحساب السعر الفعلي لكل كيلوجرام بدل الاكتفاء بسعر العبوة الظاهري.",
+    methodEn: "We analyzed Egypt's official CAPMAS Household Income, Expenditure and Consumption Survey (HIECS 2023/2024), cross-checked it against Central Bank of Egypt inflation bulletins, and tracked shelf package weights normalized to effective unit price per kilogram.",
+    sources: [
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/" },
+      { ar: "البنك المركزي المصري — النشرة الشهرية لتحليل التضخم الأساسي والعام (أغسطس 2025).", en: "Central Bank of Egypt — Monthly Inflation Analysis Note (August 2025).", url: "https://www.cbe.org.eg/en/economic-research/publications/inflation-rates" },
+      { ar: "رصد ميداني لغرفة تحرير «إشارة» لأوزان وأسعار السلع الغذائية الأساسية على الأرفف (2025–2026).", en: "ISHARA Newsroom field price & net-weight tracking log (2025–2026)." }
+    ]
   },
   {
     id: "national-tv",
@@ -276,8 +281,13 @@ const BASE_STORIES = [
       ]
     },
     evidenceId: "EV-002",
-    methodAr: "مراجعة القوانين المنظمة لرسوم البث العام ومقارنة نماذج حوكمة الإعلام العام المفتوحة.",
-    methodEn: "Review of public broadcast fee frameworks and comparative governance models."
+    methodAr: "راجعنا البيانات الرسمية والصحفية الموثقة حول تسوية مديونيات الهيئة الوطنية للإعلام (ماسبيرو) لصالح بنك الاستثمار القومي، ومضابط المناقشات البرلمانية حول تمويل البث العام والرسوم المرتبطة بأجهزة الاستقبال، ومقارنتها بتجارب حوكمة الإعلام العام المستقل دوليًا.",
+    methodEn: "We reviewed official disclosures on the National Media Authority (Maspero) debt-to-asset settlement with the National Investment Bank, parliamentary debates on broadcast financing, and comparative international public-media governance models.",
+    sources: [
+      { ar: "اتفاقية تسوية مديونيات الهيئة الوطنية للإعلام وبنك الاستثمار القومي (88.3 مليار جنيه عبر مبادلة الأصول).", en: "National Media Authority (NMA) & National Investment Bank EGP 88.3B asset-for-debt swap disclosures." },
+      { ar: "مناقشات لجنة الثقافة والإعلام بمجلس النواب المصري حول هيكلة وتمويل الهيئة الوطنية للإعلام.", en: "Egyptian Parliament Culture & Media Committee debates on public broadcasting financing." },
+      { ar: "منصة «المنصة» وتغطيات الصحافة الاقتصادية الموثّقة حول أصول ماسبيرو المنقولة.", en: "Verified economic press reporting (Al-Manassa & financial disclosures) on transferred Maspero real estate." }
+    ]
   },
   {
     id: "delivery-riders",
@@ -313,8 +323,13 @@ const BASE_STORIES = [
       "Riders also face unilateral algorithmic deactivation without formal appeal channels. This remains a living Work Zone dossier: workers can submit anonymous testimonies via 'Send a Tip'."
     ],
     evidenceId: "EV-003",
-    methodAr: "مقابلات ميدانية مجهّلة الهوية مع عمال توصيل ومراجعة شروط الاستخدام المنشورة لتطبيقات التوصيل.",
-    methodEn: "Anonymized field interviews with delivery riders plus review of published platform terms of service."
+    methodAr: "استند هذا الملف إلى نتائج تقارير مشروع Fairwork Egypt البحثية الصادرة عن جامعة أكسفورد والجامعة الأمريكية بالقاهرة، إلى جانب مراجعة شروط التعاقد المنشورة لتطبيقات التوصيل ومقابلات ميدانية مجهّلة الهوية مع طيارين في القاهرة والإسكندرية.",
+    methodEn: "Based on Fairwork Egypt research reports by Oxford University and AUC's A2K4D, published platform terms of service, and anonymized field interviews with delivery riders in Cairo and Alexandria.",
+    sources: [
+      { ar: "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2023–2024).", en: "Fairwork Egypt Ratings Report — University of Oxford & AUC A2K4D (2023–2024).", url: "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/" },
+      { ar: "قانون العمل المصري والتغطية التأمينية للعمالة غير المنتظمة.", en: "Egyptian Labor Law & informal/gig worker social insurance framework." },
+      { ar: "شهادات ميدانية مجهّلة الهوية لعمال التوصيل (ملف حي قيد التحديث).", en: "Anonymized field testimonies from delivery riders (living dossier)." }
+    ]
   },
   {
     id: "stadium-tickets",
@@ -348,8 +363,13 @@ const BASE_STORIES = [
       "In Crossroads, we cover football, cinema, and music with equal seriousness and joy—because the right to public joy matters as much as a fair wage."
     ],
     evidenceId: "EV-004",
-    methodAr: "توثيق ميداني لأسعار التذاكر المعلنة وباقات البث الرياضي ومقابلات مع مشجعين وأصحاب مقاهٍ شعبية.",
-    methodEn: "Documentation of published ticket tiers, broadcast packages, and interviews with fans and café owners."
+    methodAr: "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، وقابلنا مشجعين وأصحاب مقاهٍ شعبية في أحياء القاهرة لتوثيق تحوّل القهوة البلدي إلى مدرج بديل.",
+    methodEn: "We tracked published stadium ticket tiers and pay-TV sports subscription packages alongside interviews with fans and neighborhood café owners across Cairo.",
+    sources: [
+      { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة للموسم الحالي.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing." },
+      { ar: "قوائم أسعار باقات البث الرياضي القاري المعلنة في السوق المصري.", en: "Published regional pay-TV sports broadcast subscription tiers in Egypt." },
+      { ar: "صورة الغلاف: ستاد القاهرة الدولي — تصوير Realman208 عبر Wikimedia Commons (رخصة CC BY-SA 3.0).", en: "Cover photo: Cairo International Stadium by Realman208 via Wikimedia Commons (CC BY-SA 3.0)." }
+    ]
   },
   {
     id: "green-coops",
@@ -383,8 +403,13 @@ const BASE_STORIES = [
       "Under Green Light, we document what actually works—including the real operational hurdles—so readers leave with practical agency, not doom."
     ],
     evidenceId: "EV-005",
-    methodAr: "دراسة مقارنة لـ 4 تجارب تعاونية موثقة ومقابلات مع منسقي مجموعات شراء جماعي.",
-    methodEn: "Comparative case study of 4 documented neighborhood cooperatives and interviews with organizers."
+    methodAr: "جمعنا وقارنّا 4 تجارب موثقة لمجموعات الشراء التعاوني والزراعة المدعومة مجتمعيًا (CSA) التي ربطت صغار المزارعين بالأسر مباشرة، مع فحص هوامش الوسطاء وتكاليف النقل والتحديات التشغيلية لكل تجربة.",
+    methodEn: "We compared 4 documented neighborhood buying clubs and community-supported agriculture (CSA) initiatives linking small farmers directly to households, examining middleman markups and logistics.",
+    sources: [
+      { ar: "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.", en: "FAO — Short Food Supply Chains and Agricultural Cooperatives.", url: "https://www.fao.org/" },
+      { ar: "دراسات حالة لمبادرات الشراء التعاوني المباشر في مدن الشرق الأوسط وشمال أفريقيا.", en: "Case studies of direct-to-household food cooperatives across MENA cities." },
+      { ar: "صورة الغلاف: أرشيف MIT Libraries عبر Openverse (رخصة CC BY-NC 2.0).", en: "Cover photo: MIT Libraries Archive via Openverse (CC BY-NC 2.0)." }
+    ]
   },
   {
     id: "commute-hours",
@@ -420,8 +445,13 @@ const BASE_STORIES = [
       "Prioritizing dedicated mass transit (Metro, BRT lanes, and safe sidewalks) over private-car expansion is what returns stolen hours of life to the urban majority."
     ],
     evidenceId: "EV-006",
-    methodAr: "توثيق أزمنة الرحلات اليومية على محاور مواصلات رئيسية ومراجعة دراسات النقل العام الحضري.",
-    methodEn: "Daily commute timing logs across key corridors paired with urban public-transit case studies."
+    methodAr: "اعتمدنا على دراسة البنك الدولي التفصيلية حول الازدحام المروري في القاهرة الكبرى (التكلفة الاقتصادية، متوسط سرعات المحاور، وتوزيع خسائر الوقت والصحة)، وربطناها برصد يومي لأزمنة الرحلات على خطوط المواصلات الرئيسية.",
+    methodEn: "Grounded in the World Bank's Cairo Traffic Congestion Study (GDP cost, corridor speeds, time and health breakdown), paired with daily commute logs across major corridors.",
+    sources: [
+      { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/" },
+      { ar: "مقارنات التخطيط الحضري لفاعلية النقل الجماعي السريع (المترو ومسارات BRT) في العواصم الكبرى.", en: "Urban transit benchmarks comparing Metro/BRT capacity against private-car lane expansion." },
+      { ar: "صورة الغلاف: وسط القاهرة — تصوير David Evers عبر Flickr/Wikimedia (رخصة CC BY 2.0).", en: "Cover photo: Downtown Cairo by David Evers (CC BY 2.0)." }
+    ]
   }
 ];
 
@@ -979,16 +1009,23 @@ function openStory(id) {
     ${timelineHtml}
     ${autopsyHtml}
 
-    <details class="layer2-drawer">
-      <summary>${t("المنهجية وقائمة المراجع (" + st.evidenceId + ")", "Methodology & References (" + st.evidenceId + ")")}</summary>
+    <details class="layer2-drawer" open>
+      <summary>${t("المنهجية وقائمة المراجع", "Methodology & References")}</summary>
       <div class="layer2-inner">
-        <p style="margin-top:0;"><strong>${t("المنهجية:", "Methodology:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
-        <div class="l2-actions">
-          <button type="button" class="tool-btn" id="dlCsvBtn">${t("تنزيل البيانات CSV", "Download CSV")}</button>
-          <button type="button" class="tool-btn" id="dlJsonBtn">${t("تنزيل JSON", "Download JSON")}</button>
-          <button type="button" class="tool-btn" id="copyApaBtn">${t("نسخ اقتباس APA", "Copy APA Citation")}</button>
-          <button type="button" class="tool-btn" id="copyBibBtn">${t("نسخ BibTeX", "Copy BibTeX")}</button>
-        </div>
+        <p style="margin-top:0;"><strong>${t("كيف اشتغلنا على هذا الملف؟", "How We Reported This Story:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
+        ${st.sources && st.sources.length ? `
+          <div style="margin-top:0.85rem;">
+            <strong>${t("قائمة المصادر والمراجع:", "Primary Sources & References:")}</strong>
+            <ol class="sources-list">
+              ${st.sources.map((src) => `
+                <li>
+                  ${esc(t(src.ar, src.en))}
+                  ${src.url ? ` — <a href="${esc(src.url)}" target="_blank" rel="noopener">${t("رابط المصدر ↗", "Source Link ↗")}</a>` : ""}
+                </li>
+              `).join("")}
+            </ol>
+          </div>
+        ` : ""}
       </div>
     </details>
   `;
@@ -1086,19 +1123,7 @@ function openStory(id) {
     });
   }
 
-  // Bind Layer-2 Researcher Buttons
-  $("dlCsvBtn").addEventListener("click", () => downloadDataFile(st, "csv"));
-  $("dlJsonBtn").addEventListener("click", () => downloadDataFile(st, "json"));
-  $("copyApaBtn").addEventListener("click", () => {
-    const apa = `ISHARA | إشارة. (${st.dateEn}). ${st.titleEn} [${st.evidenceId}]. Open Evidence Room. https://ishara-media.pages.dev/#${st.id}`;
-    navigator.clipboard.writeText(apa);
-    showToast(t("تم نسخ اقتباس APA.", "APA citation copied."));
-  });
-  $("copyBibBtn").addEventListener("click", () => {
-    const bib = `@misc{ishara_${st.id}, author={ISHARA Investigative Lab}, title={${st.titleEn}}, year={2026}, note={${st.evidenceId}}, url={https://ishara-media.pages.dev/#${st.id}}}`;
-    navigator.clipboard.writeText(bib);
-    showToast(t("تم نسخ اقتباس BibTeX.", "BibTeX citation copied."));
-  });
+  // Note: Full CSV/JSON open data exports remain available in the footer "المصادر والأرقام" modal
 }
 
 function renderScrollyStep(step) {
