@@ -39,8 +39,8 @@
         </div>
         <div class="top-tools">
           <button id="searchToggle" class="t-btn" type="button" data-ar="بحث" data-en="Search">بحث</button>
-          <button id="lbwToggle" class="t-btn" type="button" data-ar="الباقة الخفيفة" data-en="Lite">الباقة الخفيفة</button>
-          <button id="followedOpenBtn" class="t-btn" type="button"><span data-ar="المحفوظات" data-en="Saved">المحفوظات</span> (<span id="followedCount" class="num">0</span>)</button>
+          <button id="lbwToggle" class="t-btn" type="button" data-ar="خفيفة" data-en="Lite">خفيفة</button>
+          <button id="followedOpenBtn" class="t-btn" type="button"><span data-ar="حفظ" data-en="Saved">حفظ</span> (<span id="followedCount" class="num">0</span>)</button>
           <button id="themeToggle" class="t-btn" type="button" data-ar="ليلي" data-en="Dark">ليلي</button>
           <button id="langToggle" class="t-btn t-lang" type="button">EN</button>
           <button id="openSupportBtn" class="t-btn t-cta" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
@@ -59,7 +59,7 @@
     <!-- Sticky Wayfinding Traffic-Sign Navigation + Asphalt Road-Line Progress -->
     <div class="signals-bar-wrap">
       <div class="container signals-bar-container">
-        <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة"></nav>
+        <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة" data-aria-ar="أقسام وإشارات إشارة" data-aria-en="ISHARA Traffic-Sign Sections"></nav>
         <a href="#send-signal" class="snav-cta" data-ar="ابعتلنا إشارة" data-en="Send a Tip">ابعتلنا إشارة</a>
       </div>
       <div class="road-progress-track" aria-hidden="true">
@@ -180,7 +180,7 @@
                 <p style="margin:0;font-size:0.86rem;color:var(--ink-soft);" data-ar="الوزن الكامل المألوف قبل موجة تقليص العبوات." data-en="Standard familiar weight before quiet downsizing.">الوزن الكامل المألوف قبل موجة تقليص العبوات.</p>
               </div>
             </div>
-            <input type="range" id="homeBaRange" class="ba-range" min="10" max="90" value="50" aria-label="شريط المقارنة قبل وبعد" />
+            <input type="range" id="homeBaRange" class="ba-range" min="10" max="90" value="50" aria-label="شريط المقارنة قبل وبعد" data-aria-ar="شريط المقارنة قبل وبعد" data-aria-en="Before and after comparison slider" />
           </div>
 
           <div class="street-timeline">
@@ -383,8 +383,8 @@
       <div class="modal-header">
         <div class="reader-controls">
           <span id="readerBadge" class="kicker red">إشارة حمراء</span>
-          <button id="fontDown" class="tool-btn" type="button" aria-label="تصغير الخط">A-</button>
-          <button id="fontUp" class="tool-btn" type="button" aria-label="تكبير الخط">A+</button>
+          <button id="fontDown" class="tool-btn" type="button" aria-label="تصغير الخط" data-aria-ar="تصغير الخط" data-aria-en="Decrease font size">A-</button>
+          <button id="fontUp" class="tool-btn" type="button" aria-label="تكبير الخط" data-aria-ar="تكبير الخط" data-aria-en="Increase font size">A+</button>
           <button id="readerFollowBtn" class="tool-btn" type="button" data-ar="+ احفظ الملف" data-en="+ Save">+ احفظ الملف</button>
           <button id="readerCardBtn" class="tool-btn" type="button" data-ar="بطاقة 1080×1350" data-en="Story Card">بطاقة 1080×1350</button>
           <button id="copyStoryLink" class="tool-btn" type="button" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
