@@ -451,6 +451,46 @@ const BASE_STORIES = [
       { ar: "مقارنات التخطيط الحضري لفاعلية النقل الجماعي السريع (المترو ومسارات BRT) في العواصم الكبرى.", en: "Urban transit benchmarks comparing Metro/BRT capacity against private-car lane expansion." },
       { ar: "صورة الغلاف: وسط القاهرة — تصوير David Evers عبر Flickr/Wikimedia (رخصة CC BY 2.0).", en: "Cover photo: Downtown Cairo by David Evers (CC BY 2.0)." }
     ]
+  },
+  {
+    id: "ramadan-compounds",
+    lead: false,
+    grid: true,
+    signal: "cross",
+    mood: "culture",
+    domainAr: "ثقافة وسخرية وشاشة",
+    domainEn: "Culture, Satire & Screen",
+    titleAr: "إعلانات الكمبوندات في رمضان: كيف تبيع الشاشة حياة لا تشبه 90% من الشارع؟",
+    titleEn: "Ramadan Compound Ads: How Prime-Time TV Sells a Fantasy Alien to 90% of the Street",
+    dekAr: "في 30 ثانية بين أذان المغرب والمسلسل، تتحول الشاشة إلى كتالوج أسوار وبحيرات صناعية ومصطلحات إنجليزية — قراءة ساخرة في انفصال الخيال الإعلاني عن بيوت الغالبية.",
+    dekEn: "Between sunset and prime-time drama, TV screens turn into gated-community catalogs of artificial lagoons and borrowed English slogans—a sharp satirical reading of advertising's class divide.",
+    dateAr: "20 ديسمبر 2026",
+    dateEn: "Dec 20, 2026",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/art_traffic_signal.jpg",
+    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
+    creditEn: "Visual: ISHARA Visual Desk",
+    quoteAr: "«الشاشة تبيعك شمسًا خاصة وبحرًا خاصًا وشارعًا بلا ناس.. بينما أزمتك الحقيقية أن تدفع إيجار شقتك هذا الشهر.»",
+    quoteEn: "“Prime-time ads sell you a private sun and a street with no crowds—while your real problem is making rent this month.”",
+    bodyAr: [
+      "كل موسم رمضاني، وقبل أن يبرد كوب العصير على مائدة الإفطار، تنهال على الشاشة موجة إعلانات عقارية متطابقة تقريبًا: موسيقى حالمة، شاب يجري بجوار بحيرة صناعية زرقاء، عائلة تبتسم داخل حديقة بلا زحام ولا تراب ولا كلكسات، وشعار إنجليزي يعدك بأن «الحياة الحقيقية تبدأ خلف البوابة».",
+      "المفارقة الساخرة التي يلتقطها الشارع المصري فورًا في النكت والميمز خلال أول ليلة من رمضان ليست حسدًا للأغنياء، بل دهشة من الانفصال التام: أكثر من نصف الجمهور الذي يشاهد هذا الإعلان على شاشة التلفزيون ينفق قرابة نصف دخله على الغذاء وحده وفق بيانات CAPMAS، بينما تُصرف مئات الملايين لإقناعه بأن السعادة لا توجد إلا خلف سور عالٍ وبأقساط تمتد لعشر سنوات.",
+      "الأعمق من السخرية هو ما تصنعه هذه الإعلانات في خيال المدينة نفسه: فهي لا تبيع جدرانًا فقط، بل تبيع «الهروب من الشارع العام» كحلم طبقي وحيد — وكأن الشارع والمواصلات والحديقة العامة والمدرسة الحكومية قدرٌ يجب الفرار منه لا حقٌ عام يستحق الإصلاح.",
+      "في «تقاطع طرق»، نضحك مع الشارع على هذه المفارقة، لكننا نطرح سؤال «إشارة» البسيط: ماذا لو استُثمر عشر هذا الخيال والميزانيات في جعل الشارع المفتوح نفسه مكانًا يليق بالجميع؟"
+    ],
+    bodyEn: [
+      "Every Ramadan, before sunset drinks cool on the dinner table, prime-time TV erupts with nearly identical luxury real-estate ads: dreamy strings, joggers beside artificial turquoise lagoons, dust-free parks without traffic, and an English tagline promising that 'real life begins behind the gate.'",
+      "The street's instant meme culture mocking these ads isn't envy—it is sharp recognition of an absurd class disconnect. Millions watching allocate nearly half their household budgets to food alone according to CAPMAS, while prime-time budgets sell escapism behind concrete walls.",
+      "More deeply, these campaigns reshape how a city imagines itself: portraying public streets, transit, and parks as something to flee rather than shared civic spaces worth reclaiming."
+    ],
+    evidenceId: "EV-007",
+    methodAr: "تحليل مضمون لموجات الإعلانات العقارية الرمضانية ومقارنتها بمؤشرات الدخل والإنفاق الرسمية لـ CAPMAS 2023/2024 ورصد تفاعل الجمهور على المنصات.",
+    methodEn: "Content analysis of prime-time real-estate advertising campaigns compared against CAPMAS 2023/2024 household income benchmarks and public social discourse.",
+    sources: [
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/" },
+      { ar: "رصد تحليلي لغرفة تحرير «إشارة» للخطاب البصري في الإعلانات العقارية الموسمية.", en: "ISHARA Editorial visual discourse review of seasonal real-estate TV campaigns." }
+    ]
   }
 ];
 
@@ -2057,8 +2097,11 @@ function init() {
     if (st) openStoryCardModal(st.quoteAr, `${getSignalObj(st.signal).ar} · ${getSignalObj(st.signal).en}`, st.quoteEn);
   });
   $("copyStoryLink").addEventListener("click", () => {
-    navigator.clipboard.writeText(`${location.origin}${location.pathname}#${state.activeStoryId || ""}`);
-    showToast(t("تم نسخ رابط الملف.", "Story link copied."));
+    const shareUrl = state.activeStoryId
+      ? `${location.origin}/stories/${state.activeStoryId}/`
+      : `${location.origin}${location.pathname}`;
+    navigator.clipboard.writeText(shareUrl);
+    showToast(t("تم نسخ الرابط المستقل للملف.", "Standalone story link copied."));
   });
 
   // Hero quote story card button (ALWAYS Bilingual AR + EN!)
