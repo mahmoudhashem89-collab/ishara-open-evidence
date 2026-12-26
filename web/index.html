@@ -140,6 +140,48 @@
       </div>
     </section>
 
+    <!-- LIVING-STREET INTERACTIVE SCROLLYTELLING BAND (Asphalt + Sidewalk Curbs + Glowing Traffic Light + Live Chart.js) -->
+    <section id="walk-the-street" class="street-walk-band">
+      <div class="sidewalk-curb" aria-hidden="true"></div>
+      <div class="container street-walk-inner">
+        <div class="street-walk-head">
+          <div class="street-lamp-box" aria-hidden="true">
+            <span class="sw-lamp sw-r active" id="swLampRed"></span>
+            <span class="sw-lamp sw-a" id="swLampAmber"></span>
+            <span class="sw-lamp sw-g" id="swLampGreen"></span>
+          </div>
+          <div>
+            <span class="kicker amber" data-ar="تجربة الشارع الحي · اسكرول وتفاعل" data-en="WALK THE LIVING STREET · INTERACTIVE SCROLLYTELLING">تجربة الشارع الحي · اسكرول وتفاعل</span>
+            <h2 class="h-milan" style="color:#F7F5EF;margin-bottom:0;" data-ar="امشِ في شارع إشارة: 3 محطات تلخّص المشهد بالوثيقة والرقم" data-en="Walk Down ISHARA Street: 3 Verified Stops from Red to Green">امشِ في شارع إشارة: 3 محطات تلخّص المشهد بالوثيقة والرقم</h2>
+          </div>
+        </div>
+
+        <div class="asphalt-lane-dash" aria-hidden="true"></div>
+
+        <div class="street-walk-grid">
+          <div class="street-stops-col" id="streetWalkStops">
+            <button type="button" class="sw-stop active" data-sw="0" data-color="red">
+              <span class="sw-num num" dir="ltr">01 · RED</span>
+              <strong data-ar="إشارة حمراء · توقّف عند الفاتورة" data-en="Red Light · Stop at the Grocery Bill">إشارة حمراء · توقّف عند الفاتورة</strong>
+              <span data-ar="أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (مسح CAPMAS 2023/24)." data-en="Egypt's poorest 20% spend 50.6% on food alone (CAPMAS 2023/24).">أفقر 20% من الأسر تنفق 50.6% من ميزانيتها على الغذاء وحده (مسح CAPMAS 2023/24).</span>
+            </button>
+            <button type="button" class="sw-stop" data-sw="1" data-color="amber">
+              <span class="sw-num num" dir="ltr">02 · AMBER</span>
+              <strong data-ar="إشارة صفراء · تمهّل في الزحام" data-en="Amber Light · Slow Down in Traffic">إشارة صفراء · تمهّل في الزحام</strong>
+              <span data-ar="زحام القاهرة يكلف 4% من الناتج المحلي، ونصف الخسارة (50%) وقت مهدر على الأسفلت (البنك الدولي)." data-en="Cairo traffic costs 4% of GDP, and 50% of that toll is wasted time (World Bank).">زحام القاهرة يكلف 4% من الناتج المحلي، ونصف الخسارة (50%) وقت مهدر على الأسفلت (البنك الدولي).</span>
+            </button>
+            <button type="button" class="sw-stop" data-sw="2" data-color="green">
+              <span class="sw-num num" dir="ltr">03 · GREEN</span>
+              <strong data-ar="إشارة خضراء · امشِ نحو البديل" data-en="Green Light · Move Toward Solutions">إشارة خضراء · امشِ نحو البديل</strong>
+              <span data-ar="تعاونيات الشراء المباشر من المزرعة للحي أثبتت إمكانية تقليص حلقات الوسطاء وتخفيض الفاتورة." data-en="Farm-to-block buying co-ops cut middleman layers and lowered household grocery bills.">تعاونيات الشراء المباشر من المزرعة للحي أثبتت إمكانية تقليص حلقات الوسطاء وتخفيض الفاتورة.</span>
+            </button>
+          </div>
+          <div class="street-stage-card" id="streetWalkStage"></div>
+        </div>
+      </div>
+      <div class="sidewalk-curb" aria-hidden="true"></div>
+    </section>
+
     <!-- Street-Poster Pull Quote Strip + 1080x1350 Story Card Export -->
     <div class="torn-quote-strip">
       <div class="container torn-inner">
@@ -255,7 +297,7 @@
 
           <article class="reel-card">
             <div class="reel-video-wrap">
-              <video controls playsinline preload="metadata" poster="assets/ISHARA_Slide_02_Shrinkflation_Accessible.png" src="assets/video/reel_shrinkflation.mp4"></video>
+              <video controls playsinline preload="metadata" poster="assets/art_receipt_loupe.jpg" src="assets/video/reel_shrinkflation.mp4"></video>
               <div class="low-bw-note" data-ar="[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]" data-en="[Lite Mode: Reel paused]">[وضع الباقة الخفيفة: الريل متوقف لتوفير البيانات]</div>
             </div>
             <h3 class="h-milan" data-ar="نفس العلبة.. وزن أقل وسعر أعلى: أرقام CAPMAS الحقيقية" data-en="Same Box, Lighter Weight: Verified CAPMAS Numbers">نفس العلبة.. وزن أقل وسعر أعلى: أرقام CAPMAS الحقيقية</h3>
