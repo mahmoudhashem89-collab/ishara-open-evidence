@@ -627,3 +627,78 @@ html[dir="rtl"] .ba-before { clip-path: inset(0 0 0 50%); }
 .inline-audio-quote.playing .wave-bars i:nth-child(odd) { animation: waveb 0.6s infinite alternate; }
 .inline-audio-quote.playing .wave-bars i:nth-child(even) { animation: waveb 0.8s infinite alternate-reverse; }
 @keyframes waveb { from { height: 5px; } to { height: 22px; } }
+
+
+/* ==========================================================================
+   V5 Human Street-Magazine Upgrades: Unified Masthead, Drop-Cap, Real Reels,
+   Full-Bleed Reader & Homepage Cross-Media Lab
+   ========================================================================== */
+
+:root {
+  --font-head-en: 'Syne', 'Bricolage Grotesque', sans-serif;
+}
+
+/* Unified Masthead Lockup (Zero Triple Repetition + Harmonized Arabic/English) */
+.wordmark-unified { display: flex; flex-direction: column; gap: 0.2rem; }
+.wm-top-row { display: flex; align-items: baseline; gap: 0.55rem; line-height: 1; }
+.wm-ar { font-family: var(--font-head-ar); font-size: 2.65rem; font-weight: 700; }
+.wm-sep { color: var(--sig-red); font-weight: 700; font-size: 1.55rem; }
+.wm-en { font-family: var(--font-head-en); font-size: 1.45rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
+.wm-slogan-line { display: flex; align-items: center; gap: 0.5rem; }
+.traffic-dots { display: inline-flex; gap: 4px; align-items: center; }
+.traffic-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.td-r { background: var(--sig-red); }
+.td-a { background: var(--sig-amber); }
+.td-g { background: var(--sig-green); }
+.brand-slogan-sub { font-family: var(--font-quote-ar); font-size: 1.18rem; color: var(--ink-soft); font-weight: 600; }
+html[lang="en"] .brand-slogan-sub { font-family: var(--font-serif-en); font-style: italic; font-size: 1.05rem; }
+.footer-lockup .wm-en { color: #F6F4EE; }
+.footer-lockup .brand-slogan-sub { color: #C9C5BB; font-size: 1rem; }
+
+.masthead-right-meta { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.masthead-note { font-size: 0.84rem; color: var(--ink-soft); max-width: 340px; line-height: 1.5; }
+
+/* Homepage Cross-Media Interactive Row */
+.home-crossmedia-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1.8rem;
+}
+
+/* Real Playable Vertical 9:16 Reels in Video Hub */
+.reel-video-wrap {
+  width: 100%; background: #0D0E11; border: 1px solid rgba(255,255,255,0.14);
+  margin-bottom: 0.95rem; overflow: hidden; display: flex; justify-content: center;
+}
+.reel-video-wrap video {
+  width: 100%; max-height: 410px; aspect-ratio: 9 / 16; object-fit: contain; display: block; background: #0D0E11;
+}
+
+/* Full-Page Human Magazine Reader + Print Drop-Cap */
+.reader-fullpage { padding: 0; }
+.reader-fullpage .reader-sheet {
+  max-width: 100%; width: 100%; max-height: 100vh; height: 100vh; border: none;
+}
+.reader-fullpage .reader-article {
+  max-width: 780px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem;
+}
+.reader-sign-note {
+  font-size: 0.84rem; color: var(--ink-soft); border-inline-start: 3px solid var(--sig-amber);
+  padding-inline-start: 0.8rem; margin: 0 0 1.25rem;
+}
+.reader-article p.drop-cap::first-letter {
+  font-family: var(--font-head-ar); font-size: 3.1rem; line-height: 0.9;
+  font-weight: 800; color: var(--sig-red-text); padding-inline-end: 0.35rem;
+}
+html[lang="en"] .reader-article p.drop-cap::first-letter {
+  font-family: var(--font-serif-en); float: left; font-size: 3.8rem; line-height: 0.82; padding-top: 0.25rem; padding-right: 0.45rem;
+}
+.magazine-ribbon-quote {
+  margin: 2rem -1.5rem; padding: 1.5rem 2rem; background: var(--ink); color: var(--paper);
+  border-inline-start: 6px solid var(--sig-red); font-family: var(--font-quote-ar);
+  font-size: 1.55rem; line-height: 1.55;
+}
+html[lang="en"] .magazine-ribbon-quote { font-family: var(--font-serif-en); font-style: italic; font-size: 1.35rem; }
+
+@media (max-width: 960px) {
+  .home-crossmedia-row { grid-template-columns: 1fr; }
+  .magazine-ribbon-quote { margin: 1.6rem 0; padding: 1.2rem 1.3rem; font-size: 1.3rem; }
+}
