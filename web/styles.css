@@ -253,7 +253,9 @@ html[lang="en"] .side-card h3 { font-family: var(--font-serif-en); }
   border-top: 2px solid var(--rule); padding-top: 1rem;
 }
 .story-card-img-wrap { width: 100%; margin: 0.6rem 0 0.85rem; }
-.story-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule-hair); cursor: pointer; }
+.story-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule-hair); cursor: pointer; background: #141518; }
+.story-card-img.is-slide { object-fit: contain; }
+.reel-thumb img.is-slide { object-fit: contain; background: #141518; }
 .story-card h3 { font-family: var(--font-head-ar); font-size: 1.28rem; line-height: 1.32; margin: 0 0 0.5rem; cursor: pointer; }
 html[lang="en"] .story-card h3 { font-family: var(--font-serif-en); }
 .story-card h3:hover { color: var(--sig-red-text); }
