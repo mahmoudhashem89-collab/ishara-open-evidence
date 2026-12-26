@@ -506,3 +506,124 @@ html[lang="en"] .reader-article h1 { font-family: var(--font-serif-en); }
   .nl-form { flex-direction: column; }
   .nl-form button { width: 100%; }
 }
+
+
+/* ==========================================================================
+   V4.2 Editorial Street Layer + Cross-Media Components (75% Paper / 25% Street)
+   ========================================================================== */
+
+/* Dashed Road-Line Scroll Progress Bar */
+.road-progress-track {
+  width: 100%; height: 5px; background: #1B1C20; position: relative; overflow: hidden;
+}
+.road-progress-fill {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(90deg, #E9C46A 0 18px, transparent 18px 26px);
+  transition: width 0.08s linear;
+}
+
+/* Zebra Crosswalk Architectural Divider (Before Culture & Alternatives) */
+.zebra-crosswalk {
+  height: 12px; width: 100%;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 22px, transparent 22px 44px);
+  opacity: 0.14; border-top: 1px solid var(--rule-hair); border-bottom: 1px solid var(--rule-hair);
+}
+
+/* Work-Zone Caution-Tape Architectural Divider (6px editorial strip) */
+.caution-tape-rule {
+  height: 7px; width: 100%;
+  background: repeating-linear-gradient(-45deg, #E9C46A 0 12px, #141413 12px 24px);
+  border-top: 1px solid rgba(20, 20, 19, 0.35); border-bottom: 1px solid rgba(20, 20, 19, 0.35);
+}
+
+/* Night Asphalt Dark Mode Refinements */
+html[data-theme="obsidian"] .road-progress-track { background: #0C0D10; }
+html[data-theme="obsidian"] .brand-slogan { border-inline-start-color: #E9C46A; }
+html[data-theme="obsidian"] .zebra-crosswalk { opacity: 0.22; }
+
+/* Unified ISHARA Print Filter + Visual Provenance Caption */
+.ishara-print-photo {
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 0.35s ease, transform 0.45s ease;
+}
+.lead-figure:hover .ishara-print-photo,
+.story-card:hover .ishara-print-photo,
+.side-card:hover .ishara-print-photo {
+  filter: grayscale(20%) contrast(1.04);
+}
+.photo-credit {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  padding: 0.4rem 0.7rem; background: var(--paper-tint); border-top: 1px solid var(--rule-hair);
+  font-size: 0.75rem; color: var(--ink-mute); text-align: start;
+}
+
+/* Lightweight Motion Loop Indicator (Zero heavy GIFs — respects reduced motion & Lite Mode) */
+.lead-figure { position: relative; }
+.motion-loop-pill {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(18, 19, 22, 0.86); color: #F6F4EE;
+  padding: 0.24rem 0.62rem; font-size: 0.74rem; font-weight: 700;
+  border: 1px solid rgba(233, 196, 106, 0.45);
+}
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #C82828;
+  animation: isharasignal 3.6s infinite;
+}
+@keyframes isharasignal {
+  0%, 30% { background: #C82828; box-shadow: 0 0 6px #C82828; }
+  35%, 65% { background: #E9C46A; box-shadow: 0 0 6px #E9C46A; }
+  70%, 100% { background: #1E7E34; box-shadow: 0 0 6px #1E7E34; }
+}
+body.low-bw .motion-loop-pill,
+body.low-bw video { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+}
+
+/* Cross-Media: Before / After Interactive Comparison Slider */
+.ba-box {
+  margin: 1.6rem 0; padding: 1.3rem; background: var(--paper-tint); border: 1px solid var(--rule);
+}
+.ba-stage {
+  position: relative; height: 170px; margin: 1rem 0 0.75rem; overflow: hidden;
+  border: 1px solid var(--rule); background: var(--paper-card);
+}
+.ba-panel {
+  position: absolute; inset: 0; padding: 1.15rem 1.25rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 0.35rem;
+}
+.ba-after { background: #141518; color: #F6F4EE; }
+.ba-before {
+  background: var(--paper-card); color: var(--ink);
+  clip-path: inset(0 50% 0 0); border-inline-end: 3px solid var(--sig-red);
+}
+html[dir="rtl"] .ba-before { clip-path: inset(0 0 0 50%); }
+.ba-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+.ba-big { font-family: var(--font-head-en); font-size: 1.9rem; line-height: 1.1; }
+.ba-range { width: 100%; accent-color: var(--sig-red); cursor: ew-resize; }
+
+/* Cross-Media: Street-Sign Vertical Timeline */
+.street-timeline {
+  margin: 1.6rem 0; padding: 1.3rem; background: var(--paper-card); border: 1px solid var(--rule-hair);
+  border-inline-start: 4px dashed var(--sig-amber);
+}
+.timeline-list { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.timeline-item { display: grid; grid-template-columns: 74px 1fr; gap: 0.85rem; align-items: start; }
+.timeline-year {
+  background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-weight: 700;
+  font-size: 0.8rem; padding: 0.25rem 0.5rem; text-align: center;
+}
+.timeline-item p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; }
+
+/* Cross-Media: Inline Audio Quote Clip */
+.inline-audio-quote {
+  margin: 1.4rem 0; padding: 1rem 1.15rem; background: var(--paper-tint);
+  border: 1px solid var(--rule-hair); border-inline-start: 4px solid var(--sig-green);
+  display: flex; align-items: center; gap: 0.95rem; flex-wrap: wrap;
+}
+.wave-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+.wave-bars i { width: 3px; background: var(--sig-green); display: block; height: 8px; }
+.inline-audio-quote.playing .wave-bars i:nth-child(odd) { animation: waveb 0.6s infinite alternate; }
+.inline-audio-quote.playing .wave-bars i:nth-child(even) { animation: waveb 0.8s infinite alternate-reverse; }
+@keyframes waveb { from { height: 5px; } to { height: 22px; } }
