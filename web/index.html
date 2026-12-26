@@ -23,32 +23,30 @@
     </div>
   </div>
 
-  <!-- ALWAYS-STICKY Unified Editorial Utility Bar (Never Disappears on Scroll!) -->
-  <div class="sticky-shell" id="stickyShell">
-    <div class="top-strip">
-      <div class="container top-strip-inner">
-        <div class="top-brand-mini">
-          <a href="#top" class="mini-home" id="miniHome" aria-label="إشارة | ISHARA">
-            <img class="mini-emblem" src="assets/ishara-sign-emblem-light.svg" alt="" />
-            <span class="mini-name" data-ar="إشارة" data-en="ISHARA">إشارة</span>
-          </a>
-          <span class="edition-date-mini">
-            <span class="slash">/</span>
-            <time id="editionDate" datetime="2026-12-26" data-ar="القاهرة · 26 ديسمبر 2026" data-en="Cairo · Dec 26, 2026">القاهرة · 26 ديسمبر 2026</time>
-          </span>
-        </div>
-        <div class="top-tools">
-          <button id="searchToggle" class="t-btn" type="button" data-ar="بحث" data-en="Search">بحث</button>
-          <button id="lbwToggle" class="t-btn" type="button" data-ar="خفيفة" data-en="Lite">خفيفة</button>
-          <button id="followedOpenBtn" class="t-btn" type="button"><span data-ar="حفظ" data-en="Saved">حفظ</span> (<span id="followedCount" class="num">0</span>)</button>
-          <button id="themeToggle" class="t-btn" type="button" data-ar="ليلي" data-en="Dark">ليلي</button>
-          <button id="langToggle" class="t-btn t-lang" type="button">EN</button>
-          <button id="openSupportBtn" class="t-btn t-cta" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
-        </div>
+  <!-- ALWAYS-STICKY Slim Editorial Utility Bar (Never Disappears on Scroll, Never Reverses Masthead!) -->
+  <div class="sticky-top-bar" id="stickyTopBar">
+    <div class="container top-strip-inner">
+      <div class="top-brand-mini">
+        <a href="#top" class="mini-home" id="miniHome" aria-label="إشارة | ISHARA">
+          <img class="mini-emblem" src="assets/ishara-sign-emblem-light.svg" alt="" />
+          <span class="mini-name" data-ar="إشارة" data-en="ISHARA">إشارة</span>
+        </a>
+        <span class="edition-date-mini">
+          <span class="slash">/</span>
+          <time id="editionDate" datetime="2026-12-26" data-ar="القاهرة · 26 ديسمبر 2026" data-en="Cairo · Dec 26, 2026">القاهرة · 26 ديسمبر 2026</time>
+        </span>
+      </div>
+      <div class="top-tools">
+        <button id="searchToggle" class="t-btn" type="button" data-ar="بحث" data-en="Search">بحث</button>
+        <button id="lbwToggle" class="t-btn" type="button" data-ar="خفيفة" data-en="Lite">خفيفة</button>
+        <button id="followedOpenBtn" class="t-btn" type="button"><span data-ar="حفظ" data-en="Saved">حفظ</span> (<span id="followedCount" class="num">0</span>)</button>
+        <button id="themeToggle" class="t-btn" type="button" data-ar="ليلي" data-en="Dark">ليلي</button>
+        <button id="langToggle" class="t-btn t-lang" type="button">EN</button>
+        <button id="openSupportBtn" class="t-btn t-cta" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
       </div>
     </div>
 
-    <!-- Search Drawer (Drops directly beneath Sticky Bar) -->
+    <!-- Search Drawer -->
     <div id="searchBar" class="search-drawer hidden">
       <div class="container search-drawer-inner">
         <input id="globalSearch" type="search" data-ph-ar="ابحث في التحقيقات والملفات (الغلاء، ماسبيرو، التوصيل، الكورة، التعاونيات، الزحام)..." data-ph-en="Search investigations & dossiers (prices, Maspero, delivery, football, co-ops, traffic)..." placeholder="ابحث في التحقيقات والملفات (الغلاء، ماسبيرو، التوصيل، الكورة، التعاونيات، الزحام)..." />
@@ -56,19 +54,32 @@
       </div>
     </div>
 
-    <!-- Sticky Wayfinding Traffic-Sign Navigation + Asphalt Road-Line Progress -->
-    <div class="signals-bar-wrap">
-      <div class="container signals-bar-container">
-        <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة" data-aria-ar="أقسام وإشارات إشارة" data-aria-en="ISHARA Traffic-Sign Sections"></nav>
-        <a href="#send-signal" class="snav-cta" data-ar="ابعتلنا إشارة" data-en="Send a Tip">ابعتلنا إشارة</a>
-      </div>
-      <div class="road-progress-track" aria-hidden="true">
-        <div class="road-progress-fill" id="roadProgressFill"></div>
-      </div>
+    <!-- Asphalt Road-Line Scroll Progress -->
+    <div class="road-progress-track" aria-hidden="true">
+      <div class="road-progress-fill" id="roadProgressFill"></div>
     </div>
   </div>
 
-  <!-- Classic Print-Newspaper Masthead (Zero Repetition, Harmonized Typography) -->
+  <!-- Living-Street Interactive Side Rail (Desktop: Real Traffic-Light + Road Milestones as You Walk the Page!) -->
+  <aside class="street-rail" id="streetRail" aria-label="محطات الشارع">
+    <div class="rail-pole">
+      <div class="rail-signal-head" aria-hidden="true">
+        <span class="rl-lamp rl-r active" id="lampRed"></span>
+        <span class="rl-lamp rl-a" id="lampAmber"></span>
+        <span class="rl-lamp rl-g" id="lampGreen"></span>
+      </div>
+      <div class="rail-road-line"></div>
+      <nav class="rail-stops">
+        <a href="#top" class="rail-stop active" data-stop="top" data-lamp="red" data-ar="الصفحة الأولى" data-en="Front Page">الصفحة الأولى</a>
+        <a href="#street-culture" class="rail-stop" data-stop="street-culture" data-lamp="green" data-ar="من الشارع" data-en="Street">من الشارع</a>
+        <a href="#numbers-feature" class="rail-stop" data-stop="numbers-feature" data-lamp="amber" data-ar="بالأرقام" data-en="Data">بالأرقام</a>
+        <a href="#media-hub" class="rail-stop" data-stop="media-hub" data-lamp="red" data-ar="الريلز" data-en="Reels">الريلز</a>
+        <a href="#send-signal" class="rail-stop" data-stop="send-signal" data-lamp="green" data-ar="منطقة عمل" data-en="Send Tip">منطقة عمل</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Classic Print-Newspaper Masthead (ALWAYS ABOVE Navigation!) -->
   <header class="masthead">
     <div class="container">
       <div class="masthead-brand">
@@ -89,14 +100,22 @@
         </a>
 
         <div class="masthead-right-meta">
-          <p class="masthead-note" data-ar="صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد — بالقصص والوثائق والبيانات المفتوحة." data-en="Independent public-interest journalism covering street life, cities, culture & economy—backed by documents and open data.">
-            صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد — بالقصص والوثائق والبيانات المفتوحة.
+          <p class="masthead-note" data-ar="صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد بالوثائق والبيانات المفتوحة." data-en="Independent public-interest journalism covering street life, cities, culture & economy with open data.">
+            صحافة شعبية مستقلة تقرأ الشارع والمدينة والثقافة والاقتصاد بالوثائق والبيانات المفتوحة.
           </p>
           <button id="openAtlasMasthead" class="text-rule-btn" type="button" data-ar="دليل الإشارات الـ 12 ←" data-en="12 Road Signs Guide →">دليل الإشارات الـ 12 ←</button>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- Asphalt Wayfinding Street Navigation Strip (BELOW Masthead — Clean Street Curb Design!) -->
+  <div class="signals-bar-wrap">
+    <div class="container signals-bar-container">
+      <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة" data-aria-ar="أقسام وإشارات إشارة" data-aria-en="ISHARA Traffic-Sign Sections"></nav>
+      <a href="#send-signal" class="snav-cta" data-ar="ابعتلنا إشارة" data-en="Send a Tip">ابعتلنا إشارة</a>
+    </div>
+  </div>
 
   <!-- Minimal Active Filter Chip -->
   <div id="sectionContextBar" class="context-bar hidden">
@@ -136,7 +155,7 @@
     <div class="zebra-crosswalk" aria-hidden="true"></div>
 
     <!-- Street Culture & Proven Solutions -->
-    <section class="editorial-band">
+    <section id="street-culture" class="editorial-band">
       <div class="container">
         <div class="band-head">
           <div>
