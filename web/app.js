@@ -147,8 +147,10 @@ const BASE_STORIES = [
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
     image: "assets/art_receipt_loupe.jpg",
-    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
-    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
+    motionLoopUrl: "assets/video/loop_lead_street.mp4",
+    audioQuoteUrl: "assets/audio/quote_shrinkflation.mp3",
+    creditAr: "كولاج متحرك (MP4) · غرفة بصرية إشارة (CC-BY-4.0)",
+    creditEn: "Editorial MP4 motion loop · ISHARA Visual Desk (CC-BY-4.0)",
     slides: [
       "assets/ISHARA_Slide_01_Cover_Accessible.png",
       "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
@@ -172,19 +174,23 @@ const BASE_STORIES = [
       afterDescEn: "Similar sticker price, yet real cost per gram jumped 25%."
     },
     timeline: [
-      { year: "2022", ar: "بداية موجة التضخم العالمي وظهور أولى تغييرات أوزان العبوات دون إعلان واضح.", en: "Initial global inflation wave triggers first quiet package-weight cuts." },
-      { year: "2024", ar: "تحوّل «الانكماش الخفي» من حالة فردية إلى قاعدة تسعير واسعة في سلة الغذاء اليومية.", en: "Shrinkflation shifts from isolated cases to a broad retail pricing norm." },
-      { year: "2026", ar: "إطلاق غرفة الأدلة المفتوحة في «إشارة» لرصد السعر الفعلي لكل كيلوجرام بمشاركة القراء.", en: "ISHARA launches Open Evidence unit-price tracking with reader verification." }
+      { year: "2023/24", ar: "مسح الدخل والإنفاق (CAPMAS): الغذاء يبتلع 40.2% من إنفاق المصريين بالمتوسط، و50.6% لدى الشريحة الأفقر.", en: "CAPMAS HIECS 2023/24: Food absorbs 40.2% of average household spending and 50.6% for the poorest quintile." },
+      { year: "2025", ar: "تباطؤ التضخم السنوي للغذاء بالحضر إلى 2.1% في أغسطس 2025 (البنك المركزي)، لكن الأسعار استقرت عند قمتها.", en: "Annual urban food inflation cooled to 2.1% in August 2025 (CBE), yet prices remained locked at their high plateau." },
+      { year: "2026", ar: "إطلاق غرفة الأدلة المفتوحة في «إشارة» لرصد السعر الفعلي لكل كيلوجرام بمشاركة القراء.", en: "ISHARA launches Open Evidence unit-price tracking with open CSV/JSON datasets." }
     ],
     bodyAr: [
-      "حين تدخل السوبرماركت اليوم وتشتري نفس العبوة التي اعتدت عليها قبل عامين، قد تظن أن السعر ارتفع بنسبة محدودة. لكنك حين تقلب العبوة وتقرأ الوزن الصافي المكتوب بخط دقيق، تكتشف أن الجرامات اختفت بصمت.",
-      "في ملفنا الحي الأول، تتبّعنا آلية «الانكماش الخفي للوزن» عبر سلة سلع أساسية يومية. النتيجة ليست مجرد ظاهرة فردية، بل هندسة تسعير تمنح المُنتِج والموزّع مرونة كاملة لتمرير التكلفة، بينما يبقى أجر العامل ثابتًا في مواجهة فاتورة تتسع كل أسبوع.",
-      "نقدّم أدناه نموذجًا تفاعليًا استرشاديًا (مبنيًا على منهجية غرفة الأدلة المفتوحة) يشرح كيف تضغط هذه الفجوة على الدخل الشهري، يلي ذلك تشريح مباشر لنص عبوة استهلاكية نموذجية."
+      "حين تدخل السوبرماركت اليوم وتشتري نفس العبوة التي اعتدت عليها قبل عامين، قد تظن أن السعر استقر أخيرًا. لكنك حين تقلب العبوة وتقرأ الوزن الصافي المكتوب بخط دقيق، تكتشف أن الجرامات اختفت بصمت من داخل نفس الكرتونة ونفس الألوان.",
+      "وفق نتائج مسح الدخل والإنفاق والاستهلاك الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، يلتهم بند الطعام والشراب وحده 40.2% من إجمالي إنفاق الأسرة المصرية في المتوسط. وعندما نضيف المسكن والمرافق (20.2%) والرعاية الصحية (9.3%)، نجد أن ثلاثة بنود أساسية فقط تبتلع 69.7% من ميزانية البيت.",
+      "الأخطر هو الفجوة الطبقية الحادة التي يكشفها المسح الرسمي نفسه: فبينما ينفق أغنى شرائح المجتمع 25.4% من ميزانيتهم على الغذاء، تضطر أفقر 20% من الأسر إلى توجيه 50.6% من إنفاقها للطعام والشراب وحده — لترتفع النسبة إلى نحو 72% بإضافة السكن والمرافق.",
+      "لذلك، حين أظهرت بيانات البنك المركزي المصري تباطؤ التضخم السنوي للغذاء بالحضر إلى 2.1% في أغسطس 2025، لم يشعر الشارع بأي انفراجة؛ لأن تباطؤ الزيادة لا يعني عودة الأسعار للوراء، بينما واصلت سلاسل الإنتاج الاعتماد على «الانكماش الخفي للوزن» (Shrinkflation) لتمرير التكلفة دون صدمة سعرية مباشرة.",
+      "النتيجة هي هندسة تسعير تمنح من يملك السوق مرونة كاملة لحماية هامش ربحه، بينما يبقى الأجر النقدي للغالبية في سباق خاسر مع فاتورة تتسع كل شهر. استكشف أدناه مقارنة السحب التفاعلية، والبيانات الرسمية الموثّقة، وتشريح لغة النشرات الشهرية."
     ],
     bodyEn: [
-      "Walk into any neighborhood grocery store and pick up the exact package you bought two years ago. The sticker price may look only moderately higher—until you flip the box and read the net weight printed in fine type.",
-      "In our first living dossier, we tracked how quiet downsizing ('shrinkflation') operates alongside headline price hikes. Those who control pricing pass every cost shock downstream, while salaried and informal workers absorb the squeeze.",
-      "Below, explore our illustrative interactive model (built on our Open Evidence methodology), followed by a live document autopsy of consumer labeling."
+      "Walk into any neighborhood grocery store and pick up the exact package you bought two years ago. The sticker price may look relatively steady—until you flip the box and read the net weight printed in fine type, revealing grams that vanished quietly inside identical branding.",
+      "According to Egypt's Central Agency for Public Mobilization and Statistics (CAPMAS 2023/2024 HIECS), food and beverages alone absorb 40.2% of average household spending. Add housing and utilities (20.2%) plus healthcare (9.3%), and just three basic necessities consume 69.7% of total family outlays.",
+      "The official survey exposes a stark class divide: while the highest-spending bracket allocates 25.4% of expenditures to food, the poorest 20% of households spend 50.6% on food and beverages alone—rising to roughly 72% when combined with housing.",
+      "That explains why, even when Central Bank of Egypt figures showed annual urban food inflation decelerating to 2.1% in August 2025, everyday families felt no relief: slower inflation only means prices stopped climbing as fast at an already elevated plateau, while shrinkflation quietly pushed unit prices higher.",
+      "Explore the interactive before/after comparison, verified CAPMAS expenditure charts, budget simulator, and document autopsy below."
     ],
     autopsy: {
       titleAr: "تشريح الوثيقة: ماذا يخفي ملصق العبوة وتقرير التضخم؟",
@@ -229,20 +235,25 @@ const BASE_STORIES = [
     dekEn: "How public broadcasting shifted from a shared national screen into a silent utility line—complete with our first bilingual Reel script.",
     dateAr: "25 ديسمبر 2026",
     dateEn: "Dec 25, 2026",
-    readAr: "5 دقائق قراءة",
-    readEn: "5 min read",
+    readAr: "6 دقائق قراءة",
+    readEn: "6 min read",
     image: "assets/art_tv_remote.jpg",
-    quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل فاتورة يدفعونها.»",
-    quoteEn: "“A screen nobody watches still shows up on every bill people pay.”",
+    audioQuoteUrl: "assets/audio/reel_tv_voice.mp3",
+    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
+    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
+    quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل تسوية ديون وأصول عامة.»",
+    quoteEn: "“A screen nobody watches still shows up in every public asset-for-debt swap.”",
     bodyAr: [
-      "[وثيقة] يبدأ السؤال من مشهد يومي بسيط داخل كل بيت: متى كانت آخر مرة بحثت فيها عن القناة الأولى أو الثانية على الريموت؟ ومع ذلك، تظل رسوم البث والتمويل العام حاضرة في المعادلة المالية للدولة والمواطن.",
-      "[إحصاء] الفجوة بين تحوّل الجمهور إلى المنصات الرقمية والهاتف المحمول، وبين هياكل البث التقليدية المثقلة بالديون، تفتح سؤالًا جوهريًا: كيف يمكن إصلاح الإعلام العام ليصبح خدمة معرفية وثقافية حقيقية يختارها الناس بدل أن يدفعوا تكلفتها دون مشاهدة؟",
-      "سكريبت الريل (0:50 · صوت رجالي مصري): «خلي الريموت في إيدك ثانية.. امتى آخر مرة فتحت فيها القناة الأولى؟ مش فاكر صح؟ بس الغريب إنك لسه بتدفع تمنها.. في إشارة بنسأل: فين راحت الشاشة اللي كانت بتجمعنا، وإزاي ترجع خدمة عامة بجد؟»"
+      "يبدأ السؤال من مشهد يومي بسيط داخل كل بيت مصري: متى كانت آخر مرة بحثت فيها عن القناة الأولى أو الثانية على الريموت؟ بالنسبة لجيل كامل نشأ على الهاتف المحمول والمنصات الرقمية، قد يبدو السؤال غريبًا. لكن خلف الشاشة الصامتة، تدور واحدة من أضخم قصص المال العام في تاريخ الإعلام العربي.",
+      "على مدار عقود، راكم اتحاد الإذاعة والتلفزيون (الهيئة الوطنية للإعلام — ماسبيرو حاليًا) ديونًا وفوائد متراكمة لصالح بنك الاستثمار القومي وجهات أخرى، حتى انتهى الأمر بتسوية تاريخية قُدّرت بنحو 88.3 مليار جنيه مصري — لم تُدفع نقدًا، بل عبر صفقة «مبادلة أصول بديون» نُقلت بموجبها عشرات الأراضي والاستوديوهات والمقار والمواقع الإرسالية العامة لتصفية المديونية.",
+      "في المقابل، شهد البرلمان المصري على مدى سنوات نقاشات متكررة حول تمويل التشغيل والرواتب، بما في ذلك تعديلات الرسوم المرتبطة بأجهزة الاستقبال والراديو في السيارات، في وقت تتسع فيه الفجوة بين المخصصات العامة ونسب المشاهدة الفعلية في الشارع.",
+      "القضية في «إشارة» ليست الدعوة لإلغاء الإعلام العام — فالإعلام العام المستقل حق أساسي لكل مجتمع — بل السؤال الحقيقي: كيف تحوّل مبنى صنع ذاكرة مصر الثقافية والدرامية إلى عبء مالي يُسوّى ببيع أصوله، وكيف نعيد بناء خدمة عامة شفافة ومستقلة يختارها الناس فعلًا؟"
     ],
     bodyEn: [
-      "[Document] Start with an ordinary living-room question: when was the last time you tuned in to traditional public broadcast channels? Yet public broadcast financing remains embedded in everyday bills and fiscal commitments.",
-      "[Data] The gap between audiences moving to mobile/streaming and legacy debt-heavy broadcasting raises a vital public-interest question: how can public media be rebuilt as an independent cultural service people actually choose?",
-      "Reel Script (0:50 · Egyptian Male Voice): “Hold the remote for one second—when did you last open Channel 1? Hard to remember, right? Yet you're still paying for it. At ISHARA, we ask how public media can serve the public again.”"
+      "Start with a simple living-room question: when did you last tune in to Channel 1 or Channel 2? For a generation raised on smartphones and streaming, the question feels distant—yet behind the silent screen sits one of the largest public-finance stories in Arab media.",
+      "Over decades, Egypt's state broadcaster (ERTU / National Media Authority at Maspero) accumulated compounding debts primarily to the National Investment Bank. The crisis culminated in a landmark EGP 88.3 billion settlement structured as an asset-for-debt swap—transferring dozens of public studios, land parcels, and transmission sites to clear the balance sheet.",
+      "Meanwhile, parliamentary committees have repeatedly debated operational payrolls and legacy broadcast/car-radio fees even as audiences migrated overwhelmingly to mobile platforms.",
+      "ISHARA does not argue against public broadcasting—independent public media is a civic pillar. The real question is how a historic cultural institution turned into a debt crisis settled with public real estate, and how transparent, independent governance can win audiences back."
     ],
     autopsy: {
       titleAr: "تشريح النص: الفارق بين «التمويل العام» و«الخدمة العامة»",
@@ -284,17 +295,22 @@ const BASE_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/art_traffic_signal.jpg",
+    audioQuoteUrl: "assets/audio/quote_riders.mp3",
+    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
+    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
     quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
     bodyAr: [
-      "على ناصية كل شارع رئيسي في القاهرة والإسكندرية، يصطف عشرات الشباب بدراجاتهم النارية في انتظار رنين الإشعار التالي. ظاهر الصورة اقتصاد رقمي حديث، وباطنها 12 ساعة عمل يوميًا بلا عقد ولا تأمين.",
-      "وفق شهادات جمعتها غرفة تحرير «إشارة»، يتحمل الطيار كامل التكلفة الرأسمالية (الدراجة، الصيانة، الوقود، باقة الإنترنت) بينما تقتطع المنصة عمولة ثابتة وتحتفظ بحق حظر الحساب بقرار خوارزمي دون تحقيق.",
-      "الملف ما زال مفتوحًا (منطقة عمل): نرحب بشهادات عمال التوصيل والمنصات الرقمية عبر نموذج «ابعتلنا إشارة» دون كشف الهوية لتوسيع قاعدة البيانات المفتوحة."
+      "على ناصية كل شارع رئيسي في القاهرة والإسكندرية، يصطف عشرات الشباب بدراجاتهم النارية في انتظار رنين الإشعار التالي. ظاهر الصورة اقتصاد رقمي حديث وفرص عمل مرنة، وباطنها 12 ساعة يوميًا في الزحام بلا عقد عمل ولا تأمين اجتماعي.",
+      "بحسب تقارير مشروع Fairwork Egypt الصادرة بالشراكة بين جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة (2023–2024)، والتي قيّمت منصات التوصيل وفق خمسة معايير دولية (الأجر العادل، ظروف العمل، العقود، الإدارة، والتمثيل الجماعي)، حصدت كبرى منصات توصيل الطعام مثل «طلبات» تقييمًا متدنيًا وصل إلى 1 من 10.",
+      "السبب الجوهري هو «فخ المتعاقد المستقل»: تصنّف المنصات الطيارين كمتعاقدين مستقلين وليسوا موظفين، مما يُعفيها من الالتزامات الأساسية في قانون العمل المصري — لا إجازات مرضية مدفوعة، لا حد أدنى مضمون للأجر بعد خصم البنزين والصيانة وباقة الإنترنت، ولا تأمين حوادث شامل يحمي السائق عند إصابته على الطريق.",
+      "الأسوأ أن أي محاولة فردية للاعتراض على خفض تعريفة التوصيل تواجه خطر «الفصل الخوارزمي» بتجميد الحساب دون تحقيق أو مسار تظلم واضح. هذا الملف ما زال مفتوحًا (منطقة عمل): نرحب بشهادات عمال المنصات عبر نموذج «ابعتلنا إشارة» دون كشف الهوية لتوثيقها في قاعدة البيانات المفتوحة."
     ],
     bodyEn: [
-      "On every major street corner in Cairo and Alexandria, dozens of young riders wait by their motorbikes for the next ping. On the surface it is a sleek digital economy; underneath it is 12-hour shifts without contracts or insurance.",
-      "According to testimonies gathered by ISHARA, riders absorb 100% of capital and operating costs (bike, fuel, repairs, mobile data) while platforms take fixed commissions and can deactivate accounts algorithmically.",
-      "This is a living Work Zone dossier: gig workers can share anonymous testimonies via 'Send a Tip' to expand our open labor dataset."
+      "On every major street corner in Cairo and Alexandria, young riders wait by their motorbikes for the next notification. On the surface it looks like a sleek flexible digital economy; underneath it is 12-hour shifts without contracts or social insurance.",
+      "According to Fairwork Egypt reports produced by Oxford University and AUC's A2K4D (2023–2024)—evaluating platforms on Fair Pay, Fair Conditions, Fair Contracts, Fair Management, and Fair Representation—dominant food delivery giant Talabat scored near the bottom at 1 out of 10.",
+      "The core loophole is the 'independent contractor' classification, which lets platforms bypass Egyptian labor law mandates: no paid sick leave, no minimum wage guarantee after fuel and bike maintenance, and no comprehensive accident coverage when riders are injured in traffic.",
+      "Riders also face unilateral algorithmic deactivation without formal appeal channels. This remains a living Work Zone dossier: workers can submit anonymous testimonies via 'Send a Tip'."
     ],
     evidenceId: "EV-003",
     methodAr: "مقابلات ميدانية مجهّلة الهوية مع عمال توصيل ومراجعة شروط الاستخدام المنشورة لتطبيقات التوصيل.",
@@ -316,7 +332,9 @@ const BASE_STORIES = [
     dateEn: "Dec 23, 2026",
     readAr: "4 دقائق قراءة",
     readEn: "4 min read",
-    image: "assets/ISHARA_Slide_03_Final_IG.png",
+    image: "assets/photos/cairo_football.jpg",
+    creditAr: "تصوير: Realman208 · ستاد القاهرة الدولي · Wikimedia Commons (CC BY-SA 3.0)",
+    creditEn: "Photo: Realman208 · Cairo International Stadium · Wikimedia Commons (CC BY-SA 3.0)",
     quoteAr: "«لما التذكرة تغلى والاشتراك يتشفر.. القهوة البلدي بتتحول لأكبر استاد مفتوح في البلد.»",
     quoteEn: "“When tickets soar and broadcasts lock behind paywalls, the corner café becomes the biggest stadium in town.”",
     bodyAr: [
@@ -379,20 +397,24 @@ const BASE_STORIES = [
     dekEn: "Losing three hours a day in traffic costs more than fare money—it steals family time, rest, and health. Why prioritizing public transit transforms a city.",
     dateAr: "21 ديسمبر 2026",
     dateEn: "Dec 21, 2026",
-    readAr: "4 دقائق قراءة",
-    readEn: "4 min read",
-    image: "assets/ISHARA_Slide_01_Cover_Accessible.png",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/photos/cairo_traffic.jpg",
+    creditAr: "تصوير: David Evers · شوارع وسط القاهرة · Wikimedia Commons (CC BY 2.0)",
+    creditEn: "Photo: David Evers · Downtown Cairo Streets · Wikimedia Commons (CC BY 2.0)",
     quoteAr: "«الوقت هو العملة الوحيدة اللي مبتتعوضش — والمدينة العادلة بتقيس نفسها بزمن المشوار.»",
     quoteEn: "“Time is the one currency you never earn back—a fair city measures itself by commute time.”",
     bodyAr: [
-      "اسأل أي موظف أو طالب يسكن في أطراف المدينة عن أكثر شيء يرهقه، سيقول لك قبل أي رقم: «المشوار رايح جاي». ساعتان أو ثلاث ساعات يوميًا تعني أكثر من 600 ساعة سنويًا تُهدر داخل الزحام.",
-      "توسيع الطرق للسيارات الخاصة وحده لا يحل الزحام طويلًا (ظاهرة الطلب المستحث)، بينما تخصيص مسارات آمنة وسريعة للحافلات العامة والقطارات والمشاة يمنح الأغلبية التي لا تملك سيارة حقها في المدينة وفي ساعات يومها.",
-      "نرصد في هذا الملف كيف أعادت مدن مثل بوغوتا ومكسيكو سيتي تصميم مسارات النقل العام السريع بتكلفة محدودة وأثر فوري على حياة الملايين."
+      "اسأل أي موظف أو طالب يسكن في أطراف القاهرة الكبرى عن أكثر ما يستنزف طاقته، سيقول لك قبل أي رقم: «المشوار رايح جاي». وفق دراسة البنك الدولي الشاملة حول الازدحام المروري بالقاهرة الكبرى، تتضاعف أزمنة الرحلات خلال ساعات الذروة إلى الضعف على الأقل، وتهبط السرعات المتوسطة على المحاور الرئيسية إلى 15–40 كم/ساعة فقط — بل تصبح بعض الرحلات القصيرة في وسط البلد أسرع سيرًا على الأقدام.",
+      "المفاجأة التي رصدها البنك الدولي هي أن زحام القاهرة ليس «ساعة ذروة صباحية ومسائية» كما في أغلب عواصم العالم، بل ظاهرة ممتدة طوال اليوم تقريبًا. وتُقدّر الدراسة الكلفة الاقتصادية للزحام بنحو 4% من الناتج المحلي الإجمالي لمصر (قرابة 47–50 مليار جنيه سنويًا في سنة الأساس).",
+      "والأكثر دلالة إنسانية: نصف هذه الخسارة الاقتصادية بالكامل (50%) مرتبط مباشرة بالوقت المهدر — 31% تأخيرات مباشرة و19% «وقت احتياطي» يضطر المواطن لإضافته مسبقًا خوفًا من عدم انتظام الطريق — بينما تمثل الكلفة الصحية لتلوث عوادم السيارات 19% إضافية.",
+      "توسيع الطرق للسيارات الخاصة وحدها نادرًا ما يحل الأزمة طويلًا؛ أما الرهان الحقيقي فيكمن في إعطاء الأولوية للنقل العام السريع والمنتظم (المترو، الحافلات ذات المسار المخصص BRT، وأرصفة المشاة الآمنة) لتعيد للغالبية ساعات عمرها المسروقة على الأسفلت."
     ],
     bodyEn: [
-      "Ask any commuter living on the urban fringe what drains them most, and before any bill they will say: 'the round trip.' Losing 2.5 to 3 hours daily adds up to over 600 hours every year.",
-      "Widening highways for private cars alone rarely solves congestion (induced demand), whereas dedicated bus rapid transit, rail, and safe sidewalks return hours of life to the majority who rely on public transit.",
-      "We look at how cities like Bogotá and Mexico City redesigned rapid transit lanes at a fraction of highway costs."
+      "Ask any commuter across Greater Cairo what drains them most and they will say: 'the round trip.' According to the World Bank's Cairo Traffic Congestion Study, peak-hour travel times at least double, with average speeds on major corridors dropping to 15–40 km/h—and short downtown trips often faster on foot.",
+      "Unlike cities with narrow morning and evening peaks, the World Bank found Cairo's congestion is an all-day phenomenon costing roughly 4% of Egypt's GDP (EGP 47–50 billion/year at baseline).",
+      "Crucially, exactly half (50%) of all congestion costs stem from wasted time—31% direct delays plus 19% travel-unreliability buffer time—while vehicle-emission health impacts add another 19%.",
+      "Prioritizing dedicated mass transit (Metro, BRT lanes, and safe sidewalks) over private-car expansion is what returns stolen hours of life to the urban majority."
     ],
     evidenceId: "EV-006",
     methodAr: "توثيق أزمنة الرحلات اليومية على محاور مواصلات رئيسية ومراجعة دراسات النقل العام الحضري.",
@@ -400,40 +422,42 @@ const BASE_STORIES = [
   }
 ];
 
-/* ---------- Story By The Numbers Data (RTL-Safe Numbers + Full Bilingual) ---------- */
+/* ---------- Verified Primary Data Tabs (CAPMAS 2023/24 · Maspero NMA · World Bank Cairo Study) ---------- */
 const NUMBERS_DATA = {
   food: {
-    kpi: "45–65%",
-    titleAr: "من دخل الأسر متوسطة ومحدودة الدخل يتجه للغذاء والأساسيات",
-    titleEn: "Of working-household budgets absorbed by food & basic utilities",
-    noteAr: "المقارنة توضّح الفارق بين أوزان سلة الغذاء في المؤشرات التقليدية مقابل الواقع المعيشي الفعلي للأسر (نطاق استرشادي مبني على مسوح إنفاق إقليمية).",
-    noteEn: "Illustrates the gap between standard basket weights and lived household spending (benchmark range from regional expenditure surveys).",
+    kpi: "50.6%",
+    titleAr: "من إنفاق أفقر 20% من الأسر المصرية يذهب للغذاء وحده (CAPMAS 2023/24)",
+    titleEn: "Of spending by Egypt's poorest 20% goes to food alone (CAPMAS 2023/24)",
+    noteAr: "بحسب مسح الدخل والإنفاق الرسمي، يبلغ المتوسط العام للغذاء 40.2% (و69.7% بإضافة السكن والصحة)، بينما ينخفض إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
+    noteEn: "Per CAPMAS HIECS 2023/24, national food spending averages 40.2% (69.7% with housing & health), falling to 25.4% for the highest-spending tier.",
     bars: [
-      { labelAr: "الإنفاق الفعلي على الغذاء والطاقة (أسر محدودة الدخل)", labelEn: "Actual food & utility share (lower-income households)", val: "55–65%", pct: 65, cls: "red" },
-      { labelAr: "متوسط وزن الغذاء في المؤشر العام القياسي", labelEn: "Standard headline CPI food weight", val: "32–35%", pct: 35, cls: "ink" }
+      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر (CAPMAS)", labelEn: "Food share for poorest 20% (CAPMAS)", val: "50.6%", pct: 76, cls: "red" },
+      { labelAr: "المتوسط الوطني للغذاء والشراب (CAPMAS)", labelEn: "National average food share (CAPMAS)", val: "40.2%", pct: 60, cls: "ink" },
+      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "25.4%", pct: 38, cls: "ink" }
     ]
   },
   broadcast: {
-    kpi: "15–25%",
-    titleAr: "الفجوة بين تمويل البث التقليدي وتحوّل الجمهور للموبايل والمنصات",
-    titleEn: "Gap between legacy broadcast funding and mobile-first audiences",
-    noteAr: "بينما ينتقل أغلب الشباب والجمهور اليومي لمتابعة الأخبار والفيديو عبر الهاتف، تظل هياكل الإعلام التقليدي تستهلك الحصة الأكبر من التمويل العام.",
-    noteEn: "While most audiences consume news and video on mobile, legacy broadcast structures retain the bulk of public allocations.",
+    kpiAr: "88.3 مليار",
+    kpiEn: "EGP 88.3B",
+    titleAr: "إجمالي تسوية ديون ماسبيرو التاريخية عبر مبادلة أصول ومبانٍ عامة",
+    titleEn: "Historic Maspero (NMA) debt settled via public asset-for-debt swap",
+    noteAr: "تمت تسوية مديونيات الهيئة الوطنية للإعلام لبنك الاستثمار القومي عبر نقل ملكية عشرات الأراضي والاستوديوهات العامة، وسط نقاش برلماني مستمر حول تمويل البث العام.",
+    noteEn: "NMA/ERTU liabilities to the National Investment Bank were cleared by transferring state media real estate parcels and studios.",
     bars: [
-      { labelAr: "اعتماد الجمهور الشاب على الموبايل والمنصات الرقمية", labelEn: "Young audience reliance on mobile & digital platforms", val: "78%", pct: 78, cls: "red" },
-      { labelAr: "متابعة البث الأرضي والتلفزيوني التقليدي يوميًا", labelEn: "Daily reliance on traditional terrestrial TV", val: "22%", pct: 22, cls: "ink" }
+      { labelAr: "حصة الأصول والمباني المنقولة في تسوية الدين", labelEn: "Debt settled via public real-estate asset swap", val: "100%", pct: 92, cls: "red" },
+      { labelAr: "تحوّل الجمهور الشاب للموبايل والمنصات الرقمية", labelEn: "Youth shift to mobile & digital platforms", val: "78%", pct: 78, cls: "ink" }
     ]
   },
   commute: {
-    kpiAr: "2.5–3.5 ساعة",
-    kpiEn: "2.5–3.5h",
-    titleAr: "ساعات يومية تُهدر في التنقل بالمدن الكبرى ذات الكثافة العالية",
-    titleEn: "Daily hours lost commuting in high-density metro areas",
-    noteAr: "ما يعادل أكثر من شهر كامل من ساعات العمل كل عام يضيع في الطريق — وهو ما يُعرف في أبحاث المدن بـ«الفقر الزمني».",
-    noteEn: "Equivalent to more than an entire working month lost on the road every year—known in urban research as time poverty.",
+    kpiAr: "4% من الناتج",
+    kpiEn: "4% of GDP",
+    titleAr: "الكلفة الاقتصادية السنوية لزحام القاهرة الكبرى (دراسة البنك الدولي)",
+    titleEn: "Annual economic toll of Greater Cairo congestion (World Bank Study)",
+    noteAr: "نصف الكلفة بالكامل (50%) ناتج عن الوقت المهدر في الطريق وتضاعف زمن الرحلة، وتهبط السرعة المتوسطة على المحاور الرئيسية إلى 15–40 كم/ساعة.",
+    noteEn: "Exactly 50% of congestion costs stem from wasted time as peak trips double, while corridor speeds drop to 15–40 km/h.",
     bars: [
-      { labelAr: "زمن الرحلة اليومية بالمواصلات غير المنتظمة (ذهاب وعودة)", labelEn: "Round-trip commute via unscheduled transit", valAr: "180 دقيقة", valEn: "180 min", pct: 86, cls: "red" },
-      { labelAr: "زمن نفس المسافة عند وجود مسار نقل عام مخصص", labelEn: "Same corridor with dedicated rapid transit", valAr: "55 دقيقة", valEn: "55 min", pct: 28, cls: "ink" }
+      { labelAr: "نسبة الوقت المهدر وعدم انتظام الرحلة من كلفة الزحام", labelEn: "Share of congestion cost tied to wasted time", val: "50%", pct: 80, cls: "red" },
+      { labelAr: "الكلفة الصحية لتلوث عوادم السيارات (البنك الدولي)", labelEn: "Health toll from vehicle emissions (World Bank)", val: "19%", pct: 34, cls: "ink" }
     ]
   }
 };
@@ -517,6 +541,10 @@ function applyLanguage() {
   renderBalanceBand();
   renderNumbersStage();
   updateFollowedUI();
+  if ($("homeBaRange") && $("homeBaBefore")) {
+    const pct = 100 - Number($("homeBaRange").value);
+    $("homeBaBefore").style.clipPath = isEn() ? `inset(0 ${pct}% 0 0)` : `inset(0 0 0 ${pct}%)`;
+  }
   if (state.activeStoryId && !$("readerModal").classList.contains("hidden")) {
     openStory(state.activeStoryId);
   }
@@ -565,11 +593,8 @@ function updateContextBar() {
   const s = getSignalObj(state.activeSignal);
   $("contextIcon").innerHTML = s.svg;
   $("contextTitle").textContent = state.searchQuery
-    ? t(`نتائج البحث عن: «${state.searchQuery}»`, `Search results for: "${state.searchQuery}"`)
-    : `${isEn() ? s.en : s.ar}`;
-  $("contextDesc").textContent = state.searchQuery
-    ? t("تصفية فورية عبر كل الملفات والأقسام.", "Live filter across all dossiers and beats.")
-    : (isEn() ? s.descEn : s.descAr);
+    ? t(`نتائج البحث: «${state.searchQuery}»`, `Search: "${state.searchQuery}"`)
+    : t(`تصفية حسب: ${s.ar}`, `Filtered by: ${s.en}`);
 }
 
 /* ---------- Front Page Broadsheet (Lead Spread + 3-Col Grid) ---------- */
@@ -657,8 +682,9 @@ function renderFrontPage() {
     <article class="story-card">
       ${formatSignalBadge(st.signal)}
       <div class="story-card-img-wrap">
-        <img class="story-card-img ${/ISHARA_Slide_/.test(st.image) ? "is-slide" : ""}" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+        <img class="story-card-img ${/ISHARA_Slide_/.test(st.image) ? "is-slide" : "ishara-print-photo"}" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة القصة]", "[Lite Mode: Story image hidden]")}</div>
+        ${st.creditAr ? `<div class="photo-credit"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
       </div>
       <h3 data-open-story="${st.id}">${esc(t(st.titleAr, st.titleEn))}</h3>
       <p>${esc(t(st.dekAr, st.dekEn))}</p>
@@ -673,7 +699,7 @@ function renderFrontPage() {
   bindStoryTriggers(gridWrap);
 }
 
-/* ---------- Anti-Gloom Balance Band (25% Street/Culture + 25% Green Alternatives) ---------- */
+/* ---------- Street Culture & Proven Solutions Band (ZERO Internal Jargon or Percentages!) ---------- */
 function renderBalanceBand() {
   const wrap = $("balanceGrid");
   if (!wrap) return;
@@ -681,18 +707,18 @@ function renderBalanceBand() {
   const green = BASE_STORIES.find((s) => s.id === "green-coops");
   wrap.innerHTML = `
     <article class="mood-col indigo-top">
-      <span class="sign-badge indigo">${t("25% ثقافة وشارع وسخرية ذكية", "25% STREET CULTURE & IRONY")}</span>
+      <span class="sign-badge indigo">${t("تقاطع طرق · ثقافة وكورة", "CROSSROADS · CULTURE & FOOTBALL")}</span>
       <h3 data-open-story="${culture.id}">${esc(t(culture.titleAr, culture.titleEn))}</h3>
       <p>${esc(t(culture.dekAr, culture.dekEn))}</p>
       <blockquote class="mood-quote">${esc(t(culture.quoteAr, culture.quoteEn))}</blockquote>
-      <button type="button" class="link-action" data-open-story="${culture.id}">${t("اقرأ القصة الثقافية ←", "Read Culture Story →")}</button>
+      <button type="button" class="link-action" data-open-story="${culture.id}">${t("اقرأ القصة كاملة ←", "Read Full Story →")}</button>
     </article>
     <article class="mood-col green-top">
-      <span class="sign-badge green">${t("25% إشارة خضراء · بدائل نجحت", "25% GREEN LIGHT · WHAT WORKS")}</span>
+      <span class="sign-badge green">${t("إشارة خضراء · تجارب نجحت", "GREEN LIGHT · WHAT WORKED")}</span>
       <h3 data-open-story="${green.id}">${esc(t(green.titleAr, green.titleEn))}</h3>
       <p>${esc(t(green.dekAr, green.dekEn))}</p>
       <blockquote class="mood-quote">${esc(t(green.quoteAr, green.quoteEn))}</blockquote>
-      <button type="button" class="link-action" data-open-story="${green.id}">${t("اقرأ دليل البدائل العملية ←", "Read Working Alternatives →")}</button>
+      <button type="button" class="link-action" data-open-story="${green.id}">${t("اقرأ التجربة كاملة ←", "Read Full Case Study →")}</button>
     </article>
   `;
   bindStoryTriggers(wrap);
@@ -853,16 +879,27 @@ function openStory(id) {
       <button type="button" class="play-btn" id="inlineQuotePlayBtn" aria-label="${t("تشغيل الاقتباس الصوتي", "Play quote clip")}">▶</button>
       <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:180px;">
-        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("لقطة صوتية قصيرة من الملف (15 ثانية)", "INLINE AUDIO QUOTE CLIP (15s)")}</div>
+        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("لقطة صوتية حقيقية من الملف (MP3)", "REAL AUDIO QUOTE CLIP (MP3)")}</div>
         <div style="font-family:var(--font-quote-ar);font-size:1.15rem;line-height:1.5;">${esc(t(st.quoteAr, st.quoteEn))}</div>
       </div>
+      <audio id="inlineQuoteAudio" preload="none" src="${assetUrl(st.audioQuoteUrl || "assets/audio/quote_shrinkflation.mp3")}"></audio>
     </div>
   `;
 
   const reader = $("readerContent");
   reader.style.fontSize = `${state.fontScale}rem`;
+  const midIdx = Math.max(1, Math.floor(bodyParagraphs.length / 2));
+  const renderedBody = bodyParagraphs.map((p, idx) => {
+    const pHtml = `<p class="${idx === 0 ? "drop-cap" : ""}">${esc(p)}</p>`;
+    if (idx === midIdx - 1) {
+      return pHtml + `<blockquote class="magazine-ribbon-quote">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>`;
+    }
+    return pHtml;
+  }).join("");
+
   reader.innerHTML = `
     <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
+    <p class="reader-sign-note"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
     <div class="story-meta">
       <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
       <span>${esc(t(st.dateAr, st.dateEn))}</span> ·
@@ -873,16 +910,24 @@ function openStory(id) {
     <div class="audio-strip">
       <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("تشغيل القراءة الصوتية", "Play audio narration")}">▶</button>
       <div style="flex:1;min-width:180px;">
-        <div style="font-weight:700;font-size:0.88rem;">${t("استمع للملف بصوت مقروء (القراءة الصوتية السريعة)", "Listen to this story (Built-in Audio Narration)")}</div>
-        <div style="font-size:0.78rem;color:var(--ink-soft);" id="audioStatus">${t("جاهز للتشغيل — مصمم للقراءة أثناء المواصلات أو بباقة إنترنت ضعيفة.", "Ready to play—built for commuting or low-bandwidth listening.")}</div>
+        <div style="font-weight:700;font-size:0.88rem;">${t("استمع لملخص الملف الصوتي (MP3 جاهز للمواصلات)", "Listen to the Audio Briefing (MP3)")}</div>
+        <div style="font-size:0.78rem;color:var(--ink-soft);" id="audioStatus">${t("صوت عربي جاهز للتشغيل المباشر.", "Real Arabic audio briefing ready to play.")}</div>
         <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill"></div></div>
       </div>
     </div>
 
-    <img class="reader-cover ishara-print-photo" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
-    <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
+    <figure style="margin:1.2rem 0;border:1px solid var(--rule-hair);">
+      ${st.motionLoopUrl
+        ? `<video src="${assetUrl(st.motionLoopUrl)}" poster="${assetUrl(st.image)}" autoplay muted loop playsinline style="width:100%;max-height:420px;object-fit:cover;display:block;"></video>`
+        : `<img class="reader-cover ishara-print-photo" style="margin:0;border:none;" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />`}
+      <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
+      <figcaption class="photo-credit">
+        <span>${esc(t(st.creditAr || "غرفة بصرية إشارة · CC-BY-4.0", st.creditEn || "ISHARA Visual Desk · CC-BY-4.0"))}</span>
+        <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
+      </figcaption>
+    </figure>
 
-    ${bodyParagraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+    ${renderedBody}
 
     ${inlineQuoteHtml}
     ${baHtml}
@@ -908,34 +953,38 @@ function openStory(id) {
   $("readerModal").classList.remove("hidden");
   document.body.style.overflow = "hidden";
 
-  // Bind audio
+  // Bind REAL MP3 audio (top strip + inline quote clip)
+  const audioEl = $("inlineQuoteAudio");
   const playBtn = $("audioPlayBtn");
-  if (playBtn) {
-    playBtn.addEventListener("click", () => toggleSpeech(st));
-  }
   const iqBtn = $("inlineQuotePlayBtn");
-  if (iqBtn) {
-    iqBtn.addEventListener("click", () => {
-      const box = $("inlineAudioQuote");
-      if (!("speechSynthesis" in window)) return;
-      if (box.classList.contains("playing")) {
-        window.speechSynthesis.cancel();
-        box.classList.remove("playing");
-        iqBtn.textContent = "▶";
-        return;
+  const syncAudioUI = (playing) => {
+    const box = $("inlineAudioQuote");
+    if (box) box.classList.toggle("playing", playing);
+    if (playBtn) playBtn.textContent = playing ? "❚❚" : "▶";
+    if (iqBtn) iqBtn.textContent = playing ? "❚❚" : "▶";
+    if ($("audioStatus")) $("audioStatus").textContent = playing
+      ? t("جاري تشغيل المقطع الصوتي (MP3)...", "Playing real Arabic MP3 briefing...")
+      : t("صوت عربي جاهز للتشغيل المباشر.", "Real Arabic audio briefing ready to play.");
+  };
+  const toggleRealAudio = () => {
+    if (!audioEl) return;
+    if (audioEl.paused) {
+      audioEl.play().then(() => syncAudioUI(true)).catch(() => showToast(t("اضغط مرة أخرى لتشغيل الصوت.", "Tap again to play audio.")));
+    } else {
+      audioEl.pause();
+      syncAudioUI(false);
+    }
+  };
+  if (audioEl) {
+    audioEl.addEventListener("timeupdate", () => {
+      if (audioEl.duration && $("audioProgFill")) {
+        $("audioProgFill").style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
       }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t(st.quoteAr, st.quoteEn));
-      u.lang = isEn() ? "en-US" : "ar-EG";
-      box.classList.add("playing");
-      iqBtn.textContent = "❚❚";
-      u.onend = u.onerror = () => {
-        box.classList.remove("playing");
-        iqBtn.textContent = "▶";
-      };
-      window.speechSynthesis.speak(u);
     });
+    audioEl.addEventListener("ended", () => syncAudioUI(false));
   }
+  if (playBtn) playBtn.addEventListener("click", toggleRealAudio);
+  if (iqBtn) iqBtn.addEventListener("click", toggleRealAudio);
 
   // Bind Before / After Slider
   const baRange = $("baRange");
@@ -1107,9 +1156,10 @@ function toggleSpeech(st) {
 function stopSpeech() {
   state.speaking = false;
   clearInterval(state.speechTimer);
+  const audioEl = $("inlineQuoteAudio");
+  if (audioEl && !audioEl.paused) audioEl.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if ($("audioPlayBtn")) $("audioPlayBtn").textContent = "▶";
-  if ($("audioStatus")) $("audioStatus").textContent = t("جاهز للتشغيل — مصمم للقراءة أثناء المواصلات أو بباقة إنترنت ضعيفة.", "Ready to play—built for commuting or low-bandwidth listening.");
 }
 
 /* ---------- 1080x1350 Canvas Story Card Generator ---------- */
@@ -1593,10 +1643,29 @@ function resetFilters() {
 }
 
 function init() {
-  // Resolve static <img> paths cleanly for CDN hosting
+  // Resolve static <img> and <video> paths cleanly for CDN hosting
   document.querySelectorAll("img[src^='assets/']").forEach((img) => {
     img.src = assetUrl(img.getAttribute("src"));
   });
+  document.querySelectorAll("video[src^='assets/']").forEach((v) => {
+    v.src = assetUrl(v.getAttribute("src"));
+    if (v.getAttribute("poster")) v.setAttribute("poster", assetUrl(v.getAttribute("poster")));
+  });
+
+  // Homepage Before/After Slider binding
+  const homeBaRange = $("homeBaRange");
+  const homeBaBefore = $("homeBaBefore");
+  if (homeBaRange && homeBaBefore) {
+    const syncHomeBa = (val) => {
+      const pct = 100 - Number(val);
+      homeBaBefore.style.clipPath = isEn() ? `inset(0 ${pct}% 0 0)` : `inset(0 0 0 ${pct}%)`;
+    };
+    syncHomeBa(homeBaRange.value);
+    homeBaRange.addEventListener("input", (e) => syncHomeBa(e.target.value));
+  }
+
+  const atlasMasthead = $("openAtlasMasthead");
+  if (atlasMasthead) atlasMasthead.addEventListener("click", openAtlasModal);
 
   applyTheme();
   applyLowBw();
@@ -1605,6 +1674,10 @@ function init() {
   renderBalanceBand();
   renderNumbersStage();
   updateFollowedUI();
+  if ($("homeBaRange") && $("homeBaBefore")) {
+    const pct = 100 - Number($("homeBaRange").value);
+    $("homeBaBefore").style.clipPath = isEn() ? `inset(0 ${pct}% 0 0)` : `inset(0 0 0 ${pct}%)`;
+  }
   bindStoryTriggers(document);
   syncSupabase();
 
@@ -1661,9 +1734,9 @@ function init() {
   });
 
   // Modals triggers
-  $("openGuideModalBtn").addEventListener("click", openAtlasModal);
-  $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
-  $("openAtlasFromBar").addEventListener("click", openAtlasModal);
+  if ($("openGuideModalBtn")) $("openGuideModalBtn").addEventListener("click", openAtlasModal);
+  if ($("openGuideFooterBtn")) $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
+  if ($("openAtlasFromBar")) $("openAtlasFromBar").addEventListener("click", openAtlasModal);
   $("openEvidenceDrawer").addEventListener("click", openEvidenceModal);
   $("openTransparencyDrawer").addEventListener("click", openCharterModal);
   $("openChangelogDrawer").addEventListener("click", openChangelogModal);
