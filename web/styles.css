@@ -295,7 +295,22 @@ html[data-theme="obsidian"] .kicker.indigo::before { background: #7DD3FC; }
 .h-milan { font-family: var(--font-head-ar); line-height: 1.24; margin: 0.35rem 0 0.65rem; font-weight: 700; }
 html[lang="en"] .h-milan { font-family: var(--font-head-en); letter-spacing: -0.015em; }
 
-/* Active Filter Bar */
+/* Daily Street Signal Strip ("إشارة اليوم" — Living Newsroom Pulse!) */
+.daily-signal-strip {
+  background: var(--paper-card); border-bottom: 1px solid var(--rule-hair); padding: 0.48rem 0;
+}
+.daily-signal-inner { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.daily-sig-pill {
+  background: var(--sig-red); color: #fff; font-size: 0.72rem; font-weight: 800;
+  padding: 0.16rem 0.55rem; letter-spacing: 0.03em; white-space: nowrap; flex-shrink: 0;
+}
+.daily-sig-link {
+  background: none; border: none; padding: 0; font-size: 0.85rem; font-weight: 600;
+  color: var(--ink); text-align: start; line-height: 1.45;
+}
+.daily-sig-link:hover { color: var(--sig-red-text); text-decoration: underline; }
+
+/* Minimal Active Filter Bar */
 .context-bar { background: var(--paper-tint); border-bottom: 1px solid var(--rule-hair); padding: 0.6rem 0; }
 .context-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .context-left { display: flex; align-items: center; gap: 0.6rem; }
@@ -372,58 +387,63 @@ html[lang="en"] .side-card h3 { font-family: var(--font-head-en); font-size: 1.3
   display: flex; flex-direction: column; align-items: flex-start; text-align: start;
   border-top: 2px solid var(--rule); padding-top: 1rem;
 }
-.story-card-img-wrap { width: 100%; margin: 0.45rem 0 0.8rem; }
-.story-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; cursor: pointer; background: #141518; }
-.story-card-img.is-slide { object-fit: contain; }
-.story-card h3 { font-family: var(--font-head-ar); font-size: 1.3rem; line-height: 1.32; margin: 0 0 0.5rem; cursor: pointer; }
-html[lang="en"] .story-card h3 { font-family: var(--font-head-en); font-size: 1.42rem; line-height: 1.2; }
-.story-card h3:hover { color: var(--sig-red-text); }
-.story-card p { font-size: 0.92rem; line-height: 1.75; color: var(--ink-soft); margin: 0 0 0.85rem; }
-.story-card-foot { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-top: 0.7rem; border-top: 1px solid var(--rule-hair); }
+/* Editorial Asymmetry: Featured Wide Dispatch + Text-Only Satirical Print Column! */
+@media (min-width: 1024px) {
+  .story-card.story-wide {
+    grid-column: span 2; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: start;
+  }
+  .story-card.story-wide .story-card-img-wrap { margin: 0; }
+}
+.story-card.story-text-only {
+  background: var(--paper-card); border-top: 4px double var(--sig-red); border-bottom: 1px solid var(--rule-hair);
+  padding: 1.35rem 1.25rem;
+}
+.story-card.story-text-only .text-only-quote {
+  font-family: var(--font-quote-ar); font-size: 1.38rem; line-height: 1.55; color: var(--ink);
+  border-inline-start: 3px solid var(--sig-amber); padding-inline-start: 0.85rem; margin: 0.75rem 0 1rem;
+}
+html[lang="en"] .story-card.story-text-only .text-only-quote { font-family: var(--font-head-en); font-style: italic; font-size: 1.18rem; }
 
-/* Living-Street Interactive Scrollytelling Band (Asphalt + Curbs + Traffic Light + Live Chart.js) */
-.street-walk-band { background: #16171B; color: #F7F5EF; position: relative; }
-.sidewalk-curb {
-  height: 10px; width: 100%;
-  background: repeating-linear-gradient(90deg, #E8E5DC 0 38px, #C82828 38px 76px);
-  border-top: 1px solid #0B0C0E; border-bottom: 1px solid #0B0C0E;
+/* Living-Street Interactive Scrollytelling Band (Calm Unified Paper Canvas — Zero Striped AI Look!) */
+.street-walk-band {
+  background: var(--paper); color: var(--ink); position: relative;
+  border-top: 3px double var(--rule); border-bottom: 2px solid var(--rule);
 }
 .street-walk-inner { padding-top: 2.6rem; padding-bottom: 2.8rem; }
 .street-walk-head { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 .street-lamp-box {
-  display: inline-flex; gap: 8px; padding: 0.5rem 0.7rem; background: #0B0C0E;
-  border: 1.5px solid rgba(233,196,106,0.5);
+  display: inline-flex; gap: 8px; padding: 0.45rem 0.65rem; background: #141518;
+  border: 1.5px solid var(--rule);
 }
-.sw-lamp { width: 14px; height: 14px; border-radius: 50%; opacity: 0.22; transition: all 0.25s ease; }
+.sw-lamp { width: 13px; height: 13px; border-radius: 50%; opacity: 0.25; transition: all 0.25s ease; }
 .sw-r { background: #E63946; }
 .sw-a { background: #E9C46A; }
 .sw-g { background: #2ECC71; }
-.sw-lamp.active { opacity: 1; box-shadow: 0 0 12px currentColor; }
+.sw-lamp.active { opacity: 1; box-shadow: 0 0 10px currentColor; }
 .asphalt-lane-dash {
-  height: 4px; width: 100%; margin: 1.4rem 0 1.8rem;
-  background: repeating-linear-gradient(90deg, #E9C46A 0 28px, transparent 28px 48px);
-  opacity: 0.85;
+  height: 3px; width: 100%; margin: 1.4rem 0 1.8rem;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 22px, transparent 22px 38px);
+  opacity: 0.35;
 }
 .street-walk-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 2rem; align-items: start; }
-.street-stops-col { display: flex; flex-direction: column; gap: 1.4rem; padding-bottom: 1.5rem; }
+.street-stops-col { display: flex; flex-direction: column; gap: 1.15rem; padding-bottom: 1rem; }
 .sw-stop {
-  background: #1F2128; color: #ECE9E1; border: 1px solid rgba(255,255,255,0.12);
-  border-inline-start: 4px solid transparent; padding: 1.35rem 1.25rem; min-height: 145px; text-align: start;
-  display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; transition: all 0.22s ease;
-  opacity: 0.62;
+  background: var(--paper-card); color: var(--ink); border: 1px solid var(--rule-hair);
+  border-inline-start: 4px solid transparent; padding: 1.2rem 1.2rem; min-height: 132px; text-align: start;
+  display: flex; flex-direction: column; justify-content: center; gap: 0.32rem; transition: all 0.22s ease;
+  opacity: 0.68;
 }
-.sw-stop:hover, .sw-stop.active { opacity: 1; }
-.sw-stop:hover { background: #262932; }
-.sw-stop.active[data-color="red"] { border-inline-start-color: #E63946; background: #262226; }
-.sw-stop.active[data-color="amber"] { border-inline-start-color: #E9C46A; background: #272520; }
-.sw-stop.active[data-color="green"] { border-inline-start-color: #2ECC71; background: #1E2823; }
-.sw-num { font-size: 0.72rem; color: #E9C46A; font-weight: 700; letter-spacing: 0.06em; align-self: flex-start; text-align: start; }
-.sw-stop strong { font-family: var(--font-head-ar); font-size: 1.15rem; color: #FFFFFF; }
+.sw-stop:hover, .sw-stop.active { opacity: 1; background: var(--paper-card); }
+.sw-stop.active[data-color="red"] { border-inline-start-color: var(--sig-red); border-color: var(--rule); }
+.sw-stop.active[data-color="amber"] { border-inline-start-color: var(--sig-amber); border-color: var(--rule); }
+.sw-stop.active[data-color="green"] { border-inline-start-color: var(--sig-green); border-color: var(--rule); }
+.sw-num { font-size: 0.72rem; color: var(--sig-red-text); font-weight: 700; letter-spacing: 0.06em; align-self: flex-start; text-align: start; }
+.sw-stop strong { font-family: var(--font-head-ar); font-size: 1.14rem; color: var(--ink); }
 html[lang="en"] .sw-stop strong { font-family: var(--font-head-en); }
-.sw-stop span:last-child { font-size: 0.88rem; color: #C5C1B7; line-height: 1.65; }
+.sw-stop span:last-child { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.65; }
 .street-stage-card {
   position: sticky; top: 88px;
-  background: #1D1F25; border: 1px solid rgba(233,196,106,0.34); padding: 1.5rem;
+  background: var(--paper-card); border: 1.5px solid var(--rule); padding: 1.5rem;
   display: flex; flex-direction: column; justify-content: center; gap: 0.9rem;
 }
 .street-chart-box { position: relative; height: 255px; width: 100%; }
@@ -468,10 +488,41 @@ html[lang="en"] .pull-quote-en { display: none; }
   background: repeating-linear-gradient(-45deg, #E9C46A 0 12px, #141413 12px 24px);
 }
 
-/* Editorial Bands */
-.editorial-band { padding: 3.2rem 0; border-bottom: 1px solid var(--rule-hair); }
-.tinted-band { background: var(--paper-tint); }
+/* Editorial Bands (Calm Unified Paper Canvas — Only Reels Hub is Dark Cinema!) */
+.editorial-band { padding: 3rem 0; border-bottom: 1px solid var(--rule-hair); }
+.tinted-band { background: var(--paper); }
 .dark-band { background: #141518; color: #F2F0E8; }
+
+/* Human Print Signatures: Byline, Editor's Margin Note & Annotated Document Clipping */
+.story-byline {
+  display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+  font-size: 0.84rem; color: var(--ink-soft); margin: 0 0 1rem;
+  padding-bottom: 0.7rem; border-bottom: 1px solid var(--rule-hair);
+}
+.story-byline strong { color: var(--ink); font-weight: 700; }
+.editor-margin-note {
+  margin: 1.8rem 0; padding: 1.05rem 1.25rem; background: var(--paper-card);
+  border: 1px dashed var(--rule-hair); border-inline-start: 4px solid var(--sig-amber);
+}
+.editor-margin-note .emn-tag {
+  display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--sig-amber);
+  letter-spacing: 0.04em; margin-bottom: 0.35rem;
+}
+.editor-margin-note p {
+  margin: 0; font-family: var(--font-quote-ar); font-size: 1.18rem; line-height: 1.65; color: var(--ink);
+}
+html[lang="en"] .editor-margin-note p { font-family: var(--font-head-en); font-style: italic; font-size: 1.05rem; }
+.doc-clipping {
+  margin: 1.8rem 0; padding: 1.25rem 1.35rem; background: #FAF7EC; color: #161614;
+  border: 1px solid rgba(20,20,19,0.28); box-shadow: 4px 4px 0 rgba(20,20,19,0.08);
+}
+html[data-theme="obsidian"] .doc-clipping { background: #1E2026; color: #F2F0E8; border-color: rgba(242,240,232,0.22); }
+.doc-clipping-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  font-size: 0.74rem; font-weight: 800; color: var(--sig-red-text); border-bottom: 1px solid var(--rule-hair);
+  padding-bottom: 0.45rem; margin-bottom: 0.75rem;
+}
+.doc-clipping mark { background: rgba(233, 196, 106, 0.55); color: inherit; padding: 0 4px; font-weight: 700; }
 .dark-band .h-milan { color: #F2F0E8; }
 .dark-band .link-action { color: #FF7B7B; }
 .band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 1.9rem; flex-wrap: wrap; }
