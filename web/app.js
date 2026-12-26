@@ -501,7 +501,7 @@ function getSignalObj(id) {
 
 function formatSignalBadge(sigId) {
   const s = getSignalObj(sigId);
-  return `<span class="sign-badge ${s.color}">${isEn() ? s.en : s.ar}</span>`;
+  return `<span class="kicker ${s.color}">${isEn() ? s.en : s.ar}</span>`;
 }
 
 /* ---------- Theme, Low-Bandwidth, Language ---------- */
@@ -511,8 +511,8 @@ function applyTheme() {
   const btn = $("themeToggle");
   if (btn) {
     btn.textContent = state.theme === "obsidian"
-      ? t("الوضع الورقي", "Paper Mode")
-      : t("الوضع الليلي", "Dark Mode");
+      ? t("ورقي", "Paper")
+      : t("ليلي", "Dark");
   }
   if (state.scrollyChart) renderScrollyStep(state.activeStep);
 }
@@ -527,7 +527,9 @@ function applyLowBw() {
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = isEn() ? "ltr" : "rtl";
-  document.title = t("إشارة | ISHARA — رايحين لفين؟", "ISHARA | إشارة — Where are we headed?");
+  document.title = t("إشارة | ISHARA — رايحين لفين؟", "ISHARA — Which way out?");
+  const lt = $("langToggle");
+  if (lt) lt.textContent = isEn() ? "عربي" : "EN";
 
   document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
     el.textContent = el.getAttribute(isEn() ? "data-en" : "data-ar");
@@ -631,7 +633,6 @@ function renderFrontPage() {
     <article class="lead-main">
       ${formatSignalBadge(lead.signal)}
       <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
-      ${!isEn() && lead.titleEn ? `<p class="lead-title-en" dir="ltr">${esc(lead.titleEn)}</p>` : ""}
       <figure class="lead-figure" data-open-story="${lead.id}">
         <span class="motion-loop-pill"><i class="pulse-dot"></i><span>${t("ملف كروس ميديا حي", "LIVE CROSS-MEDIA DOSSIER")}</span></span>
         ${lead.motionLoopUrl
@@ -707,14 +708,14 @@ function renderBalanceBand() {
   const green = BASE_STORIES.find((s) => s.id === "green-coops");
   wrap.innerHTML = `
     <article class="mood-col indigo-top">
-      <span class="sign-badge indigo">${t("تقاطع طرق · ثقافة وكورة", "CROSSROADS · CULTURE & FOOTBALL")}</span>
+      <span class="kicker indigo">${t("تقاطع طرق · ثقافة وكورة", "CROSSROADS · CULTURE & FOOTBALL")}</span>
       <h3 data-open-story="${culture.id}">${esc(t(culture.titleAr, culture.titleEn))}</h3>
       <p>${esc(t(culture.dekAr, culture.dekEn))}</p>
       <blockquote class="mood-quote">${esc(t(culture.quoteAr, culture.quoteEn))}</blockquote>
       <button type="button" class="link-action" data-open-story="${culture.id}">${t("اقرأ القصة كاملة ←", "Read Full Story →")}</button>
     </article>
     <article class="mood-col green-top">
-      <span class="sign-badge green">${t("إشارة خضراء · تجارب نجحت", "GREEN LIGHT · WHAT WORKED")}</span>
+      <span class="kicker green">${t("إشارة خضراء · تجارب نجحت", "GREEN LIGHT · WHAT WORKED")}</span>
       <h3 data-open-story="${green.id}">${esc(t(green.titleAr, green.titleEn))}</h3>
       <p>${esc(t(green.dekAr, green.dekEn))}</p>
       <blockquote class="mood-quote">${esc(t(green.quoteAr, green.quoteEn))}</blockquote>
@@ -792,7 +793,7 @@ function openStory(id) {
 
   const sig = getSignalObj(st.signal);
   const badge = $("readerBadge");
-  badge.className = `sign-badge ${sig.color}`;
+  badge.className = `kicker ${sig.color}`;
   badge.textContent = isEn() ? sig.en : sig.ar;
   updateReaderFollowBtn();
 
@@ -804,7 +805,7 @@ function openStory(id) {
 
   const scrollyHtml = st.hasScrolly ? `
     <section class="scrolly-box">
-      <span class="sign-badge amber">${t("نموذج تفاعلي استرشادي · غرفة البيانات", "INTERACTIVE ILLUSTRATIVE MODEL · DATA LAB")}</span>
+      <span class="kicker amber">${t("نموذج تفاعلي استرشادي · غرفة البيانات", "INTERACTIVE ILLUSTRATIVE MODEL · DATA LAB")}</span>
       <h3 class="h-milan" style="margin-top:0.5rem;">${t("كيف يبتلع الانكماش الخفي وتضخم الأساسيات راتب الشهر؟", "How Shrinkflation & Essential Costs Drain a Monthly Paycheck")}</h3>
       <div class="scrolly-grid">
         <div class="step-list" id="scrollySteps">
@@ -828,7 +829,7 @@ function openStory(id) {
 
   const autopsyHtml = st.autopsy ? `
     <section class="autopsy-box">
-      <span class="sign-badge red">${t("تشريح الوثيقة التفاعلي", "INTERACTIVE DOCUMENT AUTOPSY")}</span>
+      <span class="kicker red">${t("تشريح الوثيقة التفاعلي", "INTERACTIVE DOCUMENT AUTOPSY")}</span>
       <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(st.autopsy.titleAr, st.autopsy.titleEn))}</h3>
       <div class="autopsy-grid">
         <div class="doc-excerpt-sheet" id="autopsyExcerpt">${isEn() ? st.autopsy.excerptEn : st.autopsy.excerptAr}</div>
@@ -842,7 +843,7 @@ function openStory(id) {
 
   const baHtml = st.beforeAfter ? `
     <section class="ba-box">
-      <span class="sign-badge red">${t("مقارنة تفاعلية · قبل / بعد", "INTERACTIVE BEFORE / AFTER")}</span>
+      <span class="kicker red">${t("مقارنة تفاعلية · قبل / بعد", "INTERACTIVE BEFORE / AFTER")}</span>
       <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(st.beforeAfter.titleAr, st.beforeAfter.titleEn))}</h3>
       <div class="ba-stage">
         <div class="ba-panel ba-after">
@@ -862,7 +863,7 @@ function openStory(id) {
 
   const timelineHtml = st.timeline ? `
     <section class="street-timeline">
-      <span class="sign-badge amber">${t("الخط الزمني بالمحطات", "STREET-SIGN TIMELINE")}</span>
+      <span class="kicker amber">${t("الخط الزمني بالمحطات", "STREET-SIGN TIMELINE")}</span>
       <ul class="timeline-list">
         ${st.timeline.map((item) => `
           <li class="timeline-item">
@@ -1248,7 +1249,7 @@ function drawStoryCard() {
   ctx.fillRect(140, H - 280, W - 280, 2);
   ctx.fillStyle = fg;
   ctx.font = "700 44px 'Milan Display', 'Readex Pro', sans-serif";
-  ctx.fillText("إشارة.. رايحين لفين؟", W / 2, H - 195);
+  ctx.fillText(t("إشارة.. رايحين لفين؟", "ISHARA — Which way out?"), W / 2, H - 195);
   ctx.fillStyle = mute;
   ctx.font = "600 26px 'IBM Plex Mono', monospace";
   ctx.fillText("ISHARA-MEDIA.PAGES.DEV  ·  OPEN EVIDENCE", W / 2, H - 130);
@@ -1332,7 +1333,7 @@ function openEvidenceModal() {
 
 function openCharterModal() {
   const html = `
-    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. رايحين لفين؟", "ISHARA — Where are we headed?")}</h3>
+    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. رايحين لفين؟", "ISHARA — Which way out?")}</h3>
     <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
     <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
     <ul>
@@ -1719,9 +1720,13 @@ function init() {
     renderFrontPage();
     updateContextBar();
   });
-  $("clearSearch").addEventListener("click", resetFilters);
+  $("clearSearch").addEventListener("click", () => {
+    resetFilters();
+    $("searchBar").classList.add("hidden");
+  });
   $("clearFilterBtn").addEventListener("click", resetFilters);
   $("logoHome").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  if ($("miniHome")) $("miniHome").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   // Numbers tabs
   document.querySelectorAll("#numTabs .ntab").forEach((btn) => {
