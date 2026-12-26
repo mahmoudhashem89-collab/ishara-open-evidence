@@ -761,9 +761,24 @@ function renderFrontPage() {
     </div>
   `;
 
-  gridWrap.innerHTML = gridList.map((st) => `
-    <article class="story-card">
-      ${formatSignalBadge(st.signal)}
+  gridWrap.innerHTML = gridList.map((st, idx) => {
+    // Editorial Asymmetry: Satirical cultural column renders as clean text-only print card!
+    if (st.id === "ramadan-compounds") {
+      return `
+        <article class="story-card story-text-only">
+          ${formatSignalBadge(st.signal)}
+          <h3 data-open-story="${st.id}" style="margin-top:0.55rem;">${esc(t(st.titleAr, st.titleEn))}</h3>
+          <blockquote class="text-only-quote">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>
+          <p>${esc(t(st.dekAr, st.dekEn))}</p>
+          <div class="story-card-foot">
+            <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
+            <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ الزاوية ←", "Read Column →")}</button>
+          </div>
+        </article>`;
+    }
+    const wideCls = idx === 0 && gridList.length >= 3 ? "story-wide" : "";
+    return `
+    <article class="story-card ${wideCls}">
       <div class="story-card-img-wrap">
         ${st.motionLoopUrl
           ? `<video class="story-card-img" src="${assetUrl(st.motionLoopUrl)}" poster="${assetUrl(st.image)}" autoplay muted loop playsinline data-open-story="${st.id}"></video>`
@@ -771,14 +786,17 @@ function renderFrontPage() {
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة القصة]", "[Lite Mode: Story image hidden]")}</div>
         ${st.creditAr ? `<div class="photo-credit"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
       </div>
-      <h3 data-open-story="${st.id}">${esc(t(st.titleAr, st.titleEn))}</h3>
-      <p>${esc(t(st.dekAr, st.dekEn))}</p>
-      <div class="story-card-foot">
-        <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
-        <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ المزيد ←", "Read More →")}</button>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;width:100%;">
+        ${formatSignalBadge(st.signal)}
+        <h3 data-open-story="${st.id}" style="margin-top:0.35rem;">${esc(t(st.titleAr, st.titleEn))}</h3>
+        <p>${esc(t(st.dekAr, st.dekEn))}</p>
+        <div class="story-card-foot">
+          <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
+          <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ المزيد ←", "Read More →")}</button>
+        </div>
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  }).join("");
 
   bindStoryTriggers(leadWrap);
   bindStoryTriggers(gridWrap);
@@ -1006,12 +1024,42 @@ function openStory(id) {
     </div>
   ` : "";
 
+  const marginNoteHtml = `
+    <aside class="editor-margin-note">
+      <span class="emn-tag">${t("هامش المحرر · من كواليس التغطية", "EDITOR'S MARGIN NOTE")}</span>
+      <p>${esc(t(
+        st.id === "shrinkflation"
+          ? "ملحوظة من غرفة التحرير: حين قارنّا أوزان 12 سلعة أساسية على الأرفف هذا الشهر، اكتشفنا أن 8 عبوات حافظت على نفس الشكل والألوان بينما تراجع الوزن الصافي بصمت بين 10% و20%."
+          : st.id === "national-tv"
+          ? "ملحوظة من غرفة التحرير: الأرشيف الدرامي والموسيقي داخل ماسبيرو ثروة عامة لا تُقدّر بثمن — المشكلة ليست في وجود الإعلام العام بل في غياب الشفافية والمحاسبة."
+          : "ملحوظة من غرفة التحرير: كل تفصيلة في هذا الملف قابلة للتحديث المستمر بمشاركات القراء والشهود عبر قناة «ابعتلنا إشارة».",
+        st.id === "shrinkflation"
+          ? "Newsroom note: When we checked 12 everyday shelf items this month, 8 kept identical box art while quietly dropping 10–20% in net weight."
+          : "Newsroom note: This is a living dossier—readers and witnesses can submit updates safely via 'Send a Tip'."
+      ))}</p>
+    </aside>`;
+
+  const docClippingHtml = st.id === "shrinkflation" ? `
+    <div class="doc-clipping">
+      <div class="doc-clipping-head">
+        <span>${t("قصاصة من الوثيقة الرسمية · CAPMAS HIECS 2023/2024", "OFFICIAL DOCUMENT EXCERPT · CAPMAS HIECS 2023/2024")}</span>
+        <span class="num" dir="ltr">EV-001</span>
+      </div>
+      <p style="margin:0;font-size:0.92rem;line-height:1.75;">
+        ${t(
+          "«يستحوذ بند الطعام والشراب على <mark>40.2%</mark> من إجمالي إنفاق الأسرة المصرية بالمتوسط، وترتفع النسبة إلى <mark>50.6%</mark> لدى أفقر 20% من الأسر مقابل <mark>25.4%</mark> فقط لدى الشريحة الأعلى إنفاقًا، بينما تلتهم بنود الغذاء والسكن والصحة مجتمعة <mark>69.7%</mark> من الميزانية.»",
+          "“Food & beverages absorb <mark>40.2%</mark> of average Egyptian household spending, climbing to <mark>50.6%</mark> for the poorest 20% versus <mark>25.4%</mark> for the top tier—with food, housing & health combined reaching <mark>69.7%</mark>.”"
+        )}
+      </p>
+    </div>` : "";
+
   reader.innerHTML = `
     <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
     <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
-    <div class="story-meta">
+    <div class="story-byline">
+      <span>${t("كتب:", "By")} <strong>${t("محمود هاشم · غرفة تحرير إشارة (القاهرة)", "Mahmoud Hashem · ISHARA Newsroom (Cairo)")}</strong></span> ·
       <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
-      <span>${esc(t(st.dateAr, st.dateEn))}</span> ·
+      <span>${t("آخر تحديث:", "Updated:")} ${esc(t(st.dateAr, st.dateEn))}</span> ·
       <span>${esc(t(st.readAr, st.readEn))}</span>
     </div>
     <p class="lead-dek">${esc(t(st.dekAr, st.dekEn))}</p>
@@ -1030,6 +1078,8 @@ function openStory(id) {
     </figure>
 
     ${renderedBody}
+    ${docClippingHtml}
+    ${marginNoteHtml}
 
     ${baHtml}
     ${scrollyHtml}
@@ -1768,34 +1818,37 @@ function renderStreetWalk(idx) {
     const v = visualStops[idx];
     stage.innerHTML = `
       <span class="kicker ${activeCol === "green" ? "green" : "amber"}">${v.badge}</span>
-      <h3 class="h-milan" style="color:#F7F5EF;margin:0;">${v.title}</h3>
-      <img class="ishara-print-photo" src="${assetUrl(v.img)}" alt="${v.title}" style="width:100%;height:200px;object-fit:cover;border:1px solid rgba(255,255,255,0.16);" />
-      <p style="margin:0;font-size:0.86rem;color:#C5C1B7;line-height:1.7;">${v.text}</p>
-      <button type="button" class="link-action" style="color:#E9C46A;" data-open-story="${v.id}">${v.btn}</button>
+      <h3 class="h-milan" style="margin:0;">${v.title}</h3>
+      <img class="ishara-print-photo" src="${assetUrl(v.img)}" alt="${v.title}" style="width:100%;height:200px;object-fit:cover;border:1px solid var(--rule-hair);" />
+      <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);line-height:1.7;">${v.text}</p>
+      <button type="button" class="link-action" data-open-story="${v.id}">${v.btn}</button>
     `;
     bindStoryTriggers(stage);
     return;
   }
 
   stage.innerHTML = `
-    <span class="kicker ${idx === 0 ? "red-light" : "amber"}">${idx === 0 ? t("محطة 01 · بيانات CAPMAS 2023/24", "STOP 01 · CAPMAS 2023/24 DATA") : t("محطة 04 · دراسة البنك الدولي لزحام القاهرة", "STOP 04 · WORLD BANK CAIRO STUDY")}</span>
+    <span class="kicker ${idx === 0 ? "red" : "amber"}">${idx === 0 ? t("محطة 01 · بيانات CAPMAS 2023/24", "STOP 01 · CAPMAS 2023/24 DATA") : t("محطة 04 · دراسة البنك الدولي لزحام القاهرة", "STOP 04 · WORLD BANK CAIRO STUDY")}</span>
     <div class="street-chart-box"><canvas id="streetWalkCanvas"></canvas></div>
-    <button type="button" class="link-action" style="color:#E9C46A;" data-open-story="${idx === 0 ? "shrinkflation" : "commute-hours"}">${idx === 0 ? t("افتح تحقيق الغلاء الكامل ←", "Open Full Cost-of-Living Dossier →") : t("افتح ملف ساعات الطريق ←", "Open Full Commute Dossier →")}</button>
+    <button type="button" class="link-action" data-open-story="${idx === 0 ? "shrinkflation" : "commute-hours"}">${idx === 0 ? t("افتح تحقيق الغلاء الكامل ←", "Open Full Cost-of-Living Dossier →") : t("افتح ملف ساعات الطريق ←", "Open Full Commute Dossier →")}</button>
   `;
   bindStoryTriggers(stage);
 
   const ctx = $("streetWalkCanvas");
   if (!ctx || typeof Chart === "undefined") return;
+  const isDark = state.theme === "obsidian";
+  const swTick = isDark ? "#ECE9E1" : "#1A1A18";
+  const swGrid = isDark ? "rgba(255,255,255,0.1)" : "rgba(18,18,17,0.1)";
   const cfg = idx === 0 ? {
     labels: isEn() ? ["Poorest 20%", "National Avg", "Top Bracket"] : ["أفقر 20%", "المتوسط الوطني", "الشريحة الأعلى"],
     data: [50.6, 40.2, 25.4],
     label: isEn() ? "% of Household Budget Spent on Food (CAPMAS)" : "نسبة الإنفاق على الغذاء من ميزانية الأسرة (CAPMAS)",
-    colors: ["#E63946", "#E9C46A", "#64748B"]
+    colors: ["#C82828", "#C98A1B", "#52524E"]
   } : {
     labels: isEn() ? ["Wasted Time & Delays", "Health / Emissions", "Fuel & Other"] : ["الوقت المهدر والتأخير", "الكلفة الصحية والعوادم", "الوقود وبنود أخرى"],
     data: [50, 19, 31],
     label: isEn() ? "Breakdown of Cairo Congestion Cost (% — World Bank)" : "توزيع كلفة زحام القاهرة (% — البنك الدولي)",
-    colors: ["#E9C46A", "#E63946", "#64748B"]
+    colors: ["#C98A1B", "#C82828", "#52524E"]
   };
 
   state.streetChart = new Chart(ctx, {
@@ -1804,10 +1857,10 @@ function renderStreetWalk(idx) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#ECE9E1" } } },
+      plugins: { legend: { labels: { color: swTick } } },
       scales: {
-        x: { ticks: { color: "#ECE9E1" }, grid: { color: "rgba(255,255,255,0.08)" } },
-        y: { beginAtZero: true, max: 60, ticks: { color: "#ECE9E1" }, grid: { color: "rgba(255,255,255,0.08)" } }
+        x: { ticks: { color: swTick }, grid: { color: swGrid } },
+        y: { beginAtZero: true, max: 60, ticks: { color: swTick }, grid: { color: swGrid } }
       }
     }
   });
@@ -1955,6 +2008,10 @@ function init() {
   }
   bindStoryTriggers(document);
   syncSupabase();
+
+  // Support deep-link ?story=<id> from standalone SEO pages directly into the full interactive Reader!
+  const urlStory = new URLSearchParams(location.search).get("story");
+  if (urlStory) openStory(urlStory);
 
   // Road-line scroll progress + Living-Street Traffic-Light Rail sync
   const railStops = Array.from(document.querySelectorAll(".rail-stop"));
