@@ -146,7 +146,7 @@ const BASE_STORIES = [
     dateEn: "Dec 26, 2026",
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
-    image: "assets/ISHARA_Slide_01_Cover_Accessible.png",
+    image: "assets/art_receipt_loupe.jpg",
     slides: [
       "assets/ISHARA_Slide_01_Cover_Accessible.png",
       "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
@@ -360,7 +360,7 @@ const BASE_STORIES = [
     dateEn: "Dec 21, 2026",
     readAr: "4 دقائق قراءة",
     readEn: "4 min read",
-    image: "assets/art_receipt_loupe.jpg",
+    image: "assets/ISHARA_Slide_01_Cover_Accessible.png",
     quoteAr: "«الوقت هو العملة الوحيدة اللي مبتتعوضش — والمدينة العادلة بتقيس نفسها بزمن المشوار.»",
     quoteEn: "“Time is the one currency you never earn back—a fair city measures itself by commute time.”",
     bodyAr: [
@@ -404,14 +404,15 @@ const NUMBERS_DATA = {
     ]
   },
   commute: {
-    kpi: "2.5–3.5h",
+    kpiAr: "2.5–3.5 ساعة",
+    kpiEn: "2.5–3.5h",
     titleAr: "ساعات يومية تُهدر في التنقل بالمدن الكبرى ذات الكثافة العالية",
     titleEn: "Daily hours lost commuting in high-density metro areas",
     noteAr: "ما يعادل أكثر من شهر كامل من ساعات العمل كل عام يضيع في الطريق — وهو ما يُعرف في أبحاث المدن بـ«الفقر الزمني».",
     noteEn: "Equivalent to more than an entire working month lost on the road every year—known in urban research as time poverty.",
     bars: [
-      { labelAr: "زمن الرحلة اليومية بالمواصلات غير المنتظمة (ذهاب وعودة)", labelEn: "Round-trip commute via unscheduled transit", val: "180 min", pct: 86, cls: "red" },
-      { labelAr: "زمن نفس المسافة عند وجود مسار نقل عام مخصص", labelEn: "Same corridor with dedicated rapid transit", val: "55 min", pct: 28, cls: "ink" }
+      { labelAr: "زمن الرحلة اليومية بالمواصلات غير المنتظمة (ذهاب وعودة)", labelEn: "Round-trip commute via unscheduled transit", valAr: "180 دقيقة", valEn: "180 min", pct: 86, cls: "red" },
+      { labelAr: "زمن نفس المسافة عند وجود مسار نقل عام مخصص", labelEn: "Same corridor with dedicated rapid transit", valAr: "55 دقيقة", valEn: "55 min", pct: 28, cls: "ink" }
     ]
   }
 };
@@ -500,18 +501,26 @@ function applyLanguage() {
   }
 }
 
-/* ---------- 12 Traffic Signs Navigation Bar ---------- */
+/* ---------- 12 Traffic Signs Navigation Bar (7 Primary Visible + +6 More Atlas Trigger = Zero Clipping!) ---------- */
+const PRIMARY_NAV_IDS = ["all", "red", "amber", "workzone", "bump", "cross", "green"];
+
 function renderSignalsBar() {
   const nav = $("signalsBar");
   if (!nav) return;
-  nav.innerHTML = SIGNALS.map((s) => `
+  const primary = SIGNALS.filter((s) => PRIMARY_NAV_IDS.includes(s.id));
+  const extraActive = !PRIMARY_NAV_IDS.includes(state.activeSignal);
+  nav.innerHTML = primary.map((s) => `
     <button type="button" class="sig-btn ${state.activeSignal === s.id ? "active" : ""}" data-sig="${s.id}">
       ${s.svg}
       <span>${isEn() ? s.en : s.ar}</span>
     </button>
-  `).join("");
+  `).join("") + `
+    <button type="button" class="sig-btn ${extraActive ? "active" : ""}" id="moreSignsBtn">
+      <span>${t("+ كل الإشارات (12)", "+ All 12 Signs")}</span>
+    </button>
+  `;
 
-  nav.querySelectorAll(".sig-btn").forEach((btn) => {
+  nav.querySelectorAll(".sig-btn[data-sig]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeSignal = btn.dataset.sig;
       renderSignalsBar();
@@ -519,6 +528,8 @@ function renderSignalsBar() {
       updateContextBar();
     });
   });
+  const moreBtn = $("moreSignsBtn");
+  if (moreBtn) moreBtn.addEventListener("click", openAtlasModal);
   updateContextBar();
 }
 
@@ -618,7 +629,7 @@ function renderFrontPage() {
     <article class="story-card">
       ${formatSignalBadge(st.signal)}
       <div class="story-card-img-wrap">
-        <img class="story-card-img" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
+        <img class="story-card-img ${/ISHARA_Slide_/.test(st.image) ? "is-slide" : ""}" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة القصة]", "[Lite Mode: Story image hidden]")}</div>
       </div>
       <h3 data-open-story="${st.id}">${esc(t(st.titleAr, st.titleEn))}</h3>
@@ -664,22 +675,26 @@ function renderNumbersStage() {
   const stage = $("numbersStage");
   if (!stage) return;
   const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
+  const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
   stage.innerHTML = `
     <div>
-      <span class="num-kpi" dir="ltr">${esc(d.kpi)}</span>
+      <span class="num-kpi" ${d.kpiAr && !isEn() ? "" : 'dir="ltr"'}>${esc(kpiText)}</span>
       <h3 class="h-milan" style="margin-top:0.2rem;">${esc(t(d.titleAr, d.titleEn))}</h3>
       <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);line-height:1.78;">${esc(t(d.noteAr, d.noteEn))}</p>
     </div>
     <div class="num-bars">
-      ${d.bars.map((b) => `
+      ${d.bars.map((b) => {
+        const valText = b.valAr ? t(b.valAr, b.valEn) : b.val;
+        return `
         <div class="nbar-row">
           <div class="nbar-label">
             <span>${esc(t(b.labelAr, b.labelEn))}</span>
-            <span class="num" dir="ltr">${esc(b.val)}</span>
+            <span class="num" ${b.valAr && !isEn() ? "" : 'dir="ltr"'}>${esc(valText)}</span>
           </div>
           <div class="nbar-track"><div class="nbar-fill ${b.cls}" style="width:${b.pct}%;"></div></div>
         </div>
-      `).join("")}
+      `;
+      }).join("")}
     </div>
   `;
 }
@@ -1098,17 +1113,26 @@ function openAtlasModal() {
     <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(g.ar, g.en))}</h3>
     <div class="atlas-grid">
       ${SIGNALS.filter((s) => s.group === g.key).map((s) => `
-        <div class="atlas-card">
+        <button type="button" class="atlas-card" data-atlas-sig="${s.id}" style="width:100%;">
           ${s.svg}
           <div>
             <strong>${esc(t(s.ar, s.en))}</strong>
             <p>${esc(t(s.descAr, s.descEn))}</p>
           </div>
-        </div>
+        </button>
       `).join("")}
     </div>
   `).join("");
   openUtilityModal(t("دليل الإشارات المرورية الـ 12 في إشارة", "ISHARA 12-Traffic-Sign Editorial Atlas"), html);
+  $("utilityBody").querySelectorAll("[data-atlas-sig]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeSignal = btn.dataset.atlasSig;
+      closeAllModals();
+      renderSignalsBar();
+      renderFrontPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 }
 
 function openEvidenceModal() {
