@@ -139,7 +139,7 @@ const BASE_STORIES = [
     domainAr: "المعيشة والأسعار",
     domainEn: "Cost of Living",
     titleAr: "لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟",
-    titleEn: "WHEN DID RISING PRICES STOP BEING A “WAVE” AND BECOME THE SYSTEM?",
+    titleEn: "When Did Rising Prices Stop Being a “Wave” and Become the System?",
     dekAr: "كيف تحوّل «الانكماش الخفي للوزن» وتغيير أحجام العبوات من حيلة تجارية عابرة إلى قاعدة يومية تلتهم راتبك قبل منتصف الشهر؟ ملف حي بالبيانات والوثائق ومحاكاة تفاعلية لميزانية البيت.",
     dekEn: "How shrinkflation and quiet package downsizing evolved from a temporary retail tactic into a daily system draining household paychecks—with an interactive budget model and open data.",
     dateAr: "26 ديسمبر 2026",
@@ -637,9 +637,8 @@ function renderFrontPage() {
       ${formatSignalBadge(lead.signal)}
       <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
       <figure class="lead-figure" data-open-story="${lead.id}">
-        <span class="motion-loop-pill"><i class="pulse-dot"></i><span>${t("ملف كروس ميديا حي", "LIVE CROSS-MEDIA DOSSIER")}</span></span>
         ${lead.motionLoopUrl
-          ? `<video src="${esc(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
+          ? `<video src="${assetUrl(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
           : `<img class="ishara-print-photo" src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />`}
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: تم إخفاء صورة الملف الرئيسي]", "[Lite Mode: Lead story artwork hidden]")}</div>
         <figcaption class="photo-credit">
@@ -1685,13 +1684,27 @@ function init() {
   bindStoryTriggers(document);
   syncSupabase();
 
-  // Road-line scroll progress indicator
+  // Road-line scroll progress + Living-Street Traffic-Light Rail sync
+  const railStops = Array.from(document.querySelectorAll(".rail-stop"));
   const updateRoadProgress = () => {
     const fill = $("roadProgressFill");
-    if (!fill) return;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
-    fill.style.width = `${pct}%`;
+    if (fill) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      fill.style.width = `${pct}%`;
+    }
+    if (railStops.length) {
+      let current = railStops[0];
+      for (const link of railStops) {
+        const sec = document.getElementById(link.dataset.stop);
+        if (sec && sec.getBoundingClientRect().top <= 240) current = link;
+      }
+      railStops.forEach((l) => l.classList.toggle("active", l === current));
+      const lamp = current.dataset.lamp || "red";
+      if ($("lampRed")) $("lampRed").classList.toggle("active", lamp === "red");
+      if ($("lampAmber")) $("lampAmber").classList.toggle("active", lamp === "amber");
+      if ($("lampGreen")) $("lampGreen").classList.toggle("active", lamp === "green");
+    }
   };
   window.addEventListener("scroll", updateRoadProgress, { passive: true });
   updateRoadProgress();
