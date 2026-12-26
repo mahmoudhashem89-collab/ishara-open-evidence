@@ -1,5 +1,7 @@
 // ISHARA | إشارة — V3 Street-First Editorial Engine + Live Supabase CMS + WordPress Bridge
 
+const ASSET_BASE = (document.currentScript && document.currentScript.src) ? new URL(".", document.currentScript.src).href : "";
+const assetUrl = (p) => /^https?:\/\//.test(p) ? p : ASSET_BASE + p;
 const SUPABASE_URL = "https://ruhivzdmtguzthjzlhqc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lY6zbb7EkS9MkEiCcKqAeQ_nsIQm_dB";
 
@@ -46,8 +48,8 @@ let STORIES = [
     titleEn: "WHEN DID RISING PRICES STOP BEING A \"WAVE\" AND BECOME <em>the system?</em>",
     standfirstAr: "الموجة تمرّ ثم تستقر الأسعار. حين يقفز الرقم كل شهر ولا يعود أبدًا، ويصغر حجم العبوة داخل نفس الغلاف، فنحن أمام إعادة هندسة كاملة لقواعد البقاء اليومي.",
     standfirstEn: "A wave passes and prices settle. When numbers climb every month and never retreat while portions shrink inside the same wrapper, everyday survival is being redesigned.",
-    image: "assets/art_receipt_loupe.jpg",
-    slides: ["assets/ISHARA_Slide_01_Cover_Accessible.png", "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png", "assets/ISHARA_Slide_03_Final_IG.png"],
+    image: assetUrl("assets/art_receipt_loupe.jpg"),
+    slides: [assetUrl("assets/ISHARA_Slide_01_Cover_Accessible.png"), assetUrl("assets/ISHARA_Slide_02_Shrinkflation_Accessible.png"), assetUrl("assets/ISHARA_Slide_03_Final_IG.png")],
     quoteAr: "«قبل أن يرتفع الرقم في الفاتورة، تصغر الحصة داخل نفس الغلاف.»",
     quoteEn: "“Before the price climbs on the receipt, the portion shrinks inside the same wrapper.”",
     bodyAr: [
@@ -69,7 +71,7 @@ let STORIES = [
     titleEn: "WHY DO PEOPLE TURN OFF THE REMOTE? <em>the national TV nobody watches</em>",
     standfirstAr: "أنت لم تقاطع القنوات الوطنية بقرار سياسي؛ أنت فقط أطفأت الشاشة لأنها لم تعد تشرح لك يومك — ومع ذلك ما زلت تدفع فاتورتها مرتين.",
     standfirstEn: "You didn't boycott public television with a political statement; you turned it off because your day disappeared from the screen.",
-    image: "assets/art_tv_remote.jpg",
+    image: assetUrl("assets/art_tv_remote.jpg"),
     slides: [],
     quoteAr: "«الجمهور لا يهجر الشاشة لأنه ملّ الأخبار؛ يهجرها حين يرى أن يومه غير موجود فيها.»",
     quoteEn: "“Audiences don't abandon screens out of boredom—they leave when their own lives vanish from them.”",
@@ -91,7 +93,7 @@ let STORIES = [
     titleEn: "ENCRYPTED JOY: <em>how football moved behind a paywall</em>",
     standfirstAr: "من مقاعد الدرجة الثالثة وشاشات البث المفتوح إلى اشتراكات سنوية تفوق دخل أسرة كاملة: كيف تحولت أكثر لعبة شعبية في العالم إلى سلعة مشفّرة؟",
     standfirstEn: "From open broadcasts to escalating subscription packages: how the world's working-class game became a paywalled luxury.",
-    image: "assets/art_traffic_signal.jpg",
+    image: assetUrl("assets/art_traffic_signal.jpg"),
     slides: [],
     quoteAr: "«حين تُغلق حتى الفرجة بتذكرة واشتراك، يصبح الفضاء العام امتيازًا لمن يدفع أكثر.»",
     quoteEn: "“When even joy is paywalled, the public square becomes a toll zone.”",
@@ -112,7 +114,7 @@ let STORIES = [
     titleEn: "THE RIGHT TO REST: <em>why sleeping 8 hours feels like guilt</em>",
     standfirstAr: "بين ساعات المواصلات المنهوبة، وثقافة «العمل الجانبي»، وإرهاق المتابعة الدائمة.. كيف تحوّلت الراحة الطبيعية إلى تهمة بالتقصير؟",
     standfirstEn: "Between stolen commute hours and hustle-culture pressure, how did ordinary human rest turn into guilt?",
-    image: "assets/art_traffic_signal.jpg",
+    image: assetUrl("assets/art_traffic_signal.jpg"),
     slides: [],
     quoteAr: "«إقناع العامل أن الإرهاق دليل نجاح هو أرخص وسيلة لسرقة وقته.»",
     quoteEn: "“Convincing workers that exhaustion equals virtue is the cheapest way to steal their time.”",
@@ -133,7 +135,7 @@ let STORIES = [
     titleEn: "TOXIC AIR: <em>who pays the climate bill first?</em>",
     standfirstAr: "موجات الحر والغبار الصناعي لا تتوزع بالتساوي على خريطة المدينة؛ الأحياء الأقل حظًا في الأشجار والخدمات تدفع الفاتورة الصحية أولًا.",
     standfirstEn: "Heatwaves and industrial emissions never fall evenly across the city map.",
-    image: "assets/art_receipt_loupe.jpg",
+    image: assetUrl("assets/art_receipt_loupe.jpg"),
     slides: [],
     quoteAr: "«العدالة البيئية تبدأ من سؤال بسيط: من يتنفس هواءً نظيفًا ومن يعيش بجوار المدخنة؟»",
     quoteEn: "“Environmental justice starts with one question: who breathes clean air and who lives beside the smokestack?”",
@@ -153,7 +155,7 @@ let STORIES = [
     titleEn: "DIRECT-BUY CO-OPS: <em>how neighborhoods broke middleman chains</em>",
     standfirstAr: "بعيدًا عن النصائح الفردية المستحيلة: تجارب حقيقية لتعاونيات استهلاكية وزراعية ربطت المزارع بالحي مباشرة وخفّضت الفاتورة.",
     standfirstEn: "Real cooperative supply experiments connecting small farmers directly with urban neighborhoods.",
-    image: "assets/art_receipt_loupe.jpg",
+    image: assetUrl("assets/art_receipt_loupe.jpg"),
     slides: [],
     quoteAr: "«التضامن المنظّم ليس شعارًا.. إنه آلية اقتصادية حقيقية تحمي الناس.»",
     quoteEn: "“Organized solidarity is not a slogan—it is a practical economic shield.”",
@@ -168,7 +170,7 @@ let STORIES = [
 
 const NUMBERS_DATA = {
   food: {
-    img: "assets/ISHARA_Slide_03_Final_IG.png",
+    img: assetUrl("assets/ISHARA_Slide_03_Final_IG.png"),
     big: "45–65%",
     headAr: "من مصروف الأسر الأقل دخلًا يذهب للغذاء والطاقة وحدهما",
     headEn: "of low-income household budgets go strictly to food & energy",
@@ -180,7 +182,7 @@ const NUMBERS_DATA = {
     src: "المصدر: تقارير البنك الدولي (World Bank) ومنظمة العمل الدولية (ILO) — قيد التدقيق الميداني EV-001"
   },
   broadcast: {
-    img: "assets/art_tv_remote.jpg",
+    img: assetUrl("assets/art_tv_remote.jpg"),
     big: "2×",
     headAr: "تدفع فاتورة الشاشة مرتين: رسوم عامة + اشتراكات منصات تجارية",
     headEn: "Paying twice: public levies plus commercial streaming subscriptions",
@@ -192,7 +194,7 @@ const NUMBERS_DATA = {
     src: "المصدر: قيد التوثيق EV-002 وEV-003 في غرفة الأدلة المفتوحة"
   },
   commute: {
-    img: "assets/art_traffic_signal.jpg",
+    img: assetUrl("assets/art_traffic_signal.jpg"),
     big: "3 س+",
     headAr: "متوسط ساعات يومية تضيع في الطريق لآلاف العاملين بالمدن الكبرى",
     headEn: "Hours lost daily in congested commutes across major cities",
@@ -432,7 +434,7 @@ function openCmsDashboard() {
         standfirst_ar: fd.get("standfirst_ar"),
         body_ar: fd.get("body_ar"),
         pull_quote_ar: fd.get("pull_quote_ar") || "",
-        cover_image_url: fd.get("cover_image_url") || "assets/art_traffic_signal.jpg",
+        cover_image_url: fd.get("cover_image_url") || assetUrl("assets/art_traffic_signal.jpg"),
         status: "published"
       });
       STORIES.unshift({
@@ -446,7 +448,7 @@ function openCmsDashboard() {
         standfirstAr: fd.get("standfirst_ar"),
         bodyAr: String(fd.get("body_ar")).split(/\n+/).filter(Boolean),
         quoteAr: fd.get("pull_quote_ar") || "",
-        image: fd.get("cover_image_url") || "assets/art_traffic_signal.jpg",
+        image: fd.get("cover_image_url") || assetUrl("assets/art_traffic_signal.jpg"),
         readMin: 4
       });
       renderFrontPage();
@@ -478,7 +480,7 @@ function openCmsDashboard() {
           titleEn: "",
           standfirstAr: cleanText,
           bodyAr: [(p.content?.rendered || "").replace(/<[^>]+>/g, "").trim()],
-          image: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "assets/art_traffic_signal.jpg",
+          image: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || assetUrl("assets/art_traffic_signal.jpg"),
           readMin: 4
         });
       }
@@ -635,7 +637,7 @@ async function hydrateLive() {
             standfirstAr: a.standfirst_ar,
             bodyAr: String(a.body_ar || "").split(/\n+/).filter(Boolean),
             quoteAr: a.pull_quote_ar || "",
-            image: a.cover_image_url || "assets/art_traffic_signal.jpg",
+            image: a.cover_image_url || assetUrl("assets/art_traffic_signal.jpg"),
             readMin: a.read_minutes || 4,
             evidence: a.evidence_codes || []
           });
