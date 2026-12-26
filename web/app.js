@@ -294,10 +294,10 @@ const BASE_STORIES = [
     dateEn: "Dec 24, 2026",
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
-    image: "assets/art_traffic_signal.jpg",
+    image: "assets/photos/cairo_delivery_rider.jpg",
     audioQuoteUrl: "assets/audio/quote_riders.mp3",
-    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
-    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
+    creditAr: "تصوير تحريري وثائقي · وسط القاهرة عند الغسق · إشارة",
+    creditEn: "Editorial documentary photography · Downtown Cairo at dusk · ISHARA",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
     quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
     bodyAr: [
@@ -429,13 +429,15 @@ const BASE_STORIES = [
 const NUMBERS_DATA = {
   food: {
     kpi: "50.6%",
-    titleAr: "من إنفاق أفقر 20% من الأسر المصرية يذهب للغذاء وحده (CAPMAS 2023/24)",
-    titleEn: "Of spending by Egypt's poorest 20% goes to food alone (CAPMAS 2023/24)",
-    noteAr: "بحسب مسح الدخل والإنفاق الرسمي، يبلغ المتوسط العام للغذاء 40.2% (و69.7% بإضافة السكن والصحة)، بينما ينخفض إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
-    noteEn: "Per CAPMAS HIECS 2023/24, national food spending averages 40.2% (69.7% with housing & health), falling to 25.4% for the highest-spending tier.",
+    titleAr: "من إنفاق أفقر 20% من الأسر المصرية يذهب للغذاء وحده",
+    titleEn: "Of spending by Egypt's poorest 20% goes to food alone",
+    noteAr: "يبلغ المتوسط الوطني للغذاء 40.2% (و69.7% بإضافة السكن والصحة)، بينما ينخفض إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
+    noteEn: "National food spending averages 40.2% (69.7% with housing & health), falling to 25.4% for the highest-spending tier.",
+    sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
+    sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
     bars: [
-      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر (CAPMAS)", labelEn: "Food share for poorest 20% (CAPMAS)", val: "50.6%", pct: 76, cls: "red" },
-      { labelAr: "المتوسط الوطني للغذاء والشراب (CAPMAS)", labelEn: "National average food share (CAPMAS)", val: "40.2%", pct: 60, cls: "ink" },
+      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر", labelEn: "Food share for poorest 20%", val: "50.6%", pct: 76, cls: "red" },
+      { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 60, cls: "ink" },
       { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "25.4%", pct: 38, cls: "ink" }
     ]
   },
@@ -444,8 +446,10 @@ const NUMBERS_DATA = {
     kpiEn: "EGP 88.3B",
     titleAr: "إجمالي تسوية ديون ماسبيرو التاريخية عبر مبادلة أصول ومبانٍ عامة",
     titleEn: "Historic Maspero (NMA) debt settled via public asset-for-debt swap",
-    noteAr: "تمت تسوية مديونيات الهيئة الوطنية للإعلام لبنك الاستثمار القومي عبر نقل ملكية عشرات الأراضي والاستوديوهات العامة، وسط نقاش برلماني مستمر حول تمويل البث العام.",
+    noteAr: "تمت تسوية مديونيات الهيئة الوطنية للإعلام لبنك الاستثمار القومي عبر نقل ملكية عشرات الأراضي والاستوديوهات العامة.",
     noteEn: "NMA/ERTU liabilities to the National Investment Bank were cleared by transferring state media real estate parcels and studios.",
+    sourceAr: "المصدر: اتفاقية تسوية مديونيات الهيئة الوطنية للإعلام وبنك الاستثمار القومي (بيانات رسمية ومنصة المنصة)",
+    sourceEn: "Source: National Media Authority (NMA) & National Investment Bank debt settlement disclosures",
     bars: [
       { labelAr: "حصة الأصول والمباني المنقولة في تسوية الدين", labelEn: "Debt settled via public real-estate asset swap", val: "100%", pct: 92, cls: "red" },
       { labelAr: "تحوّل الجمهور الشاب للموبايل والمنصات الرقمية", labelEn: "Youth shift to mobile & digital platforms", val: "78%", pct: 78, cls: "ink" }
@@ -454,13 +458,15 @@ const NUMBERS_DATA = {
   commute: {
     kpiAr: "4% من الناتج",
     kpiEn: "4% of GDP",
-    titleAr: "الكلفة الاقتصادية السنوية لزحام القاهرة الكبرى (دراسة البنك الدولي)",
-    titleEn: "Annual economic toll of Greater Cairo congestion (World Bank Study)",
-    noteAr: "نصف الكلفة بالكامل (50%) ناتج عن الوقت المهدر في الطريق وتضاعف زمن الرحلة، وتهبط السرعة المتوسطة على المحاور الرئيسية إلى 15–40 كم/ساعة.",
+    titleAr: "الكلفة الاقتصادية السنوية لزحام القاهرة الكبرى",
+    titleEn: "Annual economic toll of Greater Cairo congestion",
+    noteAr: "نصف الكلفة بالكامل (50%) ناتج عن الوقت المهدر في الطريق وتضاعف زمن الرحلة، وتهبط السرعة المتوسطة إلى 15–40 كم/ساعة.",
     noteEn: "Exactly 50% of congestion costs stem from wasted time as peak trips double, while corridor speeds drop to 15–40 km/h.",
+    sourceAr: "المصدر: دراسة الازدحام المروري بالقاهرة الكبرى (Cairo Traffic Congestion Study) — البنك الدولي",
+    sourceEn: "Source: Cairo Traffic Congestion Study — World Bank",
     bars: [
       { labelAr: "نسبة الوقت المهدر وعدم انتظام الرحلة من كلفة الزحام", labelEn: "Share of congestion cost tied to wasted time", val: "50%", pct: 80, cls: "red" },
-      { labelAr: "الكلفة الصحية لتلوث عوادم السيارات (البنك الدولي)", labelEn: "Health toll from vehicle emissions (World Bank)", val: "19%", pct: 34, cls: "ink" }
+      { labelAr: "الكلفة الصحية لتلوث عوادم السيارات", labelEn: "Health toll from vehicle emissions", val: "19%", pct: 34, cls: "ink" }
     ]
   }
 };
@@ -504,7 +510,7 @@ function getSignalObj(id) {
 
 function formatSignalBadge(sigId) {
   const s = getSignalObj(sigId);
-  return `<span class="kicker ${s.color}">${isEn() ? s.en : s.ar}</span>`;
+  return `<span class="kicker has-icon ${s.color}">${s.svg}<span>${isEn() ? s.en : s.ar}</span></span>`;
 }
 
 /* ---------- Theme, Low-Bandwidth, Language ---------- */
@@ -530,7 +536,7 @@ function applyLowBw() {
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = isEn() ? "ltr" : "rtl";
-  document.title = t("إشارة | ISHARA — رايحين لفين؟", "ISHARA — Which way out?");
+  document.title = t("إشارة | ISHARA — الشارع لمين؟", "ISHARA — Who owns the street?");
   const lt = $("langToggle");
   if (lt) lt.textContent = isEn() ? "عربي" : "EN";
 
@@ -744,6 +750,7 @@ function renderNumbersStage() {
       <span class="num-kpi" ${d.kpiAr && !isEn() ? "" : 'dir="ltr"'}>${esc(kpiText)}</span>
       <h3 class="h-milan" style="margin-top:0.2rem;">${esc(t(d.titleAr, d.titleEn))}</h3>
       <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);line-height:1.78;">${esc(t(d.noteAr, d.noteEn))}</p>
+      <p class="source-citation-line">${esc(t(d.sourceAr, d.sourceEn))}</p>
     </div>
     <div class="num-bars">
       ${d.bars.map((b) => {
@@ -1171,10 +1178,11 @@ function stopSpeech() {
   if ($("audioPlayBtn")) $("audioPlayBtn").textContent = "▶";
 }
 
-/* ---------- 1080x1350 Canvas Story Card Generator ---------- */
-function openStoryCardModal(quote, badgeText) {
-  state.cardQuote = quote;
-  state.cardBadge = badgeText || t("إشارة | ISHARA", "ISHARA | إشارة");
+/* ---------- Bilingual Art-Directed 1080x1350 Story Card Generator (ALWAYS AR + EN!) ---------- */
+function openStoryCardModal(quoteAr, badgeText, quoteEn) {
+  state.cardQuoteAr = quoteAr;
+  state.cardQuoteEn = quoteEn || "“The market shields those who set prices and crushes those who sell their time.”";
+  state.cardBadge = badgeText || "إشارة | ISHARA";
   state.cardDark = state.theme === "obsidian";
   $("cardModal").classList.remove("hidden");
   document.body.style.overflow = "hidden";
@@ -1193,74 +1201,89 @@ function drawStoryCard() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Top red bar & bottom amber bar
+  // Editorial diagonal street tape accent in top corner
   ctx.fillStyle = "#C82828";
-  ctx.fillRect(0, 0, W, 24);
-  ctx.fillStyle = "#D99B26";
-  ctx.fillRect(0, H - 24, W, 24);
+  ctx.fillRect(0, 0, W, 22);
+  ctx.fillStyle = "#E9C46A";
+  ctx.fillRect(0, H - 22, W, 22);
 
-  // Frame border
+  // Crisp double print frame
   ctx.strokeStyle = state.cardDark ? "rgba(243,241,234,0.22)" : "rgba(20,20,19,0.22)";
   ctx.lineWidth = 3;
-  ctx.strokeRect(56, 68, W - 112, H - 136);
+  ctx.strokeRect(52, 62, W - 104, H - 124);
 
-  // Concept C Diamond Emblem top-center
+  // Concept C Diamond Traffic-Sign Emblem
   ctx.save();
-  ctx.translate(W / 2, 185);
+  ctx.translate(W / 2, 175);
   ctx.rotate(Math.PI / 4);
-  ctx.fillStyle = "#D99B26";
-  ctx.fillRect(-52, -52, 104, 104);
+  ctx.fillStyle = "#E9C46A";
+  ctx.fillRect(-46, -46, 92, 92);
   ctx.strokeStyle = fg;
   ctx.lineWidth = 6;
-  ctx.strokeRect(-52, -52, 104, 104);
+  ctx.strokeRect(-46, -46, 92, 92);
   ctx.restore();
-  // Traffic lights inside diamond
-  [["#C82828", 155], ["#F6F4EE", 185], ["#1E7E34", 215]].forEach(([c, y]) => {
+  [["#C82828", 148], ["#F6F4EE", 175], ["#1E7E34", 202]].forEach(([c, y]) => {
     ctx.beginPath();
-    ctx.arc(W / 2, y, 10, 0, Math.PI * 2);
+    ctx.arc(W / 2, y, 9, 0, Math.PI * 2);
     ctx.fillStyle = c;
     ctx.fill();
   });
 
-  // Badge pill
+  // Signal Kicker
   ctx.fillStyle = "#C82828";
-  ctx.fillRect(W / 2 - 190, 290, 380, 58);
-  ctx.fillStyle = "#FFFFFF";
   ctx.font = "700 28px 'Readex Pro', sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(state.cardBadge, W / 2, 329);
+  ctx.fillText(`●  ${state.cardBadge}  ●`, W / 2, 286);
 
-  // Wrapped Quote
+  // Helper to wrap text cleanly
+  const drawWrapped = (text, startY, maxW, lineH, maxLines) => {
+    const words = String(text || "").split(" ");
+    const lines = [];
+    let line = "";
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    let y = startY;
+    lines.slice(0, maxLines).forEach((ln) => {
+      ctx.fillText(ln, W / 2, y);
+      y += lineH;
+    });
+    return y;
+  };
+
+  // Arabic Quote (Primary, Expressive)
   ctx.fillStyle = fg;
   ctx.font = "700 56px 'Palestine', 'Readex Pro', serif";
-  const words = state.cardQuote.split(" ");
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width > W - 210) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = test;
-    }
-  }
-  if (line) lines.push(line);
-  let y = 520;
-  lines.slice(0, 7).forEach((ln) => {
-    ctx.fillText(ln, W / 2, y);
-    y += 88;
-  });
+  const nextY = drawWrapped(state.cardQuoteAr, 400, W - 190, 84, 5);
 
-  // Footer masthead + slogan
+  // Subtle red divider
+  ctx.fillStyle = "#C82828";
+  ctx.fillRect(W / 2 - 70, nextY + 12, 140, 4);
+
+  // English Quote (Always Included — Bilingual Card!)
   ctx.fillStyle = mute;
-  ctx.fillRect(140, H - 280, W - 280, 2);
+  ctx.font = "italic 600 34px 'Newsreader', Georgia, serif";
+  drawWrapped(state.cardQuoteEn, nextY + 78, W - 210, 50, 4);
+
+  // Footer Masthead + Bilingual Slogan
+  ctx.fillStyle = mute;
+  ctx.fillRect(120, H - 255, W - 240, 2);
   ctx.fillStyle = fg;
   ctx.font = "700 44px 'Milan Display', 'Readex Pro', sans-serif";
-  ctx.fillText(t("إشارة.. رايحين لفين؟", "ISHARA — Which way out?"), W / 2, H - 195);
+  ctx.fillText("إشارة · الشارع لمين؟", W / 2, H - 175);
+  ctx.fillStyle = "#C82828";
+  ctx.font = "italic 600 28px 'Newsreader', Georgia, serif";
+  ctx.fillText("ISHARA — Who owns the street?", W / 2, H - 120);
   ctx.fillStyle = mute;
-  ctx.font = "600 26px 'IBM Plex Mono', monospace";
-  ctx.fillText("ISHARA-MEDIA.PAGES.DEV  ·  OPEN EVIDENCE", W / 2, H - 130);
+  ctx.font = "600 22px 'IBM Plex Mono', monospace";
+  ctx.fillText("ISHARA-MEDIA.PAGES.DEV", W / 2, H - 76);
 }
 
 /* ---------- Layer-2 Utility Modals (Atlas / Evidence / Charter / Changelog / Support / Saved / CMS) ---------- */
@@ -1341,7 +1364,7 @@ function openEvidenceModal() {
 
 function openCharterModal() {
   const html = `
-    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. رايحين لفين؟", "ISHARA — Which way out?")}</h3>
+    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. الشارع لمين؟", "ISHARA — Who owns the street?")}</h3>
     <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
     <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
     <ul>
@@ -1621,7 +1644,7 @@ async function syncSupabase() {
   }
 }
 
-/* ---------- Living-Street Interactive Scrollytelling Band (Homepage Chart.js + Traffic Light) ---------- */
+/* ---------- Living-Street Interactive Scrollytelling Band (6 Traffic-Sign Stops!) ---------- */
 function renderStreetWalk(idx) {
   state.streetWalkIdx = idx;
   const stage = $("streetWalkStage");
@@ -1634,26 +1657,34 @@ function renderStreetWalk(idx) {
   document.querySelectorAll("#streetWalkStops .sw-stop").forEach((b) => {
     b.classList.toggle("active", Number(b.dataset.sw) === idx);
   });
-  const colors = ["red", "amber", "green"];
+  const colors = ["red", "amber", "amber", "amber", "green", "green"];
   const activeCol = colors[idx] || "red";
   if ($("swLampRed")) $("swLampRed").classList.toggle("active", activeCol === "red");
   if ($("swLampAmber")) $("swLampAmber").classList.toggle("active", activeCol === "amber");
   if ($("swLampGreen")) $("swLampGreen").classList.toggle("active", activeCol === "green");
 
-  if (idx === 2) {
+  const visualStops = {
+    1: { id: "national-tv", badge: t("محطة 02 · إشارة صفراء · ماسبيرو", "STOP 02 · AMBER LIGHT · MASPERO"), title: t("ديون 88.3 مليار جنيه سُوّيت بأصول عامة", "EGP 88.3B Settled via Public Assets"), img: "assets/art_tv_remote.jpg", text: t("المصدر: تسوية الهيئة الوطنية للإعلام وبنك الاستثمار القومي.", "Source: NMA & National Investment Bank debt swap."), btn: t("افتح تحقيق ماسبيرو ←", "Open Maspero Dossier →") },
+    2: { id: "delivery-riders", badge: t("محطة 03 · منطقة عمل · Fairwork Egypt", "STOP 03 · WORK ZONE · FAIRWORK EGYPT"), title: t("تقييم 1 من 10 في معايير العمل العادل", "1/10 on Fairwork Egypt Standards"), img: "assets/photos/cairo_delivery_rider.jpg", text: t("المصدر: تقرير Fairwork Egypt (جامعة أكسفورد والجامعة الأمريكية بالقاهرة 2023–2024).", "Source: Fairwork Egypt (Oxford / AUC 2023–2024)."), btn: t("افتح ملف عمال التوصيل ←", "Open Delivery Riders Dossier →") },
+    4: { id: "stadium-tickets", badge: t("محطة 05 · تقاطع طرق · الكورة والشارع", "STOP 05 · CROSSROADS · STREET & FOOTBALL"), title: t("تذكرة الدرجة التالتة ومقاهي الأحياء", "Third-Tier Tickets & Neighborhood Cafés"), img: "assets/photos/cairo_football.jpg", text: t("المصدر: رصد أسعار التذاكر المعلنة وباقات البث الرياضي + تصوير Realman208 (CC BY-SA 3.0).", "Source: Published ticket tiers & sports packages + Photo by Realman208 (CC BY-SA 3.0)."), btn: t("افتح قصة المدرجات ←", "Open Stadium Story →") },
+    5: { id: "green-coops", badge: t("محطة 06 · إشارة خضراء · بدائل نجحت", "STOP 06 · GREEN LIGHT · PROVEN ALTERNATIVES"), title: t("تعاونيات الأحياء: من الغيط للبيت مباشرة", "Neighborhood Co-ops: Direct Farm-to-Block"), img: "assets/photos/cairo_market.jpg", text: t("المصدر: دراسة مقارنة لـ 4 تعاونيات شراء مباشر + أرشيف MIT Libraries (CC BY-NC 2.0).", "Source: 4 documented neighborhood co-ops + MIT Libraries Archive (CC BY-NC 2.0)."), btn: t("افتح ملف البدائل الخضراء ←", "Open Green Co-ops Dossier →") }
+  };
+
+  if (visualStops[idx]) {
+    const v = visualStops[idx];
     stage.innerHTML = `
-      <span class="kicker green">${t("محطة 03 · إشارة خضراء", "STOP 03 · GREEN LIGHT")}</span>
-      <h3 class="h-milan" style="color:#F7F5EF;margin:0;">${t("تعاونيات الأحياء: من الغيط للبيت مباشرة", "Neighborhood Co-ops: Direct Farm-to-Block")}</h3>
-      <img class="ishara-print-photo" src="${assetUrl("assets/photos/cairo_market.jpg")}" alt="${t("سوق خضار شعبي", "Produce market")}" style="width:100%;height:185px;object-fit:cover;border:1px solid rgba(255,255,255,0.16);" />
-      <p style="margin:0;font-size:0.88rem;color:#C5C1B7;line-height:1.7;">${t("تنظيم 20–30 أسرة في حي واحد للشراء الجماعي المباشر يقلّص 3 حلقات وساطة ويرفع دخل المزارع الصغير.", "Organizing 20–30 households on one block cuts 3 middleman layers and raises small-farmer income.")}</p>
-      <button type="button" class="link-action" style="color:#4ADE80;" data-open-story="green-coops">${t("افتح ملف البدائل الخضراء كاملًا ←", "Open Full Green Co-ops Dossier →")}</button>
+      <span class="kicker ${activeCol === "green" ? "green" : "amber"}">${v.badge}</span>
+      <h3 class="h-milan" style="color:#F7F5EF;margin:0;">${v.title}</h3>
+      <img class="ishara-print-photo" src="${assetUrl(v.img)}" alt="${v.title}" style="width:100%;height:200px;object-fit:cover;border:1px solid rgba(255,255,255,0.16);" />
+      <p style="margin:0;font-size:0.86rem;color:#C5C1B7;line-height:1.7;">${v.text}</p>
+      <button type="button" class="link-action" style="color:#E9C46A;" data-open-story="${v.id}">${v.btn}</button>
     `;
     bindStoryTriggers(stage);
     return;
   }
 
   stage.innerHTML = `
-    <span class="kicker ${idx === 0 ? "red-light" : "amber"}">${idx === 0 ? t("محطة 01 · بيانات CAPMAS 2023/24", "STOP 01 · CAPMAS 2023/24 DATA") : t("محطة 02 · دراسة البنك الدولي لزحام القاهرة", "STOP 02 · WORLD BANK CAIRO STUDY")}</span>
+    <span class="kicker ${idx === 0 ? "red-light" : "amber"}">${idx === 0 ? t("محطة 01 · بيانات CAPMAS 2023/24", "STOP 01 · CAPMAS 2023/24 DATA") : t("محطة 04 · دراسة البنك الدولي لزحام القاهرة", "STOP 04 · WORLD BANK CAIRO STUDY")}</span>
     <div class="street-chart-box"><canvas id="streetWalkCanvas"></canvas></div>
     <button type="button" class="link-action" style="color:#E9C46A;" data-open-story="${idx === 0 ? "shrinkflation" : "commute-hours"}">${idx === 0 ? t("افتح تحقيق الغلاء الكامل ←", "Open Full Cost-of-Living Dossier →") : t("افتح ملف ساعات الطريق ←", "Open Full Commute Dossier →")}</button>
   `;
@@ -1835,6 +1866,7 @@ function init() {
   });
 
   // Modals triggers
+  if ($("railSignsBtn")) $("railSignsBtn").addEventListener("click", openAtlasModal);
   if ($("openGuideModalBtn")) $("openGuideModalBtn").addEventListener("click", openAtlasModal);
   if ($("openGuideFooterBtn")) $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
   if ($("openAtlasFromBar")) $("openAtlasFromBar").addEventListener("click", openAtlasModal);
@@ -1871,18 +1903,19 @@ function init() {
   });
   $("readerCardBtn").addEventListener("click", () => {
     const st = getAllStories().find((s) => s.id === state.activeStoryId);
-    if (st) openStoryCardModal(t(st.quoteAr, st.quoteEn), t(getSignalObj(st.signal).ar, getSignalObj(st.signal).en));
+    if (st) openStoryCardModal(st.quoteAr, `${getSignalObj(st.signal).ar} · ${getSignalObj(st.signal).en}`, st.quoteEn);
   });
   $("copyStoryLink").addEventListener("click", () => {
     navigator.clipboard.writeText(`${location.origin}${location.pathname}#${state.activeStoryId || ""}`);
     showToast(t("تم نسخ رابط الملف.", "Story link copied."));
   });
 
-  // Hero quote story card button
+  // Hero quote story card button (ALWAYS Bilingual AR + EN!)
   $("heroQuoteCardBtn").addEventListener("click", () => {
     openStoryCardModal(
-      t("«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»", "“The market shields those who set prices and crushes those who sell their time.”"),
-      t("إشارة | ISHARA", "ISHARA | إشارة")
+      "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
+      "إشارة | ISHARA",
+      "“The market shields those who set prices and crushes those who sell their time.”"
     );
   });
   $("flipCardBg").addEventListener("click", () => {
@@ -1910,7 +1943,7 @@ function init() {
     e.preventDefault();
     const email = $("nlEmail").value.trim();
     if (!email) return;
-    showToast(t("أهلًا بك في نشرة «فرامل الخميس» — تم تسجيل بريدك بنجاح.", "Welcome to Thursday Brakes—subscribed!"));
+    showToast(t("أهلًا بك في نشرة «دوس فرامل» — تم تسجيل بريدك بنجاح.", "Welcome to Hit the Brakes—subscribed!"));
     e.target.reset();
   });
 
