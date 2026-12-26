@@ -166,16 +166,23 @@ html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700;
 }
 .snav-cta:hover { background: var(--sig-red); color: #fff; }
 
-/* Living-Street Interactive Side Rail (Real Traffic Light + Road Milestones on Wide Desktop!) */
+/* Living-Street Interactive Side Rail (Zero-Overlap Dedicated Side Lane on Desktop!) */
 .street-rail {
-  position: fixed; top: 50%; inset-inline-end: 14px; transform: translateY(-50%);
+  position: fixed; top: 50%; inset-inline-end: 12px; transform: translateY(-50%);
   z-index: 80; display: none;
 }
-@media (min-width: 1180px) { .street-rail { display: block; } }
+@media (min-width: 1240px) {
+  .street-rail { display: block; }
+  .container { max-width: 1020px; }
+}
+@media (min-width: 1420px) {
+  .container { max-width: 1150px; }
+}
 /* Sleek Street-Sign Rail Pole */
 .rail-pole {
+  width: 92px;
   background: #141518; color: #ECE9E1; border: 1.5px solid rgba(233,196,106,0.55);
-  border-radius: 26px; padding: 0.7rem 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.48rem;
+  border-radius: 26px; padding: 0.7rem 0.42rem; display: flex; flex-direction: column; align-items: center; gap: 0.48rem;
   box-shadow: 0 10px 28px rgba(0,0,0,0.28);
 }
 .rail-signs-btn {
@@ -511,8 +518,13 @@ html[dir="rtl"] .ba-before { clip-path: inset(0 0 0 50%); }
 /* Playable Vertical Reels Hub */
 .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
 .reel-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; border-top: 2px solid rgba(255,255,255,0.22); padding-top: 1rem; }
-.reel-video-wrap { width: 100%; background: #0C0D10; margin-bottom: 0.9rem; overflow: hidden; display: flex; justify-content: center; }
+.reel-video-wrap { width: 100%; background: #0C0D10; margin-bottom: 0.75rem; overflow: hidden; display: flex; justify-content: center; }
 .reel-video-wrap video { width: 100%; max-height: 390px; aspect-ratio: 9 / 16; object-fit: contain; display: block; background: #0C0D10; }
+.reel-lang-pill {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+  color: #E9C46A; background: rgba(233, 196, 106, 0.12); border: 1px solid rgba(233, 196, 106, 0.35);
+  padding: 0.18rem 0.55rem; margin-bottom: 0.55rem;
+}
 .reel-card h3 { font-size: 1.18rem; margin-top: 0; }
 .reel-card p { font-size: 0.88rem; color: #C5C1B7; line-height: 1.68; margin: 0 0 0.85rem; }
 .reel-card .link-action { margin-top: auto; }
@@ -627,11 +639,20 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
 .story-canvas-img { width: 100%; max-width: 320px; border: 1px solid var(--rule); }
 .card-actions-row { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center; }
 
+.atlas-intro {
+  margin: 0 0 1.25rem; padding: 0.75rem 1rem; background: var(--paper-tint);
+  border-inline-start: 4px solid var(--sig-red); font-size: 0.9rem; font-weight: 600; color: var(--ink);
+}
 .atlas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-bottom: 1.4rem; }
-.atlas-card { border: 1px solid var(--rule-hair); background: var(--paper-card); padding: 1rem; display: flex; gap: 0.85rem; align-items: start; }
+.atlas-card {
+  border: 1px solid var(--rule-hair); background: var(--paper-card); padding: 1rem;
+  display: flex; gap: 0.85rem; align-items: start; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.atlas-card:hover { border-color: var(--sig-red); transform: translateY(-2px); }
 .atlas-card svg { width: 26px; height: 26px; flex-shrink: 0; }
 .atlas-card strong { display: block; font-size: 0.95rem; margin-bottom: 0.25rem; }
-.atlas-card p { margin: 0; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.65; }
+.atlas-card p { margin: 0 0 0.45rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.65; }
+.atlas-cta { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--sig-red-text); }
 
 .cms-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
 .cms-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
