@@ -552,9 +552,9 @@ function applyLanguage() {
   applyTheme();
   renderSignalsBar();
   renderFrontPage();
-  renderBalanceBand();
   renderNumbersStage();
   renderStreetWalk(state.streetWalkIdx || 0);
+  syncReelSubtitles();
   updateFollowedUI();
   if ($("homeBaRange") && $("homeBaBefore")) {
     const pct = 100 - Number($("homeBaRange").value);
@@ -1296,11 +1296,15 @@ function openUtilityModal(title, html) {
 
 function openAtlasModal() {
   const groups = [
-    { key: "structural", ar: "50% تفكيك وكشف (إشارات التحقيق والبيانات والمدينة)", en: "50% Investigative & Structural Reporting" },
-    { key: "culture", ar: "25% ثقافة وشارع وسخرية ذكية", en: "25% Street Culture, Cinema, Football & Irony" },
-    { key: "green", ar: "25% إشارة خضراء وبدائل نجحت", en: "25% Green Light & Proven Collective Alternatives" }
+    { key: "structural", ar: "إشارات التحقيق والبيانات والمدينة", en: "Investigative, Data & City Signals" },
+    { key: "culture", ar: "إشارات الثقافة والشارع والمرآة العالمية", en: "Street Culture, Cinema, Football & Global Mirror" },
+    { key: "green", ar: "إشارة خضراء · بدائل وتجارب نجحت", en: "Green Light · Proven Collective Alternatives" }
   ];
-  const html = groups.map((g) => `
+  const intro = `<p class="atlas-intro">${esc(t(
+    "كل إشارة هنا هي قسم صحفي مستقل — اضغط على أي إشارة لعرض قصص هذا القسم فورًا:",
+    "Every traffic sign below is an editorial section — click any sign to filter and browse its stories:"
+  ))}</p>`;
+  const html = intro + groups.map((g) => `
     <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(g.ar, g.en))}</h3>
     <div class="atlas-grid">
       ${SIGNALS.filter((s) => s.group === g.key).map((s) => `
@@ -1309,12 +1313,13 @@ function openAtlasModal() {
           <div>
             <strong>${esc(t(s.ar, s.en))}</strong>
             <p>${esc(t(s.descAr, s.descEn))}</p>
+            <span class="atlas-cta">${esc(t("تصفح القسم ←", "Browse Section →"))}</span>
           </div>
         </button>
       `).join("")}
     </div>
   `).join("");
-  openUtilityModal(t("دليل الإشارات المرورية الـ 12 في إشارة", "ISHARA 12-Traffic-Sign Editorial Atlas"), html);
+  openUtilityModal(t("أقسام ودليل الإشارات المرورية الـ 12", "ISHARA 12-Traffic-Sign Sections & Atlas"), html);
   $("utilityBody").querySelectorAll("[data-atlas-sig]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeSignal = btn.dataset.atlasSig;
@@ -1719,6 +1724,79 @@ function renderStreetWalk(idx) {
   });
 }
 
+/* ---------- Synchronized English WebVTT Subtitles for All Reels (CORS-Free Blob Tracks) ---------- */
+const REEL_EN_VTT = {
+  reel_national_tv: `WEBVTT
+
+00:00.000 --> 00:04.500
+Hold the remote for one second—when did you last actually watch public TV?
+
+00:04.500 --> 00:09.500
+Behind that silent screen sit EGP 88.3 billion in historic Maspero debts to the National Investment Bank.
+
+00:09.500 --> 00:15.000
+Settled not in cash, but via a massive public real-estate asset-for-debt swap of studios and land.
+
+00:15.000 --> 00:21.500
+Independent public media is a right—the question is when it serves people transparently. ISHARA: Who owns the street?
+`,
+  reel_12_signs: `WEBVTT
+
+00:00.000 --> 00:04.500
+Welcome to ISHARA—here is how to read our journalism in one second through 12 road signs.
+
+00:04.500 --> 00:09.500
+Red Light stops you for urgent investigations; Amber Light checks official numbers against daily life.
+
+00:09.500 --> 00:15.000
+Work Zone tracks wages and labor; Crossroads celebrates street culture, cinema, and football.
+
+00:15.000 --> 00:21.000
+And Green Light spotlights cooperatives and real solutions that worked. ISHARA—Who owns the street?
+`,
+  reel_shrinkflation: `WEBVTT
+
+00:00.000 --> 00:05.000
+Same box, same colors—flip it over and you will see the grams quietly disappeared.
+
+00:05.000 --> 00:10.500
+According to CAPMAS 2023/2024, Egypt's poorest 20% spend 50.6% of their budget on food alone.
+
+00:10.500 --> 00:16.000
+Shrinking a 500g pack to 400g at the same price is a hidden 25% price hike per kilogram.
+
+00:16.000 --> 00:22.000
+Always check unit price per kilo—and explore our interactive budget simulator on ISHARA.
+`
+};
+
+function attachReelSubtitles() {
+  document.querySelectorAll("video[data-reel-id]").forEach((vid) => {
+    const id = vid.getAttribute("data-reel-id");
+    const vtt = REEL_EN_VTT[id];
+    if (!vtt || vid.querySelector("track[srclang='en']")) return;
+    const blob = new Blob([vtt], { type: "text/vtt;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const tr = document.createElement("track");
+    tr.kind = "subtitles";
+    tr.label = "English";
+    tr.srclang = "en";
+    tr.src = url;
+    vid.appendChild(tr);
+  });
+  syncReelSubtitles();
+}
+
+function syncReelSubtitles() {
+  const showEn = isEn();
+  document.querySelectorAll("video[data-reel-id]").forEach((vid) => {
+    if (!vid.textTracks) return;
+    for (let i = 0; i < vid.textTracks.length; i++) {
+      vid.textTracks[i].mode = showEn ? "showing" : "hidden";
+    }
+  });
+}
+
 /* ---------- Event Binding ---------- */
 function bindStoryTriggers(root) {
   root.querySelectorAll("[data-open-story]").forEach((el) => {
@@ -1778,9 +1856,9 @@ function init() {
   applyLowBw();
   renderSignalsBar();
   renderFrontPage();
-  renderBalanceBand();
   renderNumbersStage();
   renderStreetWalk(state.streetWalkIdx || 0);
+  attachReelSubtitles();
   updateFollowedUI();
   if ($("homeBaRange") && $("homeBaBefore")) {
     const pct = 100 - Number($("homeBaRange").value);
