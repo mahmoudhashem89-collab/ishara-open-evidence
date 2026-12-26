@@ -511,6 +511,14 @@ html[lang="en"] .pull-quote-en { display: none; }
   margin: 1.8rem 0; padding: 1.05rem 1.25rem; background: var(--paper-card);
   border: 1px dashed var(--rule-hair); border-inline-start: 4px solid var(--sig-amber);
 }
+@media (min-width: 1220px) {
+  .reader-article { position: relative; }
+  .editor-margin-note {
+    float: inline-end; width: 240px; margin: 0.4rem -270px 1.2rem 1.4rem;
+    margin-inline-end: -270px; margin-inline-start: 1.4rem;
+    box-shadow: 3px 3px 0 rgba(18,18,17,0.06);
+  }
+}
 .editor-margin-note .emn-tag {
   display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--sig-amber);
   letter-spacing: 0.04em; margin-bottom: 0.35rem;
