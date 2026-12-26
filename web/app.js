@@ -537,6 +537,9 @@ function applyLanguage() {
   document.querySelectorAll("[data-ph-ar][data-ph-en]").forEach((el) => {
     el.setAttribute("placeholder", el.getAttribute(isEn() ? "data-ph-en" : "data-ph-ar"));
   });
+  document.querySelectorAll("[data-aria-ar][data-aria-en]").forEach((el) => {
+    el.setAttribute("aria-label", el.getAttribute(isEn() ? "data-aria-en" : "data-aria-ar"));
+  });
   applyTheme();
   renderSignalsBar();
   renderFrontPage();
@@ -881,7 +884,7 @@ function openStory(id) {
       <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:180px;">
         <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("لقطة صوتية حقيقية من الملف (MP3)", "REAL AUDIO QUOTE CLIP (MP3)")}</div>
-        <div style="font-family:var(--font-quote-ar);font-size:1.15rem;line-height:1.5;">${esc(t(st.quoteAr, st.quoteEn))}</div>
+        <div class="inline-quote-text">${esc(t(st.quoteAr, st.quoteEn))}</div>
       </div>
       <audio id="inlineQuoteAudio" preload="none" src="${assetUrl(st.audioQuoteUrl || "assets/audio/quote_shrinkflation.mp3")}"></audio>
     </div>
