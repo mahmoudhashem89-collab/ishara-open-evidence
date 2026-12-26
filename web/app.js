@@ -147,6 +147,8 @@ const BASE_STORIES = [
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
     image: "assets/art_receipt_loupe.jpg",
+    creditAr: "كولاج تحريري أصلي · غرفة بصرية إشارة (CC-BY-4.0)",
+    creditEn: "Original editorial collage · ISHARA Visual Desk (CC-BY-4.0)",
     slides: [
       "assets/ISHARA_Slide_01_Cover_Accessible.png",
       "assets/ISHARA_Slide_02_Shrinkflation_Accessible.png",
@@ -155,6 +157,25 @@ const BASE_STORIES = [
     quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
     quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
     hasScrolly: true,
+    beforeAfter: {
+      titleAr: "اسحب للمقارنة (قبل / بعد): نفس العبوة — وزن أقل وسعر أعلى",
+      titleEn: "Drag to Compare (Before / After): Same Package, Lighter Weight",
+      beforeTagAr: "العبوة القياسية سابقًا",
+      beforeTagEn: "Previous Standard Pack",
+      beforeBig: "500g = 100%",
+      beforeDescAr: "الوزن الكامل المألوف على الرف قبل موجة تقليص الأوزان.",
+      beforeDescEn: "Full familiar shelf weight before quiet downsizing.",
+      afterTagAr: "نفس شكل العبوة اليوم",
+      afterTagEn: "Same Box Today",
+      afterBig: "400g (+25%)",
+      afterDescAr: "نفس السعر الظاهري تقريبًا لكن التكلفة الفعلية لكل جرام قفزت 25%.",
+      afterDescEn: "Similar sticker price, yet real cost per gram jumped 25%."
+    },
+    timeline: [
+      { year: "2022", ar: "بداية موجة التضخم العالمي وظهور أولى تغييرات أوزان العبوات دون إعلان واضح.", en: "Initial global inflation wave triggers first quiet package-weight cuts." },
+      { year: "2024", ar: "تحوّل «الانكماش الخفي» من حالة فردية إلى قاعدة تسعير واسعة في سلة الغذاء اليومية.", en: "Shrinkflation shifts from isolated cases to a broad retail pricing norm." },
+      { year: "2026", ar: "إطلاق غرفة الأدلة المفتوحة في «إشارة» لرصد السعر الفعلي لكل كيلوجرام بمشاركة القراء.", en: "ISHARA launches Open Evidence unit-price tracking with reader verification." }
+    ],
     bodyAr: [
       "حين تدخل السوبرماركت اليوم وتشتري نفس العبوة التي اعتدت عليها قبل عامين، قد تظن أن السعر ارتفع بنسبة محدودة. لكنك حين تقلب العبوة وتقرأ الوزن الصافي المكتوب بخط دقيق، تكتشف أن الجرامات اختفت بصمت.",
       "في ملفنا الحي الأول، تتبّعنا آلية «الانكماش الخفي للوزن» عبر سلة سلع أساسية يومية. النتيجة ليست مجرد ظاهرة فردية، بل هندسة تسعير تمنح المُنتِج والموزّع مرونة كاملة لتمرير التكلفة، بينما يبقى أجر العامل ثابتًا في مواجهة فاتورة تتسع كل أسبوع.",
@@ -482,7 +503,7 @@ function applyLowBw() {
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = isEn() ? "ltr" : "rtl";
-  document.title = t("إشارة | ISHARA — طريقك على فين؟", "ISHARA | إشارة — Where does the road lead?");
+  document.title = t("إشارة | ISHARA — رايحين لفين؟", "ISHARA | إشارة — Where are we headed?");
 
   document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
     el.textContent = el.getAttribute(isEn() ? "data-en" : "data-ar");
@@ -587,8 +608,15 @@ function renderFrontPage() {
       <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
       ${!isEn() && lead.titleEn ? `<p class="lead-title-en" dir="ltr">${esc(lead.titleEn)}</p>` : ""}
       <figure class="lead-figure" data-open-story="${lead.id}">
-        <img src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />
+        <span class="motion-loop-pill"><i class="pulse-dot"></i><span>${t("ملف كروس ميديا حي", "LIVE CROSS-MEDIA DOSSIER")}</span></span>
+        ${lead.motionLoopUrl
+          ? `<video src="${esc(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
+          : `<img class="ishara-print-photo" src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />`}
         <div class="low-bw-note">${t("[وضع الباقة الخفيفة: تم إخفاء صورة الملف الرئيسي]", "[Lite Mode: Lead story artwork hidden]")}</div>
+        <figcaption class="photo-credit">
+          <span>${esc(t(lead.creditAr || "أرشيف إشارة البصري · ترخيص مفتوح CC-BY-4.0", lead.creditEn || "ISHARA Visual Desk · Open License CC-BY-4.0"))}</span>
+          <span class="num" dir="ltr">${esc(lead.evidenceId || "EV")}</span>
+        </figcaption>
       </figure>
       <p class="lead-dek">${esc(t(lead.dekAr, lead.dekEn))}</p>
       <div class="story-meta">
@@ -786,6 +814,51 @@ function openStory(id) {
     </section>
   ` : "";
 
+  const baHtml = st.beforeAfter ? `
+    <section class="ba-box">
+      <span class="sign-badge red">${t("مقارنة تفاعلية · قبل / بعد", "INTERACTIVE BEFORE / AFTER")}</span>
+      <h3 class="h-milan" style="margin-top:0.5rem;">${esc(t(st.beforeAfter.titleAr, st.beforeAfter.titleEn))}</h3>
+      <div class="ba-stage">
+        <div class="ba-panel ba-after">
+          <span class="ba-tag">${esc(t(st.beforeAfter.afterTagAr, st.beforeAfter.afterTagEn))}</span>
+          <span class="ba-big" dir="ltr">${esc(st.beforeAfter.afterBig)}</span>
+          <p style="margin:0;font-size:0.86rem;opacity:0.9;">${esc(t(st.beforeAfter.afterDescAr, st.beforeAfter.afterDescEn))}</p>
+        </div>
+        <div class="ba-panel ba-before" id="baBeforePanel">
+          <span class="ba-tag">${esc(t(st.beforeAfter.beforeTagAr, st.beforeAfter.beforeTagEn))}</span>
+          <span class="ba-big" dir="ltr">${esc(st.beforeAfter.beforeBig)}</span>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-soft);">${esc(t(st.beforeAfter.beforeDescAr, st.beforeAfter.beforeDescEn))}</p>
+        </div>
+      </div>
+      <input type="range" id="baRange" class="ba-range" min="10" max="90" value="50" aria-label="${t("شريط المقارنة قبل وبعد", "Before and after comparison slider")}" />
+    </section>
+  ` : "";
+
+  const timelineHtml = st.timeline ? `
+    <section class="street-timeline">
+      <span class="sign-badge amber">${t("الخط الزمني بالمحطات", "STREET-SIGN TIMELINE")}</span>
+      <ul class="timeline-list">
+        ${st.timeline.map((item) => `
+          <li class="timeline-item">
+            <span class="timeline-year" dir="ltr">${esc(item.year)}</span>
+            <p>${esc(t(item.ar, item.en))}</p>
+          </li>
+        `).join("")}
+      </ul>
+    </section>
+  ` : "";
+
+  const inlineQuoteHtml = `
+    <div class="inline-audio-quote" id="inlineAudioQuote">
+      <button type="button" class="play-btn" id="inlineQuotePlayBtn" aria-label="${t("تشغيل الاقتباس الصوتي", "Play quote clip")}">▶</button>
+      <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div style="flex:1;min-width:180px;">
+        <div style="font-size:0.76rem;font-weight:700;color:var(--sig-green);">${t("لقطة صوتية قصيرة من الملف (15 ثانية)", "INLINE AUDIO QUOTE CLIP (15s)")}</div>
+        <div style="font-family:var(--font-quote-ar);font-size:1.15rem;line-height:1.5;">${esc(t(st.quoteAr, st.quoteEn))}</div>
+      </div>
+    </div>
+  `;
+
   const reader = $("readerContent");
   reader.style.fontSize = `${state.fontScale}rem`;
   reader.innerHTML = `
@@ -806,15 +879,16 @@ function openStory(id) {
       </div>
     </div>
 
-    <img class="reader-cover" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
+    <img class="reader-cover ishara-print-photo" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
     <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
 
     ${bodyParagraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
 
-    <blockquote class="mood-quote" style="margin:1.5rem 0;">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>
-
+    ${inlineQuoteHtml}
+    ${baHtml}
     ${slidesHtml}
     ${scrollyHtml}
+    ${timelineHtml}
     ${autopsyHtml}
 
     <details class="layer2-drawer">
@@ -838,6 +912,41 @@ function openStory(id) {
   const playBtn = $("audioPlayBtn");
   if (playBtn) {
     playBtn.addEventListener("click", () => toggleSpeech(st));
+  }
+  const iqBtn = $("inlineQuotePlayBtn");
+  if (iqBtn) {
+    iqBtn.addEventListener("click", () => {
+      const box = $("inlineAudioQuote");
+      if (!("speechSynthesis" in window)) return;
+      if (box.classList.contains("playing")) {
+        window.speechSynthesis.cancel();
+        box.classList.remove("playing");
+        iqBtn.textContent = "▶";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t(st.quoteAr, st.quoteEn));
+      u.lang = isEn() ? "en-US" : "ar-EG";
+      box.classList.add("playing");
+      iqBtn.textContent = "❚❚";
+      u.onend = u.onerror = () => {
+        box.classList.remove("playing");
+        iqBtn.textContent = "▶";
+      };
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  // Bind Before / After Slider
+  const baRange = $("baRange");
+  const baBefore = $("baBeforePanel");
+  if (baRange && baBefore) {
+    const syncBa = (val) => {
+      const pct = 100 - Number(val);
+      baBefore.style.clipPath = isEn() ? `inset(0 ${pct}% 0 0)` : `inset(0 0 0 ${pct}%)`;
+    };
+    syncBa(baRange.value);
+    baRange.addEventListener("input", (e) => syncBa(e.target.value));
   }
 
   // Bind Scrollytelling
@@ -1089,7 +1198,7 @@ function drawStoryCard() {
   ctx.fillRect(140, H - 280, W - 280, 2);
   ctx.fillStyle = fg;
   ctx.font = "700 44px 'Milan Display', 'Readex Pro', sans-serif";
-  ctx.fillText("إشارة.. طريقك على فين؟", W / 2, H - 195);
+  ctx.fillText("إشارة.. رايحين لفين؟", W / 2, H - 195);
   ctx.fillStyle = mute;
   ctx.font = "600 26px 'IBM Plex Mono', monospace";
   ctx.fillText("ISHARA-MEDIA.PAGES.DEV  ·  OPEN EVIDENCE", W / 2, H - 130);
@@ -1173,7 +1282,7 @@ function openEvidenceModal() {
 
 function openCharterModal() {
   const html = `
-    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. طريقك على فين؟", "ISHARA — Where does the road lead?")}</h3>
+    <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. رايحين لفين؟", "ISHARA — Where are we headed?")}</h3>
     <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
     <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
     <ul>
@@ -1498,6 +1607,17 @@ function init() {
   updateFollowedUI();
   bindStoryTriggers(document);
   syncSupabase();
+
+  // Road-line scroll progress indicator
+  const updateRoadProgress = () => {
+    const fill = $("roadProgressFill");
+    if (!fill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = `${pct}%`;
+  };
+  window.addEventListener("scroll", updateRoadProgress, { passive: true });
+  updateRoadProgress();
 
   // Top strip tools
   $("themeToggle").addEventListener("click", () => {
