@@ -391,12 +391,35 @@ html[lang="en"] .side-card h3 { font-family: var(--font-head-en); font-size: 1.3
 .side-card h3:hover { color: var(--sig-red-text); }
 .side-card p { font-size: 0.9rem; line-height: 1.72; color: var(--ink-soft); margin: 0 0 0.6rem; }
 
-/* Section Divider & 3-Column Open Print Grid */
+/* Section Divider + Geographic Scope Switcher (Local / Global Wire) */
 .section-divider {
-  margin: 2.3rem 0 1.5rem; display: flex; align-items: center; gap: 1rem;
+  margin: 2.3rem 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft);
+  padding-bottom: 0.65rem; border-bottom: 1px solid var(--rule-hair);
 }
-.section-divider::after { content: ""; flex: 1; height: 1px; background: var(--rule-hair); }
+.scope-tabs { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; }
+.scope-btn {
+  background: transparent; border: 1px solid var(--rule-hair); color: var(--ink-soft);
+  padding: 0.22rem 0.65rem; font-size: 0.76rem; font-weight: 700; transition: all 0.15s ease;
+}
+.scope-btn:hover, .scope-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dateline-chip {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--ink-soft); border: 1px solid var(--rule-hair); padding: 0.08rem 0.45rem;
+  letter-spacing: 0.03em; margin-inline-start: 0.35rem;
+}
+
+/* Per-Section Editorial Micro-Identities Inside Article Reader */
+.reader-article.mood-red { border-top: 5px solid var(--sig-red); padding-top: 1.8rem; }
+.reader-article.mood-amber { border-top: 5px solid var(--sig-amber); padding-top: 1.8rem; background-image: linear-gradient(rgba(201,138,27,0.04) 1px, transparent 1px); background-size: 100% 34px; }
+.reader-article.mood-indigo { border-top: 5px double var(--sig-indigo); padding-top: 1.8rem; }
+.reader-article.mood-green { border-top: 5px solid var(--sig-green); padding-top: 1.8rem; }
+.wire-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+  padding: 0.5rem 0.85rem; margin-bottom: 1.1rem; background: var(--paper-card);
+  border: 1px solid var(--rule-hair); font-size: 0.78rem; font-weight: 700; color: var(--ink-soft);
+}
+.wire-cities { font-family: var(--font-mono); color: var(--sig-red-text); letter-spacing: 0.04em; }
 
 .stories-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; }
 .story-card {
