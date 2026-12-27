@@ -17,6 +17,7 @@ const state = {
   theme: localStorage.getItem("ishara_theme") || "paper",
   lowBw: localStorage.getItem("ishara_low_bw") === "1",
   activeSignal: "all",
+  activeScope: "all",
   searchQuery: "",
   activeNumTab: "food",
   followed: JSON.parse(localStorage.getItem("ishara_followed") || "[]"),
@@ -490,8 +491,94 @@ const BASE_STORIES = [
     methodAr: "تحليل مضمون لموجات الإعلانات العقارية الرمضانية ومقارنتها بمؤشرات الدخل والإنفاق الرسمية لـ CAPMAS 2023/2024 ورصد تفاعل الجمهور على المنصات.",
     methodEn: "Content analysis of prime-time real-estate advertising campaigns compared against CAPMAS 2023/2024 household income benchmarks and public social discourse.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
       { ar: "رصد تحليلي لغرفة تحرير «إشارة» للخطاب البصري في الإعلانات العقارية الموسمية.", en: "ISHARA Editorial visual discourse review of seasonal real-estate TV campaigns." }
+    ]
+  },
+  {
+    id: "global-south-debt",
+    lead: false,
+    grid: true,
+    scope: "global",
+    datelineAr: "القاهرة ↔ نيروبي ↔ بوينس آيرس",
+    datelineEn: "CAIRO ↔ NAIROBI ↔ BUENOS AIRES",
+    signal: "red",
+    domainAr: "أممي · اقتصاد سياسي",
+    domainEn: "Global Wire · Political Economy",
+    titleAr: "فاتورة الديون في الجنوب العالمي: لماذا تتطابق وصفة التقشف من القاهرة إلى نيروبي وبوينس آيرس؟",
+    titleEn: "The Global South Debt Trap: Why Austerity Recipes Mirror Each Other from Cairo to Nairobi & Buenos Aires",
+    dekAr: "تقرير الأونكتاد (UNCTAD 2024) يكشف أن 3.3 مليار إنسان يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
+    dekEn: "UNCTAD's World of Debt 2024 reveals 3.3 billion people live in nations spending more on debt interest than health or education—a cross-border investigation into global financial architecture.",
+    dateAr: "27 ديسمبر 2026",
+    dateEn: "Dec 27, 2026",
+    readAr: "6 دقائق قراءة",
+    readEn: "6 min read",
+    image: "assets/photos/cairo_traffic.jpg",
+    creditAr: "مصدر الصورة: David Evers · CC BY 2.0 · ملف عابر للحدود",
+    creditEn: "Photo: David Evers · CC BY 2.0 · Cross-Border Wire",
+    quoteAr: "«ليست أزمات محلية معزولة.. إنها فاتورة نظام مالي عالمي يُقرض الجنوب بفوائد مضاعفة ثم يطالبه بتقليص خبزه وتعليمه.»",
+    quoteEn: "“These are not isolated local crises—they are the bill of a global financial architecture charging the Global South double interest while demanding cuts to bread and schools.”",
+    bodyAr: [
+      "حين خرج الشباب في نيروبي ضد قانون الضرائب، وحين اشتكى العامل في بوينس آيرس من تبخّر راتبه، وحين وقف المواطن في القاهرة أمام تضاعف أسعار السلع والوقود، بدا المشهد للبعض كأنه «أزمات محلية منفصلة». لكن قراءة الأرقام الدولية تكشف أن الشوارع الثلاثة تدفع ثمن المعادلة نفسها.",
+      "وفق تقرير «عالم من الديون» الصادر عن مؤتمر الأمم المتحدة للتجارة والتنمية (UNCTAD 2024)، يعيش 3.3 مليار إنسان اليوم في دول تنفق على سداد فوائد الديون وحدها أكثر مما تنفقه على التعليم أو الرعاية الصحية. وتدفع الدول النامية أسعار فائدة على الاقتراض الخارجي أعلى بمرتين إلى أربع مرات مما تدفعه الولايات المتحدة، وحتّى 12 مرة أعلى مما تدفعه ألمانيا.",
+      "تتكرر «وصفة التصحيح» بنفس البنود تقريبًا من عاصمة لأخرى: تعويم العملة، رفع الدعم عن الوقود والكهرباء، توسيع الضرائب غير المباشرة (التي يدفعها الفقير والغني بالتساوي)، وبيع الأصول العامة لسد فجوة الفوائد — بينما تظل الديون الأصلية قائمة وتبتلع الموازنة العامة عامًا بعد عام.",
+      "في «إشارة — الوكالة الشعبية الأممية»، نربط شوارع القاهرة بنيروبي وبوينس آيرس لأن فهم البنية العالمية للدين هو الخطوة الأولى لامتلاك رؤية تضامنية بديلة تطالب بإعادة هيكلة عادلة للديون، وضرائب تصاعدية على الثروات الكبرى، وحماية الإنفاق العام على التعليم والصحة والغذاء."
+    ],
+    bodyEn: [
+      "When youth marched in Nairobi against tax hikes, when workers in Buenos Aires watched real wages evaporate, and when households in Cairo faced soaring grocery and utility bills, mainstream coverage treated them as disconnected local troubles. Global data tells a different story: all three streets are paying the same structural bill.",
+      "According to UNCTAD's 'A World of Debt 2024' report, 3.3 billion people now live in countries that spend more on debt interest payments than on education or healthcare. Developing economies borrow at interest rates 2 to 4 times higher than the United States and up to 12 times higher than Germany.",
+      "The austerity blueprint repeats across borders: currency devaluation, fuel and electricity subsidy cuts, regressive indirect taxes, and public-asset sales to service interest—while principal debt keeps draining national budgets.",
+      "As an internationalist popular investigative wire, ISHARA connects Cairo, Nairobi, and Buenos Aires to map the global debt architecture and amplify proposals for fair debt restructuring, progressive wealth taxation, and protected public services."
+    ],
+    evidenceId: "EV-008",
+    methodAr: "تحليل مقارن لبيانات تقرير الأونكتاد «عالم من الديون 2024» ومؤشرات خدمة الدين الخارجي للبنك الدولي ومقارنة بنود برامج التقشف في ثلاث دول من الجنوب العالمي.",
+    methodEn: "Comparative analysis of UNCTAD's A World of Debt 2024, World Bank external debt service indicators, and austerity program structures across three Global South economies.",
+    sources: [
+      { ar: "الأمم المتحدة (UNCTAD) — تقرير «عالم من الديون 2024» (A World of Debt 2024).", en: "UNCTAD — A World of Debt Report 2024.", url: "https://unctad.org/publication/world-of-debt" },
+      { ar: "البنك الدولي — تقرير إحصاءات الديون الدولية (International Debt Report).", en: "World Bank — International Debt Report.", url: "https://www.worldbank.org/en/programs/debt-statistics/idr" }
+    ]
+  },
+  {
+    id: "housing-barcelona-vienna",
+    lead: false,
+    grid: true,
+    scope: "global",
+    datelineAr: "فيينا ↔ برشلونة ↔ القاهرة",
+    datelineEn: "VIENNA ↔ BARCELONA ↔ CAIRO",
+    signal: "right",
+    domainAr: "مرآة العالم · السكن والمدينة",
+    domainEn: "Global Mirror · Housing & City",
+    titleAr: "أزمة الإيجار من القاهرة إلى برشلونة وفيينا: كيف انتزعت مدنٌ حق السكن من توحّش السوق؟",
+    titleEn: "The Rent Crisis from Cairo to Barcelona & Vienna: How Cities Reclaimed Housing from Speculation",
+    dekAr: "في عالم يتحول فيه السكن من مأوى إلى سلعة استثمارية، كيف حافظت فيينا على إسكان اجتماعي يغطي ~60% من سكانها، ولماذا قررت برشلونة إلغاء تراخيص الشقق السياحية القصيرة بحلول 2028؟",
+    dekEn: "As housing turns from shelter into speculative asset worldwide, how Vienna kept ~60% of residents in social/limited-profit housing—and why Barcelona moved to phase out 10,000+ short-term tourist rentals by 2028.",
+    dateAr: "27 ديسمبر 2026",
+    dateEn: "Dec 27, 2026",
+    readAr: "5 دقائق قراءة",
+    readEn: "5 min read",
+    image: "assets/photos/cairo_market.jpg",
+    creditAr: "مصدر الصورة: أرشيف MIT Libraries · CC BY-NC 2.0 · مرآة العالم",
+    creditEn: "Photo: MIT Libraries Archive · CC BY-NC 2.0 · Global Mirror",
+    quoteAr: "«السكن ليس سهمًا في البورصة — المدن التي انتصرت على أزمة الإيجار بدأت بقرار سياسي واحد: البيت للسكن قبل المضاربة.»",
+    quoteEn: "“Housing is not a stock ticker—cities that beat the rent crisis started with one political rule: homes are for living, not speculation.”",
+    bodyAr: [
+      "من القاهرة إلى برشلونة ولندن، يواجه جيل كامل نفس الحائط: إيجار يلتهم نصف الراتب، وشقق تُبنى للاستثمار والمضاربة أو للتأجير السياحي قصير الأجل بينما يُطرد السكان الأصليون إلى أطراف المدن.",
+      "لكن «مرآة العالم» تثبت أن هذا المصير ليس قانونًا طبيعيًا. في فيينا، يعيش نحو 60% من السكان في مساكن بلدية أو تعاونيات سكنية غير هادفة للربح (`Limited-Profit Housing`)، بفضل سياسة مستمرة منذ قرن تشتري فيها البلدية الأراضي وتبني وحدات عالية الجودة بإيجارات محمية تمنع السوق الخاص من الانفلات.",
+      "وفي برشلونة، وبعد ضغط شعبي ونقابي طويل من «نقابة المستأجرين»، أعلنت البلدية خطة لعدم تجديد أكثر من 10,000 ترخيص شقة سياحية (`Airbnb`) بحلول نوفمبر 2028 لإعادتها إلى سوق السكن الدائم للأهالي.",
+      "الدرس المشترك للقاهرة وكل مدننا واضح: حين تتراجع الدولة عن تنظيم سوق السكن وتتركه بالكامل للمطور العقاري، يختفي السكن الميسّر؛ وحين تفرض المدينة سقفًا للمضاربة وتستثمر في الإسكان التعاوني والبلدي، يعود الحق في المدينة للناس."
+    ],
+    bodyEn: [
+      "From Cairo to Barcelona and London, an entire generation hits the same wall: rents swallowing half a paycheck while apartments are built as speculative assets or short-term tourist rentals, pushing working residents to the urban fringe.",
+      "Yet our Global Mirror shows this is a policy choice, not a law of nature. In Vienna, roughly 60% of residents live in municipal or limited-profit social housing—backed by a century-old policy of municipal land banking and rent-protected public construction that anchors private rents too.",
+      "In Barcelona, following years of tenant-union organizing, the city council moved to phase out over 10,000 short-term tourist apartment licenses by November 2028 to return homes to local residents.",
+      "The shared lesson for Cairo and cities everywhere is unmistakable: housing becomes affordable when public policy prioritizes permanent shelter and cooperative housing over real-estate speculation."
+    ],
+    evidenceId: "EV-009",
+    methodAr: "مراجعة بيانات بلدية فيينا الرسمية حول الإسكان الاجتماعي (Wiener Wohnen) وقرارات بلدية برشلونة لتنظيم الإيجارات السياحية 2024–2028 ومقارنتها بتحولات سوق الإيجار في القاهرة.",
+    methodEn: "Review of City of Vienna social housing data (Wiener Wohnen), Barcelona's 2024–2028 short-term rental phase-out decree, and comparative urban rent pressures in Cairo.",
+    sources: [
+      { ar: "بلدية فيينا (City of Vienna) — منظومة الإسكان الاجتماعي والتعاوني غير الهادف للربح.", en: "City of Vienna — Social & Limited-Profit Housing Policy.", url: "https://www.wien.gv.at/english/housing/" },
+      { ar: "مجلس مدينة برشلونة — خطة إعادة 10,000 شقة سياحية للسكن الدائم بحلول 2028.", en: "Barcelona City Council — Plan to Phase Out Tourist Apartment Licenses by 2028.", url: "https://ajuntament.barcelona.cat/en/" }
     ]
   }
 ];
@@ -687,10 +774,12 @@ function updateContextBar() {
 function renderFrontPage() {
   const stories = getAllStories().filter((st) => {
     const matchSig = state.activeSignal === "all" || st.signal === state.activeSignal;
+    const stScope = st.scope || "local";
+    const matchScope = state.activeScope === "all" || stScope === state.activeScope;
     const q = state.searchQuery.trim().toLowerCase();
-    const matchQ = !q || [st.titleAr, st.titleEn, st.dekAr, st.dekEn, st.domainAr, st.domainEn]
+    const matchQ = !q || [st.titleAr, st.titleEn, st.dekAr, st.dekEn, st.domainAr, st.domainEn, st.datelineAr || "", st.datelineEn || ""]
       .join(" ").toLowerCase().includes(q);
-    return matchSig && matchQ;
+    return matchSig && matchScope && matchQ;
   });
 
   const leadWrap = $("frontLeadSpread");
@@ -790,7 +879,10 @@ function renderFrontPage() {
         ${st.creditAr ? `<div class="photo-credit"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;width:100%;">
-        ${formatSignalBadge(st.signal)}
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.25rem;">
+          ${formatSignalBadge(st.signal)}
+          ${st.datelineAr ? `<span class="dateline-chip">${esc(t(st.datelineAr, st.datelineEn))}</span>` : ""}
+        </div>
         <h3 data-open-story="${st.id}" style="margin-top:0.35rem;">${esc(t(st.titleAr, st.titleEn))}</h3>
         <p>${esc(t(st.dekAr, st.dekEn))}</p>
         <div class="story-card-foot">
@@ -1008,6 +1100,7 @@ function openStory(id) {
   };
 
   const reader = $("readerContent");
+  reader.className = `reader-article mood-${sig.color || "red"}`;
   reader.style.fontSize = `${state.fontScale}rem`;
   const midIdx = Math.max(1, Math.floor(bodyParagraphs.length / 2));
   const renderedBody = bodyParagraphs.map((p, idx) => {
@@ -1088,7 +1181,14 @@ function openStory(id) {
         </table>` : ""}
     </div>` : "";
 
+  const wireBannerHtml = st.datelineAr ? `
+    <div class="wire-banner">
+      <span>${t("مكتب إشارة الأممي · ملف عابر للحدود", "ISHARA GLOBAL WIRE · CROSS-BORDER DOSSIER")}</span>
+      <span class="wire-cities">${esc(t(st.datelineAr, st.datelineEn))}</span>
+    </div>` : "";
+
   reader.innerHTML = `
+    ${wireBannerHtml}
     <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
     <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
     <div class="story-byline">
@@ -2137,6 +2237,38 @@ function init() {
   document.querySelectorAll(".rail-stops a.rail-stop").forEach((a) => {
     a.addEventListener("click", () => closeAllModals());
   });
+
+  // Scope switcher tabs (All / Egypt & MENA / Global Wire)
+  document.querySelectorAll("#scopeTabs .scope-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#scopeTabs .scope-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeScope = btn.dataset.scope;
+      renderFrontPage();
+    });
+  });
+
+  // Republish Free (CC-BY-4.0 Syndication Wire Modal)
+  const repBtn = $("republishStoryBtn");
+  if (repBtn) {
+    repBtn.addEventListener("click", () => {
+      const st = getAllStories().find((s) => s.id === state.activeStoryId);
+      if (!st) return;
+      const url = `${location.origin}/stories/${st.id}/`;
+      const creditHtml = `<p><em>${t("نُشرت هذه المادة أصلًا في منصة ووكالة «إشارة | ISHARA» برخصة المشاع الإبداعي (CC-BY-4.0) — المصدر الأصلي:", "Originally published by ISHARA | إشارة under CC-BY-4.0 open license — Original dossier:")} <a href="${url}">${url}</a></em></p>`;
+      const fullSnippet = `<h1>${esc(t(st.titleAr, st.titleEn))}</h1>\n${(isEn() ? st.bodyEn : st.bodyAr).map((p) => `<p>${esc(p)}</p>`).join("\n")}\n${creditHtml}`;
+      openUtilityModal(
+        t("أعد النشر مجانًا · وكالة إشارة المفتوحة (CC-BY-4.0)", "Republish Free · ISHARA Open Wire (CC-BY-4.0)"),
+        `<p style="margin-top:0;">${t("يمكن لأي صحيفة مستقلة أو موقع نقابي أو مدونة في أي بلد إعادة نشر هذا التحقيق مجانًا بشرط ذكر «إشارة | ISHARA» ووضع الرابط الأصلي دون تحريف:", "Any independent outlet, union site, or publication worldwide may republish this dossier for free under CC-BY-4.0 with attribution and link back to ISHARA:")}</p>
+         <textarea id="repubCode" rows="8" style="width:100%;font-family:var(--font-mono);font-size:0.78rem;padding:0.75rem;border:1px solid var(--rule-hair);background:var(--paper-card);color:var(--ink);" readonly>${esc(fullSnippet)}</textarea>
+         <button type="button" class="solid-btn" id="copyRepubBtn" style="margin-top:0.85rem;">${t("نسخ كود إعادة النشر (HTML)", "Copy Republish HTML")}</button>`
+      );
+      $("copyRepubBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(fullSnippet);
+        showToast(t("تم نسخ كود إعادة النشر بنجاح.", "Republish HTML copied."));
+      });
+    });
+  }
 
   // Numbers tabs
   document.querySelectorAll("#numTabs .ntab").forEach((btn) => {
