@@ -836,18 +836,125 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
 .sources-list a:hover { color: var(--ink); }
 
 /* ==========================================================================
-   TABLET (721px – 1023px, tested at 768×1024)
+   V23 GENETIC VISUAL DNA (Street-Curb Divider, Chapter TOC, Tactile Print)
+   + DISTINCT 3-DEVICE PERSONALITIES (Desktop Broadsheet / Tablet Magazine / Mobile Pocket App)
    ========================================================================== */
+.street-curb-divider {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--sig-red) 0 18px,
+    var(--paper) 18px 34px,
+    #18191B 34px 52px,
+    var(--paper) 52px 68px
+  );
+  border-top: 1px solid var(--rule-hair);
+  border-bottom: 1px solid var(--rule-hair);
+  opacity: 0.92;
+}
+
+.reader-toc {
+  margin: 1.1rem 0 1.35rem;
+  padding: 0.85rem 1rem;
+  background: var(--paper-tint);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-hair);
+}
+.reader-toc-head {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sig-red-text);
+  margin-bottom: 0.55rem;
+}
+.reader-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.toc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.65rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-hair);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.toc-chip:hover { border-color: var(--sig-red); background: var(--paper); }
+.toc-chip span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  padding: 0.08rem 0.34rem;
+}
+.reader-chapter-h2 .ch-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #fff;
+  background: var(--sig-red);
+  padding: 0.12rem 0.42rem;
+  margin-inline-end: 0.55rem;
+  vertical-align: middle;
+}
+
+/* Mobile Pocket-App Bottom Street Dock (Hidden on Desktop/Tablet) */
+.mobile-street-dock { display: none; }
+
+/* ==========================================================================
+   TABLET (721px – 1023px — Dedicated Editorial Magazine Double-Spread Identity)
+   ========================================================================== */
+@media (min-width: 721px) and (max-width: 1023px) {
+  .lead-spread {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.8rem;
+  }
+  .lead-main {
+    border-inline-end: none;
+    padding-inline-end: 0;
+    border-bottom: 1px solid var(--rule-hair);
+    padding-bottom: 1.5rem;
+  }
+  .lead-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .side-card:first-child {
+    border-inline-end: 1px solid var(--rule-hair);
+    padding-inline-end: 1.5rem;
+  }
+  .stories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+  .story-wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.4rem;
+    align-items: center;
+  }
+  .reader-toc-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+}
+
 @media (max-width: 1023px) {
   .signals-bar-container { flex-direction: column; align-items: stretch; gap: 0.45rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
   .snav-cta { width: 100%; }
-  .lead-spread { grid-template-columns: 1fr; gap: 2rem; }
-  .lead-main { border-inline-end: none; padding-inline-end: 0; border-bottom: 1px solid var(--rule-hair); padding-bottom: 1.8rem; }
-  .lead-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
-  .side-card { border-bottom: none; padding-bottom: 0; grid-template-columns: 1fr; gap: 0.75rem; }
-  .side-thumb-wrap { width: 100%; height: auto; }
-  .side-thumb { width: 100%; height: 170px; }
-  .stories-grid { grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
   .media-grid { grid-template-columns: repeat(2, 1fr); }
   .numbers-stage, .home-crossmedia-row, .street-walk-grid, .newsletter-sec, .two-split, .scrolly-grid, .autopsy-grid { grid-template-columns: 1fr; }
   .street-stage-card, .visual-stage { position: static; top: auto; }
@@ -858,19 +965,65 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
 }
 
 /* ==========================================================================
-   MOBILE (<= 720px, tested at 390×844 — True 1:1 Scale, Zero Shrink-to-Fit!)
+   MOBILE (<= 720px — Dedicated Pocket Street-Edition App Identity!)
    ========================================================================== */
 @media (max-width: 720px) {
+  body { padding-bottom: 66px; }
   .container { padding: 0 14px; max-width: 100%; }
   .edition-date-mini, .mini-name, #followedOpenBtn { display: none; }
   .top-strip-inner { gap: 0.3rem; padding: 0.36rem 0; }
   .top-tools { gap: 0.2rem; flex: 1; justify-content: flex-end; min-width: 0; }
   .t-btn { padding: 0.22rem 0.44rem; font-size: 0.72rem; }
-  .masthead-brand { padding: 1rem 0; gap: 0.85rem; }
+  .masthead-brand { padding: 0.95rem 0; gap: 0.85rem; }
   .wm-ar { font-size: 2.05rem; }
   .wm-en { font-size: 1.32rem; }
   .emblem-svg { width: 44px; height: 44px; }
-  .snav-cta { padding: 0.36rem 0.75rem; font-size: 0.8rem; }
+  .snav-cta { display: none; }
+  .lead-spread { grid-template-columns: 1fr; gap: 1.5rem; }
+  .lead-main { border-inline-end: none; padding-inline-end: 0; border-bottom: 1px solid var(--rule-hair); padding-bottom: 1.35rem; }
+  .lead-figure { margin-inline: -14px; border-inline: none; }
+  .reader-toc-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.2rem;
+  }
+  .reader-toc-list::-webkit-scrollbar { display: none; }
+  .toc-chip { white-space: nowrap; flex-shrink: 0; }
+  .mobile-street-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 180;
+    background: #141518;
+    border-top: 2px solid var(--sig-red);
+    padding: 0.35rem 0.2rem env(safe-area-inset-bottom, 0.35rem);
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.28);
+  }
+  .dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    color: #E8E5DC;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.22rem 0;
+    cursor: pointer;
+  }
+  .dock-cta { color: #86EFAC; }
+  .dock-dot { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .dock-dot.d-red { background: #E63946; }
+  .dock-dot.d-amber { background: #E9C46A; }
+  .dock-dot.d-green { background: #2ECC71; }
+  .dock-dot.d-ink { background: #9CA3AF; }
+  .toast { bottom: 76px; }
   .reader-fullpage { top: 38px; height: calc(100dvh - 38px); }
   .modal-header { padding: 0.5rem 0.75rem; flex-wrap: nowrap; gap: 0.4rem; }
   .reader-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
