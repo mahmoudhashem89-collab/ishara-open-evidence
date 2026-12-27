@@ -588,8 +588,8 @@ window.ISHARA_EXTRA_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/doc_inequality_city.jpg",
-    creditAr: "مصدر الصورة: Wikimedia Commons · خريطة اللامساواة الاقتصادية العالمية · CC BY-SA",
-    creditEn: "Photo: Wikimedia Commons · Global Economic Inequality Map · CC BY-SA",
+    creditAr: "مصدر الصورة: chensiyuan · حي روسينيا والتفاوت الحضري · Wikimedia Commons (CC BY-SA 4.0)",
+    creditEn: "Photo: chensiyuan · Rocinha Urban Inequality · Wikimedia Commons (CC BY-SA 4.0)",
     quoteAr: "«نحن لا نعيش أزمة ندرة في الموارد — بل أزمة توزيع غير مسبوقة تضخّ الثروة لأعلى وتترك فاتورة التضخم لأسفل.»",
     quoteEn: "“We are not living through an age of scarcity—we are living through an unprecedented upward concentration of wealth.”",
     bodyAr: [
