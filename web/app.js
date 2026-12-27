@@ -152,8 +152,8 @@ const BASE_STORIES = [
     summaryAudioUrl: "assets/audio/quote_shrinkflation.mp3",
     embedReelUrl: "assets/video/reel_shrinkflation.mp4",
     embedReelId: "reel_shrinkflation",
-    creditAr: "تصوير تحريري خاص · غرفة إشارة البصرية — القاهرة",
-    creditEn: "Editorial Visual · ISHARA Visual Desk — Cairo",
+    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
+    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
     quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
     quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
     hasScrolly: true,
@@ -246,8 +246,8 @@ const BASE_STORIES = [
     summaryAudioUrl: "assets/audio/reel_tv_voice.mp3",
     embedReelUrl: "assets/video/reel_national_tv.mp4",
     embedReelId: "reel_national_tv",
-    creditAr: "تصوير تحريري خاص · غرفة إشارة البصرية — القاهرة",
-    creditEn: "Editorial Visual · ISHARA Visual Desk — Cairo",
+    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
+    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
     quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل تسوية ديون وأصول عامة.»",
     quoteEn: "“A screen nobody watches still shows up in every public asset-for-debt swap.”",
     bodyAr: [
@@ -514,8 +514,8 @@ const BASE_STORIES = [
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
     image: "assets/photos/doc_debt_protest.jpg",
-    creditAr: "مصدر الصورة: Ministry of Finance of India · اجتماعات صندوق النقد والبنك الدولي بواشنطن · GODL",
-    creditEn: "Photo: Ministry of Finance of India · IMF & World Bank Annual Meetings, Washington · GODL",
+    creditAr: "مصدر الصورة: Wikimedia Commons · احتجاجات شعبية ضد سياسات التقشف (CC BY-SA 3.0)",
+    creditEn: "Photo: Wikimedia Commons · Anti-Austerity Street Protests (CC BY-SA 3.0)",
     quoteAr: "«ليست أزمات محلية معزولة.. إنها فاتورة نظام مالي عالمي يُقرض الجنوب بفوائد مضاعفة ثم يطالبه بتقليص خبزه وتعليمه.»",
     quoteEn: "“These are not isolated local crises—they are the bill of a global financial architecture charging the Global South double interest while demanding cuts to bread and schools.”",
     bodyAr: [
@@ -2114,9 +2114,18 @@ function attachReelSubtitles() {
 function syncReelSubtitles() {
   const showEn = isEn();
   document.querySelectorAll("video[data-reel-id]").forEach((vid) => {
+    const id = vid.getAttribute("data-reel-id");
+    if (id === "reel_shrinkflation") {
+      const targetSrc = assetUrl(showEn ? "assets/video/reel_shrinkflation_en.mp4" : "assets/video/reel_shrinkflation.mp4");
+      if (vid.getAttribute("data-active-src") !== targetSrc) {
+        vid.setAttribute("data-active-src", targetSrc);
+        vid.src = targetSrc;
+      }
+    }
     if (!vid.textTracks) return;
     for (let i = 0; i < vid.textTracks.length; i++) {
-      vid.textTracks[i].mode = showEn ? "showing" : "hidden";
+      // Native bilingual video already has burned-in synchronized EN+AR kinetic captions for shrinkflation
+      vid.textTracks[i].mode = (showEn && id !== "reel_shrinkflation") ? "showing" : "hidden";
     }
   });
 }
