@@ -110,6 +110,7 @@
   </header>
 
   <!-- Asphalt Wayfinding Street Navigation Strip (BELOW Masthead — Clean Street Curb Design!) -->
+  <div class="street-curb-divider" aria-hidden="true"></div>
   <div class="signals-bar-wrap">
     <div class="container signals-bar-container">
       <nav id="signalsBar" class="signals-bar" aria-label="أقسام وإشارات إشارة" data-aria-ar="أقسام وإشارات إشارة" data-aria-en="ISHARA Traffic-Sign Sections"></nav>
@@ -469,10 +470,35 @@
     </div>
   </div>
 
+  <!-- Mobile Pocket Street-Edition Bottom Dock (Mobile <= 767px ONLY — Thumb-First App Identity) -->
+  <nav class="mobile-street-dock" id="mobileStreetDock" aria-label="تنقل إشارة السريع">
+    <a href="#top" class="dock-item" id="dockHome">
+      <span class="dock-dot d-red"></span>
+      <span data-ar="الأولى" data-en="Front">الأولى</span>
+    </a>
+    <button type="button" class="dock-item" id="dockSignsBtn">
+      <span class="dock-dot d-amber"></span>
+      <span data-ar="الإشارات" data-en="Signs">الإشارات</span>
+    </button>
+    <a href="#numbers-feature" class="dock-item">
+      <span class="dock-dot d-ink"></span>
+      <span data-ar="رادار" data-en="Radar">رادار</span>
+    </a>
+    <a href="#media-hub" class="dock-item">
+      <span class="dock-dot d-red"></span>
+      <span data-ar="ع الماشي" data-en="Reels">ع الماشي</span>
+    </a>
+    <a href="#send-signal" class="dock-item dock-cta">
+      <span class="dock-dot d-green"></span>
+      <span data-ar="ابعت" data-en="Tip">ابعت</span>
+    </a>
+  </nav>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="stories-extra.js"></script>
   <script src="longform-dossiers.js"></script>
+  <script src="longform-archive.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
