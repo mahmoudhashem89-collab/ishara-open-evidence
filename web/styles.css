@@ -275,10 +275,26 @@ html[data-theme="obsidian"] .kicker.indigo::before { background: #7DD3FC; }
 
 .tool-btn {
   background: transparent; color: var(--ink); border: 1px solid var(--rule-hair);
-  padding: 0.34rem 0.72rem; font-size: 0.82rem; font-weight: 600; text-align: center;
+  padding: 0.34rem 0.72rem; font-size: 0.82rem; font-weight: 600; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
 }
 .tool-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .tool-btn.following { background: var(--sig-green); color: #fff; border-color: var(--sig-green); }
+.tool-btn.wa-btn { border-color: #1B7430; color: #1B7430; }
+.tool-btn.wa-btn:hover { background: #1B7430; color: #fff; border-color: #1B7430; }
+
+/* Tactile Hand-Stamped Editorial Ink Mark */
+.print-ink-stamp {
+  position: absolute; top: 14px; inset-inline-end: 14px; z-index: 4;
+  background: rgba(247, 245, 239, 0.92); color: #B41E1E;
+  border: 2px solid #B41E1E; outline: 1px solid #B41E1E; outline-offset: -5px;
+  padding: 0.25rem 0.7rem; font-family: var(--font-head-ar); font-size: 0.74rem; font-weight: 800;
+  transform: rotate(-3deg); letter-spacing: 0.03em; pointer-events: none;
+  box-shadow: 2px 2px 0 rgba(18, 18, 17, 0.16);
+}
+.doc-table { width: 100%; border-collapse: collapse; margin-top: 0.85rem; font-size: 0.85rem; }
+.doc-table th, .doc-table td { border-bottom: 1px dashed rgba(20,20,19,0.22); padding: 0.45rem 0.35rem; text-align: start; }
+.doc-table th { font-weight: 800; color: var(--ink-soft); font-size: 0.78rem; }
+html[data-theme="obsidian"] .doc-table th, html[data-theme="obsidian"] .doc-table td { border-bottom-color: rgba(242,240,232,0.2); }
 
 .solid-btn {
   background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
