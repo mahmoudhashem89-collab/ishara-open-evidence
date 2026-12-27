@@ -221,7 +221,7 @@ const BASE_STORIES = [
     methodAr: "اعتمدنا في هذا التحقيق على تحليل بيانات مسح الدخل والإنفاق والاستهلاك الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، ومقارنته بنشرات التضخم الشهرية للبنك المركزي المصري، مع رصد ميداني لأوزان وأسعار عبوات السلع الغذائية الأساسية وحساب السعر الفعلي لكل كيلوجرام بدل الاكتفاء بسعر العبوة الظاهري.",
     methodEn: "We analyzed Egypt's official CAPMAS Household Income, Expenditure and Consumption Survey (HIECS 2023/2024), cross-checked it against Central Bank of Egypt inflation bulletins, and tracked shelf package weights normalized to effective unit price per kilogram.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
       { ar: "البنك المركزي المصري — النشرة الشهرية لتحليل التضخم الأساسي والعام (أغسطس 2025).", en: "Central Bank of Egypt — Monthly Inflation Analysis Note (August 2025).", url: "https://www.cbe.org.eg/en/economic-research/publications/inflation-rates" },
       { ar: "رصد ميداني لغرفة تحرير «إشارة» لأوزان وأسعار السلع الغذائية الأساسية على الأرفف (2025–2026).", en: "ISHARA Newsroom field price & net-weight tracking log (2025–2026)." }
     ]
@@ -407,7 +407,7 @@ const BASE_STORIES = [
     methodAr: "جمعنا وقارنّا 4 تجارب موثقة لمجموعات الشراء التعاوني والزراعة المدعومة مجتمعيًا (CSA) التي ربطت صغار المزارعين بالأسر مباشرة، مع فحص هوامش الوسطاء وتكاليف النقل والتحديات التشغيلية لكل تجربة.",
     methodEn: "We compared 4 documented neighborhood buying clubs and community-supported agriculture (CSA) initiatives linking small farmers directly to households, examining middleman markups and logistics.",
     sources: [
-      { ar: "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.", en: "FAO — Short Food Supply Chains and Agricultural Cooperatives.", url: "https://www.fao.org/" },
+      { ar: "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.", en: "FAO — Short Food Supply Chains and Agricultural Cooperatives.", url: "https://www.fao.org/family-farming/themes/short-food-supply-chains/en/" },
       { ar: "دراسات حالة لمبادرات الشراء التعاوني المباشر في مدن الشرق الأوسط وشمال أفريقيا.", en: "Case studies of direct-to-household food cooperatives across MENA cities." },
       { ar: "صورة الغلاف: أرشيف MIT Libraries عبر Openverse (رخصة CC BY-NC 2.0).", en: "Cover photo: MIT Libraries Archive via Openverse (CC BY-NC 2.0)." }
     ]
@@ -449,7 +449,7 @@ const BASE_STORIES = [
     methodAr: "اعتمدنا على دراسة البنك الدولي التفصيلية حول الازدحام المروري في القاهرة الكبرى (التكلفة الاقتصادية، متوسط سرعات المحاور، وتوزيع خسائر الوقت والصحة)، وربطناها برصد يومي لأزمنة الرحلات على خطوط المواصلات الرئيسية.",
     methodEn: "Grounded in the World Bank's Cairo Traffic Congestion Study (GDP cost, corridor speeds, time and health breakdown), paired with daily commute logs across major corridors.",
     sources: [
-      { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/" },
+      { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note" },
       { ar: "مقارنات التخطيط الحضري لفاعلية النقل الجماعي السريع (المترو ومسارات BRT) في العواصم الكبرى.", en: "Urban transit benchmarks comparing Metro/BRT capacity against private-car lane expansion." },
       { ar: "صورة الغلاف: وسط القاهرة — تصوير David Evers عبر Flickr/Wikimedia (رخصة CC BY 2.0).", en: "Cover photo: Downtown Cairo by David Evers (CC BY 2.0)." }
     ]
@@ -718,6 +718,7 @@ function renderFrontPage() {
       ${formatSignalBadge(lead.signal)}
       <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
       <figure class="lead-figure" data-open-story="${lead.id}">
+        <span class="print-ink-stamp" aria-hidden="true">${t("تحقيق موثّق · إشارة", "VERIFIED · ISHARA")}</span>
         ${lead.motionLoopUrl
           ? `<video src="${assetUrl(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
           : `<img class="ishara-print-photo" src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />`}
@@ -901,6 +902,12 @@ function openStory(id) {
   badge.className = `kicker ${sig.color}`;
   badge.textContent = isEn() ? sig.en : sig.ar;
   updateReaderFollowBtn();
+  const waBtn = $("waStoryShare");
+  if (waBtn) {
+    const shareUrl = `${location.origin}/stories/${st.id}/`;
+    const shareTxt = `${t(st.titleAr, st.titleEn)} — إشارة | ISHARA\n${shareUrl}`;
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent(shareTxt)}`;
+  }
 
   const bodyParagraphs = isEn() ? st.bodyEn : st.bodyAr;
 
@@ -1069,6 +1076,16 @@ function openStory(id) {
         <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
       </div>
       <p style="margin:0;font-size:0.92rem;line-height:1.78;">${t(dc.textAr, dc.textEn)}</p>
+      ${st.id === "shrinkflation" ? `
+        <table class="doc-table">
+          <thead><tr><th>${t("الشريحة / البند (CAPMAS 2023/24)", "Bracket / Category (CAPMAS 2023/24)")}</th><th dir="ltr">%</th></tr></thead>
+          <tbody>
+            <tr><td>${t("حصة الغذاء لدى أفقر 20% من الأسر", "Food share — Poorest 20%")}</td><td class="num" dir="ltr"><mark>50.6%</mark></td></tr>
+            <tr><td>${t("المتوسط الوطني للغذاء والشراب", "National average — Food & Beverage")}</td><td class="num" dir="ltr"><mark>40.2%</mark></td></tr>
+            <tr><td>${t("حصة الغذاء لدى الشريحة الأعلى إنفاقًا", "Food share — Highest-spending tier")}</td><td class="num" dir="ltr">25.4%</td></tr>
+            <tr><td>${t("إجمالي الأساسيات (غذاء + سكن + صحة)", "Combined essentials (Food + Housing + Health)")}</td><td class="num" dir="ltr"><mark>69.7%</mark></td></tr>
+          </tbody>
+        </table>` : ""}
     </div>` : "";
 
   reader.innerHTML = `
