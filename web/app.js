@@ -472,9 +472,9 @@ const BASE_STORIES = [
     dateEn: "Dec 20, 2026",
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
-    image: "assets/art_traffic_signal.jpg",
-    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
-    creditEn: "Visual: ISHARA Visual Desk",
+    image: "assets/photos/doc_compounds.jpg",
+    creditAr: "مصدر الصورة: Wikimedia Commons · مجتمع سكني مسوّر · CC BY-SA",
+    creditEn: "Photo: Wikimedia Commons · Gated Residential Community · CC BY-SA",
     quoteAr: "«الشاشة تبيعك شمسًا خاصة وبحرًا خاصًا وشارعًا بلا ناس.. بينما أزمتك الحقيقية أن تدفع إيجار شقتك هذا الشهر.»",
     quoteEn: "“Prime-time ads sell you a private sun and a street with no crowds—while your real problem is making rent this month.”",
     bodyAr: [
@@ -514,9 +514,9 @@ const BASE_STORIES = [
     dateEn: "Dec 27, 2026",
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
-    image: "assets/photos/cairo_traffic.jpg",
-    creditAr: "مصدر الصورة: David Evers · CC BY 2.0 · ملف عابر للحدود",
-    creditEn: "Photo: David Evers · CC BY 2.0 · Cross-Border Wire",
+    image: "assets/photos/doc_debt_protest.jpg",
+    creditAr: "مصدر الصورة: Ministry of Finance of India · اجتماعات صندوق النقد والبنك الدولي بواشنطن · GODL",
+    creditEn: "Photo: Ministry of Finance of India · IMF & World Bank Annual Meetings, Washington · GODL",
     quoteAr: "«ليست أزمات محلية معزولة.. إنها فاتورة نظام مالي عالمي يُقرض الجنوب بفوائد مضاعفة ثم يطالبه بتقليص خبزه وتعليمه.»",
     quoteEn: "“These are not isolated local crises—they are the bill of a global financial architecture charging the Global South double interest while demanding cuts to bread and schools.”",
     bodyAr: [
@@ -557,9 +557,9 @@ const BASE_STORIES = [
     dateEn: "Dec 27, 2026",
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
-    image: "assets/photos/cairo_market.jpg",
-    creditAr: "مصدر الصورة: أرشيف MIT Libraries · CC BY-NC 2.0 · مرآة العالم",
-    creditEn: "Photo: MIT Libraries Archive · CC BY-NC 2.0 · Global Mirror",
+    image: "assets/photos/doc_vienna_housing.jpg",
+    creditAr: "مصدر الصورة: Wikimedia Commons · مجمع كارل ماركس هوف للإسكان الاجتماعي في فيينا · CC BY-SA",
+    creditEn: "Photo: Wikimedia Commons · Karl-Marx-Hof Municipal Housing, Vienna · CC BY-SA",
     quoteAr: "«السكن ليس سهمًا في البورصة — المدن التي انتصرت على أزمة الإيجار بدأت بقرار سياسي واحد: البيت للسكن قبل المضاربة.»",
     quoteEn: "“Housing is not a stock ticker—cities that beat the rent crisis started with one political rule: homes are for living, not speculation.”",
     bodyAr: [
@@ -660,7 +660,11 @@ function showToast(msg) {
 }
 
 function getAllStories() {
-  return [...state.liveArticles, ...BASE_STORIES, ...(window.ISHARA_EXTRA_STORIES || [])];
+  const lf = window.ISHARA_LONGFORM || {};
+  return [...state.liveArticles, ...BASE_STORIES, ...(window.ISHARA_EXTRA_STORIES || [])].map((st) => {
+    const ext = lf[st.id];
+    return ext ? { ...st, ...ext } : st;
+  });
 }
 
 function getSignalObj(id) {
@@ -802,7 +806,8 @@ function renderFrontPage() {
   const sideList = stories.slice(1, 3);
   const allGridList = stories.slice(3);
   const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(state.searchQuery.trim());
-  const gridList = (isFiltered || state.showAllGrid) ? allGridList : allGridList.slice(0, 6);
+  // 5 grid cards = Row 1 (wide 2-col + 1-col = 3) + Row 2 (3 equal cols) -> ZERO orphan whitespace!
+  const gridList = (isFiltered || state.showAllGrid) ? allGridList : allGridList.slice(0, 5);
   const remainingCount = allGridList.length - gridList.length;
 
   const isFollowed = state.followed.includes(lead.id);
@@ -1121,6 +1126,9 @@ function openStory(id) {
   reader.style.fontSize = `${state.fontScale}rem`;
   const midIdx = Math.max(1, Math.floor(bodyParagraphs.length / 2));
   const renderedBody = bodyParagraphs.map((p, idx) => {
+    if (p.startsWith("## ")) {
+      return `<h2 class="reader-chapter-h2">${esc(p.slice(3))}</h2>`;
+    }
     const pHtml = idx === 0
       ? `<p class="drop-cap">${formatDropCap(p)}</p>`
       : `<p>${esc(p)}</p>`;
@@ -1135,8 +1143,8 @@ function openStory(id) {
       <button type="button" class="play-btn" id="audioPlayBtn" aria-label="${t("استمع للملخص", "Listen to summary")}">▶</button>
       <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div style="flex:1;min-width:180px;">
-        <div style="font-size:0.78rem;font-weight:700;color:var(--sig-green);margin-bottom:0.15rem;">${t("استمع للملخص", "Listen to Summary")}</div>
-        <div class="inline-quote-text">${esc(t(st.quoteAr, st.quoteEn))}</div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--sig-green);margin-bottom:0.2rem;">${t("استمع للملخص", "Listen to Summary")}</div>
+        <div style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:0.5rem;">${esc(t("خلاصة صوتية مكثّفة لهذا الملف بالصوت والرقم (دقيقة واحدة).", "Concise 1-minute audio briefing of this investigation."))}</div>
         <div class="audio-prog"><div class="audio-prog-fill" id="audioProgFill" style="background:var(--sig-green);"></div></div>
       </div>
       <audio id="summaryAudio" preload="none" src="${assetUrl(st.summaryAudioUrl)}"></audio>
@@ -1261,7 +1269,10 @@ function openStory(id) {
   `;
 
   $("readerModal").classList.remove("hidden");
+  document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
+  const sheet = $("readerModal").querySelector(".reader-sheet");
+  if (sheet) sheet.scrollTop = 0;
   attachReelSubtitles();
 
   // Bind single unified green-waveform Summary Audio (#summaryAudio)
@@ -2110,6 +2121,7 @@ function closeAllModals() {
     const el = $(id);
     if (el) el.classList.add("hidden");
   });
+  document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
 }
 
