@@ -148,13 +148,12 @@ const BASE_STORIES = [
     dateEn: "Dec 26, 2026",
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
-    image: "assets/art_receipt_loupe.jpg",
-    motionLoopUrl: "assets/video/loop_lead_street.mp4",
+    image: "assets/photos/hero_shrinkflation_cairo.jpg",
     summaryAudioUrl: "assets/audio/quote_shrinkflation.mp3",
     embedReelUrl: "assets/video/reel_shrinkflation.mp4",
     embedReelId: "reel_shrinkflation",
-    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
-    creditEn: "Visual: ISHARA Visual Desk",
+    creditAr: "تصوير تحريري خاص · غرفة إشارة البصرية — القاهرة",
+    creditEn: "Editorial Visual · ISHARA Visual Desk — Cairo",
     quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
     quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
     hasScrolly: true,
@@ -243,12 +242,12 @@ const BASE_STORIES = [
     dateEn: "Dec 25, 2026",
     readAr: "6 دقائق قراءة",
     readEn: "6 min read",
-    image: "assets/art_tv_remote.jpg",
+    image: "assets/photos/hero_maspero_cairo.jpg",
     summaryAudioUrl: "assets/audio/reel_tv_voice.mp3",
     embedReelUrl: "assets/video/reel_national_tv.mp4",
     embedReelId: "reel_national_tv",
-    creditAr: "مصدر الصورة: غرفة إشارة البصرية",
-    creditEn: "Visual: ISHARA Visual Desk",
+    creditAr: "تصوير تحريري خاص · غرفة إشارة البصرية — القاهرة",
+    creditEn: "Editorial Visual · ISHARA Visual Desk — Cairo",
     quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل تسوية ديون وأصول عامة.»",
     quoteEn: "“A screen nobody watches still shows up in every public asset-for-debt swap.”",
     bodyAr: [
@@ -1124,19 +1123,38 @@ function openStory(id) {
   const reader = $("readerContent");
   reader.className = `reader-article mood-${sig.color || "red"}`;
   reader.style.fontSize = `${state.fontScale}rem`;
-  const midIdx = Math.max(1, Math.floor(bodyParagraphs.length / 2));
+  const chapters = [];
+  let quoteInserted = false;
+  let paraCount = 0;
+  const totalParas = bodyParagraphs.filter((x) => !x.startsWith("## ")).length;
+  const quoteAfterPara = Math.max(2, Math.floor(totalParas / 2));
+
   const renderedBody = bodyParagraphs.map((p, idx) => {
     if (p.startsWith("## ")) {
-      return `<h2 class="reader-chapter-h2">${esc(p.slice(3))}</h2>`;
+      const chIdx = chapters.length + 1;
+      const chId = `ch-${st.id}-${chIdx}`;
+      const chTitle = p.slice(3);
+      chapters.push({ id: chId, num: String(chIdx).padStart(2, "0"), title: chTitle });
+      return `<h2 class="reader-chapter-h2" id="${chId}"><span class="ch-num">${String(chIdx).padStart(2, "0")}</span>${esc(chTitle)}</h2>`;
     }
+    paraCount++;
     const pHtml = idx === 0
       ? `<p class="drop-cap">${formatDropCap(p)}</p>`
       : `<p>${esc(p)}</p>`;
-    if (idx === midIdx - 1) {
+    if (!quoteInserted && paraCount === quoteAfterPara) {
+      quoteInserted = true;
       return pHtml + `<blockquote class="magazine-ribbon-quote">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>`;
     }
     return pHtml;
   }).join("");
+
+  const chapterTocHtml = chapters.length >= 2 ? `
+    <nav class="reader-toc" aria-label="${t("فهرس فصول التحقيق", "Investigation Chapters")}">
+      <div class="reader-toc-head">${t("محطات هذا التحقيق", "CHAPTER STOPS")}</div>
+      <div class="reader-toc-list">
+        ${chapters.map((c) => `<a href="#${c.id}" class="toc-chip"><span>${c.num}</span>${esc(c.title)}</a>`).join("")}
+      </div>
+    </nav>` : "";
 
   const summaryAudioHtml = st.summaryAudioUrl ? `
     <div class="inline-audio-quote" id="summaryAudioBox">
@@ -1225,6 +1243,7 @@ function openStory(id) {
     <p class="lead-dek">${esc(t(st.dekAr, st.dekEn))}</p>
 
     ${summaryAudioHtml}
+    ${chapterTocHtml}
 
     <figure style="margin:1.2rem 0;border:1px solid var(--rule-hair);">
       ${st.motionLoopUrl
@@ -2377,7 +2396,16 @@ function init() {
     showToast(t("تم تحميل البطاقة بدقة 1080×1350.", "Downloaded 1080×1350 PNG card."));
   });
 
-  // Close buttons & ESC
+  // Close buttons & ESC + Mobile Pocket Dock
+  const dockSigns = $("dockSignsBtn");
+  if (dockSigns) dockSigns.addEventListener("click", openAtlasModal);
+  const dockHome = $("dockHome");
+  if (dockHome) dockHome.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeAllModals();
+    resetFilters();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   document.querySelectorAll("[data-close-modal], [data-close-utility], [data-close-card]").forEach((el) => {
     el.addEventListener("click", closeAllModals);
   });
