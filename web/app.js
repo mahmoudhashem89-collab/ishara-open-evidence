@@ -636,14 +636,14 @@ function applyLanguage() {
   }
 }
 
-/* ---------- 12 Traffic Signs Navigation Bar (7 Primary Visible + +6 More Atlas Trigger = Zero Clipping!) ---------- */
-const PRIMARY_NAV_IDS = ["all", "red", "amber", "workzone", "bump", "cross", "green"];
+/* ---------- 12 Traffic Signs Navigation Bar (6 Primary Signs + + All 12 Signs = Zero Clipping!) ---------- */
+const PRIMARY_NAV_IDS = ["red", "amber", "workzone", "bump", "cross", "green"];
 
 function renderSignalsBar() {
   const nav = $("signalsBar");
   if (!nav) return;
   const primary = SIGNALS.filter((s) => PRIMARY_NAV_IDS.includes(s.id));
-  const extraActive = !PRIMARY_NAV_IDS.includes(state.activeSignal);
+  const extraActive = state.activeSignal !== "all" && !PRIMARY_NAV_IDS.includes(state.activeSignal);
   nav.innerHTML = primary.map((s) => `
     <button type="button" class="sig-btn ${state.activeSignal === s.id ? "active" : ""}" data-sig="${s.id}">
       ${s.svg}
@@ -657,7 +657,7 @@ function renderSignalsBar() {
 
   nav.querySelectorAll(".sig-btn[data-sig]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.activeSignal = btn.dataset.sig;
+      state.activeSignal = state.activeSignal === btn.dataset.sig ? "all" : btn.dataset.sig;
       renderSignalsBar();
       renderFrontPage();
       updateContextBar();
@@ -735,7 +735,7 @@ function renderFrontPage() {
         <span>${esc(t(lead.readAr, lead.readEn))}</span>
       </div>
       <div class="lead-actions">
-        <button type="button" class="solid-btn" data-open-story="${lead.id}">${t("اقرأ الملف الكامل والوثائق", "Read Full Dossier & Evidence")}</button>
+        <button type="button" class="solid-btn" data-open-story="${lead.id}">${t("افتح الإشارة ←", "Open the Signal →")}</button>
         <button type="button" class="tool-btn ${isFollowed ? "following" : ""}" data-follow-id="${lead.id}">
           ${isFollowed ? t("✓ تتابع هذا الملف", "✓ Following") : t("+ تابع هذا الملف", "+ Follow Dossier")}
         </button>
@@ -757,7 +757,7 @@ function renderFrontPage() {
               <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
               <span>${esc(t(st.readAr, st.readEn))}</span>
             </div>
-            <button type="button" class="link-action" data-open-story="${st.id}">${t("افتح القصة ←", "Open Story →")}</button>
+            <button type="button" class="link-action" data-open-story="${st.id}">${t("افتح الإشارة ←", "Open the Signal →")}</button>
           </div>
         </article>
       `).join("")}
@@ -775,7 +775,7 @@ function renderFrontPage() {
           <p>${esc(t(st.dekAr, st.dekEn))}</p>
           <div class="story-card-foot">
             <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
-            <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ الزاوية ←", "Read Column →")}</button>
+            <button type="button" class="link-action" data-open-story="${st.id}">${t("افتح الإشارة ←", "Open the Signal →")}</button>
           </div>
         </article>`;
     }
@@ -795,7 +795,7 @@ function renderFrontPage() {
         <p>${esc(t(st.dekAr, st.dekEn))}</p>
         <div class="story-card-foot">
           <span class="story-meta" style="margin:0;">${esc(t(st.readAr, st.readEn))}</span>
-          <button type="button" class="link-action" data-open-story="${st.id}">${t("اقرأ المزيد ←", "Read More →")}</button>
+          <button type="button" class="link-action" data-open-story="${st.id}">${t("افتح الإشارة ←", "Open the Signal →")}</button>
         </div>
       </div>
     </article>`;
