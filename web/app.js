@@ -18,6 +18,7 @@ const state = {
   lowBw: localStorage.getItem("ishara_low_bw") === "1",
   activeSignal: "all",
   activeScope: "all",
+  showAllGrid: false,
   searchQuery: "",
   activeNumTab: "food",
   followed: JSON.parse(localStorage.getItem("ishara_followed") || "[]"),
@@ -659,7 +660,7 @@ function showToast(msg) {
 }
 
 function getAllStories() {
-  return [...state.liveArticles, ...BASE_STORIES];
+  return [...state.liveArticles, ...BASE_STORIES, ...(window.ISHARA_EXTRA_STORIES || [])];
 }
 
 function getSignalObj(id) {
@@ -694,7 +695,7 @@ function applyLowBw() {
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = isEn() ? "ltr" : "rtl";
-  document.title = t("إشارة | ISHARA — الشارع لمين؟", "ISHARA — Who owns the street?");
+  document.title = t("إشارة | ISHARA — الشارع لنا", "ISHARA — The Street Is Ours");
   const lt = $("langToggle");
   if (lt) lt.textContent = isEn() ? "عربي" : "EN";
 
@@ -799,7 +800,10 @@ function renderFrontPage() {
 
   const lead = stories[0];
   const sideList = stories.slice(1, 3);
-  const gridList = stories.slice(3);
+  const allGridList = stories.slice(3);
+  const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(state.searchQuery.trim());
+  const gridList = (isFiltered || state.showAllGrid) ? allGridList : allGridList.slice(0, 6);
+  const remainingCount = allGridList.length - gridList.length;
 
   const isFollowed = state.followed.includes(lead.id);
   leadWrap.innerHTML = `
@@ -891,7 +895,20 @@ function renderFrontPage() {
         </div>
       </div>
     </article>`;
-  }).join("");
+  }).join("") + (remainingCount > 0 ? `
+    <div style="grid-column:1/-1;text-align:center;padding-top:1.25rem;">
+      <button type="button" id="loadMoreStoriesBtn" class="solid-btn">
+        ${t(`افتح باقي إشارات الأرشيف (${remainingCount} ملفًا إضافيًا) ↓`, `Load Remaining Signals (${remainingCount} More Dossiers) ↓`)}
+      </button>
+    </div>` : "");
+
+  const lmBtn = $("loadMoreStoriesBtn");
+  if (lmBtn) {
+    lmBtn.addEventListener("click", () => {
+      state.showAllGrid = true;
+      renderFrontPage();
+    });
+  }
 
   bindStoryTriggers(leadWrap);
   bindStoryTriggers(gridWrap);
@@ -1223,9 +1240,9 @@ function openStory(id) {
     ${autopsyHtml}
 
     <details class="layer2-drawer" open>
-      <summary>${t("المنهجية وقائمة المراجع", "Methodology & References")}</summary>
+      <summary>${t("وراء الإشارة · المنهجية والمصادر", "Behind the Signal · Methodology & Sources")}</summary>
       <div class="layer2-inner">
-        <p style="margin-top:0;"><strong>${t("كيف اشتغلنا على هذا الملف؟", "How We Reported This Story:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
+        <p style="margin-top:0;"><strong>${t("كيف وصلنا لهذه الإشارة؟", "How We Traced This Signal:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
         ${st.sources && st.sources.length ? `
           <div style="margin-top:0.85rem;">
             <strong>${t("قائمة المصادر والمراجع:", "Primary Sources & References:")}</strong>
@@ -1587,7 +1604,7 @@ function openAtlasModal() {
           <div>
             <strong>${esc(t(s.ar, s.en))}</strong>
             <p>${esc(t(s.descAr, s.descEn))}</p>
-            <span class="atlas-cta">${esc(t("تصفح القسم ←", "Browse Section →"))}</span>
+            <span class="atlas-cta">${esc(t("افتح هذا المسار ←", "Open This Lane →"))}</span>
           </div>
         </button>
       `).join("")}
