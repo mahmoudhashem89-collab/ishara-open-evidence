@@ -2115,16 +2115,9 @@ function syncReelSubtitles() {
   const showEn = isEn();
   document.querySelectorAll("video[data-reel-id]").forEach((vid) => {
     const id = vid.getAttribute("data-reel-id");
-    if (id === "reel_shrinkflation") {
-      const targetSrc = assetUrl(showEn ? "assets/video/reel_shrinkflation_en.mp4" : "assets/video/reel_shrinkflation.mp4");
-      if (vid.getAttribute("data-active-src") !== targetSrc) {
-        vid.setAttribute("data-active-src", targetSrc);
-        vid.src = targetSrc;
-      }
-    }
     if (!vid.textTracks) return;
     for (let i = 0; i < vid.textTracks.length; i++) {
-      // Native bilingual video already has burned-in synchronized EN+AR kinetic captions for shrinkflation
+      // Bilingual AR+EN kinetic captions are burned directly into reel_shrinkflation (Egyptian voiceover)
       vid.textTracks[i].mode = (showEn && id !== "reel_shrinkflation") ? "showing" : "hidden";
     }
   });
