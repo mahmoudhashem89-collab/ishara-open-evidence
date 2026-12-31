@@ -454,6 +454,160 @@ html[lang="en"] .v27-hero-title { font-family: var(--font-head-en); font-size: c
   border-bottom: 1.5px solid var(--ink); flex-wrap: wrap;
 }
 .reader-controls { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.v28-nav-slogan {
+  font-family: var(--font-quote-ar); font-size: 1.02rem; color: var(--sig-amber); font-weight: 700;
+}
+.v29-guide-btn {
+  background: none; border: none; padding: 0; color: var(--sig-amber) !important;
+  font-family: var(--font-head-ar); font-size: 0.96rem; font-weight: 700;
+}
+.v29-guide-btn:hover { color: #fff !important; text-decoration: underline; }
+
+/* KEEP MAIN NAVIGATION VISIBLE WHEN READING AN ARTICLE! */
+.reader-fullpage {
+  top: 72px !important; height: calc(100dvh - 72px) !important;
+  z-index: 90 !important;
+}
+.reader-fullpage .modal-container {
+  height: 100% !important; max-height: 100% !important;
+}
+
+/* V29 RESTORED & ELEVATED MAGAZINE ARTICLE CRAFT (Drop-Cap, Ribbon Quotes + Share, Doc Clippings, Before/After, Street Timeline, Scrollytelling) */
+.story-byline {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+  font-size: 0.86rem; color: var(--ink-mute); margin: 0 0 1rem;
+  padding-bottom: 0.7rem; border-bottom: 1.5px solid var(--rule-hair);
+}
+.story-byline strong { color: var(--ink); font-weight: 700; }
+.reader-sign-note {
+  font-size: 0.9rem; color: var(--ink-soft); background: var(--paper-tint);
+  border-inline-start: 4px solid var(--sig-amber); padding: 0.65rem 1rem; margin: 0 0 1.4rem;
+}
+.reader-sign-note.sig-red { border-inline-start-color: var(--sig-red); }
+.reader-sign-note.sig-green { border-inline-start-color: #166528; }
+.reader-chapter-h2 {
+  font-family: var(--font-head-ar); font-size: 1.55rem; line-height: 1.3;
+  margin: 2.3rem 0 0.85rem; padding-top: 0.95rem; border-top: 2px solid var(--rule-hair);
+  color: var(--ink);
+}
+/* Red Oversized Magazine First Word / Initial */
+.reader-article p.drop-cap { font-size: 1.15rem; color: var(--ink); line-height: 1.94; }
+.ar-mag-initial {
+  float: right; font-family: var(--font-head-ar); font-size: 2.75rem; line-height: 0.92;
+  color: var(--sig-red-text); font-weight: 800; padding: 0.18rem 0 0.12rem 0.65rem;
+  border-bottom: 3px solid var(--sig-amber); margin: 0.12rem 0 0.15rem 0.6rem;
+}
+html[lang="en"] .reader-article p.drop-cap::first-letter {
+  font-family: var(--font-head-en); float: left; font-size: 3.9rem; line-height: 0.82;
+  padding-top: 0.2rem; padding-right: 0.45rem; color: var(--sig-red-text); font-weight: 700;
+}
+/* Open-Paper Magazine Pull-Quote + Inline Share Bar */
+.magazine-ribbon-quote {
+  position: relative; margin: 2.4rem 0; padding: 1.35rem 1.8rem 1.2rem 1rem;
+  padding-inline-start: 1.7rem; background: var(--paper-card); color: var(--ink);
+  border-inline-start: 5px solid var(--sig-red); border-top: 1px solid var(--rule-hair);
+  border-bottom: 1px solid var(--rule-hair);
+  font-family: var(--font-quote-ar); font-size: 1.62rem; line-height: 1.55;
+}
+.magazine-ribbon-quote::before {
+  content: "«"; position: absolute; top: -0.9rem; inset-inline-end: 0.6rem;
+  font-size: 5rem; line-height: 1; color: var(--sig-amber); opacity: 0.35; pointer-events: none;
+}
+.quote-share-bar {
+  display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.9rem;
+  font-family: var(--font-body-ar); font-size: 0.78rem;
+}
+.quote-share-btn {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.26rem 0.68rem; border: 1px solid var(--rule-hair); background: var(--paper);
+  color: var(--ink) !important; text-decoration: none; font-weight: 700;
+}
+.quote-share-btn:hover { background: var(--ink); color: var(--paper) !important; }
+.quote-share-btn.wa { border-color: #166528; color: #166528 !important; }
+.quote-share-btn.wa:hover { background: #166528; color: #fff !important; }
+
+/* Highlighted Official Document Clipping */
+.doc-clipping {
+  margin: 2rem 0; padding: 1.3rem 1.4rem; background: #FAF7EC; color: #161614;
+  border: 1.5px solid rgba(20,20,19,0.28); box-shadow: 5px 5px 0 rgba(20,20,19,0.08);
+}
+.doc-clipping-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  font-family: var(--font-head-ar); font-size: 0.86rem; font-weight: 700; color: var(--sig-red-text);
+  border-bottom: 1.5px solid var(--rule-hair); padding-bottom: 0.5rem; margin-bottom: 0.85rem;
+}
+.doc-clipping mark { background: rgba(233, 196, 106, 0.68); color: #111110; padding: 0 5px; font-weight: 700; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.doc-table th, .doc-table td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--rule-hair); text-align: start; }
+
+/* Editor Margin Note */
+.editor-margin-note {
+  margin: 1.9rem 0; padding: 1.1rem 1.3rem; background: var(--paper-card);
+  border: 1px dashed var(--rule-hair); border-inline-start: 4px solid var(--sig-amber);
+}
+.editor-margin-note .emn-tag {
+  display: inline-block; font-family: var(--font-head-ar); font-size: 0.8rem; font-weight: 800;
+  color: #9A6400; margin-bottom: 0.35rem;
+}
+.editor-margin-note p { margin: 0; font-family: var(--font-quote-ar); font-size: 1.18rem; line-height: 1.65; color: var(--ink); }
+
+/* Interactive Before / After Slider */
+.ba-box { margin: 2rem 0; padding: 1.3rem; background: var(--paper-tint); border-top: 3px solid var(--sig-red); }
+.ba-stage { position: relative; height: 190px; margin: 0.9rem 0 0.75rem; overflow: hidden; border: 1.5px solid var(--rule); background: var(--paper-card); }
+.ba-panel { position: absolute; inset: 0; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; }
+.ba-after { background: #121418; color: #F7F5EF; align-items: flex-end; text-align: end; padding-inline-start: 52%; }
+.ba-before { background: var(--paper-card); color: var(--ink); align-items: flex-start; text-align: start; padding-inline-end: 52%; clip-path: inset(0 0 0 50%); border-inline-end: 3px solid var(--sig-red); }
+.ba-tag { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; opacity: 0.85; }
+.ba-big { font-family: var(--font-stencil); font-size: 2.1rem; line-height: 1.1; }
+.ba-range { width: 100%; accent-color: var(--sig-red); cursor: ew-resize; }
+
+/* Street-Sign Timeline Inside Articles */
+.street-timeline {
+  margin: 2rem 0; padding: 1.2rem 1.3rem; background: var(--paper-card);
+  border-top: 3px solid var(--sig-amber); border-inline-start: 4px dashed var(--sig-amber);
+}
+.timeline-list { list-style: none; padding: 0; margin: 0.85rem 0 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.timeline-item { display: grid; grid-template-columns: 78px 1fr; gap: 0.85rem; align-items: start; }
+.timeline-year { background: var(--ink); color: var(--sig-amber); font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem; padding: 0.28rem 0.45rem; text-align: center; }
+.timeline-item p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.68; }
+
+/* Cross-Media Video Band & Audio Summary */
+.crossmedia-video-band {
+  margin: 2rem 0; padding: 1.35rem; background: #111317; color: #F7F5EF;
+  border-top: 4px solid var(--sig-red); display: grid; grid-template-columns: 220px 1fr; gap: 1.4rem; align-items: center;
+}
+.crossmedia-video-band video { width: 100%; aspect-ratio: 9 / 16; background: #000; display: block; }
+.inline-audio-quote {
+  margin: 1.4rem 0; padding: 1.05rem 1.2rem; background: var(--paper-tint);
+  border-inline-start: 4px solid #166528; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.wave-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
+.wave-bars i { width: 3px; background: #166528; display: block; height: 10px; }
+.scrolly-box, .autopsy-box { margin: 2rem 0; padding: 1.4rem; background: var(--paper-tint); border-top: 3px solid var(--rule); }
+.scrolly-grid { display: grid; grid-template-columns: 0.92fr 1.28fr; gap: 1.4rem; align-items: start; margin-top: 1.1rem; }
+.step-list { display: flex; flex-direction: column; gap: 0.85rem; }
+.step-card { padding: 1rem; border: 1px solid var(--rule-hair); background: var(--paper-card); text-align: start; opacity: 0.72; }
+.step-card.active { opacity: 1; border-color: var(--sig-red); border-inline-start-width: 4px; background: #fff; }
+.visual-stage { position: sticky; top: 84px; background: var(--paper-card); border: 1px solid var(--rule-hair); padding: 1.1rem; }
+.chart-wrap { position: relative; height: 240px; width: 100%; }
+.layer2-drawer { margin-top: 2rem; border-top: 2.5px solid var(--rule); background: var(--paper-card); }
+.layer2-drawer summary { padding: 0.95rem 1.15rem; cursor: pointer; font-family: var(--font-head-ar); font-weight: 700; background: var(--paper-tint); }
+.layer2-inner { padding: 1.15rem; font-size: 0.94rem; }
+.sources-list { padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.photo-credit { padding: 0.5rem 0.85rem; font-size: 0.8rem; color: var(--ink-mute); background: var(--paper-tint); border-top: 1px solid var(--rule-hair); }
+.atlas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin: 1.2rem 0; }
+.atlas-card { border: 1px solid var(--rule-hair); background: var(--paper-card); padding: 1rem; display: flex; gap: 0.85rem; align-items: start; }
+.atlas-card svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+/* Fix Tablet 820px Nav Clip */
+@media (max-width: 980px) {
+  .v27-hide-sm { display: none !important; }
+  .v28-nav-slogan { display: none; }
+}
+@media (max-width: 680px) {
+  .crossmedia-video-band, .scrolly-grid, .atlas-grid { grid-template-columns: 1fr; }
+}
+
 .tool-btn, .solid-btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.46rem 0.95rem; font-family: var(--font-head-ar); font-size: 0.88rem; font-weight: 700;
