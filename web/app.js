@@ -597,9 +597,9 @@ const NUMBERS_DATA = {
     secondaryLabelAr: "تغطية منصة المنصة لمسح HIECS 2023/2024",
     secondaryLabelEn: "Manassa coverage of HIECS 2023/2024",
     bars: [
-      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر", labelEn: "Food share for poorest 20%", val: "50.6%", pct: 76, cls: "red" },
-      { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 60, cls: "ink" },
-      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "25.4%", pct: 38, cls: "ink" }
+      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر", labelEn: "Food share for poorest 20%", val: "50.6%", pct: 50.6, cls: "red" },
+      { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 40.2, cls: "ink" },
+      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "25.4%", pct: 25.4, cls: "ink" }
     ]
   },
   broadcast: {
@@ -819,39 +819,50 @@ function renderFrontPage() {
   const isFollowed = state.followed.includes(lead.id);
   leadWrap.innerHTML = `
     <article class="lead-main">
-      ${formatSignalBadge(lead.signal)}
-      <h1 class="lead-title-ar" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
-      <figure class="lead-figure" data-open-story="${lead.id}">
-        <span class="print-ink-stamp" aria-hidden="true">${t("تحقيق موثّق · إشارة", "VERIFIED · ISHARA")}</span>
-        ${lead.motionLoopUrl
-          ? `<video src="${assetUrl(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
-          : `<img class="ishara-print-photo" src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />`}
-        <div class="low-bw-note">${t("[وضع الباقة الخفيفة: تم إخفاء صورة الملف الرئيسي]", "[Lite Mode: Lead story artwork hidden]")}</div>
-        <figcaption class="photo-credit">
-          <span>${esc(t(lead.creditAr || "أرشيف إشارة البصري · ترخيص مفتوح CC-BY-4.0", lead.creditEn || "ISHARA Visual Desk · Open License CC-BY-4.0"))}</span>
-          <span class="num" dir="ltr">${esc(lead.evidenceId || "EV")}</span>
-        </figcaption>
-      </figure>
-      <p class="lead-dek">${esc(t(lead.dekAr, lead.dekEn))}</p>
-      <div class="story-meta">
-        <span>${esc(t(lead.domainAr, lead.domainEn))}</span> ·
-        <span>${esc(t(lead.dateAr, lead.dateEn))}</span> ·
-        <span>${esc(t(lead.readAr, lead.readEn))}</span>
+      <div class="cover-meta-strip">
+        ${formatSignalBadge(lead.signal)}
+        <span class="cover-issue-tag num" dir="ltr">ISSUE 01 · ${esc(lead.evidenceId || "EV-001")} · CAIRO</span>
       </div>
-      <div class="lead-actions">
-        <button type="button" class="solid-btn" data-open-story="${lead.id}">${t("افتح الإشارة ←", "Open the Signal →")}</button>
-        <button type="button" class="tool-btn ${isFollowed ? "following" : ""}" data-follow-id="${lead.id}">
-          ${isFollowed ? t("✓ تتابع هذا الملف", "✓ Following") : t("+ تابع هذا الملف", "+ Follow Dossier")}
-        </button>
+      <h1 class="lead-title-ar cover-monumental-h1" data-open-story="${lead.id}">${esc(t(lead.titleAr, lead.titleEn))}</h1>
+      <div class="cover-split-body">
+        <figure class="lead-figure cover-photo-cut" data-open-story="${lead.id}">
+          <span class="cover-stencil-stamp" aria-hidden="true">${t("تحقيق موثّق · إشارة 01", "VERIFIED · ISHARA 01")}</span>
+          ${lead.motionLoopUrl
+            ? `<video src="${assetUrl(lead.motionLoopUrl)}" poster="${assetUrl(lead.image)}" autoplay muted loop playsinline style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;"></video>`
+            : `<img class="ishara-print-photo" src="${assetUrl(lead.image)}" alt="${esc(t(lead.titleAr, lead.titleEn))}" />`}
+          <div class="low-bw-note">${t("[وضع الباقة الخفيفة: تم إخفاء صورة الملف الرئيسي]", "[Lite Mode: Lead story artwork hidden]")}</div>
+          <figcaption class="photo-credit">
+            <span>${esc(t(lead.creditAr || "أرشيف إشارة البصري · ترخيص مفتوح CC-BY-4.0", lead.creditEn || "ISHARA Visual Desk · Open License CC-BY-4.0"))}</span>
+            <span class="num" dir="ltr">${esc(lead.evidenceId || "EV")}</span>
+          </figcaption>
+        </figure>
+        <div class="cover-editorial-col">
+          <p class="lead-dek cover-lead-dek">${esc(t(lead.dekAr, lead.dekEn))}</p>
+          <div class="story-meta">
+            <span>${esc(t(lead.domainAr, lead.domainEn))}</span> ·
+            <span>${esc(t(lead.dateAr, lead.dateEn))}</span> ·
+            <span>${esc(t(lead.readAr, lead.readEn))}</span>
+          </div>
+          <div class="lead-actions">
+            <button type="button" class="solid-btn cover-cta-btn" data-open-story="${lead.id}">${t("اقرأ الملف الكامل ←", "Open the Dossier →")}</button>
+            <button type="button" class="tool-btn ${isFollowed ? "following" : ""}" data-follow-id="${lead.id}">
+              ${isFollowed ? t("✓ تتابع هذا الملف", "✓ Following") : t("+ احفظ الملف", "+ Save")}
+            </button>
+          </div>
+        </div>
       </div>
     </article>
-    <div class="lead-side">
-      ${sideList.map((st) => `
+    <div class="lead-side cover-ink-rail">
+      <div class="ink-rail-head">
+        <span>${t("على الرصيف · ملفان عاجلان", "ON THE STREET · 2 DISPATCHES")}</span>
+        <span class="num" dir="ltr">02—03</span>
+      </div>
+      ${sideList.map((st, idx) => `
         <article class="side-card">
+          <div class="side-index-num num" dir="ltr">0${idx + 2}</div>
           <div class="side-thumb-wrap">
             <img class="side-thumb ishara-print-photo" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" data-open-story="${st.id}" />
             <div class="low-bw-note">${t("[صورة]", "[Image]")}</div>
-            ${st.creditAr ? `<div class="photo-credit" style="font-size:0.68rem;"><span>${esc(t(st.creditAr, st.creditEn))}</span></div>` : ""}
           </div>
           <div class="side-body">
             ${formatSignalBadge(st.signal)}
@@ -923,6 +934,70 @@ function renderFrontPage() {
 
   bindStoryTriggers(leadWrap);
   bindStoryTriggers(gridWrap);
+  renderV27Mosaic(stories);
+}
+
+function renderV27Mosaic(stories) {
+  const wrap = $("v27MosaicGrid");
+  if (!wrap) return;
+  if (!stories || !stories.length) {
+    wrap.innerHTML = `<div style="grid-column:1/-1;padding:3rem;text-align:center;color:#B5B1A6;">
+      <p>${t("لا توجد ملفات مطابقة لهذا البحث أو الإشارة.", "No matching dossiers for this filter.")}</p>
+      <button type="button" class="v27-btn-signal" id="v27EmptyReset">${t("عرض كل الملفات الـ 24", "Show All 24 Dossiers")}</button>
+    </div>`;
+    const rb = $("v27EmptyReset");
+    if (rb) rb.addEventListener("click", resetFilters);
+    return;
+  }
+
+  // First 7 stories render as an Asymmetric Full-Bleed Photo Mosaic (ZERO uniform cards!)
+  const mosaicItems = stories.slice(0, 7);
+  const restItems = stories.slice(7);
+  const spans = ["span-7", "span-5", "", "", "", "span-6", "span-6"];
+
+  const mosaicHtml = mosaicItems.map((st, i) => {
+    const sig = getSignalObj(st.signal);
+    return `
+      <article class="v27-tile ${spans[i] || ""}" data-open-story="${st.id}">
+        <img src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" loading="lazy" />
+        <div class="v27-tile-scrim"></div>
+        <div class="v27-tile-body">
+          <div class="v27-tile-kicker">${sig.svg}<span>${esc(isEn() ? sig.en : sig.ar)}</span>${st.datelineAr ? ` · <span>${esc(t(st.datelineAr, st.datelineEn))}</span>` : ""}</div>
+          <h3>${esc(t(st.titleAr, st.titleEn))}</h3>
+          ${st.creditAr ? `<div class="v27-tile-credit">${esc(t(st.creditAr, st.creditEn))}</div>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  const indexHtml = restItems.length ? `
+    <div class="v27-index-list">
+      ${restItems.map((st) => {
+        const sig = getSignalObj(st.signal);
+        return `
+          <div class="v27-index-row" data-open-story="${st.id}">
+            <span class="v27-idx-sig">${esc(isEn() ? sig.en : sig.ar)}</span>
+            <h4 class="v27-idx-title">${esc(t(st.titleAr, st.titleEn))}</h4>
+            <span class="v27-idx-city">${esc(t(st.datelineAr || st.domainAr, st.datelineEn || st.domainEn))}</span>
+          </div>`;
+      }).join("")}
+    </div>` : "";
+
+  wrap.innerHTML = mosaicHtml + indexHtml;
+  bindStoryTriggers(wrap);
+}
+
+function renderV27Mural() {
+  const stage = $("v27MuralStage");
+  if (!stage) return;
+  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
+  const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
+  stage.innerHTML = `
+    <div class="v27-mural-num">${esc(kpiText)}</div>
+    <div class="v27-mural-copy">
+      <h3>${esc(t(d.titleAr, d.titleEn))}</h3>
+      <p>${esc(t(d.noteAr, d.noteEn))}</p>
+      <div class="v27-mural-src">${esc(t(d.sourceAr, d.sourceEn))}</div>
+    </div>`;
 }
 
 /* ---------- Street Culture & Proven Solutions Band (ZERO Internal Jargon or Percentages!) ---------- */
@@ -952,6 +1027,7 @@ function renderBalanceBand() {
 
 /* ---------- Story By The Numbers (RTL-Safe Numeric Ranges + Direct Verified Source Links!) ---------- */
 function renderNumbersStage() {
+  renderV27Mural();
   const stage = $("numbersStage");
   if (!stage) return;
   const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
@@ -2267,38 +2343,68 @@ function init() {
     document.querySelectorAll("#streetWalkStops .sw-stop").forEach((el) => swObserver.observe(el));
   }
 
-  // Top strip tools
-  $("themeToggle").addEventListener("click", () => {
+  // Top strip tools (null-safe for V27 Living-Street header)
+  if ($("themeToggle")) $("themeToggle").addEventListener("click", () => {
     state.theme = state.theme === "obsidian" ? "paper" : "obsidian";
     applyTheme();
   });
-  $("langToggle").addEventListener("click", () => {
+  if ($("langToggle")) $("langToggle").addEventListener("click", () => {
     state.lang = isEn() ? "ar" : "en";
     applyLanguage();
   });
-  $("lbwToggle").addEventListener("click", () => {
+  if ($("lbwToggle")) $("lbwToggle").addEventListener("click", () => {
     state.lowBw = !state.lowBw;
     applyLowBw();
     showToast(state.lowBw ? t("تم تفعيل وضع الباقة الخفيفة.", "Lite Data Mode enabled.") : t("تم استعادة الصور بالكامل.", "Full media restored."));
   });
-  $("exitLbwBtn").addEventListener("click", () => {
+  if ($("exitLbwBtn")) $("exitLbwBtn").addEventListener("click", () => {
     state.lowBw = false;
     applyLowBw();
   });
-  $("searchToggle").addEventListener("click", () => {
+  if ($("searchToggle")) $("searchToggle").addEventListener("click", () => {
     $("searchBar").classList.toggle("hidden");
     if (!$("searchBar").classList.contains("hidden")) $("globalSearch").focus();
   });
-  $("globalSearch").addEventListener("input", (e) => {
+  if ($("globalSearch")) $("globalSearch").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderFrontPage();
     updateContextBar();
   });
-  $("clearSearch").addEventListener("click", () => {
+  if ($("clearSearch")) $("clearSearch").addEventListener("click", () => {
     resetFilters();
     $("searchBar").classList.add("hidden");
   });
-  $("clearFilterBtn").addEventListener("click", resetFilters);
+  if ($("clearFilterBtn")) $("clearFilterBtn").addEventListener("click", resetFilters);
+  if ($("resetFilterBtn")) $("resetFilterBtn").addEventListener("click", resetFilters);
+
+  // V27 5 Vertical Gatefold Strips + Stencil Mural Tabs + Scope Switcher
+  document.querySelectorAll(".v27-strip[data-sig-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeSignal = btn.dataset.sigJump;
+      renderSignalsBar();
+      renderFrontPage();
+      updateContextBar();
+      const arch = $("streetArchive");
+      if (arch) arch.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  document.querySelectorAll(".v27-mtab[data-num]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".v27-mtab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeNumTab = btn.dataset.num;
+      renderNumbersStage();
+    });
+  });
+  document.querySelectorAll("#scopeTabs .v27-sbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#scopeTabs .v27-sbtn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeScope = btn.dataset.scope;
+      renderFrontPage();
+    });
+  });
+  if ($("openAtlasFromReel")) $("openAtlasFromReel").addEventListener("click", openAtlasModal);
   $("logoHome").addEventListener("click", (e) => {
     e.preventDefault();
     closeAllModals();
@@ -2362,13 +2468,13 @@ function init() {
   if ($("openGuideModalBtn")) $("openGuideModalBtn").addEventListener("click", openAtlasModal);
   if ($("openGuideFooterBtn")) $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
   if ($("openAtlasFromBar")) $("openAtlasFromBar").addEventListener("click", openAtlasModal);
-  $("openEvidenceDrawer").addEventListener("click", openEvidenceModal);
-  $("openTransparencyDrawer").addEventListener("click", openCharterModal);
-  $("openChangelogDrawer").addEventListener("click", openChangelogModal);
-  $("openSupportBtn").addEventListener("click", openSupportModal);
-  $("openSupportFooterBtn").addEventListener("click", openSupportModal);
-  $("followedOpenBtn").addEventListener("click", openSavedModal);
-  $("openCmsBtn").addEventListener("click", openCmsModal);
+  if ($("openEvidenceDrawer")) $("openEvidenceDrawer").addEventListener("click", openEvidenceModal);
+  if ($("openTransparencyDrawer")) $("openTransparencyDrawer").addEventListener("click", openCharterModal);
+  if ($("openChangelogDrawer")) $("openChangelogDrawer").addEventListener("click", openChangelogModal);
+  if ($("openSupportBtn")) $("openSupportBtn").addEventListener("click", openSupportModal);
+  if ($("openSupportFooterBtn")) $("openSupportFooterBtn").addEventListener("click", openSupportModal);
+  if ($("followedOpenBtn")) $("followedOpenBtn").addEventListener("click", openSavedModal);
+  if ($("openCmsBtn")) $("openCmsBtn").addEventListener("click", openCmsModal);
 
   // Footer section jumps
   document.querySelectorAll("[data-sec-jump]").forEach((a) => {
@@ -2406,7 +2512,7 @@ function init() {
   });
 
   // Hero quote story card button (ALWAYS Bilingual AR + EN!)
-  $("heroQuoteCardBtn").addEventListener("click", () => {
+  if ($("heroQuoteCardBtn")) $("heroQuoteCardBtn").addEventListener("click", () => {
     openStoryCardModal(
       "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
       "إشارة | ISHARA",
