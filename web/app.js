@@ -1423,46 +1423,43 @@ function openStory(id) {
     </div>` : "";
 
   reader.innerHTML = `
-    ${wireBannerHtml}
-    <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
-    <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
-    <div class="story-byline">
-      <span>${t("كتب:", "By")} <strong>${t("محمود هاشم · غرفة تحرير إشارة (القاهرة)", "Mahmoud Hashem · ISHARA Newsroom (Cairo)")}</strong></span> ·
-      <span>${esc(t(st.domainAr, st.domainEn))}</span> ·
-      <span>${t("آخر تحديث:", "Updated:")} ${esc(t(st.dateAr, st.dateEn))}</span> ·
-      <span>${esc(t(st.readAr, st.readEn))}</span>
-    </div>
-    <p class="lead-dek">${esc(t(st.dekAr, st.dekEn))}</p>
+    <header class="v31-article-hero">
+      <img class="v31-article-hero-bg" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
+      <div class="v31-article-hero-scrim" aria-hidden="true"></div>
+      <div class="v31-article-hero-inner">
+        <div class="v28-street-plaque"><i></i><span>${esc(isEn() ? sig.en : sig.ar)} · ${esc(t(st.domainAr, st.domainEn))}</span></div>
+        <h1>${esc(t(st.titleAr, st.titleEn))}</h1>
+        <p class="v31-hero-dek">${esc(t(st.dekAr, st.dekEn))}</p>
+        <div class="v31-hero-meta">
+          <span>${t("كتب:", "By")} <strong>${t("محمود هاشم · غرفة تحرير إشارة", "Mahmoud Hashem · ISHARA Newsroom")}</strong></span> ·
+          <span>${esc(t(st.datelineAr || "القاهرة ↔ العالم", st.datelineEn || "CAIRO ↔ GLOBAL"))}</span> ·
+          <span>${esc(t(st.dateAr, st.dateEn))}</span> ·
+          <span>${esc(t(st.readAr, st.readEn))}</span>
+        </div>
+        <div class="v31-hero-credit">${esc(t(st.creditAr || "أرشيف إشارة", st.creditEn || "ISHARA Archive"))}</div>
+      </div>
+    </header>
+    <div class="v31-road-crossing" aria-hidden="true"></div>
 
-    ${summaryAudioHtml}
-    ${chapterTocHtml}
+    <div class="v31-paper-col">
+      <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
+      ${summaryAudioHtml}
+      ${chapterTocHtml}
+      ${renderedBody}
+      ${docClippingHtml}
+      ${marginNoteHtml}
+      ${baHtml}
+      ${scrollyHtml}
+      ${embedVideoHtml}
+      ${timelineHtml}
+      ${autopsyHtml}
 
-    <figure style="margin:1.2rem 0;border:1px solid var(--rule-hair);">
-      ${st.motionLoopUrl
-        ? `<video src="${assetUrl(st.motionLoopUrl)}" poster="${assetUrl(st.image)}" autoplay muted loop playsinline style="width:100%;max-height:420px;object-fit:cover;display:block;"></video>`
-        : `<img class="reader-cover ishara-print-photo" style="margin:0;border:none;" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />`}
-      <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
-      <figcaption class="photo-credit">
-        <span>${esc(t(st.creditAr || "مصدر الصورة: أرشيف إشارة", st.creditEn || "Visual: ISHARA Archive"))}</span>
-      </figcaption>
-    </figure>
-
-    ${renderedBody}
-    ${docClippingHtml}
-    ${marginNoteHtml}
-
-    ${baHtml}
-    ${scrollyHtml}
-    ${embedVideoHtml}
-    ${timelineHtml}
-    ${autopsyHtml}
-
-    <details class="layer2-drawer" open>
-      <summary>${t("وراء الإشارة · المنهجية والمصادر", "Behind the Signal · Methodology & Sources")}</summary>
-      <div class="layer2-inner">
-        <p style="margin-top:0;"><strong>${t("كيف وصلنا لهذه الإشارة؟", "How We Traced This Signal:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
-        ${st.sources && st.sources.length ? `
-          <div style="margin-top:0.85rem;">
+      <details class="layer2-drawer" open>
+        <summary>${t("وراء الإشارة · المنهجية والمصادر", "Behind the Signal · Methodology & Sources")}</summary>
+        <div class="layer2-inner">
+          <p style="margin-top:0;"><strong>${t("كيف وصلنا لهذه الإشارة؟", "How We Traced This Signal:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
+          ${st.sources && st.sources.length ? `
+            <div style="margin-top:0.85rem;">
             <strong>${t("قائمة المصادر والمراجع:", "Primary Sources & References:")}</strong>
             <ol class="sources-list">
               ${st.sources.map((src) => `
@@ -1476,6 +1473,7 @@ function openStory(id) {
         ` : ""}
       </div>
     </details>
+    </div>
   `;
 
   $("readerModal").classList.remove("hidden");
