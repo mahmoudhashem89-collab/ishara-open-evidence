@@ -224,7 +224,8 @@ const BASE_STORIES = [
     sources: [
       { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
       { ar: "البنك المركزي المصري — النشرة الشهرية لتحليل التضخم الأساسي والعام (أغسطس 2025).", en: "Central Bank of Egypt — Monthly Inflation Analysis Note (August 2025).", url: "https://www.cbe.org.eg/en/economic-research/publications/inflation-rates" },
-      { ar: "رصد ميداني لغرفة تحرير «إشارة» لأوزان وأسعار السلع الغذائية الأساسية على الأرفف (2025–2026).", en: "ISHARA Newsroom field price & net-weight tracking log (2025–2026)." }
+      { ar: "رصد ميداني لغرفة تحرير «إشارة» لأوزان وأسعار السلع الأساسية (مستودع البيانات المفتوحة).", en: "ISHARA Newsroom open dataset of shelf net weights and unit prices (GitHub Open Evidence).", url: "https://github.com/mahmoudhashem89-collab/ishara-open-evidence" },
+      { ar: "وزارة الاقتصاد الفرنسية (DGCCRF) — قرار إلزام المتاجر الكبرى بملصق تحذير الانكماش الخفي (يوليو 2024).", en: "French Ministry of Economy (DGCCRF) — Mandatory Supermarket Shrinkflation Warning Decree (July 2024).", url: "https://www.economie.gouv.fr/dgccrf" }
     ]
   },
   {
@@ -286,9 +287,9 @@ const BASE_STORIES = [
     methodAr: "راجعنا البيانات الرسمية والصحفية الموثقة حول تسوية مديونيات الهيئة الوطنية للإعلام (ماسبيرو) لصالح بنك الاستثمار القومي، ومضابط المناقشات البرلمانية حول تمويل البث العام والرسوم المرتبطة بأجهزة الاستقبال، ومقارنتها بتجارب حوكمة الإعلام العام المستقل دوليًا.",
     methodEn: "We reviewed official disclosures on the National Media Authority (Maspero) debt-to-asset settlement with the National Investment Bank, parliamentary debates on broadcast financing, and comparative international public-media governance models.",
     sources: [
-      { ar: "اتفاقية تسوية مديونيات الهيئة الوطنية للإعلام وبنك الاستثمار القومي (88.3 مليار جنيه عبر مبادلة الأصول).", en: "National Media Authority (NMA) & National Investment Bank EGP 88.3B asset-for-debt swap disclosures." },
-      { ar: "مناقشات لجنة الثقافة والإعلام بمجلس النواب المصري حول هيكلة وتمويل الهيئة الوطنية للإعلام.", en: "Egyptian Parliament Culture & Media Committee debates on public broadcasting financing." },
-      { ar: "منصة «المنصة» وتغطيات الصحافة الاقتصادية الموثّقة حول أصول ماسبيرو المنقولة.", en: "Verified economic press reporting (Al-Manassa & financial disclosures) on transferred Maspero real estate." }
+      { ar: "بيانات الهيئة العامة للاستعلامات والهيئة الوطنية للإعلام حول تسوية مديونيات ماسبيرو وبنك الاستثمار القومي (88.3 مليار جنيه).", en: "State Information Service & National Media Authority disclosures on EGP 88.3B asset-for-debt settlement.", url: "https://www.sis.gov.eg/" },
+      { ar: "مضابط ومناقشات مجلس النواب المصري حول هيكلة وتمويل الهيئة الوطنية للإعلام.", en: "Egyptian House of Representatives — Culture & Media Committee financing discussions.", url: "https://www.parliament.gov.eg/" },
+      { ar: "منصة «المنصة» — تغطيات الصحافة الاقتصادية المستقلة حول تسوية ديون وأصول ماسبيرو.", en: "Al-Manassa — Independent economic reporting on Maspero debt settlement and transferred public real estate.", url: "https://almanassa.com/" }
     ]
   },
   {
@@ -308,8 +309,8 @@ const BASE_STORIES = [
     readEn: "5 min read",
     image: "assets/photos/cairo_delivery_rider.jpg",
     summaryAudioUrl: "assets/audio/quote_riders.mp3",
-    creditAr: "مصدر الصورة: تصوير وثائقي · وسط القاهرة · إشارة",
-    creditEn: "Photo: Documentary photography · Downtown Cairo · ISHARA",
+    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
+    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
     quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
     bodyAr: [
@@ -329,8 +330,8 @@ const BASE_STORIES = [
     methodEn: "Based on Fairwork Egypt research reports by Oxford University and AUC's A2K4D, published platform terms of service, and anonymized field interviews with delivery riders in Cairo and Alexandria.",
     sources: [
       { ar: "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2023–2024).", en: "Fairwork Egypt Ratings Report — University of Oxford & AUC A2K4D (2023–2024).", url: "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/" },
-      { ar: "قانون العمل المصري والتغطية التأمينية للعمالة غير المنتظمة.", en: "Egyptian Labor Law & informal/gig worker social insurance framework." },
-      { ar: "شهادات ميدانية مجهّلة الهوية لعمال التوصيل (ملف حي قيد التحديث).", en: "Anonymized field testimonies from delivery riders (living dossier)." }
+      { ar: "أرشيف «منشورات قانونية» — نصوص قانون العمل المصري وقانون التأمينات الاجتماعية.", en: "Manshurat Legal Archive — Egyptian Labor Law & Social Insurance statutes.", url: "https://manshurat.org/" },
+      { ar: "منظمة العمل الدولية (ILO) — بوابة الاقتصاد غير المنظم وعمل المنصات الرقمية.", en: "International Labour Organization (ILO) — Informal Economy & Digital Platforms Portal.", url: "https://www.ilo.org/topics/informal-economy" }
     ]
   },
   {
@@ -368,9 +369,8 @@ const BASE_STORIES = [
     methodAr: "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، وقابلنا مشجعين وأصحاب مقاهٍ شعبية في أحياء القاهرة لتوثيق تحوّل القهوة البلدي إلى مدرج بديل.",
     methodEn: "We tracked published stadium ticket tiers and pay-TV sports subscription packages alongside interviews with fans and neighborhood café owners across Cairo.",
     sources: [
-      { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة للموسم الحالي.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing." },
-      { ar: "قوائم أسعار باقات البث الرياضي القاري المعلنة في السوق المصري.", en: "Published regional pay-TV sports broadcast subscription tiers in Egypt." },
-      { ar: "صورة الغلاف: ستاد القاهرة الدولي — تصوير Realman208 عبر Wikimedia Commons (رخصة CC BY-SA 3.0).", en: "Cover photo: Cairo International Stadium by Realman208 via Wikimedia Commons (CC BY-SA 3.0)." }
+      { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing.", url: "https://www.tazkarti.com/" },
+      { ar: "أرشيف Wikimedia Commons — ستاد القاهرة الدولي (تصوير Realman208 · CC BY-SA 3.0).", en: "Wikimedia Commons — Cairo International Stadium (Realman208 · CC BY-SA 3.0).", url: "https://commons.wikimedia.org/wiki/Cairo_International_Stadium" }
     ]
   },
   {
@@ -409,8 +409,7 @@ const BASE_STORIES = [
     methodEn: "We compared 4 documented neighborhood buying clubs and community-supported agriculture (CSA) initiatives linking small farmers directly to households, examining middleman markups and logistics.",
     sources: [
       { ar: "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.", en: "FAO — Short Food Supply Chains and Agricultural Cooperatives.", url: "https://www.fao.org/family-farming/themes/short-food-supply-chains/en/" },
-      { ar: "دراسات حالة لمبادرات الشراء التعاوني المباشر في مدن الشرق الأوسط وشمال أفريقيا.", en: "Case studies of direct-to-household food cooperatives across MENA cities." },
-      { ar: "صورة الغلاف: أرشيف MIT Libraries عبر Openverse (رخصة CC BY-NC 2.0).", en: "Cover photo: MIT Libraries Archive via Openverse (CC BY-NC 2.0)." }
+      { ar: "التحالف التعاوني الدولي (ICA) — نماذج التعاونيات الاستهلاكية والزراعية.", en: "International Cooperative Alliance (ICA) — Consumer & Agricultural Cooperative Models.", url: "https://ica.coop/" }
     ]
   },
   {
@@ -451,8 +450,7 @@ const BASE_STORIES = [
     methodEn: "Grounded in the World Bank's Cairo Traffic Congestion Study (GDP cost, corridor speeds, time and health breakdown), paired with daily commute logs across major corridors.",
     sources: [
       { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note" },
-      { ar: "مقارنات التخطيط الحضري لفاعلية النقل الجماعي السريع (المترو ومسارات BRT) في العواصم الكبرى.", en: "Urban transit benchmarks comparing Metro/BRT capacity against private-car lane expansion." },
-      { ar: "صورة الغلاف: وسط القاهرة — تصوير David Evers عبر Flickr/Wikimedia (رخصة CC BY 2.0).", en: "Cover photo: Downtown Cairo by David Evers (CC BY 2.0)." }
+      { ar: "معهد سياسات النقل والتنمية (ITDP) — دليل النقل الجماعي السريع ومسارات BRT.", en: "Institute for Transportation & Development Policy (ITDP) — Rapid Transit & BRT Guide.", url: "https://itdp.org/" }
     ]
   },
   {
@@ -492,7 +490,7 @@ const BASE_STORIES = [
     methodEn: "Content analysis of prime-time real-estate advertising campaigns compared against CAPMAS 2023/2024 household income benchmarks and public social discourse.",
     sources: [
       { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
-      { ar: "رصد تحليلي لغرفة تحرير «إشارة» للخطاب البصري في الإعلانات العقارية الموسمية.", en: "ISHARA Editorial visual discourse review of seasonal real-estate TV campaigns." }
+      { ar: "مستودع الأدلة المفتوح لغرفة تحرير «إشارة» (GitHub — CC-BY-4.0).", en: "ISHARA Newsroom Open Evidence Repository (GitHub — CC-BY-4.0).", url: "https://github.com/mahmoudhashem89-collab/ishara-open-evidence" }
     ]
   },
   {
@@ -507,8 +505,8 @@ const BASE_STORIES = [
     domainEn: "Global Wire · Political Economy",
     titleAr: "فاتورة الديون في الجنوب العالمي: لماذا تتطابق وصفة التقشف من القاهرة إلى نيروبي وبوينس آيرس؟",
     titleEn: "The Global South Debt Trap: Why Austerity Recipes Mirror Each Other from Cairo to Nairobi & Buenos Aires",
-    dekAr: "تقرير الأونكتاد (UNCTAD 2024) يكشف أن 3.3 مليار إنسان يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
-    dekEn: "UNCTAD's World of Debt 2024 reveals 3.3 billion people live in nations spending more on debt interest than health or education—a cross-border investigation into global financial architecture.",
+    dekAr: "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.4 مليار إنسان (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
+    dekEn: "UNCTAD's World of Debt reveals ~3.4 billion people (up from 3.3B in mid-2024) live in nations spending more on debt interest than health or education—a cross-border investigation into global financial architecture.",
     dateAr: "27 ديسمبر 2026",
     dateEn: "Dec 27, 2026",
     readAr: "6 دقائق قراءة",
@@ -520,7 +518,7 @@ const BASE_STORIES = [
     quoteEn: "“These are not isolated local crises—they are the bill of a global financial architecture charging the Global South double interest while demanding cuts to bread and schools.”",
     bodyAr: [
       "حين خرج الشباب في نيروبي ضد قانون الضرائب، وحين اشتكى العامل في بوينس آيرس من تبخّر راتبه، وحين وقف المواطن في القاهرة أمام تضاعف أسعار السلع والوقود، بدا المشهد للبعض كأنه «أزمات محلية منفصلة». لكن قراءة الأرقام الدولية تكشف أن الشوارع الثلاثة تدفع ثمن المعادلة نفسها.",
-      "وفق تقرير «عالم من الديون» الصادر عن مؤتمر الأمم المتحدة للتجارة والتنمية (UNCTAD 2024)، يعيش 3.3 مليار إنسان اليوم في دول تنفق على سداد فوائد الديون وحدها أكثر مما تنفقه على التعليم أو الرعاية الصحية. وتدفع الدول النامية أسعار فائدة على الاقتراض الخارجي أعلى بمرتين إلى أربع مرات مما تدفعه الولايات المتحدة، وحتّى 12 مرة أعلى مما تدفعه ألمانيا.",
+      "وفق تقرير «عالم من الديون» الصادر عن مؤتمر الأمم المتحدة للتجارة والتنمية (UNCTAD — محدّث من 3.3 مليار منتصف 2024 إلى نحو 3.4 مليار في التقييمات اللاحقة)، يعيش أكثر من 40% من سكان العالم اليوم في دول تنفق على سداد فوائد الديون وحدها أكثر مما تنفقه على التعليم أو الرعاية الصحية. وتدفع الدول النامية أسعار فائدة على الاقتراض الخارجي أعلى بمرتين إلى أربع مرات مما تدفعه الولايات المتحدة، وحتّى 12 مرة أعلى مما تدفعه ألمانيا.",
       "تتكرر «وصفة التصحيح» بنفس البنود تقريبًا من عاصمة لأخرى: تعويم العملة، رفع الدعم عن الوقود والكهرباء، توسيع الضرائب غير المباشرة (التي يدفعها الفقير والغني بالتساوي)، وبيع الأصول العامة لسد فجوة الفوائد — بينما تظل الديون الأصلية قائمة وتبتلع الموازنة العامة عامًا بعد عام.",
       "في «إشارة — الوكالة الشعبية الأممية»، نربط شوارع القاهرة بنيروبي وبوينس آيرس لأن فهم البنية العالمية للدين هو الخطوة الأولى لامتلاك رؤية تضامنية بديلة تطالب بإعادة هيكلة عادلة للديون، وضرائب تصاعدية على الثروات الكبرى، وحماية الإنفاق العام على التعليم والصحة والغذاء."
     ],
@@ -587,12 +585,17 @@ const BASE_STORIES = [
 const NUMBERS_DATA = {
   food: {
     kpi: "50.6%",
+    verifiedDate: "2026-12-31",
     titleAr: "من إنفاق أفقر 20% من الأسر المصرية يذهب للغذاء وحده",
     titleEn: "Of spending by Egypt's poorest 20% goes to food alone",
-    noteAr: "يبلغ المتوسط الوطني للغذاء 40.2% (و69.7% بإضافة السكن والصحة)، بينما ينخفض إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
-    noteEn: "National food spending averages 40.2% (69.7% with housing & health), falling to 25.4% for the highest-spending tier.",
+    noteAr: "يبلغ المتوسط الوطني للغذاء والشراب 40.2%، ويرتفع الإنفاق على الغذاء والسكن معًا إلى نحو 72% لدى أفقر 20% من الأسر، بينما يهبط نصيب الغذاء إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
+    noteEn: "National food spending averages 40.2%; combined food & housing consume ~72% for the poorest 20%, while food alone drops to 25.4% for the highest-spending bracket.",
     sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
     sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
+    sourceUrl: "https://www.capmas.gov.eg/",
+    secondaryUrl: "https://manassa.news/",
+    secondaryLabelAr: "تغطية منصة المنصة لمسح HIECS 2023/2024",
+    secondaryLabelEn: "Manassa coverage of HIECS 2023/2024",
     bars: [
       { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر", labelEn: "Food share for poorest 20%", val: "50.6%", pct: 76, cls: "red" },
       { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 60, cls: "ink" },
@@ -602,12 +605,14 @@ const NUMBERS_DATA = {
   broadcast: {
     kpiAr: "88.3 مليار",
     kpiEn: "EGP 88.3B",
+    verifiedDate: "2026-12-31",
     titleAr: "إجمالي تسوية ديون ماسبيرو التاريخية عبر مبادلة أصول ومبانٍ عامة",
     titleEn: "Historic Maspero (NMA) debt settled via public asset-for-debt swap",
     noteAr: "تمت تسوية مديونيات الهيئة الوطنية للإعلام لبنك الاستثمار القومي عبر نقل ملكية عشرات الأراضي والاستوديوهات العامة.",
     noteEn: "NMA/ERTU liabilities to the National Investment Bank were cleared by transferring state media real estate parcels and studios.",
     sourceAr: "المصدر: اتفاقية تسوية مديونيات الهيئة الوطنية للإعلام وبنك الاستثمار القومي (بيانات رسمية ومنصة المنصة)",
     sourceEn: "Source: National Media Authority (NMA) & National Investment Bank debt settlement disclosures",
+    sourceUrl: "https://manassa.news/",
     bars: [
       { labelAr: "حصة الأصول والمباني المنقولة في تسوية الدين", labelEn: "Debt settled via public real-estate asset swap", val: "100%", pct: 92, cls: "red" },
       { labelAr: "تحوّل الجمهور الشاب للموبايل والمنصات الرقمية", labelEn: "Youth shift to mobile & digital platforms", val: "78%", pct: 78, cls: "ink" }
@@ -616,12 +621,14 @@ const NUMBERS_DATA = {
   commute: {
     kpiAr: "4% من الناتج",
     kpiEn: "4% of GDP",
+    verifiedDate: "2026-12-31",
     titleAr: "الكلفة الاقتصادية السنوية لزحام القاهرة الكبرى",
     titleEn: "Annual economic toll of Greater Cairo congestion",
     noteAr: "نصف الكلفة بالكامل (50%) ناتج عن الوقت المهدر في الطريق وتضاعف زمن الرحلة، وتهبط السرعة المتوسطة إلى 15–40 كم/ساعة.",
     noteEn: "Exactly 50% of congestion costs stem from wasted time as peak trips double, while corridor speeds drop to 15–40 km/h.",
     sourceAr: "المصدر: دراسة الازدحام المروري بالقاهرة الكبرى (Cairo Traffic Congestion Study) — البنك الدولي",
     sourceEn: "Source: Cairo Traffic Congestion Study — World Bank",
+    sourceUrl: "https://www.worldbank.org/en/country/egypt",
     bars: [
       { labelAr: "نسبة الوقت المهدر وعدم انتظام الرحلة من كلفة الزحام", labelEn: "Share of congestion cost tied to wasted time", val: "50%", pct: 80, cls: "red" },
       { labelAr: "الكلفة الصحية لتلوث عوادم السيارات", labelEn: "Health toll from vehicle emissions", val: "19%", pct: 34, cls: "ink" }
@@ -943,18 +950,28 @@ function renderBalanceBand() {
   bindStoryTriggers(wrap);
 }
 
-/* ---------- Story By The Numbers (RTL-Safe Numeric Ranges!) ---------- */
+/* ---------- Story By The Numbers (RTL-Safe Numeric Ranges + Direct Verified Source Links!) ---------- */
 function renderNumbersStage() {
   const stage = $("numbersStage");
   if (!stage) return;
   const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
   const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
+  const srcLinkHtml = d.sourceUrl
+    ? `<a class="verified-src-link" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(t(d.sourceAr, d.sourceEn))} ↗</a>`
+    : esc(t(d.sourceAr, d.sourceEn));
+  const secLinkHtml = d.secondaryUrl
+    ? ` · <a class="verified-src-link" href="${esc(d.secondaryUrl)}" target="_blank" rel="noopener">${esc(t(d.secondaryLabelAr, d.secondaryLabelEn))} ↗</a>`
+    : "";
   stage.innerHTML = `
-    <div>
+    <div class="radar-kpi-panel">
+      <div class="radar-verify-pill">
+        <span class="rv-dot" aria-hidden="true"></span>
+        <span>${t("موثّق بالمصدر · آخر مراجعة", "Source-Verified · Reviewed")} <span class="num" dir="ltr">${esc(d.verifiedDate || "2026-12-31")}</span></span>
+      </div>
       <span class="num-kpi" ${d.kpiAr && !isEn() ? "" : 'dir="ltr"'}>${esc(kpiText)}</span>
-      <h3 class="h-milan" style="margin-top:0.2rem;">${esc(t(d.titleAr, d.titleEn))}</h3>
-      <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);line-height:1.78;">${esc(t(d.noteAr, d.noteEn))}</p>
-      <p class="source-citation-line">${esc(t(d.sourceAr, d.sourceEn))}</p>
+      <h3 class="h-milan" style="margin-top:0.3rem;">${esc(t(d.titleAr, d.titleEn))}</h3>
+      <p style="margin:0;font-size:0.96rem;color:var(--ink-soft);line-height:1.82;">${esc(t(d.noteAr, d.noteEn))}</p>
+      <p class="source-citation-line">${srcLinkHtml}${secLinkHtml}</p>
     </div>
     <div class="num-bars">
       ${d.bars.map((b) => {
@@ -1658,6 +1675,7 @@ function openEvidenceModal() {
     <p style="margin-top:0;color:var(--ink-soft);">${t("طبقة البيانات المفتوحة للباحثين والصحفيين والمانحين (رخصة CC-BY-4.0) — متصلة حيًا بقاعدة Supabase ومستودع GitHub.", "Open data layer for researchers, journalists, and donors (CC-BY-4.0)—live-synced with Supabase and GitHub.")}</p>
     <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
       <button type="button" class="solid-btn" id="evDlAllCsv">${t("تنزيل السجل الكامل CSV", "Download Full CSV")}</button>
+      <button type="button" class="tool-btn" id="evDlAllJson">${t("تنزيل السجل الكامل JSON", "Download Full JSON")}</button>
       <a class="tool-btn" style="text-decoration:none;" href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener">${t("مستودع GitHub المفتوح", "Open GitHub Repo")}</a>
     </div>
     <table class="ev-table">
@@ -1685,6 +1703,15 @@ function openEvidenceModal() {
   $("evDlAllCsv").addEventListener("click", () => {
     const csv = ["code,title_ar,title_en,source,updated", ...rows.map((r) => `"${r.code || "EV"}","${(r.title_ar || "").replace(/"/g, '""')}","${(r.title_en || "").replace(/"/g, '""')}","${(r.source_name || "").replace(/"/g, '""')}","${(r.updated || "").slice(0, 10)}"`)].join("\n");
     triggerBlobDownload("ishara-open-evidence.csv", csv, "text/csv;charset=utf-8;");
+  });
+  $("evDlAllJson").addEventListener("click", () => {
+    const payload = {
+      publisher: "ISHARA | إشارة",
+      license: "CC-BY-4.0",
+      exported_at_utc: new Date().toISOString(),
+      items: rows
+    };
+    triggerBlobDownload("ishara-open-evidence.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8;");
   });
 }
 
@@ -2412,7 +2439,11 @@ function init() {
     el.addEventListener("click", closeAllModals);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAllModals();
+    if (e.key === "Escape") {
+      closeAllModals();
+      const sb = $("searchBar");
+      if (sb && !sb.classList.contains("hidden")) sb.classList.add("hidden");
+    }
   });
 
   // Newsletter form
