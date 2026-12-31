@@ -1422,7 +1422,58 @@ function openStory(id) {
       <span class="wire-cities">${esc(t(st.datelineAr, st.datelineEn))}</span>
     </div>` : "";
 
+  const relatedStories = getAllStories().filter((x) => x.id !== st.id).slice(0, 3);
+  const briefHtml = `
+    <section class="v32-brief-box">
+      <div class="v32-brief-head"><span class="vdot r"></span><span class="vdot a"></span><span class="vdot g"></span> ${t("ملخص الإشارة في 30 ثانية", "30-SECOND STREET BRIEF")}</div>
+      <ul class="v32-brief-list">
+        <li><i class="r"></i><span><strong>${t("ما الذي يحدث؟", "The Issue:")}</strong> ${esc(t(st.dekAr, st.dekEn))}</span></li>
+        <li><i class="a"></i><span><strong>${t("كيف وثّقناه؟", "The Evidence:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</span></li>
+        <li><i class="g"></i><span><strong>${t("جوهر الإشارة:", "Key Takeaway:")}</strong> ${esc(t(st.quoteAr, st.quoteEn))}</span></li>
+      </ul>
+    </section>`;
+
+  const compassRailHtml = `
+    <aside class="v32-rail">
+      ${chapters.length ? `
+      <div class="v32-rail-card">
+        <div class="v32-rail-title">${t("بوصلة فصول التحقيق", "CHAPTER COMPASS")}</div>
+        <ul class="v32-compass-list">
+          ${chapters.map((c) => `<li><a href="#${c.id}" class="v32-compass-link"><span class="v32-compass-num">${c.num}</span><span>${esc(c.title)}</span></a></li>`).join("")}
+        </ul>
+      </div>` : ""}
+      ${marginNoteHtml}
+      <div class="v32-rail-card">
+        <div class="v32-rail-title">${t("تفاعل وشارك", "SHARE & VERIFY")}</div>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;">
+          <a class="tool-btn" href="https://wa.me/?text=${encodeURIComponent(t(st.titleAr, st.titleEn) + ' — إشارة\nhttps://ishara-media.pages.dev/stories/' + st.id + '/')}" target="_blank" rel="noopener">${t("شارك التحقيق على واتساب ↗", "Share on WhatsApp ↗")}</a>
+          <a class="tool-btn" href="/stories/${esc(st.id)}/" target="_blank" rel="noopener">${t("افتح الرابط المستقل ↗", "Open Permalink ↗")}</a>
+        </div>
+      </div>
+    </aside>`;
+
+  const nextStopsHtml = `
+    <section class="v32-next-band">
+      <h3 class="v32-next-head">${t("المحطة التالية في شارع إشارة", "NEXT STOPS ON ISHARA STREET")}</h3>
+      <div class="v32-next-grid">
+        ${relatedStories.map((r) => `
+          <div class="v32-next-card" data-open-story="${esc(r.id)}">
+            <img src="${assetUrl(r.image)}" alt="${esc(t(r.titleAr, r.titleEn))}" loading="lazy" />
+            <div class="v32-next-body">
+              <span>${esc(t(r.domainAr, r.domainEn))}</span>
+              <strong>${esc(t(r.titleAr, r.titleEn))}</strong>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>`;
+
   reader.innerHTML = `
+    <div class="v32-read-bar">
+      <span>${esc(isEn() ? sig.en : sig.ar)}</span>
+      <div class="v32-read-track"><div class="v32-read-fill" id="v32ReadFill"></div></div>
+      <span class="v32-read-eta" id="v32ReadEta">${esc(t(st.readAr, st.readEn))}</span>
+    </div>
     <header class="v31-article-hero">
       <img class="v31-article-hero-bg" src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" />
       <div class="v31-article-hero-scrim" aria-hidden="true"></div>
@@ -1442,39 +1493,82 @@ function openStory(id) {
     <div class="v31-road-crossing" aria-hidden="true"></div>
 
     <div class="v31-paper-col">
-      <p class="reader-sign-note sig-${sig.color}"><strong>${esc(isEn() ? sig.en : sig.ar)}:</strong> ${esc(isEn() ? sig.descEn : sig.descAr)}</p>
-      ${summaryAudioHtml}
-      ${chapterTocHtml}
-      ${renderedBody}
-      ${docClippingHtml}
-      ${marginNoteHtml}
-      ${baHtml}
-      ${scrollyHtml}
-      ${embedVideoHtml}
-      ${timelineHtml}
-      ${autopsyHtml}
+      <div class="v32-spread">
+        <div class="v32-main-col">
+          ${briefHtml}
+          ${summaryAudioHtml}
+          ${renderedBody}
+          ${docClippingHtml}
+          ${baHtml}
+          ${scrollyHtml}
+          ${embedVideoHtml}
+          ${timelineHtml}
+          ${autopsyHtml}
 
-      <details class="layer2-drawer" open>
-        <summary>${t("وراء الإشارة · المنهجية والمصادر", "Behind the Signal · Methodology & Sources")}</summary>
-        <div class="layer2-inner">
-          <p style="margin-top:0;"><strong>${t("كيف وصلنا لهذه الإشارة؟", "How We Traced This Signal:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
-          ${st.sources && st.sources.length ? `
-            <div style="margin-top:0.85rem;">
-            <strong>${t("قائمة المصادر والمراجع:", "Primary Sources & References:")}</strong>
-            <ol class="sources-list">
-              ${st.sources.map((src) => `
-                <li>
-                  ${esc(t(src.ar, src.en))}
-                  ${src.url ? ` — <a href="${esc(src.url)}" target="_blank" rel="noopener">${t("رابط المصدر ↗", "Source Link ↗")}</a>` : ""}
-                </li>
-              `).join("")}
-            </ol>
+          <details class="layer2-drawer" open>
+            <summary>${t("وراء الإشارة · المنهجية والمصادر", "Behind the Signal · Methodology & Sources")}</summary>
+            <div class="layer2-inner">
+              <p style="margin-top:0;"><strong>${t("كيف وصلنا لهذه الإشارة؟", "How We Traced This Signal:")}</strong> ${esc(t(st.methodAr, st.methodEn))}</p>
+              ${st.sources && st.sources.length ? `
+                <div style="margin-top:0.85rem;">
+                <strong>${t("قائمة المصادر والمراجع:", "Primary Sources & References:")}</strong>
+                <ol class="sources-list">
+                  ${st.sources.map((src) => `
+                    <li>
+                      ${esc(t(src.ar, src.en))}
+                      ${src.url ? ` — <a href="${esc(src.url)}" target="_blank" rel="noopener">${t("رابط المصدر ↗", "Source Link ↗")}</a>` : ""}
+                    </li>
+                  `).join("")}
+                </ol>
+              </div>
+            ` : ""}
           </div>
-        ` : ""}
+        </details>
+        </div>
+        ${compassRailHtml}
       </div>
-    </details>
+      ${nextStopsHtml}
     </div>
   `;
+  bindStoryTriggers(reader);
+  // Live Article Reading Progress & Chapter Compass Sync
+  reader.onscroll = () => {
+    const h = reader.scrollHeight - reader.clientHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (reader.scrollTop / h) * 100)) : 0;
+    const rf = $("v32ReadFill");
+    if (rf) rf.style.width = `${pct}%`;
+    const eta = $("v32ReadEta");
+    if (eta) {
+      const mins = Math.max(1, Math.round(14 * (1 - pct / 100)));
+      eta.textContent = pct > 95 ? t("اكتملت القراءة ✓", "Finished ✓") : t(`باقي ${mins} د · ${Math.round(pct)}%`, `${mins}m left · ${Math.round(pct)}%`);
+    }
+  };
+  // V32 Highlight-to-Share Text Selection Popover
+  reader.onmouseup = () => {
+    const old = document.getElementById("v32SelectPop");
+    if (old) old.remove();
+    const sel = window.getSelection();
+    const txt = sel ? sel.toString().trim() : "";
+    if (txt.length < 18 || txt.length > 260) return;
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    const pop = document.createElement("div");
+    pop.id = "v32SelectPop";
+    pop.className = "v32-select-pop";
+    pop.style.left = `${Math.max(120, Math.min(window.innerWidth - 120, rect.left + rect.width / 2))}px`;
+    pop.style.top = `${Math.max(84, rect.top - 10)}px`;
+    const url = `https://ishara-media.pages.dev/stories/${st.id}/`;
+    pop.innerHTML = `
+      <a href="https://wa.me/?text=${encodeURIComponent('«' + txt + '»\n— إشارة | الشارع لنا\n' + url)}" target="_blank" rel="noopener">${t("واتساب", "WhatsApp")}</a>
+      <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent('«' + txt + '» — إشارة')}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">X</a>
+      <button type="button" id="v32CopySel">${t("نسخ", "Copy")}</button>
+    `;
+    document.body.appendChild(pop);
+    pop.querySelector("#v32CopySel").onclick = () => {
+      navigator.clipboard && navigator.clipboard.writeText(`«${txt}» — ${url}`);
+      pop.remove();
+      showToast(t("تم نسخ الاقتباس ✓", "Quote copied ✓"));
+    };
+  };
 
   $("readerModal").classList.remove("hidden");
   document.documentElement.style.overflow = "hidden";
