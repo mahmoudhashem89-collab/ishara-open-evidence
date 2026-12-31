@@ -795,7 +795,10 @@ function renderFrontPage() {
 
   const leadWrap = $("frontLeadSpread");
   const gridWrap = $("storiesGrid");
-  if (!leadWrap || !gridWrap) return;
+  if (!leadWrap || !gridWrap) {
+    renderV27Mosaic(stories);
+    return;
+  }
 
   if (!stories.length) {
     leadWrap.innerHTML = `<div style="grid-column:1/-1;padding:2rem;border:1px dashed var(--rule);text-align:center;">
@@ -991,13 +994,62 @@ function renderV27Mural() {
   if (!stage) return;
   const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
   const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
+  const srcLinkHtml = d.sourceUrl
+    ? `<a class="v27-mural-link" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(t(d.sourceAr, d.sourceEn))} ↗</a>`
+    : esc(t(d.sourceAr, d.sourceEn));
+  const secHtml = d.secondaryUrl
+    ? ` · <a class="v27-mural-link" href="${esc(d.secondaryUrl)}" target="_blank" rel="noopener">${esc(t(d.secondaryLabelAr, d.secondaryLabelEn))} ↗</a>`
+    : "";
   stage.innerHTML = `
-    <div class="v27-mural-num">${esc(kpiText)}</div>
+    <div class="v27-mural-num" ${d.kpiAr && !isEn() ? "" : 'dir="ltr"'}>${esc(kpiText)}</div>
     <div class="v27-mural-copy">
+      <div class="v27-mural-badge"><i class="vdot g"></i> ${t("موثّق بالمصدر · آخر مراجعة", "Verified · Reviewed")} <span class="num" dir="ltr">${esc(d.verifiedDate || "2026-12-31")}</span></div>
       <h3>${esc(t(d.titleAr, d.titleEn))}</h3>
       <p>${esc(t(d.noteAr, d.noteEn))}</p>
-      <div class="v27-mural-src">${esc(t(d.sourceAr, d.sourceEn))}</div>
+      <div class="v27-mural-src">${srcLinkHtml}${secHtml}</div>
     </div>`;
+}
+
+/* ---------- V27 Full-Screen Interactive 12-Sign Crossroads Map ---------- */
+function openStreetMap() {
+  const ov = $("streetMapOverlay");
+  const nodesWrap = $("streetMapNodes");
+  const readout = $("streetMapReadout");
+  if (!ov || !nodesWrap) return;
+  const sigs = SIGNALS.filter((s) => s.id !== "all");
+  const allStories = getAllStories();
+  nodesWrap.innerHTML = sigs.map((s, i) => {
+    const cnt = allStories.filter((st) => st.signal === s.id).length;
+    return `
+    <button type="button" class="v27-map-node c-${s.color}" data-map-sig="${s.id}" data-idx="${i}">
+      <span class="v27-map-icon">${s.svg}</span>
+      <span class="v27-map-label">${esc(isEn() ? s.en : s.ar)}</span>
+      <span class="num" style="font-size:0.72rem;color:#E9C46A;opacity:0.9;">${cnt} ${isEn() ? "files" : "ملف"}</span>
+    </button>
+  `;
+  }).join("");
+  nodesWrap.querySelectorAll(".v27-map-node").forEach((btn) => {
+    const s = getSignalObj(btn.dataset.mapSig);
+    btn.addEventListener("mouseenter", () => {
+      if (readout) readout.innerHTML = `<strong>${esc(isEn() ? s.en : s.ar)}:</strong> ${esc(isEn() ? s.descEn : s.descAr)}`;
+    });
+    btn.addEventListener("click", () => {
+      state.activeSignal = s.id;
+      state.activeScope = "all";
+      state.searchQuery = "";
+      ov.classList.add("hidden");
+      renderFrontPage();
+      updateContextBar();
+      const mosaic = $("street-mosaic");
+      if (mosaic) mosaic.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  ov.classList.remove("hidden");
+}
+
+function closeStreetMap() {
+  const ov = $("streetMapOverlay");
+  if (ov) ov.classList.add("hidden");
 }
 
 /* ---------- Street Culture & Proven Solutions Band (ZERO Internal Jargon or Percentages!) ---------- */
@@ -1775,7 +1827,7 @@ function openEvidenceModal() {
       </tbody>
     </table>
   `;
-  openUtilityModal(t("غرفة الأدلة المفتوحة (CSV / JSON)", "Open Evidence Room (CSV / JSON)"), html);
+  openUtilityModal(t("مصادرنا وبياناتنا المفتوحة", "Our Open Sources & Data"), html);
   $("evDlAllCsv").addEventListener("click", () => {
     const csv = ["code,title_ar,title_en,source,updated", ...rows.map((r) => `"${r.code || "EV"}","${(r.title_ar || "").replace(/"/g, '""')}","${(r.title_en || "").replace(/"/g, '""')}","${(r.source_name || "").replace(/"/g, '""')}","${(r.updated || "").slice(0, 10)}"`)].join("\n");
     triggerBlobDownload("ishara-open-evidence.csv", csv, "text/csv;charset=utf-8;");
@@ -1795,14 +1847,14 @@ function openCharterModal() {
   const html = `
     <h3 class="h-milan" style="margin-top:0;">${t("إشارة.. الشارع لنا", "ISHARA — The Street Is Ours")}</h3>
     <p>${t("منصة صحفية شعبية مستقلة تلتزم بصحافة المصلحة العامة والعدالة الاجتماعية والاقتصادية، وتقرأ الحياة اليومية عبر الشغل والمدينة والثقافة والبيئة والبدائل الجماعية — بلغة الشارع وتوثيق الباحثين.", "An independent public-interest journalism platform dedicated to socio-economic justice, covering work, cities, culture, climate, and proven alternatives—in accessible street language backed by open data.")}</p>
-    <h4>${t("الجدار الناري التحريري وميثاق الاستقلال", "Editorial Firewall & Independence Charter")}</h4>
+    <h4>${t("استقلالنا التحريري وميثاق العمل", "Editorial Independence & Charter")}</h4>
     <ul>
-      <li>${t("التمويل مستقل تمامًا عن القرار التحريري؛ لا نقبل تمويلًا مشروطًا بتوجيه التغطية أو حجب وثيقة.", "Funding is strictly firewalled from editorial decisions; zero conditioned grants or sponsored reporting.")}</li>
-      <li>${t("كل رقم ومنحنى قابل للتنزيل والتحقق في «غرفة الأدلة المفتوحة»، ونفصل بوضوح بين الحقيقة الموثقة والرأي التحليلي.", "Every figure is verifiable in our Open Evidence Room, with strict separation between verified facts and analysis.")}</li>
+      <li>${t("التمويل مستقل تمامًا عن القرار التحريري؛ لا نقبل تمويلًا مشروطًا بتوجيه التغطية أو حجب وثيقة.", "Funding is strictly independent from editorial decisions; zero conditioned grants or sponsored reporting.")}</li>
+      <li>${t("كل رقم ومنحنى قابل للتنزيل والتحقق في قائمة مصادرنا وبياناتنا المفتوحة، ونفصل بوضوح بين الحقيقة الموثقة والرأي التحليلي.", "Every figure is verifiable in our open sources and data log, with strict separation between verified facts and analysis.")}</li>
       <li>${t("حق الرد والتصحيح العلني الفوري جزء لا يتجزأ من ميثاقنا قبل وأثناء وبعد النشر.", "Pre-publication Right of Reply and immediate public corrections are non-negotiable.")}</li>
     </ul>
   `;
-  openUtilityModal(t("من نحن · ميثاق الاستقلال والجدار الناري", "About ISHARA · Editorial Firewall"), html);
+  openUtilityModal(t("عن إشارة · استقلالنا التحريري", "About ISHARA · Editorial Independence"), html);
 }
 
 function openChangelogModal() {
@@ -2305,10 +2357,14 @@ function init() {
   const railStops = Array.from(document.querySelectorAll(".rail-stop"));
   const updateRoadProgress = () => {
     const fill = $("roadProgressFill");
-    if (fill) {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
-      fill.style.width = `${pct}%`;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    if (fill) fill.style.width = `${pct}%`;
+    const pR = $("poleR"), pA = $("poleA"), pG = $("poleG");
+    if (pR && pA && pG) {
+      pR.classList.toggle("on", pct < 34);
+      pA.classList.toggle("on", pct >= 34 && pct < 72);
+      pG.classList.toggle("on", pct >= 72);
     }
     if (railStops.length) {
       let current = railStops[0];
@@ -2384,10 +2440,15 @@ function init() {
       renderSignalsBar();
       renderFrontPage();
       updateContextBar();
-      const arch = $("streetArchive");
+      const arch = $("street-mosaic") || $("streetArchive");
       if (arch) arch.scrollIntoView({ behavior: "smooth" });
     });
   });
+  if ($("openStreetMapBtn")) $("openStreetMapBtn").addEventListener("click", openStreetMap);
+  if ($("heroMapBtn")) $("heroMapBtn").addEventListener("click", (e) => { e.stopPropagation(); openStreetMap(); });
+  if ($("closeStreetMapBtn")) $("closeStreetMapBtn").addEventListener("click", closeStreetMap);
+  if ($("openGuideModalBtn")) $("openGuideModalBtn").addEventListener("click", openStreetMap);
+  if ($("openGuideFooterBtn")) $("openGuideFooterBtn").addEventListener("click", openStreetMap);
   document.querySelectorAll(".v27-mtab[data-num]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".v27-mtab").forEach((b) => b.classList.remove("active"));
@@ -2547,6 +2608,7 @@ function init() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeAllModals();
+      closeStreetMap();
       const sb = $("searchBar");
       if (sb && !sb.classList.contains("hidden")) sb.classList.add("hidden");
     }
