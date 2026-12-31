@@ -1,344 +1,432 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="asphalt">
+<html lang="ar" dir="rtl" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إشارة | ISHARA — الشارع لنا</title>
-  <meta name="description" content="إشارة.. الشارع لنا. صحافة شعبية وبصرية مستقلة تعيش تفاصيل الشارع والمدينة بالصورة والرقم والوثيقة." />
+  <meta name="description" content="إشارة.. الشارع لنا. تجربة صحفية استقصائية حية من قلب الشارع: خريطة تقاطع الـ 12 إشارة، 24 تحقيقًا موثّقًا بالمصدر، قاعة ريلز، وانقلاب الورقة للقراءة الطويلة." />
+  <link rel="canonical" href="https://ishara-media.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="إشارة | ISHARA" />
+  <meta property="og:title" content="إشارة | ISHARA — الشارع لنا" />
+  <meta property="og:description" content="بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة بالصورة والرقم والوثيقة." />
+  <meta property="og:url" content="https://ishara-media.pages.dev/" />
+  <meta property="og:image" content="https://ishara-media.pages.dev/assets/art_receipt_loupe.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-light.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsMediaOrganization",
+        "name": "إشارة | ISHARA",
+        "alternateName": "ISHARA — The Street Is Ours",
+        "url": "https://ishara-media.pages.dev/",
+        "logo": "https://ishara-media.pages.dev/assets/ISHARA_Avatar_Stamp_1024.png",
+        "description": "منصة صحفية شعبية مستقلة لصحافة المصلحة العامة والتحقيقات الموثّقة بالبيانات المفتوحة.",
+        "publishingPrinciples": "https://ishara-media.pages.dev/about/",
+        "correctionsPolicy": "https://ishara-media.pages.dev/#send-signal"
+      },
+      {
+        "@type": "WebSite",
+        "name": "إشارة | ISHARA",
+        "url": "https://ishara-media.pages.dev/",
+        "inLanguage": ["ar", "en"]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500;1,6..72,700&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="styles-v27.css" />
 </head>
-<body class="v27-street-body" id="top">
+<body class="v27-asphalt-body">
+  <div class="v27-grain" aria-hidden="true"></div>
+  <!-- Continuous Living Yellow Road-Line Along the Street -->
+  <div class="v27-road-spine" aria-hidden="true">
+    <div class="road-progress-fill" id="roadProgressFill"></div>
+  </div>
+
+  <!-- Living Street-Corner Traffic Signal Beacon (scroll-reactive) -->
+  <aside class="v28-traffic-pole" id="streetTrafficPole" aria-hidden="true">
+    <span class="v28-pole-lamp r on" id="poleR"></span>
+    <span class="v28-pole-lamp a" id="poleA"></span>
+    <span class="v28-pole-lamp g" id="poleG"></span>
+  </aside>
+
   <!-- Low-Bandwidth Notice Bar -->
   <div class="low-bw-bar" id="lowBwBar">
     <div class="v27-wrap low-bw-inner">
-      <span data-ar="وضع الباقة الخفيفة مفعّل — تم إيقاف الصور والفيديو لتوفير ~95% من بيانات الموبايل." data-en="Lite Data Mode active — images & video paused to save ~95% mobile data.">وضع الباقة الخفيفة مفعّل — تم إيقاف الصور والفيديو لتوفير ~95% من بيانات الموبايل.</span>
+      <span data-ar="وضع الباقة الخفيفة مفعّل — تم إيقاف الصور والفيديو لتوفير ~95% من بيانات الموبايل." data-en="Lite Data Mode active — images & video paused.">وضع الباقة الخفيفة مفعّل — تم إيقاف الصور والفيديو لتوفير ~95% من بيانات الموبايل.</span>
       <button id="exitLbwBtn" type="button" class="link-inline-white" data-ar="العودة للوضع الكامل" data-en="Restore Media">العودة للوضع الكامل</button>
     </div>
   </div>
 
-  <!-- V27 MINIMALIST NIGHT-ASPHALT HEADER (3 Verbs + 1 Iconic Street Map Button — ZERO Chrome Bloat!) -->
-  <header class="v27-header" id="stickyTopBar">
-    <div class="v27-wrap v27-head-inner">
+  <!-- V27 CLEAN STREET HEADER: 3 Verbs + 1 Traffic-Sign Map Button -->
+  <header class="v27-nav" id="stickyTopBar">
+    <div class="v27-wrap v27-nav-inner">
       <a href="#top" class="v27-brand" id="logoHome" aria-label="إشارة | ISHARA">
         <img class="v27-emblem" src="assets/ishara-sign-emblem-light.svg" alt="" />
-        <div class="v27-wordmark">
-          <span class="v27-ar">إشارة</span>
-          <span class="v27-slogan" data-ar="الشارع لنا" data-en="The Street Is Ours">الشارع لنا</span>
-        </div>
+        <span class="v27-wm-ar">إشارة</span>
+        <span class="v27-wm-sep">/</span>
+        <span class="v27-wm-en" dir="ltr">ISHARA</span>
       </a>
 
-      <nav class="v27-verbs" aria-label="تنقل إشارة">
-        <a href="#frontpage" class="v27-verb" data-ar="اقف" data-en="Read">اقف</a>
-        <a href="#media-hub" class="v27-verb" data-ar="شوف" data-en="Watch">شوف</a>
-        <a href="#send-signal" class="v27-verb" data-ar="شارك" data-en="Join">شارك</a>
-        <button type="button" class="v27-map-cta" id="openAtlasMasthead" data-ar="خريطة الشارع" data-en="Street Map">خريطة الشارع</button>
+      <nav class="v27-verbs" aria-label="تنقل الشارع">
+        <a href="#street-pillars" class="v27-verb" data-ar="اقف" data-en="Stop">
+          <i class="vdot r"></i><span data-ar="اقف" data-en="Stop">اقف</span>
+        </a>
+        <a href="#media-hub" class="v27-verb" data-ar="شوف" data-en="Watch">
+          <i class="vdot a"></i><span data-ar="شوف" data-en="Watch">شوف</span>
+        </a>
+        <a href="#send-signal" class="v27-verb" data-ar="شارك" data-en="Act">
+          <i class="vdot g"></i><span data-ar="شارك" data-en="Act">شارك</span>
+        </a>
       </nav>
 
-      <div class="v27-utils">
-        <button id="searchToggle" class="v27-u-btn" type="button" data-ar="بحث" data-en="Search">بحث</button>
-        <button id="lbwToggle" class="v27-u-btn" type="button" data-ar="خفيفة" data-en="Lite">خفيفة</button>
-        <button id="followedOpenBtn" class="v27-u-btn" type="button"><span data-ar="حفظ" data-en="Saved">حفظ</span> (<span id="followedCount" class="num">0</span>)</button>
-        <button id="langToggle" class="v27-u-btn v27-lang" type="button">EN</button>
+      <div class="v27-nav-right">
+        <button id="openStreetMapBtn" class="v27-map-trigger" type="button" data-ar="خريطة الشارع (12 إشارة)" data-en="Street Map (12 Signs)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><circle cx="12" cy="8.5" r="1.4" fill="#D62828" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="#E9C46A" stroke="none"/><circle cx="12" cy="15.5" r="1.4" fill="#2ECC71" stroke="none"/></svg>
+          <span data-ar="خريطة الشارع (12 إشارة)" data-en="Street Map (12 Signs)">خريطة الشارع (12 إشارة)</span>
+        </button>
+        <button id="searchToggle" class="v27-icon-btn" type="button" title="بحث" aria-label="بحث" data-ar="بحث" data-en="Search">⌕</button>
+        <button id="langToggle" class="v27-icon-btn v27-lang" type="button">EN</button>
+        <button id="openSupportBtn" class="v27-icon-btn v27-hide-sm" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
       </div>
     </div>
 
     <!-- Search Drawer -->
-    <div id="searchBar" class="v27-search-drawer hidden">
+    <div id="searchBar" class="search-drawer hidden">
       <div class="v27-wrap search-drawer-inner">
-        <input id="globalSearch" type="search" data-ph-ar="ابحث في 24 ملفًا استقصائيًا (الغلاء، ماسبيرو، التوصيل، الإيجار، الدلتا، التعاونيات)..." data-ph-en="Search 24 investigations (shrinkflation, Maspero, delivery, rent, Delta, co-ops)..." placeholder="ابحث في 24 ملفًا استقصائيًا (الغلاء، ماسبيرو، التوصيل، الإيجار، الدلتا، التعاونيات)..." />
-        <button id="clearSearch" class="v27-u-btn" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button>
+        <input id="globalSearch" type="search" data-ph-ar="ابحث في الـ 24 ملفًا (الغلاء، ماسبيرو، التوصيل، الكورة، الديون، فيينا)..." data-ph-en="Search all 24 dossiers..." placeholder="ابحث في الـ 24 ملفًا (الغلاء، ماسبيرو، التوصيل، الكورة، الديون، فيينا)..." />
+        <button id="clearSearch" class="v27-ghost-btn" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
-    </div>
-
-    <!-- Dashed Yellow Road-Line Scroll Progress -->
-    <div class="road-progress-track" aria-hidden="true">
-      <div class="road-progress-fill" id="roadProgressFill"></div>
     </div>
   </header>
 
-  <!-- Active Filter Context Bar (Hidden until filtered) -->
-  <div id="sectionContextBar" class="v27-context-bar hidden">
-    <div class="v27-wrap context-inner">
-      <div class="context-left">
-        <span id="contextIcon" class="context-icon"></span>
-        <strong id="contextTitle">إشارة حمراء</strong>
-      </div>
-      <button id="resetFilterBtn" class="v27-u-btn" type="button" data-ar="إلغاء التصفية ×" data-en="Clear Filter ×">إلغاء التصفية ×</button>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       BAND 1: FULL-VIEWPORT NIGHT-ASPHALT CINEMATIC HERO («التقاطع الرئيسي»)
-       ====================================================================== -->
-  <section class="v27-hero" id="frontpage">
-    <div class="v27-hero-media" id="v27HeroMedia">
-      <img src="assets/photos/hero_shrinkflation_cairo.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
-      <div class="v27-hero-scrim"></div>
-    </div>
-    <div class="v27-wrap v27-hero-content">
-      <div class="v27-hero-signal">
-        <span class="v27-lamp-live r"></span>
-        <span data-ar="إشارة حمراء · ملف العدد الرئيسي" data-en="RED LIGHT · LEAD INVESTIGATION">إشارة حمراء · ملف العدد الرئيسي</span>
-      </div>
-      <h1 class="v27-hero-title" data-open-story="shrinkflation" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Stop Being a Wave and Become the System?">
-        لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟
-      </h1>
-      <p class="v27-hero-dek" data-ar="نفس العبوة ونفس الألوان على الرف — لكن 100 جرام اختفت بصمت. تحقيق ميداني بالأرقام الرسمية لـ CAPMAS يكشف كيف تبتلع الأساسيات 69.7% من ميزانية البيت." data-en="Same box, same colors on the shelf—yet 100 grams vanished silently. A field investigation with CAPMAS data showing how essentials swallow 69.7% of household budgets.">
-        نفس العبوة ونفس الألوان على الرف — لكن 100 جرام اختفت بصمت. تحقيق ميداني بالأرقام الرسمية لـ CAPMAS يكشف كيف تبتلع الأساسيات 69.7% من ميزانية البيت.
-      </p>
-      <div class="v27-hero-actions">
-        <button type="button" class="v27-btn-signal" data-open-story="shrinkflation" data-ar="افتح التحقيق الكامل (ورقة قراءة)" data-en="Open Full Investigation">افتح التحقيق الكامل (ورقة قراءة)</button>
-        <a href="#media-hub" class="v27-btn-ghost" data-ar="شاهد الريل الوثائقي (46 ثانية)" data-en="Watch Documentary Reel (46s)">شاهد الريل الوثائقي (46 ثانية)</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARCHITECTURAL 12px DASHED ROAD-LINE DIVIDER (Inspired by Street Asphalt Marking!) -->
-  <div class="v27-road-rule" aria-hidden="true"></div>
-
-  <!-- ======================================================================
-       BAND 2: 5 FULL-HEIGHT VERTICAL GATEFOLD STREET STRIPS («أعمدة الشارع الخمسة»)
-       Zero Boxes · Zero Excerpts · Pure Full-Bleed Art Direction + Big Arabic Titles
-       ====================================================================== -->
-  <section class="v27-strips-section" aria-label="أبواب إشارة الخمسة">
-    <div class="v27-wrap v27-band-intro">
-      <h2 class="v27-giant-label" data-ar="امشِ في الشارع" data-en="WALK THE STREET">امشِ في الشارع</h2>
-      <p class="v27-band-sub" data-ar="خمس إشارات كبرى تقرأ المدينة والناس.. اضغط أي شريط لتدخل ملفاته." data-en="Five core street signals reading the city and everyday life—tap any strip to filter.">خمس إشارات كبرى تقرأ المدينة والناس.. اضغط أي شريط لتدخل ملفاته.</p>
-    </div>
-
-    <div class="v27-gatefold-grid" id="v27Gatefold">
-      <button type="button" class="v27-strip" data-sig-jump="red" style="--spot:#E63946;">
-        <img src="assets/photos/hero_shrinkflation_cairo.jpg" alt="إشارة حمراء" />
-        <div class="v27-strip-scrim"></div>
-        <div class="v27-strip-foot">
-          <span class="v27-strip-dot"></span>
-          <strong data-ar="إشارة حمراء" data-en="Red Light">إشارة حمراء</strong>
-          <small data-ar="المعيشة والاحتكار" data-en="Cost of Living">المعيشة والاحتكار</small>
+  <main id="top">
+    <!-- 1. FULL-BLEED NIGHT STREET HERO -->
+    <section class="v27-hero" data-open-story="shrinkflation">
+      <img class="v27-hero-bg" src="assets/art_receipt_loupe.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
+      <div class="v27-hero-scrim" aria-hidden="true"></div>
+      <div class="v27-wrap v27-hero-content">
+        <div class="v28-street-plaque"><i></i><span data-ar="شارع إشارة · تقاطع الصحافة والناس" data-en="ISHARA STREET · WHERE STORIES CROSS">شارع إشارة · تقاطع الصحافة والناس</span></div>
+        <div class="v27-hero-lamp-row">
+          <span class="v27-live-lamp" aria-hidden="true"></span>
+          <span class="v27-hero-tag" data-ar="إشارة حمراء · ملف الغلاف" data-en="RED LIGHT · COVER DOSSIER">إشارة حمراء · ملف الغلاف</span>
         </div>
-      </button>
-
-      <button type="button" class="v27-strip" data-sig-jump="amber" style="--spot:#E9C46A;">
-        <img src="assets/photos/hero_maspero_cairo.jpg" alt="رادار الأرقام" />
-        <div class="v27-strip-scrim"></div>
-        <div class="v27-strip-foot">
-          <span class="v27-strip-dot"></span>
-          <strong data-ar="رادار" data-en="Data Radar">رادار</strong>
-          <small data-ar="التدقيق والوثائق" data-en="Fact-Check & Data">التدقيق والوثائق</small>
-        </div>
-      </button>
-
-      <button type="button" class="v27-strip" data-sig-jump="cross" style="--spot:#38BDF8;">
-        <img src="assets/photos/cairo_football.jpg" alt="تقاطع طرق" />
-        <div class="v27-strip-scrim"></div>
-        <div class="v27-strip-foot">
-          <span class="v27-strip-dot"></span>
-          <strong data-ar="تقاطع طرق" data-en="Crossroads">تقاطع طرق</strong>
-          <small data-ar="ثقافة وشارع وكورة" data-en="Culture & Street">ثقافة وشارع وكورة</small>
-        </div>
-      </button>
-
-      <button type="button" class="v27-strip" data-sig-jump="green" style="--spot:#2ECC71;">
-        <img src="assets/photos/doc_factory_workers.jpg" alt="إشارة خضراء" />
-        <div class="v27-strip-scrim"></div>
-        <div class="v27-strip-foot">
-          <span class="v27-strip-dot"></span>
-          <strong data-ar="إشارة خضراء" data-en="Green Light">إشارة خضراء</strong>
-          <small data-ar="بدائل وتعاونيات نجحت" data-en="Proven Alternatives">بدائل وتعاونيات نجحت</small>
-        </div>
-      </button>
-
-      <button type="button" class="v27-strip" data-sig-jump="right" style="--spot:#F4A261;">
-        <img src="assets/photos/doc_vienna_housing.jpg" alt="مرآة العالم" />
-        <div class="v27-strip-scrim"></div>
-        <div class="v27-strip-foot">
-          <span class="v27-strip-dot"></span>
-          <strong data-ar="مرآة العالم" data-en="Global Mirror">مرآة العالم</strong>
-          <small data-ar="ملفات أممية عابرة للحدود" data-en="Cross-Border Wire">ملفات أممية عابرة للحدود</small>
-        </div>
-      </button>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       BAND 3: STARK ASPHALT STENCIL STATEMENT & GIANT NUMBER MURAL («جدارية الأرقام»)
-       Zero Boxes · Zero Progress-Bar Dashboards · Pure Monumental Typography
-       ====================================================================== -->
-  <section class="v27-mural-band" id="numbers-feature">
-    <div class="v27-wrap">
-      <div class="v27-mural-tabs">
-        <button type="button" class="v27-mtab active" data-num="food" data-ar="01 · فاتورة الغذاء" data-en="01 · Food Bill">01 · فاتورة الغذاء</button>
-        <button type="button" class="v27-mtab" data-num="broadcast" data-ar="02 · ديون ماسبيرو" data-en="02 · Maspero Debt">02 · ديون ماسبيرو</button>
-        <button type="button" class="v27-mtab" data-num="commute" data-ar="03 · كلفة الزحام" data-en="03 · Traffic Cost">03 · كلفة الزحام</button>
-      </div>
-      <div id="v27MuralStage" class="v27-mural-stage"></div>
-    </div>
-  </section>
-
-  <div class="v27-road-rule" aria-hidden="true"></div>
-
-  <!-- ======================================================================
-       BAND 4: ASYMMETRIC EDITORIAL PHOTO MOSAIC («أعماق الشارع — 24 ملفًا»)
-       Zero Identical Cards · Full-Bleed Mosaic + Clean Newspaper Index
-       ====================================================================== -->
-  <main class="v27-mosaic-section" id="streetArchive">
-    <div class="v27-wrap">
-      <div class="v27-mosaic-head">
-        <div>
-          <h2 class="v27-giant-label" data-ar="ملفات الشارع" data-en="STREET DOSSIERS">ملفات الشارع</h2>
-          <p class="v27-band-sub" data-ar="24 تحقيقًا وملفًا مفتوحًا من القاهرة إلى فيينا وبرشلونة ونيروبي." data-en="24 open investigations from Cairo to Vienna, Barcelona, and Nairobi.">24 تحقيقًا وملفًا مفتوحًا من القاهرة إلى فيينا وبرشلونة ونيروبي.</p>
-        </div>
-        <div class="v27-scope-tabs" id="scopeTabs">
-          <button type="button" class="v27-sbtn active" data-scope="all" data-ar="الكل (24)" data-en="All (24)">الكل (24)</button>
-          <button type="button" class="v27-sbtn" data-scope="local" data-ar="القاهرة ومصر" data-en="Cairo & Egypt">القاهرة ومصر</button>
-          <button type="button" class="v27-sbtn" data-scope="global" data-ar="ملفات أممية" data-en="Global Wire">ملفات أممية</button>
+        <h1 class="v27-hero-title" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Become the System Itself?">لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟</h1>
+        <div class="v27-hero-actions">
+          <button type="button" class="v27-btn-signal" data-open-story="shrinkflation" data-ar="افتح الإشارة واقرأ التحقيق ←" data-en="Open Dossier →">افتح الإشارة واقرأ التحقيق ←</button>
+          <button type="button" class="v27-btn-outline" id="heroMapBtn" data-ar="استكشف خريطة الـ 12 إشارة" data-en="Explore 12-Sign Map">استكشف خريطة الـ 12 إشارة</button>
         </div>
       </div>
+    </section>
 
-      <!-- Asymmetric Photo Mosaic populated by app.js -->
-      <div id="v27MosaicGrid" class="v27-mosaic-grid"></div>
-
-      <!-- Hidden compatibility hooks for legacy app.js functions -->
-      <div id="frontLeadSpread" class="hidden"></div>
-      <div id="storiesGrid" class="hidden"></div>
-      <div id="signalsBar" class="hidden"></div>
+    <!-- Active Filter Bar -->
+    <div id="sectionContextBar" class="v27-context-bar hidden">
+      <div class="v27-wrap v27-context-inner">
+        <div class="v27-context-left">
+          <span id="contextIcon" class="context-icon"></span>
+          <strong id="contextTitle"></strong>
+        </div>
+        <button id="clearFilterBtn" class="v27-ghost-btn" type="button" data-ar="إظهار الشارع كله ×" data-en="Show Whole Street ×">إظهار الشارع كله ×</button>
+      </div>
     </div>
+
+    <!-- 2. 5 VERTICAL FULL-HEIGHT STREET GATEFOLD PILLARS (560px — Zero Boxes, Pure Visual Punch!) -->
+    <section id="street-pillars" class="v27-pillars-section">
+      <div class="v27-pillars">
+        <button type="button" class="v27-strip" data-sig-jump="red" style="--accent:#D62828">
+          <img src="assets/photos/doc_debt_protest.jpg" alt="" loading="lazy" />
+          <span class="v27-strip-scrim"></span>
+          <span class="v27-strip-num num" dir="ltr">01</span>
+          <span class="v27-strip-body">
+            <i class="v27-strip-bar"></i>
+            <strong data-ar="إشارة حمراء" data-en="Red Light">إشارة حمراء</strong>
+            <em data-ar="تحقيقات عاجلة" data-en="Urgent Files">تحقيقات عاجلة</em>
+          </span>
+        </button>
+
+        <button type="button" class="v27-strip" data-sig-jump="amber" style="--accent:#E9C46A">
+          <img src="assets/photos/hero_maspero_cairo.jpg" alt="" loading="lazy" />
+          <span class="v27-strip-scrim"></span>
+          <span class="v27-strip-num num" dir="ltr">02</span>
+          <span class="v27-strip-body">
+            <i class="v27-strip-bar"></i>
+            <strong data-ar="رادار" data-en="Radar">رادار</strong>
+            <em data-ar="تفكيك الأرقام" data-en="Data Check">تفكيك الأرقام</em>
+          </span>
+        </button>
+
+        <button type="button" class="v27-strip" data-sig-jump="cross" style="--accent:#F2F0EA">
+          <img src="assets/photos/cairo_football.jpg" alt="" loading="lazy" />
+          <span class="v27-strip-scrim"></span>
+          <span class="v27-strip-num num" dir="ltr">03</span>
+          <span class="v27-strip-body">
+            <i class="v27-strip-bar"></i>
+            <strong data-ar="تقاطع طرق" data-en="Crossroads">تقاطع طرق</strong>
+            <em data-ar="الشارع والثقافة" data-en="Street Culture">الشارع والثقافة</em>
+          </span>
+        </button>
+
+        <button type="button" class="v27-strip" data-sig-jump="green" style="--accent:#2ECC71">
+          <img src="assets/photos/cairo_market.jpg" alt="" loading="lazy" />
+          <span class="v27-strip-scrim"></span>
+          <span class="v27-strip-num num" dir="ltr">04</span>
+          <span class="v27-strip-body">
+            <i class="v27-strip-bar"></i>
+            <strong data-ar="إشارة خضراء" data-en="Green Light">إشارة خضراء</strong>
+            <em data-ar="بدائل نجحت" data-en="What Works">بدائل نجحت</em>
+          </span>
+        </button>
+
+        <button type="button" class="v27-strip" data-sig-jump="curve" style="--accent:#60A5FA">
+          <img src="assets/photos/doc_vienna_housing.jpg" alt="" loading="lazy" />
+          <span class="v27-strip-scrim"></span>
+          <span class="v27-strip-num num" dir="ltr">05</span>
+          <span class="v27-strip-body">
+            <i class="v27-strip-bar"></i>
+            <strong data-ar="مرآة العالم" data-en="Global Wire">مرآة العالم</strong>
+            <em data-ar="أممي وعابر للحدود" data-en="Cross-Border">أممي وعابر للحدود</em>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Crosswalk Divider -->
+    <div class="v28-zebra-divider" aria-hidden="true"></div>
+
+    <!-- 3. STREET NUMBERS (Plain Street Arabic — Zero Jargon!) -->
+    <section id="numbers-feature" class="v27-mural-section">
+      <div class="v27-wrap">
+        <div class="v27-mural-head">
+          <span class="v27-stencil-kicker" data-ar="أرقام من الشارع · رادار" data-en="STREET NUMBERS · RADAR">أرقام من الشارع · رادار</span>
+          <div class="v27-mural-tabs" role="tablist">
+            <button type="button" class="v27-mtab active" data-num="food" data-ar="الأكل بياخد كام من مرتبك؟" data-en="How Much Goes to Food?">الأكل بياخد كام من مرتبك؟</button>
+            <button type="button" class="v27-mtab" data-num="broadcast" data-ar="ديون ماسبيرو" data-en="Maspero Debt">ديون ماسبيرو</button>
+            <button type="button" class="v27-mtab" data-num="commute" data-ar="ساعاتك في الزحام" data-en="Hours Lost in Traffic">ساعاتك في الزحام</button>
+          </div>
+        </div>
+        <div id="v27MuralStage" class="v27-mural-stage"></div>
+      </div>
+    </section>
+
+    <!-- 4. ALL 24 STREET DOSSIERS -->
+    <section id="street-mosaic" class="v27-mosaic-section">
+      <div class="v27-wrap">
+        <div class="v27-mosaic-head">
+          <div>
+            <span class="v27-stencil-kicker amber" data-ar="ملفات الشارع · 24 تحقيقًا" data-en="STREET FILES · 24 DOSSIERS">ملفات الشارع · 24 تحقيقًا</span>
+            <h2 class="v27-sec-h2" data-ar="حكايات وتحقيقات من القاهرة للعالم" data-en="Investigations & Stories from Cairo to the World">حكايات وتحقيقات من القاهرة للعالم</h2>
+          </div>
+          <div class="v27-scope-tabs" id="scopeTabs" role="tablist">
+            <button type="button" class="v27-sbtn active" data-scope="all" data-ar="الكل (24)" data-en="All (24)">الكل (24)</button>
+            <button type="button" class="v27-sbtn" data-scope="local" data-ar="مصر والمنطقة" data-en="Egypt & MENA">مصر والمنطقة</button>
+            <button type="button" class="v27-sbtn" data-scope="global" data-ar="أممي" data-en="Global">أممي</button>
+          </div>
+        </div>
+        <div id="v27MosaicGrid" class="v27-mosaic-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. PITCH-BLACK CINEMA SCREENING ROOM (3 Vertical Reels) -->
+    <section id="media-hub" class="v27-cinema-section">
+      <div class="v27-wrap">
+        <div class="v27-cinema-head">
+          <span class="v27-stencil-kicker red" data-ar="قاعة العرض · ع الماشي" data-en="SCREENING ROOM · 60S REELS">قاعة العرض · ع الماشي</span>
+          <h2 class="v27-sec-h2" data-ar="حكايات الشارع في دقيقة" data-en="Street Stories in 60 Seconds">حكايات الشارع في دقيقة</h2>
+        </div>
+        <div class="v27-cinema-grid">
+          <article class="v27-reel">
+            <span class="v27-reel-idx num" dir="ltr">01</span>
+            <div class="v27-reel-frame">
+              <video data-reel-id="reel_national_tv" controls playsinline preload="metadata" poster="assets/art_tv_remote.jpg" src="assets/video/reel_national_tv.mp4"></video>
+              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
+            </div>
+            <h3 data-ar="أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه" data-en="Public TV Debt Hit EGP 88.3B">أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه</h3>
+            <button class="v27-reel-link" type="button" data-open-story="national-tv" data-ar="افتح الملف الكامل ←" data-en="Open Dossier →">افتح الملف الكامل ←</button>
+          </article>
+
+          <article class="v27-reel">
+            <span class="v27-reel-idx num" dir="ltr">02</span>
+            <div class="v27-reel-frame">
+              <video data-reel-id="reel_12_signs" controls playsinline preload="metadata" poster="assets/art_traffic_signal.jpg" src="assets/video/reel_12_signs.mp4"></video>
+              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
+            </div>
+            <h3 data-ar="إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك" data-en="12 Road Signs to Read Everyday Life">إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك</h3>
+            <button class="v27-reel-link" type="button" id="openGuideModalBtn" data-ar="افتح خريطة الإشارات ←" data-en="Open Signs Map →">افتح خريطة الإشارات ←</button>
+          </article>
+
+          <article class="v27-reel">
+            <span class="v27-reel-idx num" dir="ltr">03</span>
+            <div class="v27-reel-frame">
+              <video data-reel-id="reel_shrinkflation" controls playsinline preload="metadata" poster="assets/art_receipt_loupe.jpg" src="assets/video/reel_shrinkflation.mp4"></video>
+              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
+            </div>
+            <h3 data-ar="نفس العلبة.. وزن أقل وسعر أعلى: إزاي الشركات بتقلّل الكمية؟" data-en="Same Box, Lighter Weight: How Shrinkflation Works">نفس العلبة.. وزن أقل وسعر أعلى: إزاي الشركات بتقلّل الكمية؟</h3>
+            <button class="v27-reel-link" type="button" data-open-story="shrinkflation" data-ar="افتح الملف الكامل ←" data-en="Open Dossier →">افتح الملف الكامل ←</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REAL HAZARD-TAPE WORK ZONE ("ابعتلنا إشارة" + "دوس فرامل") -->
+    <div class="v27-hazard-tape" aria-hidden="true"></div>
+    <section id="send-signal" class="v27-workzone-section">
+      <div class="v27-wrap v27-wz-grid">
+        <div class="v27-wz-info">
+          <span class="v27-stencil-kicker amber" data-ar="منطقة عمل · شاركنا" data-en="WORK ZONE · SEND A TIP">منطقة عمل · شاركنا</span>
+          <h2 class="v27-sec-h2" data-ar="عندك قصة من حيك أو شغلك؟ احكيلنا بأمان" data-en="Have a Story from Your Street? Tell Us Safely">عندك قصة من حيك أو شغلك؟ احكيلنا بأمان</h2>
+          <p class="v27-wz-lead" data-ar="بلا تسجيل دخول وبلا بريد إلكتروني. لا تكتب اسمك أو رقم هاتفك — رسالتك بتوصل لغرفة التحرير مباشرة في قناة آمنة لا يطّلع عليها أحد." data-en="Zero login, zero email. Never share personal identifiers—your tip goes straight to our secure newsroom desk.">
+            بلا تسجيل دخول وبلا بريد إلكتروني. لا تكتب اسمك أو رقم هاتفك — رسالتك بتوصل لغرفة التحرير مباشرة في قناة آمنة لا يطّلع عليها أحد.
+          </p>
+
+          <div class="v27-nl-block">
+            <span class="v27-nl-kicker" data-ar="النشرة الأسبوعية · كل خميس" data-en="WEEKLY BRIEFING">النشرة الأسبوعية · كل خميس</span>
+            <h3 data-ar="دوس فرامل" data-en="Hit the Brakes">دوس فرامل</h3>
+            <form id="nlForm" class="v27-nl-form">
+              <input id="nlEmail" type="email" required placeholder="بريدك الإلكتروني..." data-ph-ar="بريدك الإلكتروني..." data-ph-en="Your email..." />
+              <button type="submit" data-ar="اشترك" data-en="Subscribe">اشترك</button>
+            </form>
+          </div>
+        </div>
+
+        <form id="tipForm" class="v27-tip-form">
+          <label>
+            <span data-ar="موضوع الإشارة" data-en="Topic">موضوع الإشارة</span>
+            <select name="category" id="tipCategory" required>
+              <option value="workplace_testimony">الشغل والأجور وظروف العمل</option>
+              <option value="city_services">المدينة، المواصلات، السكن، التعليم والصحة</option>
+              <option value="culture_sports">الثقافة، السينما، الرياضة، والفضاء العام</option>
+              <option value="environment_climate">البيئة، التلوث، والمناخ</option>
+              <option value="receipt_price">الأسعار والمعيشة اليومية</option>
+              <option value="community_alternative">مبادرة ناجحة أو بديل جماعي يستحق النشر</option>
+              <option value="right_of_reply">طلب تصحيح أو حق رد موثق</option>
+            </select>
+          </label>
+          <label>
+            <span data-ar="المدينة أو الحي (اختياري)" data-en="City / Neighborhood (Optional)">المدينة أو الحي (اختياري)</span>
+            <input type="text" name="city_region" placeholder="مثال: القاهرة / الإسكندرية / طنطا / أسوان" />
+          </label>
+          <label>
+            <span data-ar="احكيلنا التفاصيل" data-en="Story Details">احكيلنا التفاصيل</span>
+            <textarea name="submission_text" rows="5" required placeholder="اكتب ما يحدث حولك بوضوح دون ذكر بيانات تكشف هويتك..."></textarea>
+          </label>
+          <label class="v27-check">
+            <input type="checkbox" name="metadata_scrubbed" required />
+            <span data-ar="أؤكد خلو الرسالة من بياناتي الشخصية المباشرة" data-en="No personal identifying info included">أؤكد خلو الرسالة من بياناتي الشخصية المباشرة</span>
+          </label>
+          <button type="submit" class="v27-btn-signal full" data-ar="ابعت الإشارة لغرفة التحرير" data-en="Send to Newsroom">ابعت الإشارة لغرفة التحرير</button>
+          <p id="formFeedback" class="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- ======================================================================
-       BAND 5: PURE BLACK SCREENING ROOM («شاشة الشارع — ع الماشي»)
-       ====================================================================== -->
-  <section class="v27-cinema-band" id="media-hub">
-    <div class="v27-wrap">
-      <div class="v27-cinema-head">
-        <span class="v27-lamp-live r"></span>
-        <h2 class="v27-giant-label" data-ar="ع الماشي · سينما الشارع" data-en="STREET CINEMA · REELS">ع الماشي · سينما الشارع</h2>
-      </div>
-      <div class="v27-cinema-grid">
-        <article class="v27-reel-col">
-          <video controls playsinline preload="metadata" poster="assets/photos/hero_shrinkflation_cairo.jpg" data-reel-id="reel_shrinkflation" src="assets/video/reel_shrinkflation.mp4"></video>
-          <h3 data-ar="نفس العبوة.. نفس السعر.. أين الجرامات؟" data-en="Same Pack, Same Price—Where Did the Grams Go?">نفس العبوة.. نفس السعر.. أين الجرامات؟</h3>
-          <button type="button" class="v27-text-link" data-open-story="shrinkflation" data-ar="اقرأ التحقيق الكامل ←" data-en="Read Full Dossier →">اقرأ التحقيق الكامل ←</button>
-        </article>
-
-        <article class="v27-reel-col">
-          <video controls playsinline preload="metadata" poster="assets/photos/hero_maspero_cairo.jpg" data-reel-id="reel_national_tv" src="assets/video/reel_national_tv.mp4"></video>
-          <h3 data-ar="ماسبيرو: 88.3 مليار جنيه ديون ومبادلة أصول عامة" data-en="Maspero: EGP 88.3B Debt & Public Asset Swap">ماسبيرو: 88.3 مليار جنيه ديون ومبادلة أصول عامة</h3>
-          <button type="button" class="v27-text-link" data-open-story="national-tv" data-ar="اقرأ التحقيق الكامل ←" data-en="Read Full Dossier →">اقرأ التحقيق الكامل ←</button>
-        </article>
-
-        <article class="v27-reel-col">
-          <video controls playsinline preload="metadata" poster="assets/photos/cairo_traffic.jpg" data-reel-id="reel_12_signs" src="assets/video/reel_12_signs.mp4"></video>
-          <h3 data-ar="ليه سمّينا المنصة «إشارة»؟ دليل الـ 12 إشارة" data-en="Why ISHARA? The 12 Road Signs Guide">ليه سمّينا المنصة «إشارة»؟ دليل الـ 12 إشارة</h3>
-          <button type="button" class="v27-text-link" id="openAtlasFromReel" data-ar="افتح خريطة الشارع ←" data-en="Open Street Map →">افتح خريطة الشارع ←</button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       BAND 6: REAL DIAGONAL CAUTION-TAPE WORK ZONE («منطقة عمل · ابعتلنا إشارة»)
-       ====================================================================== -->
-  <div class="v27-caution-barricade" aria-hidden="true"></div>
-  <section class="v27-workzone" id="send-signal">
-    <div class="v27-wrap v27-wz-grid">
-      <div class="v27-wz-copy">
-        <span class="v27-wz-tag" data-ar="منطقة عمل · الشارع يتكلم" data-en="WORK ZONE · THE STREET SPEAKS">منطقة عمل · الشارع يتكلم</span>
-        <h2 data-ar="ابعتلنا إشارة من شارعك" data-en="Send a Signal from Your Street">ابعتلنا إشارة من شارعك</h2>
-        <p data-ar="عندك قصة من شغلك، حيك، مدرستك، أو فاتورة مش منطقية؟ القناة محمية بتشفير إدخال فقط (بدون تسجيل دخول وبدون حفظ بيانات شخصية)." data-en="Have a story from your workplace, neighborhood, or an absurd bill? Protected insert-only intake with zero login and zero personal data stored.">
-          عندك قصة من شغلك، حيك، مدرستك، أو فاتورة مش منطقية؟ القناة محمية بتشفير إدخال فقط (بدون تسجيل دخول وبدون حفظ بيانات شخصية).
-        </p>
-
-        <!-- Minimal Newsletter Bar -->
-        <div class="v27-nl-block">
-          <strong data-ar="نشرة «دوس فرامل» الأسبوعية" data-en="Hit the Brakes — Weekly Brief">نشرة «دوس فرامل» الأسبوعية</strong>
-          <form id="nlForm" class="v27-nl-form">
-            <input type="email" id="nlEmail" required placeholder="بريدك الإلكتروني..." data-ph-ar="بريدك الإلكتروني..." data-ph-en="Your email address..." />
-            <button type="submit" data-ar="اشترك" data-en="Join">اشترك</button>
-          </form>
-        </div>
-      </div>
-
-      <form id="tipForm" class="v27-tip-form">
-        <select name="category" required>
-          <option value="أسعار ومعيشة">أسعار ومعيشة / Cost of Living</option>
-          <option value="شغل وأجور">شغل وأجور / Work &amp; Wages</option>
-          <option value="مدينة ومواصلات">مدينة ومواصلات / City &amp; Transit</option>
-          <option value="ثقافة وفضاء عام">ثقافة وفضاء عام / Culture &amp; Public Space</option>
-          <option value="بدائل وتعاونيات">بدائل وتعاونيات / Proven Alternatives</option>
-        </select>
-        <input type="text" name="city_region" placeholder="المدينة أو الحي (اختياري)..." data-ph-ar="المدينة أو الحي (اختياري)..." data-ph-en="City or neighborhood (optional)..." />
-        <textarea name="submission_text" rows="4" required placeholder="احكي إشارتك أو تفاصيل الوثيقة هنا..." data-ph-ar="احكي إشارتك أو تفاصيل الوثيقة هنا..." data-ph-en="Share your signal or document details here..."></textarea>
-        <label class="v27-check">
-          <input type="checkbox" name="metadata_scrubbed" checked />
-          <span data-ar="أفهم أن غرفة التحرير تزيل البيانات الوصفية (EXIF) لحماية المصادر" data-en="I understand the newsroom scrubs metadata (EXIF) to protect sources">أفهم أن غرفة التحرير تزيل البيانات الوصفية (EXIF) لحماية المصادر</span>
-        </label>
-        <button type="submit" class="v27-btn-signal" style="width:100%;" data-ar="أرسل الإشارة بأمان" data-en="Send Signal Safely">أرسل الإشارة بأمان</button>
-        <div id="formFeedback" class="v27-feedback"></div>
-      </form>
-    </div>
-  </section>
-  <div class="v27-caution-barricade" aria-hidden="true"></div>
-
-  <!-- MINIMAL STARK BLACK FOOTER (Inspired by Khatt 30 & Madina) -->
+  <!-- Minimal Street Footer -->
   <footer class="v27-footer">
-    <div class="v27-wrap v27-foot-inner">
-      <div class="v27-foot-brand">
-        <span class="v27-foot-logo">إشــــــارة</span>
-        <span class="v27-foot-sub" data-ar="الشارع لنا · صحافة شعبية مستقلة" data-en="The Street Is Ours · Independent Popular Journalism">الشارع لنا · صحافة شعبية مستقلة</span>
+    <div class="v27-wrap v27-footer-grid">
+      <div>
+        <div class="v27-brand">
+          <img class="v27-emblem" src="assets/ishara-sign-emblem-light.svg" alt="" />
+          <span class="v27-wm-ar">إشارة</span>
+          <span class="v27-wm-sep">/</span>
+          <span class="v27-wm-en" dir="ltr">ISHARA</span>
+        </div>
+        <p class="v27-footer-slogan" data-ar="الشارع لنا — بنوقف عند التفاصيل اللي بتعدّي." data-en="The Street Is Ours.">الشارع لنا — بنوقف عند التفاصيل اللي بتعدّي.</p>
       </div>
-      <div class="v27-foot-links">
-        <a href="/about/" data-ar="عن إشارة وميثاق الاستقلال" data-en="About &amp; Independence">عن إشارة وميثاق الاستقلال</a>
-        <a href="https://github.com/mahmoudhashem89-collab/ishara-open-evidence" target="_blank" rel="noopener" data-ar="البيانات المفتوحة (GitHub)" data-en="Open Data (GitHub)">البيانات المفتوحة (GitHub)</a>
-        <button type="button" id="openSupportBtn" class="v27-foot-btn" data-ar="ادعم إشارة" data-en="Support ISHARA">ادعم إشارة</button>
-        <button type="button" id="openCmsBtn" class="v27-foot-btn" data-ar="غرفة التحرير" data-en="Newsroom">غرفة التحرير</button>
+      <div>
+        <h4 data-ar="الشفافية والمصادر" data-en="Transparency & Sources">الشفافية والمصادر</h4>
+        <ul>
+          <li><a href="/about/" data-ar="عن إشارة وميثاق العمل" data-en="About & Charter">عن إشارة وميثاق العمل</a></li>
+          <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="استقلالنا التحريري" data-en="Editorial Independence">استقلالنا التحريري</button></li>
+          <li><button type="button" class="footer-link-btn" id="openEvidenceDrawer" data-ar="مصادرنا وبياناتنا المفتوحة" data-en="Our Open Sources & Data">مصادرنا وبياناتنا المفتوحة</button></li>
+          <li><button type="button" class="footer-link-btn" id="openChangelogDrawer" data-ar="سجل التصحيحات وحق الرد" data-en="Corrections & Right of Reply">سجل التصحيحات وحق الرد</button></li>
+        </ul>
       </div>
+      <div>
+        <h4 data-ar="أدوات الشارع" data-en="Tools">أدوات الشارع</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="openGuideFooterBtn" data-ar="خريطة الـ 12 إشارة التفاعلية" data-en="Interactive 12-Sign Map">خريطة الـ 12 إشارة التفاعلية</button></li>
+          <li><button type="button" class="footer-link-btn" id="followedOpenBtn" data-ar="الملفات المحفوظة" data-en="Saved Dossiers">الملفات المحفوظة (<span id="followedCount" class="num">0</span>)</button></li>
+          <li><button type="button" class="footer-link-btn" id="lbwToggle" data-ar="وضع الباقة الخفيفة" data-en="Lite Data Mode">وضع الباقة الخفيفة</button></li>
+          <li><button type="button" class="footer-link-btn" id="openSupportFooterBtn" data-ar="ادعم إشارة · شفافية الميزانية" data-en="Support · Budget Transparency">ادعم إشارة · شفافية الميزانية</button></li>
+          <li><button type="button" class="footer-link-btn cms-trigger" id="openCmsBtn" data-ar="لوحة التحرير والنشر" data-en="Editorial CMS">لوحة التحرير والنشر</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="v27-wrap v27-footer-bottom">
+      <span>© 2026 إشارة | ISHARA — الشارع لنا</span>
+      <span dir="ltr">Open Journalism · CC-BY-4.0</span>
     </div>
   </footer>
 
-  <!-- Mobile Pocket Street Dock -->
-  <nav class="mobile-street-dock" id="mobileStreetDock" aria-label="تنقل إشارة السريع">
-    <a href="#top" class="dock-item" id="dockHome"><span class="dock-dot d-red"></span><span data-ar="الشارع" data-en="Street">الشارع</span></a>
-    <button type="button" class="dock-item" id="dockSignsBtn"><span class="dock-dot d-amber"></span><span data-ar="الخريطة" data-en="Map">الخريطة</span></button>
-    <a href="#numbers-feature" class="dock-item"><span class="dock-dot d-ink"></span><span data-ar="أرقام" data-en="Data">أرقام</span></a>
-    <a href="#media-hub" class="dock-item"><span class="dock-dot d-red"></span><span data-ar="شوف" data-en="Watch">شوف</span></a>
-    <a href="#send-signal" class="dock-item dock-cta"><span class="dock-dot d-green"></span><span data-ar="شارك" data-en="Tip">شارك</span></a>
-  </nav>
+  <!-- FULL-SCREEN INTERACTIVE 12-SIGN CROSSROADS MAP OVERLAY (ISHARA's Signature Feature!) -->
+  <div id="streetMapOverlay" class="v27-map-overlay hidden" role="dialog" aria-modal="true" aria-label="خريطة تقاطع الشارع — 12 إشارة">
+    <div class="v27-map-shell">
+      <div class="v27-map-topbar">
+        <div>
+          <span class="v27-stencil-kicker amber" data-ar="خريطة تقاطع إشارة التفاعلية" data-en="INTERACTIVE CROSSROADS MAP">خريطة تقاطع إشارة التفاعلية</span>
+          <h2 data-ar="اضغط على أي إشارة لتفتح ملفاتها فورًا" data-en="Click Any Road Sign to Open Its Dossiers">اضغط على أي إشارة لتفتح ملفاتها فورًا</h2>
+        </div>
+        <button type="button" class="v27-ghost-btn" id="closeStreetMapBtn" data-ar="إغلاق الخريطة ×" data-en="Close Map ×">إغلاق الخريطة ×</button>
+      </div>
+      <div class="v27-map-canvas">
+        <svg class="v27-crossroads-svg" viewBox="0 0 1000 560" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <!-- Night asphalt horizontal & vertical roads -->
+          <rect x="0" y="210" width="1000" height="140" fill="#16181D"/>
+          <rect x="430" y="0" width="140" height="560" fill="#16181D"/>
+          <!-- Yellow dashed road center lines -->
+          <line x1="0" y1="280" x2="1000" y2="280" stroke="#E9C46A" stroke-width="4" stroke-dasharray="28 20"/>
+          <line x1="500" y1="0" x2="500" y2="560" stroke="#E9C46A" stroke-width="4" stroke-dasharray="28 20"/>
+          <!-- Curb edges -->
+          <line x1="0" y1="210" x2="430" y2="210" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <line x1="570" y1="210" x2="1000" y2="210" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <line x1="0" y1="350" x2="430" y2="350" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <line x1="570" y1="350" x2="1000" y2="350" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <!-- Central roundabout beacon -->
+          <circle cx="500" cy="280" r="56" fill="#0B0C0E" stroke="#E9C46A" stroke-width="4"/>
+          <circle cx="500" cy="280" r="34" fill="#D62828" opacity="0.18"/>
+          <circle cx="500" cy="280" r="10" fill="#E9C46A"/>
+        </svg>
+        <div id="streetMapNodes" class="v27-map-nodes"></div>
+      </div>
+      <div id="streetMapReadout" class="v27-map-readout" data-ar="مرّر فوق أي إشارة لرؤية دورها الصحفي، واضغط للانتقال الفوري إلى ملفاتها." data-en="Hover any sign to see its editorial role; click to jump directly to its dossiers.">مرّر فوق أي إشارة لرؤية دورها الصحفي، واضغط للانتقال الفوري إلى ملفاتها.</div>
+    </div>
+  </div>
 
-  <!-- ======================================================================
-       THE READING FLIP: WARM PRINT-PAPER FULL-PAGE ARTICLE READER (#readerModal)
-       ====================================================================== -->
+  <!-- THE READING FLIP: Calm Warm Printed-Paper Article Reader (#F6F3EB!) -->
   <div id="readerModal" class="modal-root reader-fullpage v27-paper-flip hidden" role="dialog" aria-modal="true">
     <div class="modal-overlay" data-close-modal></div>
     <div class="modal-container reader-sheet">
       <div class="modal-header">
         <div class="reader-controls">
           <span id="readerBadge" class="kicker red">إشارة حمراء</span>
-          <button id="fontDown" class="tool-btn" type="button">A-</button>
-          <button id="fontUp" class="tool-btn" type="button">A+</button>
-          <button id="readerFollowBtn" class="tool-btn" type="button" data-ar="+ احفظ" data-en="+ Save">+ احفظ</button>
-          <button id="readerCardBtn" class="tool-btn" type="button" data-ar="بطاقة" data-en="Card">بطاقة</button>
-          <button id="copyStoryLink" class="tool-btn" type="button" data-ar="نسخ" data-en="Copy">نسخ</button>
-          <button id="republishStoryBtn" class="tool-btn" type="button" data-ar="أعد النشر" data-en="Republish">أعد النشر</button>
+          <button id="fontDown" class="tool-btn" type="button" aria-label="تصغير الخط">A-</button>
+          <button id="fontUp" class="tool-btn" type="button" aria-label="تكبير الخط">A+</button>
+          <button id="readerFollowBtn" class="tool-btn" type="button" data-ar="+ احفظ الملف" data-en="+ Save">+ احفظ الملف</button>
+          <button id="readerCardBtn" class="tool-btn" type="button" data-ar="بطاقة 1080×1350" data-en="Story Card">بطاقة 1080×1350</button>
+          <button id="copyStoryLink" class="tool-btn" type="button" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
+          <button id="republishStoryBtn" class="tool-btn" type="button" data-ar="أعد النشر مجانًا" data-en="Republish Free">أعد النشر مجانًا</button>
           <a id="waStoryShare" class="tool-btn wa-btn" href="#" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
         </div>
-        <button class="tool-btn" type="button" data-close-modal data-ar="العودة للشارع ×" data-en="Back to Street ×">العودة للشارع ×</button>
+        <button class="tool-btn" type="button" data-close-modal data-ar="ارجع للشارع الليلي ×" data-en="Back to Street ×">ارجع للشارع الليلي ×</button>
       </div>
       <article id="readerContent" class="reader-article"></article>
     </div>
   </div>
 
-  <!-- Utility / Interactive 12-Sign Street-Intersection Map Modal -->
+  <!-- Utility Modal -->
   <div id="utilityModal" class="modal-root hidden" role="dialog" aria-modal="true">
     <div class="modal-overlay" data-close-utility></div>
-    <div class="modal-container utility-sheet v27-map-sheet">
+    <div class="modal-container utility-sheet">
       <div class="modal-header">
-        <strong id="utilityTitle">خريطة الشارع · 12 إشارة</strong>
+        <strong id="utilityTitle">غرفة التحرير</strong>
         <button class="tool-btn" type="button" data-close-utility data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
       </div>
       <div id="utilityBody" class="utility-body"></div>
@@ -350,14 +438,14 @@
     <div class="modal-overlay" data-close-card></div>
     <div class="modal-container card-sheet">
       <div class="modal-header">
-        <strong data-ar="بطاقة ستوري (1080×1350 PNG)" data-en="1080×1350 Story Card">بطاقة ستوري (1080×1350 PNG)</strong>
+        <strong data-ar="مولّد بطاقة ستوري (1080×1350 PNG)" data-en="1080×1350 Story Card">مولّد بطاقة ستوري (1080×1350 PNG)</strong>
         <button class="tool-btn" type="button" data-close-card data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
       </div>
       <div class="utility-body card-body-center">
         <canvas id="storyCanvas" width="1080" height="1350" class="story-canvas-img"></canvas>
         <div class="card-actions-row">
           <button id="flipCardBg" class="tool-btn" type="button" data-ar="تبديل الخلفية" data-en="Toggle Theme">تبديل الخلفية</button>
-          <button id="dlCardPng" class="solid-btn" type="button" data-ar="تحميل PNG" data-en="Download PNG">تحميل PNG</button>
+          <button id="dlCardPng" class="solid-btn" type="button" data-ar="تحميل PNG 1080×1350" data-en="Download PNG">تحميل PNG 1080×1350</button>
         </div>
       </div>
     </div>
