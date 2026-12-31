@@ -222,11 +222,11 @@
       <div class="v27-wrap">
         <div class="v27-mosaic-head">
           <div>
-            <span class="v27-stencil-kicker amber" data-ar="ملفات الشارع · 24 تحقيقًا" data-en="STREET FILES · 24 DOSSIERS">ملفات الشارع · 24 تحقيقًا</span>
+            <span class="v27-stencil-kicker amber" data-ar="ملفات الشارع · 26 تحقيقًا" data-en="STREET FILES · 26 DOSSIERS">ملفات الشارع · 26 تحقيقًا</span>
             <h2 class="v27-sec-h2" data-ar="حكايات وتحقيقات من القاهرة للعالم" data-en="Investigations & Stories from Cairo to the World">حكايات وتحقيقات من القاهرة للعالم</h2>
           </div>
           <div class="v27-scope-tabs" id="scopeTabs" role="tablist">
-            <button type="button" class="v27-sbtn active" data-scope="all" data-ar="الكل (24)" data-en="All (24)">الكل (24)</button>
+            <button type="button" class="v27-sbtn active" data-scope="all" data-ar="الكل (26)" data-en="All (26)">الكل (26)</button>
             <button type="button" class="v27-sbtn" data-scope="local" data-ar="مصر والمنطقة" data-en="Egypt & MENA">مصر والمنطقة</button>
             <button type="button" class="v27-sbtn" data-scope="global" data-ar="أممي" data-en="Global">أممي</button>
           </div>
@@ -235,43 +235,16 @@
       </div>
     </section>
 
-    <!-- 5. PITCH-BLACK CINEMA SCREENING ROOM (3 Vertical Reels) -->
+    <!-- 5. PITCH-BLACK CINEMA SCREENING ROOM (ALL 26 Vertical Reels!) -->
     <section id="media-hub" class="v27-cinema-section">
       <div class="v27-wrap">
         <div class="v27-cinema-head">
-          <span class="v27-stencil-kicker red" data-ar="قاعة العرض · ع الماشي" data-en="SCREENING ROOM · 60S REELS">قاعة العرض · ع الماشي</span>
+          <span class="v27-stencil-kicker red" data-ar="قاعة العرض · 26 ريل لكل التحقيقات" data-en="SCREENING ROOM · ALL 26 REELS">قاعة العرض · 26 ريل لكل التحقيقات</span>
           <h2 class="v27-sec-h2" data-ar="حكايات الشارع في دقيقة" data-en="Street Stories in 60 Seconds">حكايات الشارع في دقيقة</h2>
         </div>
-        <div class="v27-cinema-grid">
-          <article class="v27-reel">
-            <span class="v27-reel-idx num" dir="ltr">01</span>
-            <div class="v27-reel-frame">
-              <video data-reel-id="reel_national_tv" controls playsinline preload="metadata" poster="assets/art_tv_remote.jpg" src="assets/video/reel_national_tv.mp4"></video>
-              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
-            </div>
-            <h3 data-ar="أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه" data-en="Public TV Debt Hit EGP 88.3B">أنت مش فاكر آخر مرة فتحت التلفزيون.. بس ديونه 88.3 مليار جنيه</h3>
-            <button class="v27-reel-link" type="button" data-open-story="national-tv" data-ar="افتح الملف الكامل ←" data-en="Open Dossier →">افتح الملف الكامل ←</button>
-          </article>
-
-          <article class="v27-reel">
-            <span class="v27-reel-idx num" dir="ltr">02</span>
-            <div class="v27-reel-frame">
-              <video data-reel-id="reel_12_signs" controls playsinline preload="metadata" poster="assets/art_traffic_signal.jpg" src="assets/video/reel_12_signs.mp4"></video>
-              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
-            </div>
-            <h3 data-ar="إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك" data-en="12 Road Signs to Read Everyday Life">إزاي تقرأ إشارة في ثانية؟ 12 إشارة مرور لقراءة حياتك</h3>
-            <button class="v27-reel-link" type="button" id="openGuideModalBtn" data-ar="افتح خريطة الإشارات ←" data-en="Open Signs Map →">افتح خريطة الإشارات ←</button>
-          </article>
-
-          <article class="v27-reel">
-            <span class="v27-reel-idx num" dir="ltr">03</span>
-            <div class="v27-reel-frame">
-              <video data-reel-id="reel_shrinkflation" controls playsinline preload="metadata" poster="assets/art_receipt_loupe.jpg" src="assets/video/reel_shrinkflation.mp4"></video>
-              <div class="low-bw-note">[وضع الباقة الخفيفة: الريل متوقف]</div>
-            </div>
-            <h3 data-ar="نفس العلبة.. وزن أقل وسعر أعلى: إزاي الشركات بتقلّل الكمية؟" data-en="Same Box, Lighter Weight: How Shrinkflation Works">نفس العلبة.. وزن أقل وسعر أعلى: إزاي الشركات بتقلّل الكمية؟</h3>
-            <button class="v27-reel-link" type="button" data-open-story="shrinkflation" data-ar="افتح الملف الكامل ←" data-en="Open Dossier →">افتح الملف الكامل ←</button>
-          </article>
+        <div id="v30CinemaGrid" class="v27-cinema-grid"></div>
+        <div style="margin-top:2rem;text-align:center;">
+          <button id="toggleAllReelsBtn" type="button" class="v27-btn-outline" data-ar="اعرض كل الـ 26 ريل ↓" data-en="Show All 26 Reels ↓">اعرض كل الـ 26 ريل ↓</button>
         </div>
       </div>
     </section>

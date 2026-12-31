@@ -1078,8 +1078,44 @@ function renderBalanceBand() {
 }
 
 /* ---------- Story By The Numbers (RTL-Safe Numeric Ranges + Direct Verified Source Links!) ---------- */
+let showAllReels = false;
+function renderV30CinemaReels() {
+  const grid = $("v30CinemaGrid");
+  if (!grid) return;
+  const all = getAllStories();
+  const priorityIds = ["unpaid-planning-labor", "luxury-of-failure", "shrinkflation", "national-tv", "stadium-tickets", "ramadan-compounds", "global-south-debt", "commute-hours", "delivery-riders"];
+  const ordered = [
+    ...priorityIds.map((id) => all.find((s) => s.id === id)).filter(Boolean),
+    ...all.filter((s) => !priorityIds.includes(s.id))
+  ];
+  const visible = showAllReels ? ordered : ordered.slice(0, 6);
+  grid.innerHTML = visible.map((st, i) => {
+    const rUrl = st.embedReelUrl || `assets/video/reel_${st.id}.mp4`;
+    return `
+      <article class="v27-reel">
+        <span class="v27-reel-idx num" dir="ltr">${String(i + 1).padStart(2, "0")}</span>
+        <div class="v27-reel-frame">
+          <video controls playsinline preload="metadata" poster="${assetUrl(st.image)}" src="${assetUrl(rUrl)}"></video>
+          <div class="low-bw-note">${t("[وضع الباقة الخفيفة: الريل متوقف]", "[Lite Mode: Reel paused]")}</div>
+        </div>
+        <h3>${esc(t(st.titleAr, st.titleEn))}</h3>
+        <button class="v27-reel-link" type="button" data-open-story="${st.id}">${t("افتح الإشارة الكاملة ←", "Open Full Dossier →")}</button>
+      </article>
+    `;
+  }).join("");
+  bindStoryTriggers(grid);
+  const toggleBtn = $("toggleAllReelsBtn");
+  if (toggleBtn) {
+    toggleBtn.textContent = showAllReels
+      ? t("عرض أبرز 6 ريلز فقط", "Show Top 6 Reels")
+      : t(`اعرض كل الـ ${ordered.length} ريل (${ordered.length - 6}+ ريل إضافي) ↓`, `Show All ${ordered.length} Reels (+${ordered.length - 6}) ↓`);
+    toggleBtn.onclick = () => { showAllReels = !showAllReels; renderV30CinemaReels(); };
+  }
+}
+
 function renderNumbersStage() {
   renderV27Mural();
+  renderV30CinemaReels();
   const stage = $("numbersStage");
   if (!stage) return;
   const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
@@ -1193,16 +1229,17 @@ function openStory(id) {
     </section>
   ` : "";
 
-  const embedVideoHtml = st.embedReelUrl ? `
+  const reelUrl = st.embedReelUrl || `assets/video/reel_${st.id}.mp4`;
+  const embedVideoHtml = `
     <section class="crossmedia-video-band">
-      <video data-reel-id="${esc(st.embedReelId)}" controls playsinline preload="metadata" poster="${assetUrl(st.image)}" src="${assetUrl(st.embedReelUrl)}"></video>
+      <video data-reel-id="${esc(st.embedReelId || "reel_" + st.id)}" controls playsinline preload="metadata" poster="${assetUrl(st.image)}" src="${assetUrl(reelUrl)}"></video>
       <div>
-        <span class="kicker red-light">${t("ملخص مرئي · ع الماشي", "VIDEO BRIEFING · ON THE MOVE")}</span>
+        <span class="kicker red-light">${t("ريل هذا التحقيق · ع الماشي", "DOSSIER REEL · ON THE MOVE")}</span>
         <h3 class="h-milan" style="color:#F7F5EF;margin-top:0.35rem;">${esc(t(st.titleAr, st.titleEn))}</h3>
-        <p style="margin:0;color:#C9C5BB;font-size:0.92rem;line-height:1.7;">${esc(t("شاهد خلاصة هذا التحقيق في دقيقة واحدة بالرسوم البيانية المتحركة والوثيقة.", "Watch the one-minute motion-graphics briefing for this investigation right inside the dossier."))}</p>
+        <p style="margin:0;color:#C9C5BB;font-size:0.92rem;line-height:1.7;">${esc(t("شاهد الريل المصاحب لهذا الملف بالعربي والإنجليزي وبفيديو الشارع الحيّ.", "Watch the bilingual street-video Reel for this dossier."))}</p>
       </div>
     </section>
-  ` : "";
+  `;
 
   const autopsyHtml = st.autopsy ? `
     <section class="autopsy-box">
@@ -1365,7 +1402,6 @@ function openStory(id) {
     <div class="doc-clipping">
       <div class="doc-clipping-head">
         <span>${t(dc.headAr, dc.headEn)}</span>
-        <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
       </div>
       <p style="margin:0;font-size:0.92rem;line-height:1.78;">${t(dc.textAr, dc.textEn)}</p>
       ${st.id === "shrinkflation" ? `
@@ -1408,7 +1444,6 @@ function openStory(id) {
       <div class="low-bw-note">${t("[وضع الباقة الخفيفة: صورة الملف مخفية لتوفير البيانات]", "[Lite Mode: Cover image hidden]")}</div>
       <figcaption class="photo-credit">
         <span>${esc(t(st.creditAr || "مصدر الصورة: أرشيف إشارة", st.creditEn || "Visual: ISHARA Archive"))}</span>
-        <span class="num" dir="ltr">${esc(st.evidenceId || "EV")}</span>
       </figcaption>
     </figure>
 

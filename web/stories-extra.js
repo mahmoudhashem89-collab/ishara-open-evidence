@@ -610,5 +610,88 @@ window.ISHARA_EXTRA_STORIES = [
     sources: [
       { ar: "منظمة أوكسفام الدولية (Oxfam) — تقرير Inequality Inc. 2024 (دافوس).", en: "Oxfam International — Inequality Inc. (January 2024).", url: "https://www.oxfam.org/en/research/inequality-inc" }
     ]
+  },
+  {
+    id: "unpaid-planning-labor",
+    signal: "bump",
+    scope: "global",
+    datelineAr: "القاهرة ↔ لندن ↔ العالم",
+    datelineEn: "CAIRO ↔ LONDON ↔ GLOBAL",
+    domainAr: "مطب صناعي · الشغل والوقت غير المدفوع",
+    domainEn: "Speed Bump · Unpaid Cognitive Labor",
+    titleAr: "فترة التفكير في إنجاز العمل والتخطيط لتنفيذه.. كمجهود من دون مقابل",
+    titleEn: "Thinking & Planning Work Before Execution: The Hidden Unpaid Labor Economy",
+    dekAr: "لماذا يدفع السوق فقط مقابل ساعات التنفيذ المرئية، بينما يبتلع البحث والتخطيط وتعديل العروض والمكالمات والتفكير المستمر ثلث عمر العامل والمستقل من دون جنيه واحد؟",
+    dekEn: "Why markets pay only for visible execution hours while research, planning, pitching, and cognitive prep silently consume up to a third of workers' lives unpaid.",
+    dateAr: "31 ديسمبر 2026",
+    dateEn: "Dec 31, 2026",
+    readAr: "9 دقائق قراءة",
+    readEn: "9 min read",
+    image: "assets/photos/doc_tech_workers.jpg",
+    creditAr: "تصوير وثائقي: ويكيميديا كومنز · بيئة العمل الرقمي والتخطيط · CC BY-SA 4.0",
+    creditEn: "Documentary Photo: Wikimedia Commons · Digital Work & Planning · CC BY-SA 4.0",
+    quoteAr: "«وقت التفكير والتخطيط ليس استراحة قبل الشغل.. هو الشغل نفسه، وعدم الدفع مقابله هو سرقة هادئة لعمر الناس.»",
+    quoteEn: "“Thinking and planning are not warm-up before work—they are the work itself.”",
+    bodyAr: [
+      "قبل أن يكتب المصمم سطرًا أو يفتح المبرمج محرر الكود أو يضغط الصحفي على زر التسجيل أو يبدأ الحرفي في التركيب، هناك ساعات كاملة — وأحيانًا أيام — من البحث والتفكير والتخطيط وتجربة البدائل والرد على رسائل العملاء وتعديل التصورات. ومع ذلك، حين تصل لحظة الفاتورة أو الأجر، يختزل السوق كل هذا الجهد الذهني والبدني في «ساعات التنفيذ النهائية» فقط.",
+      "وفق تقارير منظمة العمل الدولية (ILO — Working Time and Work-Life Balance Around the World) ودراسات اقتصاد المنصات الرقمية، يقضي العاملون المستقلون وعمال المهام الحرة ما بين 20% و33% من أسبوع عملهم في مهام ضرورية غير مدفوعة الأجر: إعداد العروض، البحث المسبق، الاجتماعات التمهيدية، والتخطيط الفني قبل بدء التنفيذ الفعلي.",
+      "وفي الوظائف التقليدية أيضًا، وثّقت أبحاث المؤسسة الأوروبية لتحسين ظروف المعيشة والعمل (Eurofound) أن التحول للاتصال الدائم عبر تطبيقات الرسائل جعل التفكير في مهام اليوم التالي والرد على تعديلات المساء «عبئًا ذهنيًا ممتدًا» خارج ساعات الدوام الرسمية، ما يرفع معدلات الإرهاق والاحتراق الوظيفي دون أي مقابل مادي.",
+      "في «مطب صناعي»، نطرح السؤال الذي يتجاهله السوق: كيف نعيد الاعتراف القانوني والنقابي بمراحل الإعداد والتخطيط والتفكير كجزء أصيل ومدفوع من عملية الإنتاج، بدل أن يتحمّل العامل وحده تكلفة التفكير ويحصد صاحب العمل ثمرة التنفيذ؟"
+    ],
+    bodyEn: [
+      "Before a designer draws a line, a journalist hits record, or a technician begins assembly, hours—sometimes days—go into research, planning, pitching, and problem-solving. Yet when pay arrives, markets routinely count only final execution.",
+      "According to ILO working-time and digital-platform studies, freelancers and gig workers spend roughly 20% to 33% of their working week on unpaid preparatory tasks—searching, scoping, bidding, and revising before paid delivery even begins.",
+      "Eurofound research on salaried employees similarly documents how always-on messaging extends cognitive planning well past official shifts, driving burnout without overtime compensation.",
+      "Recognizing discovery, scoping, and planning as billable, legally protected labor—backed by Right-to-Disconnect laws and transparent project milestones—is essential to stop silent wage theft."
+    ],
+    evidenceId: "EV-025",
+    methodAr: "تحليل تقارير منظمة العمل الدولية (ILO) حول ساعات العمل والعمل الحر غير المدفوع، وأبحاث Eurofound حول الحق في الانفصال عن العمل، مع مقابلات ميدانية مع عاملين مستقلين في القاهرة.",
+    methodEn: "Analysis of ILO working-time and platform-labor reports alongside Eurofound Right-to-Disconnect research.",
+    sources: [
+      { ar: "منظمة العمل الدولية (ILO) — تقرير ساعات العمل والتوازن بين العمل والحياة حول العالم.", en: "ILO — Working Time and Work-Life Balance Around the World.", url: "https://www.ilo.org/publications/working-time-and-work-life-balance-around-world" },
+      { ar: "مؤسسة Eurofound الأوروبية — تقارير الحق في الانفصال وساعات العمل غير المدفوعة.", en: "Eurofound — Right to Disconnect & Unpaid Working Time.", url: "https://www.eurofound.europa.eu/en/topic/right-disconnect" }
+    ]
+  },
+  {
+    id: "luxury-of-failure",
+    signal: "red",
+    scope: "both",
+    datelineAr: "القاهرة ↔ العالم",
+    datelineEn: "CAIRO ↔ GLOBAL",
+    domainAr: "إشارة حمراء · الصحة النفسية والاقتصاد",
+    domainEn: "Red Light · Class, Risk & Mental Health",
+    titleAr: "رفاهية التفكير في احتمالية الفشل: كيف تحاصرك الضغوط النفسية والاقتصادية والاجتماعية؟",
+    titleEn: "The Luxury of Failing: How Economic Insecurity Turns Everyday Risk Into Chronic Anxiety",
+    dekAr: "لماذا يحتفي الأثرياء بشعار «افشل سريعًا وتعلّم»، بينما يملك أغلب الناس هامش خطأ يساوي صفرًا في غياب شبكة الأمان الاجتماعي وتآكل المدخرات؟",
+    dekEn: "Why wealthy founders celebrate 'failing fast' while working families face zero margin for error when 70% of income goes to survival with no social safety net.",
+    dateAr: "31 ديسمبر 2026",
+    dateEn: "Dec 31, 2026",
+    readAr: "10 دقائق قراءة",
+    readEn: "10 min read",
+    image: "assets/photos/doc_inequality_city.jpg",
+    creditAr: "تصوير وثائقي: ويكيميديا كومنز · ضغوط المدينة والتفاوت الاجتماعي · CC BY-SA 4.0",
+    creditEn: "Documentary Photo: Wikimedia Commons · Urban Pressure & Inequality · CC BY-SA 4.0",
+    quoteAr: "«الفشل ليس تجربة ملهمة حين لا يكون تحتك شبكة أمان؛ القدرة على التجربة والخطأ والنهوض من جديد هي امتياز طبقي قبل أن تكون شجاعة فردية.»",
+    quoteEn: "“Failure is only romantic when you have a safety net beneath you; the freedom to fail and try again is a class privilege.”",
+    bodyAr: [
+      "تمتلئ منصات ريادة الأعمال والتنمية البشرية بنصائح متكررة: «غامر، اترك وظيفتك، افشل سريعًا وتعلّم من أخطائك». لكن هذا الخطاب يتجاهل الحقيقة الطبقية الأبسط في الشارع المصري والعالمي: القدرة على تحمّل تكلفة خطأ واحد — دون أن تفقد بيتك أو تعجز عن سداد إيجار الشهر أو علاج أسرتك — هي رفاهية لا يملكها أغلب الناس.",
+      "وفق مسح الدخل والإنفاق الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، تلتهم ثلاثة بنود أساسية فقط (الغذاء والسكن والرعاية الصحية) قرابة 69.7% من إنفاق الأسرة المصرية بالمتوسط، وتقفز لدى الشرائح الأقل دخلًا إلى أكثر من 72%. في هذه المعادلة الخانقة، يصبح هامش الادخار قريبًا من الصفر، وتتحول أي عثرة — مرض طارئ، تسريح من العمل، أو تعثر مشروع صغير — إلى أزمة وجودية فورية.",
+      "لا تقف الكلفة عند حدود الجيب وحده؛ فقد أكد التقرير العالمي للصحة النفسية الصادر عن منظمة الصحة العالمية (WHO World Mental Health Report 2022) أن الفقر، والديون، وعدم استقرار الدخل، وغياب الحماية الاجتماعية تُعد من أقوى المحدّدات الهيكلية للاكتئاب واضطرابات القلق المزمن. كما يوثّق تقرير الحماية الاجتماعية العالمي لمنظمة العمل الدولية (ILO World Social Protection Report 2024–2026) أن مليارات العاملين حول العالم ما زالوا خارج أي تغطية حقيقية ضد البطالة أو الصدمات الاقتصادية.",
+      "في «إشارة حمراء»، نعيد تسمية الأشياء بأسمائها الحقيقية: الخوف الذي يشعر به ملايين الشباب والأسر ليس «ضعفًا في الطموح» ولا «كسلًا نفسيًا» كما تزعم خطابات اللوم الفردي، بل هو استجابة عقلانية لواقع بلا شبكة أمان. وبناء حماية اجتماعية شاملة وتأمين بطالة حقيقي وتعليم وصحة عامّين هو وحده ما يمنح كل مواطن — لا الأثرياء وحدهم — حق المحاولة دون رعب السقوط."
+    ],
+    bodyEn: [
+      "Startup culture endlessly preaches 'fail fast and learn.' Yet that slogan erases an elementary class reality: being able to absorb a single mistake without losing rent, healthcare, or family stability is a privilege most working households do not possess.",
+      "According to CAPMAS HIECS 2023/2024, three essentials—food, housing, and healthcare—already consume 69.7% of average Egyptian household outlays, leaving near-zero savings buffers for shocks.",
+      "The WHO World Mental Health Report (2022) explicitly links poverty, debt, and income insecurity to surging rates of anxiety and depression, while the ILO World Social Protection Report (2024–2026) documents vast global gaps in unemployment and social safety nets.",
+      "Fear of falling is not a personal mindset flaw—it is a rational response to living without a safety net. Universal social protection is what turns the right to try from an elite luxury into a shared human right."
+    ],
+    evidenceId: "EV-026",
+    methodAr: "تحليل بيانات منظمة الصحة العالمية (WHO 2022) حول المحددات الاقتصادية للصحة النفسية، وتقرير الحماية الاجتماعية العالمي (ILO 2024–2026)، وربطها ببيانات إنفاق الأسر (CAPMAS 2023/2024).",
+    methodEn: "Cross-analysis of WHO Mental Health (2022), ILO Social Protection (2024–2026), and CAPMAS HIECS (2023/2024).",
+    sources: [
+      { ar: "منظمة الصحة العالمية (WHO) — التقرير العالمي للصحة النفسية 2022 (العلاقة بين الفقر وعدم الأمان الاقتصادي والقلق).", en: "WHO — World Mental Health Report (2022).", url: "https://www.who.int/publications/i/item/9789240049338" },
+      { ar: "منظمة العمل الدولية (ILO) — تقرير الحماية الاجتماعية العالمي 2024–2026.", en: "ILO — World Social Protection Report 2024–2026.", url: "https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2024-26" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بحث الدخل والإنفاق 2023/2024.", en: "CAPMAS — HIECS 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" }
+    ]
   }
 ];
