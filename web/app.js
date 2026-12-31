@@ -152,8 +152,8 @@ const BASE_STORIES = [
     summaryAudioUrl: "assets/audio/quote_shrinkflation.mp3",
     embedReelUrl: "assets/video/reel_shrinkflation.mp4",
     embedReelId: "reel_shrinkflation",
-    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
-    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
+    creditAr: "تصوير وثائقي: فرانك شولنبورج (Frank Schulenburg) — سوق بالقاهرة · ويكيميديا كومنز (CC BY-SA 3.0)",
+    creditEn: "Documentary Photo: Frank Schulenburg — Cairo Market · Wikimedia Commons (CC BY-SA 3.0)",
     quoteAr: "«السوق تحمي من يملك التسعير، وتطحن من يبيع وقته.»",
     quoteEn: "“The market shields those who set prices and crushes those who sell their time.”",
     hasScrolly: true,
@@ -247,8 +247,8 @@ const BASE_STORIES = [
     summaryAudioUrl: "assets/audio/reel_tv_voice.mp3",
     embedReelUrl: "assets/video/reel_national_tv.mp4",
     embedReelId: "reel_national_tv",
-    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
-    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
+    creditAr: "تصوير وثائقي: أحمد حامد أحمد (Ahmed Hamed Ahmed) — مبنى ماسبيرو على النيل · ويكيميديا كومنز (CC BY-SA 4.0)",
+    creditEn: "Documentary Photo: Ahmed Hamed Ahmed — Maspero Building, Cairo · Wikimedia Commons (CC BY-SA 4.0)",
     quoteAr: "«الشاشة التي لا يراها الناس تظل حاضرة في كل تسوية ديون وأصول عامة.»",
     quoteEn: "“A screen nobody watches still shows up in every public asset-for-debt swap.”",
     bodyAr: [
@@ -1288,7 +1288,18 @@ function openStory(id) {
       : `<p>${esc(p)}</p>`;
     if (!quoteInserted && paraCount === quoteAfterPara) {
       quoteInserted = true;
-      return pHtml + `<blockquote class="magazine-ribbon-quote">${esc(t(st.quoteAr, st.quoteEn))}</blockquote>`;
+      const qTxt = t(st.quoteAr, st.quoteEn);
+      const qUrl = `https://ishara-media.pages.dev/stories/${st.id}/`;
+      const qWa = `https://wa.me/?text=${encodeURIComponent(qTxt + "\n— إشارة | الشارع لنا\n" + qUrl)}`;
+      const qX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(qTxt + " — إشارة")}&url=${encodeURIComponent(qUrl)}`;
+      return pHtml + `<blockquote class="magazine-ribbon-quote">
+        <div>${esc(qTxt)}</div>
+        <div class="quote-share-bar">
+          <a class="quote-share-btn wa" href="${qWa}" target="_blank" rel="noopener">${t("شارك على واتساب ↗", "Share WhatsApp ↗")}</a>
+          <a class="quote-share-btn" href="${qX}" target="_blank" rel="noopener">${t("شارك على X ↗", "Share on X ↗")}</a>
+          <button type="button" class="quote-share-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(qTxt + ' — ' + qUrl)});this.textContent='${t("تم النسخ ✓", "Copied ✓")}'">${t("نسخ الاقتباس", "Copy Quote")}</button>
+        </div>
+      </blockquote>`;
     }
     return pHtml;
   }).join("");
@@ -2526,6 +2537,7 @@ function init() {
 
   // Modals triggers
   if ($("railSignsBtn")) $("railSignsBtn").addEventListener("click", openAtlasModal);
+  if ($("openGuideNavBtn")) $("openGuideNavBtn").addEventListener("click", openAtlasModal);
   if ($("openGuideModalBtn")) $("openGuideModalBtn").addEventListener("click", openAtlasModal);
   if ($("openGuideFooterBtn")) $("openGuideFooterBtn").addEventListener("click", openAtlasModal);
   if ($("openAtlasFromBar")) $("openAtlasFromBar").addEventListener("click", openAtlasModal);
