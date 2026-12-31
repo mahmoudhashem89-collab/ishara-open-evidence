@@ -312,7 +312,8 @@ html[lang="en"] .v27-giant-label { font-family: var(--font-head-en); }
 
 /* ---------- 4. MONUMENTAL ASPHALT STENCIL NUMBER MURAL (ZERO Boxes / ZERO Progress Bars!) ---------- */
 .v27-mural-band {
-  background: #090A0C;
+  background: #090A0C !important;
+  color: #F4F1E8 !important;
   padding: 4.5rem 0;
 }
 .v27-mural-tabs {
