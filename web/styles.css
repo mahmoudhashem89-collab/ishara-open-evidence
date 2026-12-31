@@ -22,15 +22,16 @@
   --paper-card: #FCFBF8;
   --paper-tint: #EFECE3;
   --ink: #121211;
-  --ink-soft: #4A4943;
-  --ink-mute: #726F67;
+  --ink-soft: #3D3C36;
+  --ink-mute: #56534C;
   --rule: #1A1A18;
-  --rule-hair: rgba(18, 18, 17, 0.15);
+  --rule-hair: rgba(18, 18, 17, 0.16);
   --sig-red: #C82828;
-  --sig-red-text: #B41E1E;
-  --sig-amber: #C98A1B;
-  --sig-green: #1B7430;
-  --sig-indigo: #234350;
+  --sig-red-text: #A81B1B;
+  --sig-amber: #8A5800;
+  --sig-amber-bg: #E9C46A;
+  --sig-green: #166528;
+  --sig-indigo: #1D3944;
 
   --font-head-ar: 'Milan Display', 'Readex Pro', sans-serif;
   --font-body-ar: 'Readex Pro', system-ui, sans-serif;
@@ -99,22 +100,25 @@ body.low-bw .low-bw-bar { display: block; }
 .low-bw-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .link-inline-white { background: none; border: none; color: #fff; text-decoration: underline; font-weight: 700; }
 
-/* ALWAYS-STICKY Slim Top Utility Bar (Masthead sits cleanly BELOW it, Nav sits BELOW Masthead!) */
+/* ALWAYS-STICKY Slim Print Editorial Utility Bar (Warm Paper — Zero Heavy Black SaaS Chrome!) */
 .sticky-top-bar {
   position: sticky; top: 0; z-index: 95;
-  background: #141518; color: #ECE9E1; font-size: 0.8rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  background: rgba(247, 245, 239, 0.96); backdrop-filter: blur(8px);
+  color: var(--ink); font-size: 0.78rem;
+  border-bottom: 1px solid var(--rule-hair);
 }
+html[data-theme="obsidian"] .sticky-top-bar { background: rgba(18, 19, 22, 0.95); }
 .top-strip-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 0.75rem; padding: 0.48rem 0;
+  gap: 0.75rem; padding: 0.44rem 0;
 }
 .top-brand-mini { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; flex-shrink: 0; }
-.mini-home { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; color: #F7F5EF; font-weight: 700; }
-.mini-emblem { width: 20px; height: 20px; }
+.mini-home { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--ink); font-weight: 700; }
+.mini-emblem { width: 20px; height: 20px; filter: invert(1); }
+html[data-theme="obsidian"] .mini-emblem { filter: none; }
 .mini-name { font-family: var(--font-head-ar); font-size: 1rem; }
 html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700; letter-spacing: 0.06em; font-size: 0.92rem; }
-.edition-date-mini { color: #B5B1A6; font-size: 0.78rem; }
+.edition-date-mini { color: var(--ink-mute); font-size: 0.78rem; }
 .edition-date-mini .slash { color: var(--sig-red); margin: 0 0.3rem; font-weight: 700; }
 
 .top-tools {
@@ -123,13 +127,13 @@ html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700;
 }
 .top-tools::-webkit-scrollbar { display: none; }
 .t-btn {
-  background: transparent; color: #ECE9E1; border: 1px solid rgba(255,255,255,0.2);
-  padding: 0.24rem 0.58rem; font-size: 0.76rem; font-weight: 600; text-align: center;
+  background: transparent; color: var(--ink-soft); border: 1px solid transparent;
+  padding: 0.24rem 0.58rem; font-size: 0.78rem; font-weight: 600; text-align: center;
   white-space: nowrap; flex-shrink: 0; transition: all 0.15s ease;
 }
-.t-btn:hover, .t-btn.on { background: #F7F5EF; color: #141518; border-color: #F7F5EF; }
+.t-btn:hover, .t-btn.on { color: var(--ink); border-bottom: 1.5px solid var(--sig-red); }
 .t-btn.t-cta { background: var(--sig-red); border-color: var(--sig-red); color: #fff; }
-.t-btn.t-cta:hover { background: #a31d1d; color: #fff; }
+.t-btn.t-cta:hover { background: #a31d1d; color: #fff; border-color: #a31d1d; }
 
 .search-drawer { background: var(--paper-card); border-bottom: 1px solid var(--rule); padding: 0.65rem 0; }
 .search-drawer-inner { display: flex; gap: 0.6rem; }
@@ -138,33 +142,34 @@ html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700;
   color: var(--ink); font-family: inherit; font-size: 0.92rem; min-width: 0;
 }
 
-/* Dark-Asphalt Street Navigation Strip (BELOW Masthead + Clean Curb + Fade Edge so Words Never Look Broken!) */
+/* Clean Print-Newspaper Section Navigation Strip (Warm Paper Ground + Crisp Ink Rules — Zero Heavy Dark Box!) */
 .signals-bar-wrap {
-  background: #1A1B20; color: #F2F0E8;
-  border-top: 2px solid #121211;
-  border-bottom: 4px dashed #E9C46A;
+  background: var(--paper); color: var(--ink);
+  border-top: 1px solid var(--rule);
+  border-bottom: 3px double var(--rule);
 }
 .signals-bar-container {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.36rem; padding-bottom: 0.36rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.35rem; padding-bottom: 0.35rem;
 }
 .signals-bar {
-  display: flex; align-items: center; gap: 0.25rem; overflow-x: auto; flex: 1;
+  display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; flex: 1;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
   padding-inline-end: 14px;
 }
 .signals-bar::-webkit-scrollbar { display: none; }
 .sig-btn {
-  display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: none;
-  border-bottom: 2px solid transparent; padding: 0.4rem 0.62rem; font-size: 0.83rem;
-  font-weight: 600; color: #C9C5BB; white-space: nowrap; flex-shrink: 0;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  display: inline-flex; align-items: center; gap: 0.42rem; background: none; border: none;
+  border-bottom: 2.5px solid transparent; padding: 0.48rem 0.65rem; font-size: 0.85rem;
+  font-weight: 600; color: var(--ink-soft); white-space: nowrap; flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s;
 }
 .sig-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-.sig-btn:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
-.sig-btn.active { color: #FFFFFF; border-bottom-color: #E9C46A; background: rgba(255,255,255,0.08); font-weight: 700; }
+.sig-btn:hover { color: var(--ink); }
+.sig-btn.active { color: var(--ink); border-bottom-color: var(--sig-red); font-weight: 700; }
 .snav-cta {
-  text-decoration: none; background: #E9C46A; color: #121211; font-weight: 700;
-  font-size: 0.82rem; padding: 0.42rem 0.9rem; white-space: nowrap; flex-shrink: 0; text-align: center;
+  text-decoration: none; background: var(--ink); color: var(--paper); font-weight: 700;
+  font-size: 0.8rem; padding: 0.44rem 0.95rem; white-space: nowrap; flex-shrink: 0; text-align: center;
+  transition: background 0.15s ease;
 }
 .snav-cta:hover { background: var(--sig-red); color: #fff; }
 
@@ -214,22 +219,22 @@ html[lang="en"] .mini-name { font-family: var(--font-head-en); font-weight: 700;
   transition: width 0.08s linear;
 }
 
-/* Print Newspaper Masthead */
-.masthead { background: var(--paper); border-bottom: 3px double var(--rule); }
+/* Print Newspaper Masthead — Monumental Calm Broadsheet Presence */
+.masthead { background: var(--paper); border-bottom: none; }
 .masthead-brand {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 1.5rem; padding: 1.45rem 0 1.35rem; flex-wrap: wrap;
+  gap: 1.5rem; padding: 1.85rem 0 1.5rem; flex-wrap: wrap;
 }
-.concept-c-lockup { display: inline-flex; align-items: center; gap: 0.9rem; text-decoration: none; color: var(--ink); }
-.emblem-svg { width: 58px; height: 58px; flex-shrink: 0; }
+.concept-c-lockup { display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--ink); }
+.emblem-svg { width: 62px; height: 62px; flex-shrink: 0; }
 html[data-theme="paper"] .emblem-light { display: none; }
 html[data-theme="obsidian"] .emblem-dark { display: none; }
 
 .wordmark-unified { display: flex; flex-direction: column; gap: 0.2rem; }
-.wm-top-row { display: flex; align-items: baseline; gap: 0.5rem; line-height: 1; }
-.wm-ar { font-family: var(--font-head-ar); font-size: 2.75rem; font-weight: 700; }
+.wm-top-row { display: flex; align-items: baseline; gap: 0.55rem; line-height: 1; }
+.wm-ar { font-family: var(--font-head-ar); font-size: 3.1rem; font-weight: 700; letter-spacing: -0.01em; }
 .wm-sep { color: var(--sig-red); font-weight: 700; font-size: 1.5rem; }
-.wm-en { font-family: var(--font-head-en); font-size: 1.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+.wm-en { font-family: var(--font-head-en); font-size: 2rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); }
 .wm-slogan-line { display: flex; align-items: center; gap: 0.5rem; }
 .traffic-dots { display: inline-flex; gap: 4px; align-items: center; }
 .traffic-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
@@ -340,8 +345,8 @@ html[lang="en"] .h-milan { font-family: var(--font-head-en); letter-spacing: -0.
 }
 .lead-main { border-inline-end: 1px solid var(--rule-hair); padding-inline-end: 2.2rem; }
 .lead-title-ar {
-  font-family: var(--font-head-ar); font-size: clamp(2rem, 3.6vw, 3.05rem);
-  line-height: 1.18; margin: 0.25rem 0 0.85rem; cursor: pointer; font-weight: 700;
+  font-family: var(--font-head-ar); font-size: clamp(2.25rem, 4vw, 3.35rem);
+  line-height: 1.13; margin: 0.3rem 0 0.95rem; cursor: pointer; font-weight: 700;
 }
 html[lang="en"] .lead-title-ar {
   font-family: var(--font-head-en); font-size: clamp(2.1rem, 3.6vw, 3.1rem);
@@ -354,11 +359,16 @@ html[lang="en"] .lead-title-ar {
 .story-meta { font-size: 0.82rem; color: var(--ink-mute); margin: 0 0 1.05rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 .lead-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
 
-/* Unified Print Filter & Visual Provenance */
-.ishara-print-photo { filter: grayscale(92%) contrast(1.06); transition: filter 0.35s ease; }
+/* Full-Color Rich 35mm Editorial Photojournalism (ZERO Dull Grayscale Wash!) */
+.ishara-print-photo { filter: contrast(1.04) saturate(0.96); transition: transform 0.45s ease, filter 0.35s ease; }
 .lead-figure:hover .ishara-print-photo,
 .story-card:hover .ishara-print-photo,
-.side-card:hover .ishara-print-photo { filter: grayscale(15%) contrast(1.03); }
+.side-card:hover .ishara-print-photo { filter: contrast(1.07) saturate(1.04); transform: scale(1.015); }
+.print-ink-stamp { display: none; }
+.dateline-chip {
+  display: inline-block; font-family: var(--font-body-ar); font-size: 0.74rem; font-weight: 600;
+  color: var(--ink-mute); border: none; padding: 0; margin-inline-start: 0.45rem;
+}
 .photo-credit {
   display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
   padding: 0.38rem 0; background: var(--paper); border-bottom: 1px solid var(--rule-hair);
@@ -840,18 +850,14 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
    + DISTINCT 3-DEVICE PERSONALITIES (Desktop Broadsheet / Tablet Magazine / Mobile Pocket App)
    ========================================================================== */
 .street-curb-divider {
-  height: 6px;
+  height: 4px;
   width: 100%;
   background: repeating-linear-gradient(
     -55deg,
-    var(--sig-red) 0 18px,
-    var(--paper) 18px 34px,
-    #18191B 34px 52px,
-    var(--paper) 52px 68px
+    var(--sig-red) 0 16px,
+    transparent 16px 32px
   );
-  border-top: 1px solid var(--rule-hair);
-  border-bottom: 1px solid var(--rule-hair);
-  opacity: 0.92;
+  opacity: 0.78;
 }
 
 .reader-toc {
@@ -1051,4 +1057,171 @@ html[lang="en"] .inline-quote-text { font-family: var(--font-head-en); font-styl
   .magazine-ribbon-quote { margin: 1.6rem 0; padding: 1rem 0.5rem 1rem 1.1rem; padding-inline-start: 1.1rem; font-size: 1.25rem; }
   .nl-form { flex-direction: column; }
   .nl-form button { width: 100%; }
+}
+
+/* ==========================================================================
+   FLAGSHIP BROADSHEET REDESIGN LAYER (V8 — Human Editorial Craft & Authority)
+   Monumental Masthead · Press Registration Accents · Duotone-to-Color Photos
+   AAA Contrast · Verified Source Cards · Mobile Dock Footer Clearance
+   ========================================================================== */
+
+body { font-size: 17px; line-height: 1.85; }
+
+/* Bold Monumental Masthead with Editorial Press Framing */
+.masthead {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(200, 40, 40, 0.045), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(233, 196, 106, 0.09), transparent 45%),
+    var(--paper);
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px double var(--ink);
+  position: relative;
+}
+.masthead-brand { padding: 1.85rem 0 1.65rem; }
+.wm-ar { font-size: clamp(2.45rem, 5.2vw, 3.65rem); letter-spacing: -0.02em; }
+.wm-en { font-size: clamp(1.55rem, 3.1vw, 2.25rem); letter-spacing: 0.09em; }
+.emblem-svg {
+  width: 66px; height: 66px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.concept-c-lockup:hover .emblem-svg { transform: rotate(-6deg) scale(1.05); }
+.masthead-note {
+  font-size: 0.94rem;
+  border-inline-start: 3px solid var(--sig-red);
+  padding-inline-start: 0.85rem;
+}
+
+/* Living Newsroom Ticker — Zero Orphan Arrow on Mobile */
+.daily-signal-strip {
+  background: #141518;
+  color: #F7F5EF;
+  border-bottom: 2px solid var(--sig-red);
+  padding: 0.55rem 0;
+}
+.daily-sig-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: var(--sig-red); color: #fff; font-size: 0.74rem;
+  font-weight: 800; padding: 0.22rem 0.65rem; letter-spacing: 0.03em;
+  white-space: nowrap; flex-shrink: 0;
+}
+.daily-sig-pill::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #fff; animation: isharaPulse 1.8s ease-in-out infinite;
+}
+@keyframes isharaPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+.daily-sig-link {
+  color: #F7F5EF; background: none; border: none; padding: 0;
+  font-size: 0.88rem; font-weight: 600; line-height: 1.5; text-align: start;
+}
+.daily-sig-link:hover { color: #E9C46A; text-decoration: underline; }
+.ticker-cta-nowrap { white-space: nowrap; color: #E9C46A; font-weight: 800; }
+
+/* Editorial Hero Cover Spread — Dramatic Print Impact */
+.frontpage-wrap { padding-top: 2rem; }
+.lead-main .lead-title-ar,
+.lead-main h1,
+.lead-main h2 {
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.lead-figure, .story-card .card-img-wrap, .story-card figure {
+  position: relative;
+  overflow: hidden;
+  background: #141518;
+}
+.lead-figure img,
+.story-card img,
+.side-thumb {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  filter: contrast(1.04) saturate(0.88);
+}
+.lead-main:hover .lead-figure img,
+.story-card:hover img,
+.side-card:hover .side-thumb {
+  transform: scale(1.03);
+  filter: contrast(1.06) saturate(1.08);
+}
+.story-card {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.9rem;
+  transition: border-color 0.2s ease, transform 0.25s ease;
+}
+.story-card:hover { border-top-color: var(--sig-red); transform: translateY(-2px); }
+
+/* Radar Verified Data Stage — Monumental Editorial Graphics */
+.radar-kpi-panel {
+  position: relative;
+  padding: 1.5rem 1.6rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-hair);
+  border-inline-start: 5px solid var(--sig-red);
+  box-shadow: 0 12px 30px rgba(18, 18, 17, 0.05);
+}
+.radar-verify-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.74rem; font-weight: 700; color: var(--sig-green);
+  background: rgba(22, 101, 40, 0.09);
+  border: 1px solid rgba(22, 101, 40, 0.28);
+  padding: 0.2rem 0.65rem; margin-bottom: 0.85rem;
+}
+html[data-theme="obsidian"] .radar-verify-pill {
+  color: #4ADE80; background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.35);
+}
+.rv-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.num-kpi {
+  display: block;
+  font-family: var(--font-head-ar);
+  font-size: clamp(2.85rem, 5.2vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.04;
+  color: var(--sig-red-text);
+  margin: 0.2rem 0 0.65rem;
+}
+.verified-src-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sig-red);
+  text-underline-offset: 3px;
+}
+.verified-src-link:hover { color: var(--sig-red-text); }
+.nbar-track { height: 14px; border-radius: 1px; background: rgba(18, 18, 17, 0.09); }
+html[data-theme="obsidian"] .nbar-track { background: rgba(242, 240, 232, 0.12); }
+.nbar-fill { transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Elevated Reel Cinema Cards */
+.reel-card {
+  border-top: 2px solid rgba(233, 196, 106, 0.45);
+  padding-top: 0.9rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.reel-card:hover { transform: translateY(-4px); border-top-color: #E9C46A; }
+.reel-video-wrap { border: 1px solid rgba(255, 255, 255, 0.14); background: #0B0C0E; }
+
+/* WCAG AAA Contrast Polish for Amber Kickers */
+.kicker.amber { color: var(--sig-amber); font-weight: 800; }
+.kicker.amber::before { background: var(--sig-amber); }
+
+/* Mobile Footer Clearance — Never Overlap © 2026 Copyright Bar */
+@media (max-width: 720px) {
+  body { padding-bottom: 84px; font-size: 16px; }
+  .site-footer { padding-bottom: 2.8rem; }
+  .footer-bottom { flex-direction: column; gap: 0.4rem; padding-bottom: 0.75rem; }
+  .daily-sig-link { font-size: 0.83rem; }
+  .radar-kpi-panel { padding: 1.15rem 1.05rem; }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
