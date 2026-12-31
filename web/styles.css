@@ -316,9 +316,9 @@ html[data-theme="obsidian"] .doc-table th, html[data-theme="obsidian"] .doc-tabl
 .h-milan { font-family: var(--font-head-ar); line-height: 1.24; margin: 0.35rem 0 0.65rem; font-weight: 700; }
 html[lang="en"] .h-milan { font-family: var(--font-head-en); letter-spacing: -0.015em; }
 
-/* Daily Street Signal Strip ("إشارة اليوم" — Living Newsroom Pulse!) */
+/* Daily Street Signal Strip ("إشارة اليوم" — Quiet Warm-Paper Newsroom Pulse, Zero Black Stripe!) */
 .daily-signal-strip {
-  background: var(--paper-card); border-bottom: 1px solid var(--rule-hair); padding: 0.48rem 0;
+  background: var(--paper-tint); color: var(--ink); border-bottom: 1px solid var(--rule-hair); padding: 0.45rem 0;
 }
 .daily-signal-inner { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .daily-sig-pill {
@@ -1207,10 +1207,10 @@ html[data-theme="obsidian"] .nbar-track { background: rgba(242, 240, 232, 0.12);
 .kicker.amber { color: var(--sig-amber); font-weight: 800; }
 .kicker.amber::before { background: var(--sig-amber); }
 
-/* Mobile Footer Clearance — Never Overlap © 2026 Copyright Bar */
+/* Mobile Footer Clearance — Seamless Dark Footer Flush Behind Dock (Zero Cream Gap!) */
 @media (max-width: 720px) {
-  body { padding-bottom: 84px; font-size: 16px; }
-  .site-footer { padding-bottom: 2.8rem; }
+  body { padding-bottom: 0; font-size: 16px; }
+  .site-footer { padding-bottom: 92px; }
   .footer-bottom { flex-direction: column; gap: 0.4rem; padding-bottom: 0.75rem; }
   .daily-sig-link { font-size: 0.83rem; }
   .radar-kpi-panel { padding: 1.15rem 1.05rem; }
