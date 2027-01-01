@@ -982,20 +982,39 @@ function renderV27Mosaic(stories) {
       </a>`;
   }).join("");
 
+  const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(($("globalSearch")?.value || "").trim());
   const indexHtml = restItems.length ? `
-    <div class="v27-index-list">
-      ${restItems.map((st) => {
-        const sig = getSignalObj(st.signal);
-        return `
-          <a class="v27-index-row" href="/stories/${encodeURIComponent(st.id)}/">
-            <span class="v27-idx-sig">${esc(isEn() ? sig.en : sig.ar)}</span>
-            <h4 class="v27-idx-title">${esc(t(st.titleAr, st.titleEn))}</h4>
-            <span class="v27-idx-city">${esc(t(st.datelineAr || st.domainAr, st.datelineEn || st.domainEn))}</span>
-          </a>`;
-      }).join("")}
+    <div class="v41-archive-wrap">
+      ${!isFiltered && !state.showAllGrid ? `
+        <div class="v41-archive-bar">
+          <button type="button" id="v41ExpandArchiveBtn" class="v27-btn-outline">
+            ${t(`اعرض باقي الأرشيف (${restItems.length} إشارة) ↓`, `Show Remaining Archive (${restItems.length} Signals) ↓`)}
+          </button>
+        </div>` : `
+        <div class="v27-index-list">
+          ${restItems.map((st) => {
+            const sig = getSignalObj(st.signal);
+            return `
+              <a class="v27-index-row" href="/stories/${encodeURIComponent(st.id)}/">
+                <span class="v27-idx-sig">${esc(isEn() ? sig.en : sig.ar)}</span>
+                <h4 class="v27-idx-title">${esc(t(st.titleAr, st.titleEn))}</h4>
+                <span class="v27-idx-city">${esc(t(st.datelineAr || st.domainAr, st.datelineEn || st.domainEn))}</span>
+              </a>`;
+          }).join("")}
+        </div>
+        ${!isFiltered ? `
+          <div class="v41-archive-bar">
+            <button type="button" id="v41CollapseArchiveBtn" class="v27-btn-outline">
+              ${t("طي الأرشيف ↑", "Collapse Archive ↑")}
+            </button>
+          </div>` : ""}`}
     </div>` : "";
 
   wrap.innerHTML = mosaicHtml + indexHtml;
+  const expBtn = $("v41ExpandArchiveBtn");
+  if (expBtn) expBtn.addEventListener("click", () => { state.showAllGrid = true; renderV27Mosaic(stories); });
+  const colBtn = $("v41CollapseArchiveBtn");
+  if (colBtn) colBtn.addEventListener("click", () => { state.showAllGrid = false; renderV27Mosaic(stories); });
   bindStoryTriggers(wrap);
 }
 
