@@ -2493,9 +2493,31 @@ function init() {
   bindStoryTriggers(document);
   syncSupabase();
 
-  // Support deep-link ?story=<id> from standalone SEO pages directly into the full interactive Reader!
+  // V36: Redirect legacy ?story=<id> directly to the clean standalone page
   const urlStory = new URLSearchParams(location.search).get("story");
-  if (urlStory) openStory(urlStory);
+  if (urlStory) {
+    window.location.replace(`/stories/${encodeURIComponent(urlStory)}/`);
+    return;
+  }
+
+  // V36: Day / Night Theme Toggle (نهاري / ليلي) persisted across all pages
+  const savedTheme = localStorage.getItem("ishara_theme");
+  if (savedTheme === "paper" || savedTheme === "obsidian") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = $("themeToggle");
+  const syncThemeLabel = () => {
+    if (!themeBtn) return;
+    const isDay = document.documentElement.dataset.theme === "paper";
+    themeBtn.textContent = isDay ? t("ليلي", "Night") : t("نهاري", "Day");
+  };
+  syncThemeLabel();
+  if (themeBtn) themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "paper" ? "obsidian" : "paper";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("ishara_theme", next);
+    syncThemeLabel();
+  });
 
   // Road-line scroll progress + Living-Street Traffic-Light Rail sync
   const railStops = Array.from(document.querySelectorAll(".rail-stop"));

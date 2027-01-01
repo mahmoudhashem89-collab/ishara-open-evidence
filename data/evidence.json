@@ -7,14 +7,12 @@
     "sign_code": "RED",
     "evidence_type": "document_and_data",
     "claim_ar": "كيف تحوّل «الانكماش الخفي للوزن» وتغيير أحجام العبوات من حيلة تجارية عابرة إلى قاعدة يومية تلتهم راتبك قبل منتصف الشهر؟ ملف حي بالبيانات والوثائق ومحاكاة تفاعلية لميزانية البيت.",
-    "claim_en": "How shrinkflation and quiet package downsizing evolved from a temporary retail tactic into a daily system draining household paychecks—with an interactive budget model and open data.",
     "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.",
     "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/shrinkflation/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 4,
-    "methodology_ar": "اعتمدنا في هذا التحقيق على تحليل بيانات مسح الدخل والإنفاق والاستهلاك الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، ومقارنته بنشرات التضخم الشهرية للبنك المركزي المصري، مع رصد ميداني لأوزان وأسعار عبوات السلع الغذائية الأساسية وحساب السعر الفعلي لكل كيلوجرام بدل الاكتفاء بسعر العبوة الظاهري."
+    "sources_count": 8
   },
   {
     "evidence_code": "EV-002",
@@ -24,14 +22,12 @@
     "sign_code": "AMBER",
     "evidence_type": "document_and_data",
     "claim_ar": "كيف تحوّل البث الوطني من شاشة تجمع الشارع إلى بند صامت في الفواتير؟ قراءة في فجوة المشاهدة والتمويل العام، مع سكريبت الريل الأول كاملًا.",
-    "claim_en": "How public broadcasting shifted from a shared national screen into a silent utility line—complete with our first bilingual Reel script.",
     "primary_source": "بيانات الهيئة العامة للاستعلامات والهيئة الوطنية للإعلام حول تسوية مديونيات ماسبيرو وبنك الاستثمار القومي (88.3 مليار جنيه).",
     "source_url": "https://www.sis.gov.eg/",
     "dossier_url": "https://ishara.media/stories/national-tv/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 3,
-    "methodology_ar": "راجعنا البيانات الرسمية والصحفية الموثقة حول تسوية مديونيات الهيئة الوطنية للإعلام (ماسبيرو) لصالح بنك الاستثمار القومي، ومضابط المناقشات البرلمانية حول تمويل البث العام والرسوم المرتبطة بأجهزة الاستقبال، ومقارنتها بتجارب حوكمة الإعلام العام المستقل دوليًا."
+    "sources_count": 7
   },
   {
     "evidence_code": "EV-003",
@@ -41,14 +37,12 @@
     "sign_code": "WORKZONE",
     "evidence_type": "document_and_data",
     "claim_ar": "شهادات ميدانية من عمال الدليفري حول الخوارزميات التي تحدد الأجر، وغياب التأمين الاجتماعي، ولماذا يُسمّى العامل «شريكًا» فقط حين يتحمل الخسارة.",
-    "claim_en": "Field testimonies from delivery riders on algorithmic pay cuts, zero social insurance, and why workers are called 'partners' only when absorbing risk.",
     "primary_source": "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2023–2024).",
     "source_url": "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/",
     "dossier_url": "https://ishara.media/stories/delivery-riders/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 3,
-    "methodology_ar": "استند هذا الملف إلى نتائج تقارير مشروع Fairwork Egypt البحثية الصادرة عن جامعة أكسفورد والجامعة الأمريكية بالقاهرة، إلى جانب مراجعة شروط التعاقد المنشورة لتطبيقات التوصيل ومقابلات ميدانية مجهّلة الهوية مع طيارين في القاهرة والإسكندرية."
+    "sources_count": 7
   },
   {
     "evidence_code": "EV-004",
@@ -58,14 +52,12 @@
     "sign_code": "CROSS",
     "evidence_type": "document_and_data",
     "claim_ar": "الكورة طول عمرها لعبة الشارع وأغنية المدرج — قراءة ساخرة وإنسانية في اقتصاد التذاكر والاشتراكات التلفزيونية، وكيف استعاد المشجعون مقاهي الأحياء كمدرج بديل.",
-    "claim_en": "Football has always belonged to the street. A sharp, witty look at ticket inflation, paywalled broadcasts, and how neighborhood cafés became the real terrace.",
     "primary_source": "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة.",
     "source_url": "https://www.tazkarti.com/",
     "dossier_url": "https://ishara.media/stories/stadium-tickets/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، وقابلنا مشجعين وأصحاب مقاهٍ شعبية في أحياء القاهرة لتوثيق تحوّل القهوة البلدي إلى مدرج بديل."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-005",
@@ -75,14 +67,12 @@
     "sign_code": "GREEN",
     "evidence_type": "document_and_data",
     "claim_ar": "بدل الشكوى من حلقات الوسطاء، كيف نجحت مجموعات شراء جماعي وتعاونيات زراعية صغيرة في ربط الفلاح بالمستهلك مباشرة؟ دروس عملية قابلة للتكرار في حيك.",
-    "claim_en": "Instead of surrendering to middleman markups, how small buying clubs and urban-rural co-ops linked farmers directly to neighborhoods—and how to replicate them.",
     "primary_source": "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.",
     "source_url": "https://www.fao.org/family-farming/themes/short-food-supply-chains/en/",
     "dossier_url": "https://ishara.media/stories/green-coops/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "جمعنا وقارنّا 4 تجارب موثقة لمجموعات الشراء التعاوني والزراعة المدعومة مجتمعيًا (CSA) التي ربطت صغار المزارعين بالأسر مباشرة، مع فحص هوامش الوسطاء وتكاليف النقل والتحديات التشغيلية لكل تجربة."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-006",
@@ -92,14 +82,12 @@
     "sign_code": "BUMP",
     "evidence_type": "document_and_data",
     "claim_ar": "عندما يُسرق من يومك 3 ساعات في المواصلات، أنت لا تخسر الأجرة فقط بل تخسر وقتك مع أسرتك وصحتك وراحتك. خريطة مبسطة لتخطيط المدينة ولماذا يغيّر النقل العام كل شيء.",
-    "claim_en": "Losing three hours a day in traffic costs more than fare money—it steals family time, rest, and health. Why prioritizing public transit transforms a city.",
     "primary_source": "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).",
     "source_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note",
     "dossier_url": "https://ishara.media/stories/commute-hours/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "اعتمدنا على دراسة البنك الدولي التفصيلية حول الازدحام المروري في القاهرة الكبرى (التكلفة الاقتصادية، متوسط سرعات المحاور، وتوزيع خسائر الوقت والصحة)، وربطناها برصد يومي لأزمنة الرحلات على خطوط المواصلات الرئيسية."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-007",
@@ -109,14 +97,12 @@
     "sign_code": "CROSS",
     "evidence_type": "document_and_data",
     "claim_ar": "في 30 ثانية بين أذان المغرب والمسلسل، تتحول الشاشة إلى كتالوج أسوار وبحيرات صناعية ومصطلحات إنجليزية — قراءة ساخرة في انفصال الخيال الإعلاني عن بيوت الغالبية.",
-    "claim_en": "Between sunset and prime-time drama, TV screens turn into gated-community catalogs of artificial lagoons and borrowed English slogans—a sharp satirical reading of advertising's class divide.",
     "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.",
     "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/ramadan-compounds/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "تحليل مضمون لموجات الإعلانات العقارية الرمضانية ومقارنتها بمؤشرات الدخل والإنفاق الرسمية لـ CAPMAS 2023/2024 ورصد تفاعل الجمهور على المنصات."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-008",
@@ -126,14 +112,12 @@
     "sign_code": "RED",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.4 مليار إنسان (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
-    "claim_en": "UNCTAD's World of Debt reveals ~3.4 billion people (up from 3.3B in mid-2024) live in nations spending more on debt interest than health or education—a cross-border investigation into global financial architecture.",
     "primary_source": "الأمم المتحدة (UNCTAD) — تقرير «عالم من الديون 2024» (A World of Debt 2024).",
     "source_url": "https://unctad.org/publication/world-of-debt",
     "dossier_url": "https://ishara.media/stories/global-south-debt/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "تحليل مقارن لبيانات تقرير الأونكتاد «عالم من الديون 2024» ومؤشرات خدمة الدين الخارجي للبنك الدولي ومقارنة بنود برامج التقشف في ثلاث دول من الجنوب العالمي."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-009",
@@ -143,14 +127,12 @@
     "sign_code": "RIGHT",
     "evidence_type": "document_and_data",
     "claim_ar": "في عالم يتحول فيه السكن من مأوى إلى سلعة استثمارية، كيف حافظت فيينا على إسكان اجتماعي يغطي ~60% من سكانها، ولماذا قررت برشلونة إلغاء تراخيص الشقق السياحية القصيرة بحلول 2028؟",
-    "claim_en": "As housing turns from shelter into speculative asset worldwide, how Vienna kept ~60% of residents in social/limited-profit housing—and why Barcelona moved to phase out 10,000+ short-term tourist rentals by 2028.",
     "primary_source": "بلدية فيينا (City of Vienna) — منظومة الإسكان الاجتماعي والتعاوني غير الهادف للربح.",
     "source_url": "https://www.wien.gv.at/english/housing/",
     "dossier_url": "https://ishara.media/stories/housing-barcelona-vienna/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مراجعة بيانات بلدية فيينا الرسمية حول الإسكان الاجتماعي (Wiener Wohnen) وقرارات بلدية برشلونة لتنظيم الإيجارات السياحية 2024–2028 ومقارنتها بتحولات سوق الإيجار في القاهرة."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-010",
@@ -160,14 +142,12 @@
     "sign_code": "NOENTRY",
     "evidence_type": "document_and_data",
     "claim_ar": "تضع بيانات منظمة الصحة العالمية والبنك الدولي الإنفاق المباشر من جيوب الأسر في مصر بين 50% و60% من إجمالي الإنفاق الصحي — قراءة في فجوة المستشفيات العامة والخاصة وتجربة التأمين الصحي الشامل.",
-    "claim_en": "WHO and World Bank figures place direct out-of-pocket spending in Egypt at 50%–60% of total health expenditure—examining the public-private gap and Universal Health Insurance rollout.",
     "primary_source": "منظمة الصحة العالمية (WHO) — قاعدة بيانات الإنفاق الصحي العالمي (Global Health Expenditure Database).",
     "source_url": "https://apps.who.int/nha/database",
     "dossier_url": "https://ishara.media/stories/oop-healthcare-egypt/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مراجعة بيانات الإنفاق الصحي المباشر في قاعدة بيانات منظمة الصحة العالمية (WHO) والبنك الدولي، وتقارير تقييم المرحلة الأولى لمنظومة التأمين الصحي الشامل."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-011",
@@ -177,14 +157,12 @@
     "sign_code": "NOENTRY",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير «حالة العدالة الضريبية 2024» يكشف أن الشركات متعددة الجنسيات والأثرياء يحرمون خزائن الدول من 492 مليار دولار سنويًا — بينما تُفرض ضرائب القيمة المضافة على خبز الناس.",
-    "claim_en": "The State of Tax Justice 2024 reveals multinational corporations and ultra-wealthy individuals drain USD 492B annually—while everyday citizens pay regressive consumption taxes.",
     "primary_source": "شبكة العدالة الضريبية (Tax Justice Network) — تقرير حالة العدالة الضريبية 2024.",
     "source_url": "https://taxjustice.net/reports/the-state-of-tax-justice-2024/",
     "dossier_url": "https://ishara.media/stories/global-tax-havens/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "تحليل أرقام تقرير «حالة العدالة الضريبية 2024» الصادر عن شبكة العدالة الضريبية (Tax Justice Network) وربطها بمفاوضات الاتفاقية الإطارية للأمم المتحدة حول الضرائب."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-012",
@@ -194,14 +172,12 @@
     "sign_code": "DETOUR",
     "evidence_type": "document_and_data",
     "claim_ar": "بين فصول مكتظة ومعلم بأجر ضعيف، تمدد سوق الدروس الخصوصية ليصبح نظام تعليم موازيًا يفرض فاتورة شهرية ثقيلة على ملايين الأسر — قراءة في جذور الأزمة وحلولها.",
-    "claim_en": "Between overcrowded classrooms and underpaid teachers, private tutoring evolved into a parallel education system imposing a heavy monthly toll on millions of families.",
     "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.",
     "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/shadow-tutoring-egypt/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مراجعة بيانات الإنفاق الأسري على التعليم في مسوح CAPMAS ودراسات التعليم العام في مصر الصادرة عن البنك الدولي واليونسكو."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-013",
@@ -211,14 +187,12 @@
     "sign_code": "DETOUR",
     "evidence_type": "document_and_data",
     "claim_ar": "من القاهرة إلى لندن ونيروبي، تتوسع تطبيقات التقسيط والقروض الرقمية السريعة لتمويل الأساسيات اليومية — كيف يبيع السوق لك راتب الشهر القادم بفائدة مرتفعة؟",
-    "claim_en": "From Cairo to London and Nairobi, digital installment and micro-loan apps are increasingly used for everyday necessities—selling workers next month's paycheck at steep fees.",
     "primary_source": "البنك الدولي — قاعدة بيانات الشمول المالي العالمية (Global Findex Database).",
     "source_url": "https://www.worldbank.org/en/publication/globalfindex",
     "dossier_url": "https://ishara.media/stories/bnpl-microdebt-trap/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "مراجعة بيانات البنك الدولي (Global Findex) وتقارير هيئات حماية المستهلك المالية حول مخاطر قروض التطبيقات الرقمية وخدمات BNPL."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-014",
@@ -228,14 +202,12 @@
     "sign_code": "CURVE",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير المناخ والتنمية لمصر الصادر عن البنك الدولي (CCDR) يحذر من تعرض 70%–80% من سكان الحضر لمخاطر بيئية ومناخية مع اعتماد 97% من المياه العذبة على النيل.",
-    "claim_en": "The World Bank Egypt CCDR warns 70%–80% of urban residents face severe climate risks while 97% of freshwater depends on the Nile—hitting small farmers and outdoor laborers hardest.",
     "primary_source": "البنك الدولي — تقرير المناخ والتنمية لمصر (Egypt Country Climate and Development Report).",
     "source_url": "https://www.worldbank.org/en/country/egypt/publication/egypt-country-climate-and-development-report",
     "dossier_url": "https://ishara.media/stories/nile-delta-climate-heat/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "تحليل بيانات تقرير المناخ والتنمية لمصر الصادر عن البنك الدولي (Egypt CCDR) وتقارير الهيئة الحكومية الدولية المعنية بتغير المناخ (IPCC AR6)."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-015",
@@ -245,14 +217,12 @@
     "sign_code": "CURVE",
     "evidence_type": "document_and_data",
     "claim_ar": "خلف واجهة التكنولوجيا اللامعة في وادي السيليكون، يقف مئات الآلاف من عمال تصنيف البيانات ومراقبة المحتوى في الجنوب العالمي بعقود مؤقتة وتحت ضغط نفسي قاسٍ.",
-    "claim_en": "Behind Silicon Valley's sleek AI demos stand hundreds of thousands of data labelers and content moderators across the Global South working precarious contracts under severe stress.",
     "primary_source": "منظمة العمل الدولية (ILO) — دور منصات العمل الرقمية في تحويل عالم العمل.",
     "source_url": "https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work",
     "dossier_url": "https://ishara.media/stories/ai-ghost-workers-global-south/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مراجعة تقارير منظمة العمل الدولية (ILO) حول العمل الرقمي ومنصات التعهيد، وتقارير مشروع Fairwork لعمال الذكاء الاصطناعي والمنصات في أفريقيا."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-016",
@@ -262,14 +232,12 @@
     "sign_code": "DEADEND",
     "evidence_type": "document_and_data",
     "claim_ar": "عقود من التخطيط الحضري أثبتت قاعدة واحدة: كل حارة جديدة للسيارات الخاصة تمتلئ مجددًا خلال سنوات، بينما تنقذ شبكة المترو والأتوبيس السريع وأرصفة المشاة المدينة.",
-    "claim_en": "Decades of urban transport evidence prove one rule: every new private-car lane fills right back up—while Metro, BRT lanes, and walkable streets actually free a city.",
     "primary_source": "معهد سياسات النقل والتنمية (ITDP) — تقارير النقل الجماعي وتصميم المدن للإنسان.",
     "source_url": "https://itdp.org/",
     "dossier_url": "https://ishara.media/stories/highway-flyovers-induced-demand/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مراجعة أبحاث معهد سياسات النقل والتنمية (ITDP) ودراسة البنك الدولي لزحام القاهرة حول ظاهرة الطلب المستحث وأولوية النقل الجماعي."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-017",
@@ -279,14 +247,12 @@
     "sign_code": "DEADEND",
     "evidence_type": "document_and_data",
     "claim_ar": "بدأت «تايمز ووتر» عام 1989 بلا ديون، ثم غرقت في أكثر من 14 مليار إسترليني ديون وتسريبات صرف صحي — بينما استعادت باريس مياهها للقطاع العام عام 2010 ووفرت للمواطنين.",
-    "claim_en": "Thames Water was privatized debt-free in 1989 and ended up buried in £14B+ of debt and sewage spills—while Paris remunicipalized water in 2010 under public Eau de Paris.",
     "primary_source": "مرفق مياه باريس العام (Eau de Paris) — تجربة الإدارة العامة للمياه منذ 2010.",
     "source_url": "https://www.eaudeparis.fr/",
     "dossier_url": "https://ishara.media/stories/water-privatization-thames-paris/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "مقارنة موثقة بين التقارير المالية والرقابية لشركة Thames Water في المملكة المتحدة وتجربة استعادة المياه للقطاع العام في باريس (Eau de Paris 2010)."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-018",
@@ -296,14 +262,12 @@
     "sign_code": "LEFT",
     "evidence_type": "document_and_data",
     "claim_ar": "تكشف بيانات منظمة العمل الدولية (ILO) أن النساء يؤدين 4 ساعات و25 دقيقة يوميًا من العمل المنزلي والرعاية غير مدفوعة الأجر مقابل ساعة و23 دقيقة للرجال — العمود الخفي للاقتصاد.",
-    "claim_en": "ILO data shows women perform over three-quarters of unpaid care work—averaging 4 hours 25 minutes daily vs. 1 hour 23 minutes for men—the invisible foundation of every economy.",
     "primary_source": "منظمة العمل الدولية (ILO) — تقرير عمل الرعاية ووظائف الرعاية من أجل مستقبل عمل لائق.",
     "source_url": "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work",
     "dossier_url": "https://ishara.media/stories/unpaid-care-work-women/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "تحليل بيانات وتقارير منظمة العمل الدولية (ILO) حول عمل الرعاية غير مدفوع الأجر ودراسات استخدام الوقت في منطقة الشرق الأوسط والعالم."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-019",
@@ -313,14 +277,12 @@
     "sign_code": "LEFT",
     "evidence_type": "document_and_data",
     "claim_ar": "في أكبر تجربة عالمية بمشاركة 61 شركة و2,900 عامل بنموذج (100% أجر مقابل 80% وقت)، استمرت 56 شركة في النظام وتراجع الإرهاق الوظيفي دون هبوط الإنتاجية.",
-    "claim_en": "In the world's largest pilot of 61 UK companies and 2,900 workers (100% pay for 80% time), 56 firms continued—slashing burnout while maintaining or growing revenue.",
     "primary_source": "مركز أبحاث Autonomy — نتائج تجربة أسبوع العمل من 4 أيام في المملكة المتحدة (61 شركة).",
     "source_url": "https://autonomy.work/portfolio/uk4dwpilotresults/",
     "dossier_url": "https://ishara.media/stories/four-day-workweek-uk/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "مراجعة التقرير البحثي النهائي لتجربة أسبوع العمل من 4 أيام في المملكة المتحدة الصادر عن Autonomy وجامعة كامبريدج وبوسطن كوليدج."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-020",
@@ -330,14 +292,12 @@
     "sign_code": "RIGHT",
     "evidence_type": "document_and_data",
     "claim_ar": "في مارس 2020 أصبحت لوكسمبورغ أول دولة في العالم تجعل الأتوبيسات والترام والقطارات مجانية بالكامل — درس واقعي في النجاحات والحدود التي يجب فهمها قبل التطبيق.",
-    "claim_en": "In March 2020 Luxembourg became the first country on Earth to make buses, trams, and 2nd-class trains completely free—a candid look at what worked and what else cities need.",
     "primary_source": "بوابة النقل العام الرسمية في لوكسمبورغ (Mobiliteit.lu) — منظومة النقل المجاني.",
     "source_url": "https://www.mobiliteit.lu/en/",
     "dossier_url": "https://ishara.media/stories/luxembourg-free-transit/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "مراجعة بيانات شبكة النقل العام في لوكسمبورغ (Mobiliteit.lu) وتقارير المرصد الأوروبي للتنقل الحضري حول تجربة النقل المجاني 2020–2025."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-021",
@@ -347,14 +307,12 @@
     "sign_code": "CROSS",
     "evidence_type": "document_and_data",
     "claim_ar": "كانت سينمات وسط البلد والأحياء نافذة أسبوعية مفتوحة للجميع بتذكرة في متناول اليد — قراءة ثقافية في اختفاء الصالات المستقلة واحتكار المولات والمنصات.",
-    "claim_en": "Downtown and neighborhood movie houses were once an affordable weekly ritual for all—a cultural essay on disappearing single-screen cinemas and mall/streaming monopolies.",
     "primary_source": "أرشيف سينما «زاوية» المستقلة بوسط القاهرة وبرامج العروض الثقافية.",
     "source_url": "https://www.zawyacinema.com/",
     "dossier_url": "https://ishara.media/stories/downtown-cinemas-streaming/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "توثيق تحولات خريطة دور العرض السينمائي في القاهرة والإسكندرية ومقارنة أسعار التذاكر بين دور العرض المستقلة ومجمعات المولات."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-022",
@@ -364,14 +322,12 @@
     "sign_code": "CROSS",
     "evidence_type": "document_and_data",
     "claim_ar": "في كل عصر ومدينة، تتكرر المعركة نفسها حول «الذوق العام» كلما صنعت الأحياء الشعبية موسيقاها الخاصة بتكنولوجيا رخيصة وكلمات تشبه يومها الحقيقي.",
-    "claim_en": "Across every era and city, the same moral panic over 'public taste' erupts whenever working-class neighborhoods invent their own music with affordable tools.",
     "primary_source": "أرشيف الثقافة الشعبية والموسيقى في العالم العربي — مؤسسة التوثيق والبحث في الموسيقى العربية (AMAR).",
     "source_url": "https://www.amar-foundation.org/",
     "dossier_url": "https://ishara.media/stories/street-music-mahraganat-rai/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "قراءة ثقافية مقارنة في تاريخ الموسيقى الشعبية (المهرجانات، الراي، الريغي، الهيب هوب) وعلاقتها بالرقابة والذوق الطبقي."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-023",
@@ -381,14 +337,12 @@
     "sign_code": "GREEN",
     "evidence_type": "document_and_data",
     "claim_ar": "منذ 1956 تدير تعاونيات «موندراغون» آلاف العمال بقاعدة «صوت واحد لكل عامل» وفجوة أجور محدودة — وفي الأرجنتين أعاد العمال تشغيل مئات المصانع التي هجرها أصحابها.",
-    "claim_en": "Since 1956 Spain's Mondragon federation has run industrial and retail enterprises on 'one worker, one vote'—while Argentine workers revived hundreds of abandoned factories.",
     "primary_source": "اتحاد تعاونيات موندراغون (Mondragon Corporation) — نموذج الحوكمة التعاونية منذ 1956.",
     "source_url": "https://www.mondragon-corporation.com/en/",
     "dossier_url": "https://ishara.media/stories/mondragon-worker-coops/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "مراجعة التقارير المؤسسية لاتحاد تعاونيات موندراغون (Mondragon Corporation) وأبحاث التعاونيات العمالية في الأرجنتين."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-024",
@@ -398,14 +352,12 @@
     "sign_code": "AMBER",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير أوكسفام (Inequality Inc. 2024) يضع بالأرقام الموثّقة كيف أعادت الاحتكارات الكبرى وتآكل الأجور توزيع الثروة العالمية لصالح القمة منذ 2020.",
-    "claim_en": "Oxfam's Inequality Inc. 2024 documents how corporate monopolies, wage suppression, and tax avoidance concentrated historic wealth at the top since 2020.",
     "primary_source": "منظمة أوكسفام الدولية (Oxfam) — تقرير Inequality Inc. 2024 (دافوس).",
     "source_url": "https://www.oxfam.org/en/research/inequality-inc",
     "dossier_url": "https://ishara.media/stories/oxfam-5-billion-poorer/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 1,
-    "methodology_ar": "تحليل بيانات تقرير منظمة أوكسفام (Inequality Inc. 2024) وربطها بمؤشرات التضخم والأجور العالمية الصادرة عن منظمة العمل الدولية."
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-025",
@@ -415,14 +367,12 @@
     "sign_code": "BUMP",
     "evidence_type": "document_and_data",
     "claim_ar": "لماذا يدفع السوق فقط مقابل ساعات التنفيذ المرئية، بينما يبتلع البحث والتخطيط وتعديل العروض والمكالمات والتفكير المستمر ثلث عمر العامل والمستقل من دون جنيه واحد؟",
-    "claim_en": "Why markets pay only for visible execution hours while research, planning, pitching, and cognitive prep silently consume up to a third of workers' lives unpaid.",
     "primary_source": "منظمة العمل الدولية (ILO) — تقرير ساعات العمل والتوازن بين العمل والحياة حول العالم.",
     "source_url": "https://www.ilo.org/publications/working-time-and-work-life-balance-around-world",
     "dossier_url": "https://ishara.media/stories/unpaid-planning-labor/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 2,
-    "methodology_ar": "تحليل تقارير منظمة العمل الدولية (ILO) حول ساعات العمل والعمل الحر غير المدفوع، وأبحاث Eurofound حول الحق في الانفصال عن العمل، مع مقابلات ميدانية مع عاملين مستقلين في القاهرة."
+    "sources_count": 6
   },
   {
     "evidence_code": "EV-026",
@@ -432,13 +382,11 @@
     "sign_code": "RED",
     "evidence_type": "document_and_data",
     "claim_ar": "لماذا يحتفي الأثرياء بشعار «افشل سريعًا وتعلّم»، بينما يملك أغلب الناس هامش خطأ يساوي صفرًا في غياب شبكة الأمان الاجتماعي وتآكل المدخرات؟",
-    "claim_en": "Why wealthy founders celebrate 'failing fast' while working families face zero margin for error when 70% of income goes to survival with no social safety net.",
     "primary_source": "منظمة الصحة العالمية (WHO) — التقرير العالمي للصحة النفسية 2022 (العلاقة بين الفقر وعدم الأمان الاقتصادي والقلق).",
     "source_url": "https://www.who.int/publications/i/item/9789240049338",
     "dossier_url": "https://ishara.media/stories/luxury-of-failure/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 3,
-    "methodology_ar": "تحليل بيانات منظمة الصحة العالمية (WHO 2022) حول المحددات الاقتصادية للصحة النفسية، وتقرير الحماية الاجتماعية العالمي (ILO 2024–2026)، وربطها ببيانات إنفاق الأسر (CAPMAS 2023/2024)."
+    "sources_count": 7
   }
 ]

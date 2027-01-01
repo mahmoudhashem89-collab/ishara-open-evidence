@@ -1392,3 +1392,449 @@ html[lang="en"] .reader-article p.drop-cap::first-letter {
   .v35-reel-embed-grid { grid-template-columns: 1fr !important; }
 }
 
+/* ==========================================================================
+   V36: UNIQUE ISHARA STREET CRAFT (ZERO AI BOXES, SCROLLYTELLING, INTERCOM,
+        DAY/NIGHT TOGGLE, FULL JUSTIFY & MULTI-PLATFORM SHARE DOCK)
+   ========================================================================== */
+
+/* 1. Editorial Justified Body Copy */
+.v32-main-col p,
+.sa-article-wrap > p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* 2. Day / Night Theme Switching Across Both Homepage & Standalone Articles */
+html[data-theme="paper"] body.v27-asphalt-body {
+  background: #F5F3EC !important;
+  color: #111110 !important;
+}
+html[data-theme="paper"] .v27-mural-section,
+html[data-theme="paper"] .v27-mosaic-section,
+html[data-theme="paper"] .v27-workzone-section {
+  background: #F5F3EC !important;
+  color: #111110 !important;
+}
+html[data-theme="paper"] .v27-sec-h2,
+html[data-theme="paper"] .v27-wz-info h2,
+html[data-theme="paper"] .v27-wz-lead {
+  color: #111110 !important;
+}
+html[data-theme="paper"] .v27-sbtn,
+html[data-theme="paper"] .v27-mtab {
+  color: #111110 !important;
+  border-color: rgba(17, 17, 16, 0.25) !important;
+}
+html[data-theme="paper"] .v27-sbtn.active,
+html[data-theme="paper"] .v27-mtab.active {
+  background: #111110 !important;
+  color: #E9C46A !important;
+}
+html[data-theme="obsidian"] body.v28-paper-page {
+  background: #111214 !important;
+  color: #EFECE3 !important;
+}
+html[data-theme="obsidian"] .v31-paper-col,
+html[data-theme="obsidian"] .sa-article-wrap {
+  color: #EFECE3 !important;
+}
+html[data-theme="obsidian"] .v32-main-col p,
+html[data-theme="obsidian"] .v31-chapter-h2,
+html[data-theme="obsidian"] .v32-rail-card,
+html[data-theme="obsidian"] .v32-brief-box,
+html[data-theme="obsidian"] .sa-drawer,
+html[data-theme="obsidian"] .v35-echo-box,
+html[data-theme="obsidian"] .v35-echo-card,
+html[data-theme="obsidian"] .v35-impact-box {
+  background: #1A1B1E !important;
+  color: #EFECE3 !important;
+  border-color: rgba(233, 196, 106, 0.25) !important;
+}
+html[data-theme="obsidian"] .v32-compass-link,
+html[data-theme="obsidian"] .v35-echo-card h4,
+html[data-theme="obsidian"] .v35-echo-detail,
+html[data-theme="obsidian"] .v35-echo-src {
+  color: #E5E2D9 !important;
+}
+
+/* 3. Street Signal Intercom Audio Player (Zero AI Box!) */
+.v36-intercom {
+  position: relative;
+  margin: 2rem 0 2.4rem;
+  padding: 1.35rem 1.5rem 1.25rem;
+  background: linear-gradient(135deg, #111214 0%, #1B1D21 100%);
+  color: #F7F5EF;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  border-inline-start: 5px solid #E9C46A;
+}
+.v36-intercom-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.v36-intercom-id {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.v36-intercom-lamps {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 7px;
+  background: #070809;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.v36-intercom-lamps i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  opacity: 0.45;
+}
+.v36-intercom-lamps i.r { background: #D62828; }
+.v36-intercom-lamps i.a { background: #E9C46A; }
+.v36-intercom-lamps i.g { background: #2ECC71; }
+.v36-intercom.playing .v36-intercom-lamps i.g { opacity: 1; box-shadow: 0 0 8px #2ECC71; }
+.v36-intercom.playing .v36-intercom-lamps i.a { opacity: 0.9; }
+.v36-intercom-title {
+  font-family: var(--font-head-ar);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #E9C46A;
+}
+.v36-intercom-sub {
+  font-size: 0.78rem;
+  color: #B9B4A8;
+}
+.v36-intercom-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.v36-ic-pill {
+  appearance: none;
+  border: 1px solid rgba(233, 196, 106, 0.4);
+  background: transparent;
+  color: #F7F5EF;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v36-ic-pill.active {
+  background: #E9C46A;
+  color: #111110;
+}
+.v36-intercom-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+.v36-play-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: #D62828;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  display: grid;
+  place-items: center;
+}
+.v36-play-btn:hover { background: #E63946; }
+.v36-wave-track {
+  position: relative;
+  height: 28px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 3px, transparent 3px 7px);
+  cursor: pointer;
+  overflow: hidden;
+}
+.v36-wave-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, #E9C46A 0 3px, transparent 3px 7px);
+  transition: width 0.12s linear;
+}
+.v36-ic-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: #E9C46A;
+  direction: ltr;
+}
+
+/* 4. Artistic Non-Boxy Street Pull-Quote (Zero Rectangle!) */
+.v36-street-quote {
+  position: relative;
+  margin: 2.8rem 0;
+  padding: 2rem 2.2rem 1.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-inline-start: 7px solid #D62828;
+}
+.v36-street-quote::before {
+  content: "«";
+  position: absolute;
+  top: -1.1rem;
+  inset-inline-end: 0.8rem;
+  font-family: var(--font-quote-ar);
+  font-size: 6.5rem;
+  line-height: 1;
+  color: rgba(214, 40, 40, 0.14);
+  pointer-events: none;
+}
+.v36-street-quote::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 110px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #E9C46A 0 14px, #111110 14px 22px);
+}
+.v36-quote-text {
+  font-family: var(--font-quote-ar);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.55;
+  color: inherit;
+  margin-bottom: 1.1rem;
+}
+.v36-quote-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.v36-sicon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(17, 17, 16, 0.22);
+  background: #FAF9F5;
+  color: #111110;
+  cursor: pointer;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.v36-sicon:hover { background: #111110; color: #E9C46A; transform: translateY(-1px); }
+.v36-sicon.wa { border-color: #1E7E34; color: #166528; }
+.v36-sicon.wa:hover { background: #1E7E34; color: #fff; }
+.v36-sicon.fb { border-color: #1877F2; color: #1877F2; }
+.v36-sicon.fb:hover { background: #1877F2; color: #fff; }
+.v36-sicon.tg { border-color: #0088CC; color: #0077B5; }
+.v36-sicon.tg:hover { background: #0088CC; color: #fff; }
+
+/* 5. Real Sticky Scrollytelling Street Sequence */
+.v36-scrolly {
+  margin: 2.8rem 0;
+  padding: 1.5rem 0;
+  border-top: 2px solid #111110;
+  border-bottom: 2px solid #111110;
+}
+.v36-scrolly-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.v36-scrolly-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #D62828;
+  letter-spacing: 0.03em;
+}
+.v36-scrolly-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.v36-scrolly-stage {
+  position: sticky;
+  top: 86px;
+  background: #111214;
+  color: #F7F5EF;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+.v36-stage-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.v36-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(0.88);
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+.v36-stage-badge {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: 0.85rem;
+  background: #D62828;
+  color: #fff;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.v36-stage-caption {
+  padding: 1.1rem 1.2rem;
+}
+.v36-stage-stat {
+  font-family: var(--font-head-ar);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #E9C46A;
+  margin-bottom: 0.35rem;
+}
+.v36-stage-bar-wrap {
+  height: 6px;
+  background: rgba(255,255,255,0.14);
+  margin-top: 0.75rem;
+  overflow: hidden;
+}
+.v36-stage-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #D62828, #E9C46A);
+  width: 35%;
+  transition: width 0.45s ease;
+}
+.v36-scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.v36-step {
+  padding: 1.15rem 1.2rem;
+  border-inline-start: 4px solid rgba(17, 17, 16, 0.2);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.v36-step.active {
+  border-inline-start-color: #D62828;
+  background: rgba(233, 196, 106, 0.14);
+}
+.v36-step h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-head-ar);
+  font-size: 1.05rem;
+}
+.v36-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* 6. Fixed Horizontal Share Dock on Scroll (All 6 Platforms!) */
+.v36-share-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  background: rgba(17, 18, 20, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid #E9C46A;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+}
+.v36-dock-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #E9C46A;
+  white-space: nowrap;
+  padding-inline-end: 0.35rem;
+  border-inline-end: 1px solid rgba(255,255,255,0.18);
+}
+.v36-dock-btn {
+  appearance: none;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: #F7F5EF;
+  padding: 0.32rem 0.58rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.v36-dock-btn:hover { background: #E9C46A; color: #111110; }
+.v36-dock-btn.wa:hover { background: #25D366; color: #111110; }
+.v36-dock-btn.fb:hover { background: #1877F2; color: #fff; }
+.v36-dock-btn.tg:hover { background: #229ED9; color: #fff; }
+
+/* 7. Previous / Next Stop Street Sign Navigation */
+.v36-stops-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.v36-stop-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.9rem;
+  background: #111214;
+  color: #F7F5EF;
+  text-decoration: none;
+  border-inline-start: 4px solid #E9C46A;
+  transition: transform 0.15s ease;
+}
+.v36-stop-card.next { border-inline-start-color: #D62828; }
+.v36-stop-card:hover { transform: translateY(-2px); }
+.v36-stop-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.v36-stop-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #E9C46A;
+  margin-bottom: 0.25rem;
+}
+.v36-stop-card.next .v36-stop-kicker { color: #FF6B6B; }
+.v36-stop-card strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+
+@media (max-width: 820px) {
+  .v36-scrolly-grid { grid-template-columns: 1fr; }
+  .v36-scrolly-stage { position: relative; top: 0; }
+  .v36-stops-grid { grid-template-columns: 1fr; }
+  .v36-stop-card { grid-template-columns: 84px 1fr; }
+  body.v28-paper-page { padding-bottom: 72px; }
+}
+
+

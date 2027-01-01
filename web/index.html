@@ -93,6 +93,8 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><circle cx="12" cy="8.5" r="1.4" fill="#D62828" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="#E9C46A" stroke="none"/><circle cx="12" cy="15.5" r="1.4" fill="#2ECC71" stroke="none"/></svg>
           <span data-ar="خريطة الإشارات" data-en="Signal Map">خريطة الإشارات</span>
         </button>
+        <button id="themeToggle" class="v27-icon-btn" type="button" data-ar="نهاري" data-en="Day">نهاري</button>
+        <button id="lbwToggle" class="v27-icon-btn v27-hide-sm" type="button" data-ar="باقة خفيفة" data-en="Lite">باقة خفيفة</button>
         <button id="searchToggle" class="v27-icon-btn" type="button" title="بحث" aria-label="بحث" data-ar="بحث" data-en="Search">⌕</button>
         <button id="langToggle" class="v27-icon-btn v27-lang" type="button">EN</button>
         <button id="openSupportBtn" class="v27-icon-btn v27-hide-sm" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
@@ -121,8 +123,8 @@
         </div>
         <h1 class="v27-hero-title" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Become the System Itself?">لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟</h1>
         <div class="v27-hero-actions">
-          <a href="/stories/shrinkflation/" class="v27-btn-signal" data-ar="افتح الإشارة واقرأ التحقيق ←" data-en="Open Dossier →">افتح الإشارة واقرأ التحقيق ←</a>
-          <button type="button" class="v27-btn-outline" id="heroMapBtn" data-ar="خريطة الإشارات (12)" data-en="Explore Signal Map (12)">خريطة الإشارات (12)</button>
+          <a href="/stories/shrinkflation/" class="v27-btn-signal" data-ar="افتح الإشارة" data-en="Open Signal">افتح الإشارة</a>
+          <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="shrinkflation" data-ar="تابع الإشارة" data-en="Follow Signal">تابع الإشارة</button>
         </div>
       </div>
     </section>
@@ -144,18 +146,16 @@
         <button type="button" class="v27-strip" data-sig-jump="red" style="--accent:#D62828">
           <img src="assets/photos/doc_debt_protest.jpg" alt="" loading="lazy" />
           <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-num num" dir="ltr">01</span>
           <span class="v27-strip-body">
             <i class="v27-strip-bar"></i>
             <strong data-ar="إشارة حمراء" data-en="Red Light">إشارة حمراء</strong>
-            <em data-ar="تحقيقات عاجلة" data-en="Urgent Files">تحقيقات عاجلة</em>
+            <em data-ar="إشارات عاجلة" data-en="Urgent Signals">إشارات عاجلة</em>
           </span>
         </button>
 
         <button type="button" class="v27-strip" data-sig-jump="amber" style="--accent:#E9C46A">
           <img src="assets/photos/hero_maspero_cairo.jpg" alt="" loading="lazy" />
           <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-num num" dir="ltr">02</span>
           <span class="v27-strip-body">
             <i class="v27-strip-bar"></i>
             <strong data-ar="رادار" data-en="Radar">رادار</strong>
@@ -166,7 +166,6 @@
         <button type="button" class="v27-strip" data-sig-jump="cross" style="--accent:#F2F0EA">
           <img src="assets/photos/cairo_football.jpg" alt="" loading="lazy" />
           <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-num num" dir="ltr">03</span>
           <span class="v27-strip-body">
             <i class="v27-strip-bar"></i>
             <strong data-ar="تقاطع طرق" data-en="Crossroads">تقاطع طرق</strong>
@@ -177,7 +176,6 @@
         <button type="button" class="v27-strip" data-sig-jump="green" style="--accent:#2ECC71">
           <img src="assets/photos/cairo_market.jpg" alt="" loading="lazy" />
           <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-num num" dir="ltr">04</span>
           <span class="v27-strip-body">
             <i class="v27-strip-bar"></i>
             <strong data-ar="إشارة خضراء" data-en="Green Light">إشارة خضراء</strong>
@@ -188,7 +186,6 @@
         <button type="button" class="v27-strip" data-sig-jump="curve" style="--accent:#60A5FA">
           <img src="assets/photos/doc_vienna_housing.jpg" alt="" loading="lazy" />
           <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-num num" dir="ltr">05</span>
           <span class="v27-strip-body">
             <i class="v27-strip-bar"></i>
             <strong data-ar="مرآة العالم" data-en="Global Wire">مرآة العالم</strong>
@@ -221,8 +218,8 @@
       <div class="v27-wrap">
         <div class="v27-mosaic-head">
           <div>
-            <span class="v27-stencil-kicker amber" data-ar="ملفات الشارع · 26 تحقيقًا" data-en="STREET FILES · 26 DOSSIERS">ملفات الشارع · 26 تحقيقًا</span>
-            <h2 class="v27-sec-h2" data-ar="حكايات وتحقيقات من القاهرة للعالم" data-en="Investigations & Stories from Cairo to the World">حكايات وتحقيقات من القاهرة للعالم</h2>
+            <span class="v27-stencil-kicker amber" data-ar="ملفات الشارع · 26 إشارة" data-en="STREET FILES · 26 SIGNALS">ملفات الشارع · 26 إشارة</span>
+            <h2 class="v27-sec-h2" data-ar="إشارات وحكايات من القاهرة للعالم" data-en="Signals & Stories from Cairo to the World">إشارات وحكايات من القاهرة للعالم</h2>
           </div>
           <div class="v27-scope-tabs" id="scopeTabs" role="tablist">
             <button type="button" class="v27-sbtn active" data-scope="all" data-ar="الكل (26)" data-en="All (26)">الكل (26)</button>
@@ -238,12 +235,12 @@
     <section id="media-hub" class="v27-cinema-section">
       <div class="v27-wrap">
         <div class="v27-cinema-head">
-          <span class="v27-stencil-kicker red" data-ar="ع الماشي — ريلز في دقيقة · 26 ريلًا" data-en="ON THE GO — 60-SECOND REELS · ALL 26">ع الماشي — ريلز في دقيقة · 26 ريلًا</span>
-          <h2 class="v27-sec-h2" data-ar="حكايات الشارع في دقيقة" data-en="Street Stories in 60 Seconds">حكايات الشارع في دقيقة</h2>
+          <span class="v27-stencil-kicker red" data-ar="رصيف — ريلز وبودكاست" data-en="SIDEWALK — REELS & AUDIO">رصيف — ريلز وبودكاست</span>
+          <h2 class="v27-sec-h2" data-ar="الشارع يحكي" data-en="The Street Speaks">الشارع يحكي</h2>
         </div>
         <div id="v30CinemaGrid" class="v27-cinema-grid"></div>
         <div style="margin-top:2rem;text-align:center;">
-          <button id="toggleAllReelsBtn" type="button" class="v27-btn-outline" data-ar="اعرض كل الـ 26 ريل ↓" data-en="Show All 26 Reels ↓">اعرض كل الـ 26 ريل ↓</button>
+          <button id="toggleAllReelsBtn" type="button" class="v27-btn-outline" data-ar="اعرض كل مقاطع الرصيف ↓" data-en="Show All Sidewalk Clips ↓">اعرض كل مقاطع الرصيف ↓</button>
         </div>
       </div>
     </section>
@@ -319,7 +316,7 @@
         <h4 data-ar="الشفافية والمصادر" data-en="Transparency & Sources">الشفافية والمصادر</h4>
         <ul>
           <li><a href="/about/" data-ar="عن إشارة وميثاق العمل" data-en="About & Charter">عن إشارة وميثاق العمل</a></li>
-          <li><a href="/evidence/" data-ar="غرفة الأدلة والمصادر المفتوحة" data-en="Open Evidence & Sources">غرفة الأدلة والمصادر المفتوحة</a></li>
+          <li><a href="/contact/" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></li>
           <li><a href="/corrections/" data-ar="سجل التصحيحات وحق الرد" data-en="Corrections & Right of Reply">سجل التصحيحات وحق الرد</a></li>
           <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="استقلالنا التحريري" data-en="Editorial Independence">استقلالنا التحريري</button></li>
         </ul>
@@ -328,9 +325,8 @@
         <h4 data-ar="أدوات الشارع" data-en="Tools">أدوات الشارع</h4>
         <ul>
           <li><button type="button" class="footer-link-btn" id="openGuideFooterBtn" data-ar="خريطة الـ 12 إشارة التفاعلية" data-en="Interactive 12-Sign Map">خريطة الـ 12 إشارة التفاعلية</button></li>
-          <li><button type="button" class="footer-link-btn" id="followedOpenBtn" data-ar="الملفات المحفوظة" data-en="Saved Dossiers">الملفات المحفوظة (<span id="followedCount" class="num">0</span>)</button></li>
-          <li><button type="button" class="footer-link-btn" id="lbwToggle" data-ar="وضع الباقة الخفيفة" data-en="Lite Data Mode">وضع الباقة الخفيفة</button></li>
           <li><button type="button" class="footer-link-btn" id="openSupportFooterBtn" data-ar="ادعم إشارة · شفافية الميزانية" data-en="Support · Budget Transparency">ادعم إشارة · شفافية الميزانية</button></li>
+          <li><a href="/#send-signal" data-ar="ابعتلنا إشارة من شارعك" data-en="Send a Street Signal">ابعتلنا إشارة من شارعك</a></li>
         </ul>
       </div>
     </div>
@@ -374,22 +370,13 @@
     </div>
   </div>
 
-  <!-- THE READING FLIP: Calm Warm Printed-Paper Article Reader (#F6F3EB!) -->
-  <div id="readerModal" class="modal-root reader-fullpage v27-paper-flip hidden" role="dialog" aria-modal="true">
+  <!-- Minimal Fallback Modal (Redirected to standalone /stories/<id>/ in V36) -->
+  <div id="readerModal" class="modal-root hidden" role="dialog" aria-modal="true">
     <div class="modal-overlay" data-close-modal></div>
     <div class="modal-container reader-sheet">
       <div class="modal-header">
-        <div class="reader-controls">
-          <span id="readerBadge" class="kicker red">إشارة حمراء</span>
-          <button id="fontDown" class="tool-btn" type="button" aria-label="تصغير الخط">A-</button>
-          <button id="fontUp" class="tool-btn" type="button" aria-label="تكبير الخط">A+</button>
-          <button id="readerFollowBtn" class="tool-btn" type="button" data-ar="+ احفظ الملف" data-en="+ Save">+ احفظ الملف</button>
-          <button id="readerCardBtn" class="tool-btn" type="button" data-ar="بطاقة 1080×1350" data-en="Story Card">بطاقة 1080×1350</button>
-          <button id="copyStoryLink" class="tool-btn" type="button" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
-          <button id="republishStoryBtn" class="tool-btn" type="button" data-ar="أعد النشر مجانًا" data-en="Republish Free">أعد النشر مجانًا</button>
-          <a id="waStoryShare" class="tool-btn wa-btn" href="#" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
-        </div>
-        <button class="tool-btn" type="button" data-close-modal data-ar="ارجع للشارع الليلي ×" data-en="Back to Street ×">ارجع للشارع الليلي ×</button>
+        <strong id="readerBadge">إشارة</strong>
+        <button class="tool-btn" type="button" data-close-modal data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
       </div>
       <article id="readerContent" class="reader-article"></article>
     </div>
@@ -432,6 +419,6 @@
   <script src="longform-archive.js"></script>
   <script src="app.js"></script>
   <!-- Privacy-First Cloudflare Web Analytics (Zero Tracking Cookies) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7cadbbd52ab3409fa3c65137028f5e10"}'></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c9e3f29f5324c2fbcabbad1284326a1"}'></script>
 </body>
 </html>
