@@ -275,8 +275,11 @@ html[lang="en"] .v27-hero-title { font-family: var(--font-head-en); font-size: c
 }
 .v27-mural-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
 .v27-stencil-kicker {
-  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-  letter-spacing: 0.12em; color: var(--ink-dim); display: inline-block;
+  font-family: var(--font-body-ar); font-size: 0.84rem; font-weight: 800;
+  letter-spacing: 0; color: var(--ink-dim); display: inline-block;
+}
+html[lang="en"] .v27-stencil-kicker {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em;
 }
 .v27-stencil-kicker.amber { color: var(--sig-amber); }
 .v27-stencil-kicker.red { color: #FF6B6B; }
@@ -1959,6 +1962,7 @@ html[data-theme="obsidian"] .v36-step.active {
 body.v28-paper-page { padding-bottom: 78px; }
 
 /* V39: Mobile Drawer, Real <a href> Cards & Clean Mobile Arabic Readability */
+a.v27-btn-signal { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 a.v27-tile, a.v27-index-row {
   text-decoration: none;
   color: inherit;

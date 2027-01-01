@@ -7,12 +7,12 @@
     "sign_code": "RED",
     "evidence_type": "document_and_data",
     "claim_ar": "كيف تحوّل «الانكماش الخفي للوزن» وتغيير أحجام العبوات من حيلة تجارية عابرة إلى قاعدة يومية تلتهم راتبك قبل منتصف الشهر؟ ملف حي بالبيانات والوثائق ومحاكاة تفاعلية لميزانية البيت.",
-    "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.",
-    "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
+    "primary_source": "تغطية نتائج مسح الدخل والإنفاق والاستهلاك 2023/2024 (49.8% لأدنى شريحة و31.6% للأعلى) — مصراوي",
+    "source_url": "https://www.masrawy.com/news/news_economy/details/2026/12/27/3100114/",
     "dossier_url": "https://ishara.media/stories/shrinkflation/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 6
+    "sources_count": 5
   },
   {
     "evidence_code": "EV-002",
@@ -22,12 +22,12 @@
     "sign_code": "AMBER",
     "evidence_type": "document_and_data",
     "claim_ar": "كيف تحوّل البث الوطني من شاشة تجمع الشارع إلى بند صامت في الفواتير؟ قراءة في فجوة المشاهدة والتمويل العام، مع سكريبت الريل الأول كاملًا.",
-    "primary_source": "بيانات الهيئة العامة للاستعلامات والهيئة الوطنية للإعلام حول تسوية مديونيات ماسبيرو وبنك الاستثمار القومي (88.3 مليار جنيه).",
-    "source_url": "https://www.sis.gov.eg/",
+    "primary_source": "خبر تسوية مديونيات الهيئة الوطنية للإعلام (88.3 مليار جنيه) — بوابة ماسبيرو الرسمية",
+    "source_url": "https://www.maspero.eg/radio/2026/08/26/983760/%D9%85%D8%A7%D8%B3%D8%A8%D9%8A%D8%B1%D9%88-%D9%8A%D8%B7%D9%88%D9%8A-%D8%B5%D9%81%D8%AD%D8%A9-%D9%85%D8%AF%D9%8A%D9%88%D9%86%D9%8A%D8%A7%D8%AA%D9%87-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%AF%D8%B1%D9%87-%D8%A8-88.3-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87",
     "dossier_url": "https://ishara.media/stories/national-tv/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 5
+    "sources_count": 4
   },
   {
     "evidence_code": "EV-003",
@@ -41,8 +41,8 @@
     "source_url": "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/",
     "dossier_url": "https://ishara.media/stories/delivery-riders/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 5
+    "verification_status": "pending_direct_archive",
+    "sources_count": 3
   },
   {
     "evidence_code": "EV-004",
@@ -56,13 +56,13 @@
     "source_url": "https://www.tazkarti.com/",
     "dossier_url": "https://ishara.media/stories/stadium-tickets/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-005",
     "dossier_slug": "green-coops",
-    "dossier_label_ar": "تعاونيات الأحياء والزراعة القريبة: تجارب حقيقية خفّضت الفاتورة في 4 مدن",
+    "dossier_label_ar": "تعاونيات الأحياء والزراعة القريبة: كيف كسرت شبكات الشراء الجماعي حلقات الوساطة؟",
     "dossier_label_en": "Neighborhood Food Co-ops: Real Initiatives That Cut Grocery Bills Across 4 Cities",
     "sign_code": "GREEN",
     "evidence_type": "document_and_data",
@@ -71,8 +71,8 @@
     "source_url": "https://www.fao.org/family-farming/themes/short-food-supply-chains/en/",
     "dossier_url": "https://ishara.media/stories/green-coops/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-006",
@@ -86,8 +86,8 @@
     "source_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note",
     "dossier_url": "https://ishara.media/stories/commute-hours/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-007",
@@ -101,8 +101,8 @@
     "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/ramadan-compounds/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-008",
@@ -111,13 +111,13 @@
     "dossier_label_en": "The Global South Debt Trap: Why Austerity Recipes Mirror Each Other from Cairo to Nairobi & Buenos Aires",
     "sign_code": "RED",
     "evidence_type": "document_and_data",
-    "claim_ar": "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.4 مليار إنسان (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
-    "primary_source": "الأمم المتحدة (UNCTAD) — تقرير «عالم من الديون 2024» (A World of Debt 2024).",
+    "claim_ar": "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.7 مليار إنسان (تقرير الأونكتاد 2026) (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
+    "primary_source": "تقرير الأونكتاد «عالم الديون» (UNCTAD World of Debt 2026 — 3.7 مليار إنسان)",
     "source_url": "https://unctad.org/publication/world-of-debt",
     "dossier_url": "https://ishara.media/stories/global-south-debt/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 4
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-009",
@@ -131,8 +131,8 @@
     "source_url": "https://www.wien.gv.at/english/housing/",
     "dossier_url": "https://ishara.media/stories/housing-barcelona-vienna/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-010",
@@ -142,12 +142,12 @@
     "sign_code": "NOENTRY",
     "evidence_type": "document_and_data",
     "claim_ar": "تضع بيانات منظمة الصحة العالمية والبنك الدولي الإنفاق المباشر من جيوب الأسر في مصر بين 50% و60% من إجمالي الإنفاق الصحي — قراءة في فجوة المستشفيات العامة والخاصة وتجربة التأمين الصحي الشامل.",
-    "primary_source": "منظمة الصحة العالمية (WHO) — قاعدة بيانات الإنفاق الصحي العالمي (Global Health Expenditure Database).",
-    "source_url": "https://apps.who.int/nha/database",
+    "primary_source": "الإنفاق الصحي من الجيب في مصر (57.2% عام 2023 نقلًا عن منظمة الصحة العالمية)",
+    "source_url": "https://geofactbook.com/countries/egypt/out-of-pocket-health-spending",
     "dossier_url": "https://ishara.media/stories/oop-healthcare-egypt/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 4
+    "sources_count": 3
   },
   {
     "evidence_code": "EV-011",
@@ -157,12 +157,12 @@
     "sign_code": "NOENTRY",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير «حالة العدالة الضريبية 2024» يكشف أن الشركات متعددة الجنسيات والأثرياء يحرمون خزائن الدول من 492 مليار دولار سنويًا — بينما تُفرض ضرائب القيمة المضافة على خبز الناس.",
-    "primary_source": "شبكة العدالة الضريبية (Tax Justice Network) — تقرير حالة العدالة الضريبية 2024.",
-    "source_url": "https://taxjustice.net/reports/the-state-of-tax-justice-2024/",
+    "primary_source": "تقرير شبكة العدالة الضريبية (State of Tax Justice 2025)",
+    "source_url": "https://taxjustice.net/reports/the-state-of-tax-justice-2025/",
     "dossier_url": "https://ishara.media/stories/global-tax-havens/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 3
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-012",
@@ -176,8 +176,8 @@
     "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/shadow-tutoring-egypt/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-013",
@@ -191,8 +191,8 @@
     "source_url": "https://www.worldbank.org/en/publication/globalfindex",
     "dossier_url": "https://ishara.media/stories/bnpl-microdebt-trap/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-014",
@@ -206,8 +206,8 @@
     "source_url": "https://www.worldbank.org/en/country/egypt/publication/egypt-country-climate-and-development-report",
     "dossier_url": "https://ishara.media/stories/nile-delta-climate-heat/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-015",
@@ -221,8 +221,8 @@
     "source_url": "https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work",
     "dossier_url": "https://ishara.media/stories/ai-ghost-workers-global-south/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-016",
@@ -236,19 +236,19 @@
     "source_url": "https://itdp.org/",
     "dossier_url": "https://ishara.media/stories/highway-flyovers-induced-demand/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-017",
     "dossier_slug": "water-privatization-thames-paris",
-    "dossier_label_ar": "خصخصة المياه في إنجلترا مقابل استعادتها في باريس: لماذا وصلت «تايمز ووتر» إلى 14 مليار إسترليني ديون؟",
+    "dossier_label_ar": "خصخصة المياه في إنجلترا مقابل استعادتها في باريس: لماذا وصلت «تايمز ووتر» إلى 19.8 مليار إسترليني ديون (سبتمبر 2026)؟",
     "dossier_label_en": "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £14B+ in Debt",
     "sign_code": "DEADEND",
     "evidence_type": "document_and_data",
-    "claim_ar": "بدأت «تايمز ووتر» عام 1989 بلا ديون، ثم غرقت في أكثر من 14 مليار إسترليني ديون وتسريبات صرف صحي — بينما استعادت باريس مياهها للقطاع العام عام 2010 ووفرت للمواطنين.",
-    "primary_source": "مرفق مياه باريس العام (Eau de Paris) — تجربة الإدارة العامة للمياه منذ 2010.",
-    "source_url": "https://www.eaudeparis.fr/",
+    "claim_ar": "بدأت «تايمز ووتر» عام 1989 بلا ديون، ثم غرقت في أكثر من 19.8 مليار إسترليني ديون (سبتمبر 2026) وتسريبات صرف صحي — بينما استعادت باريس مياهها للقطاع العام عام 2010 ووفرت للمواطنين.",
+    "primary_source": "ارتفاع صافي ديون Thames Water إلى 19.8 مليار إسترليني (سبتمبر 2026) — Water Magazine",
+    "source_url": "https://www.watermagazine.co.uk/2026/12/04/thames-water-debt-rises-to-19-8bn-despite-record-half-year-investment/",
     "dossier_url": "https://ishara.media/stories/water-privatization-thames-paris/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
@@ -266,8 +266,8 @@
     "source_url": "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work",
     "dossier_url": "https://ishara.media/stories/unpaid-care-work-women/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-019",
@@ -281,8 +281,8 @@
     "source_url": "https://autonomy.work/portfolio/uk4dwpilotresults/",
     "dossier_url": "https://ishara.media/stories/four-day-workweek-uk/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-020",
@@ -296,8 +296,8 @@
     "source_url": "https://www.mobiliteit.lu/en/",
     "dossier_url": "https://ishara.media/stories/luxembourg-free-transit/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-021",
@@ -311,8 +311,8 @@
     "source_url": "https://www.zawyacinema.com/",
     "dossier_url": "https://ishara.media/stories/downtown-cinemas-streaming/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-022",
@@ -326,8 +326,8 @@
     "source_url": "https://www.amar-foundation.org/",
     "dossier_url": "https://ishara.media/stories/street-music-mahraganat-rai/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-023",
@@ -341,8 +341,8 @@
     "source_url": "https://www.mondragon-corporation.com/en/",
     "dossier_url": "https://ishara.media/stories/mondragon-worker-coops/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 3
+    "verification_status": "pending_direct_archive",
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-024",
@@ -352,12 +352,12 @@
     "sign_code": "AMBER",
     "evidence_type": "document_and_data",
     "claim_ar": "تقرير أوكسفام (Inequality Inc. 2024) يضع بالأرقام الموثّقة كيف أعادت الاحتكارات الكبرى وتآكل الأجور توزيع الثروة العالمية لصالح القمة منذ 2020.",
-    "primary_source": "منظمة أوكسفام الدولية (Oxfam) — تقرير Inequality Inc. 2024 (دافوس).",
-    "source_url": "https://www.oxfam.org/en/research/inequality-inc",
+    "primary_source": "تغطية تقرير أوكسفام حول تركز الثروة العالمية (يناير 2026) — الجزيرة",
+    "source_url": "https://www.aljazeera.com/news/2026/1/19/billionaires-have-more-money-and-political-power-than-ever-oxfam-says",
     "dossier_url": "https://ishara.media/stories/oxfam-5-billion-poorer/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 3
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-025",
@@ -371,8 +371,8 @@
     "source_url": "https://www.ilo.org/publications/working-time-and-work-life-balance-around-world",
     "dossier_url": "https://ishara.media/stories/unpaid-planning-labor/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 4
+    "verification_status": "pending_direct_archive",
+    "sources_count": 2
   },
   {
     "evidence_code": "EV-026",
@@ -386,7 +386,7 @@
     "source_url": "https://www.who.int/publications/i/item/9789240049338",
     "dossier_url": "https://ishara.media/stories/luxury-of-failure/",
     "captured_at": "2027-01-01",
-    "verification_status": "verified",
-    "sources_count": 5
+    "verification_status": "pending_direct_archive",
+    "sources_count": 3
   }
 ]

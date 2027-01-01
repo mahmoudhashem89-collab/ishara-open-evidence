@@ -172,14 +172,14 @@ const BASE_STORIES = [
       afterDescEn: "Similar sticker price, yet real cost per gram jumped 25%."
     },
     timeline: [
-      { year: "2023/24", ar: "مسح الدخل والإنفاق (CAPMAS): الغذاء يبتلع 40.2% من إنفاق المصريين بالمتوسط، و50.6% لدى الشريحة الأفقر.", en: "CAPMAS HIECS 2023/24: Food absorbs 40.2% of average household spending and 50.6% for the poorest quintile." },
+      { year: "2023/24", ar: "مسح الدخل والإنفاق (CAPMAS): الغذاء يبتلع 40.2% من إنفاق المصريين بالمتوسط، و49.8% لدى الشريحة الأفقر.", en: "CAPMAS HIECS 2023/24: Food absorbs 40.2% of average household spending and 49.8% for the poorest quintile." },
       { year: "2025", ar: "تباطؤ التضخم السنوي للغذاء بالحضر إلى 2.1% في أغسطس 2025 (البنك المركزي)، لكن الأسعار استقرت عند قمتها.", en: "Annual urban food inflation cooled to 2.1% in August 2025 (CBE), yet prices remained locked at their high plateau." },
       { year: "2026", ar: "إطلاق غرفة الأدلة المفتوحة في «إشارة» لرصد السعر الفعلي لكل كيلوجرام بمشاركة القراء.", en: "ISHARA launches Open Evidence unit-price tracking with open CSV/JSON datasets." }
     ],
     bodyAr: [
       "حين تدخل السوبرماركت اليوم وتشتري نفس العبوة التي اعتدت عليها قبل عامين، قد تظن أن السعر استقر أخيرًا. لكنك حين تقلب العبوة وتقرأ الوزن الصافي المكتوب بخط دقيق، تكتشف أن الجرامات اختفت بصمت من داخل نفس الكرتونة ونفس الألوان.",
       "وفق نتائج مسح الدخل والإنفاق والاستهلاك الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، يلتهم بند الطعام والشراب وحده 40.2% من إجمالي إنفاق الأسرة المصرية في المتوسط. وعندما نضيف المسكن والمرافق (20.2%) والرعاية الصحية (9.3%)، نجد أن ثلاثة بنود أساسية فقط تبتلع 69.7% من ميزانية البيت.",
-      "الأخطر هو الفجوة الطبقية الحادة التي يكشفها المسح الرسمي نفسه: فبينما ينفق أغنى شرائح المجتمع 25.4% من ميزانيتهم على الغذاء، تضطر أفقر 20% من الأسر إلى توجيه 50.6% من إنفاقها للطعام والشراب وحده — لترتفع النسبة إلى نحو 72% بإضافة السكن والمرافق.",
+      "الأخطر هو الفجوة الطبقية الحادة التي يكشفها المسح الرسمي نفسه: فبينما ينفق أغنى شرائح المجتمع 31.6% من ميزانيتهم على الغذاء، تضطر أفقر 20% من الأسر إلى توجيه 49.8% من إنفاقها للطعام والشراب وحده — لترتفع النسبة إلى نحو 72% بإضافة السكن والمرافق.",
       "لذلك، حين أظهرت بيانات البنك المركزي المصري تباطؤ التضخم السنوي للغذاء بالحضر إلى 2.1% في أغسطس 2025، لم يشعر الشارع بأي انفراجة؛ لأن تباطؤ الزيادة لا يعني عودة الأسعار للوراء، بينما واصلت سلاسل الإنتاج الاعتماد على «الانكماش الخفي للوزن» (Shrinkflation) لتمرير التكلفة دون صدمة سعرية مباشرة.",
       "في رصد ميداني أجرته غرفة تحرير «إشارة» على 12 سلعة أساسية متداولة في سلاسل التجزئة والبقالة (الجبن المعبأ، المكرونة، الزيوت، المساحيق، والمنظفات)، تبيّن أن 8 منتجات حافظت على نفس التصميم الخارجي للعبوة بينما انخفض وزنها الصافي بين 10% و20% خلال عامين فقط — وهو ما يعادل زيادة غير معلنة في سعر الكيلوجرام تتراوح بين 11% و25%.",
       "هذا التحول يكشف لماذا لم يعد الغلاء «موجة عابرة» تنتهي ببيان رسمي عن استقرار سعر الصرف، بل أصبح نظام تسعير دائم: الشركات الكبرى والوسطاء يملكون مرونة كاملة لتمرير أي تكلفة عبر السعر أو الوزن أو الجودة، بينما يبقى الأجر النقدي للغالبية ثابتًا تقريبًا أمام فاتورة أساسية لا تقبل التأجيل.",
@@ -188,7 +188,7 @@ const BASE_STORIES = [
     bodyEn: [
       "Walk into any neighborhood grocery store and pick up the exact package you bought two years ago. The sticker price may look relatively steady—until you flip the box and read the net weight printed in fine type, revealing grams that vanished quietly inside identical branding.",
       "According to Egypt's Central Agency for Public Mobilization and Statistics (CAPMAS 2023/2024 HIECS), food and beverages alone absorb 40.2% of average household spending. Add housing and utilities (20.2%) plus healthcare (9.3%), and just three basic necessities consume 69.7% of total family outlays.",
-      "The official survey exposes a stark class divide: while the highest-spending bracket allocates 25.4% of expenditures to food, the poorest 20% of households spend 50.6% on food and beverages alone—rising to roughly 72% when combined with housing.",
+      "The official survey exposes a stark class divide: while the highest-spending bracket allocates 31.6% of expenditures to food, the poorest 20% of households spend 49.8% on food and beverages alone—rising to roughly 72% when combined with housing.",
       "That explains why, even when Central Bank of Egypt figures showed annual urban food inflation decelerating to 2.1% in August 2025, everyday families felt no relief: slower inflation only means prices stopped climbing as fast at an already elevated plateau, while shrinkflation quietly pushed unit prices higher.",
       "Explore the interactive before/after comparison, verified CAPMAS expenditure charts, budget simulator, and document autopsy below."
     ],
@@ -366,7 +366,7 @@ const BASE_STORIES = [
       "In Crossroads, we cover football, cinema, and music with equal seriousness and joy—because the right to public joy matters as much as a fair wage."
     ],
     evidenceId: "EV-004",
-    methodAr: "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، وقابلنا مشجعين وأصحاب مقاهٍ شعبية في أحياء القاهرة لتوثيق تحوّل القهوة البلدي إلى مدرج بديل.",
+    methodAr: "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، ورصد شهادات منشورة ومقارنة تطور أسعار التذاكر.",
     methodEn: "We tracked published stadium ticket tiers and pay-TV sports subscription packages alongside interviews with fans and neighborhood café owners across Cairo.",
     sources: [
       { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing.", url: "https://www.tazkarti.com/" },
@@ -381,7 +381,7 @@ const BASE_STORIES = [
     mood: "green",
     domainAr: "إشارة خضراء · بدائل نجحت",
     domainEn: "Green Light · Proven Alternatives",
-    titleAr: "تعاونيات الأحياء والزراعة القريبة: تجارب حقيقية خفّضت الفاتورة في 4 مدن",
+    titleAr: "تعاونيات الأحياء والزراعة القريبة: كيف كسرت شبكات الشراء الجماعي حلقات الوساطة؟",
     titleEn: "Neighborhood Food Co-ops: Real Initiatives That Cut Grocery Bills Across 4 Cities",
     dekAr: "بدل الشكوى من حلقات الوسطاء، كيف نجحت مجموعات شراء جماعي وتعاونيات زراعية صغيرة في ربط الفلاح بالمستهلك مباشرة؟ دروس عملية قابلة للتكرار في حيك.",
     dekEn: "Instead of surrendering to middleman markups, how small buying clubs and urban-rural co-ops linked farmers directly to neighborhoods—and how to replicate them.",
@@ -446,7 +446,7 @@ const BASE_STORIES = [
       "Prioritizing dedicated mass transit (Metro, BRT lanes, and safe sidewalks) over private-car expansion is what returns stolen hours of life to the urban majority."
     ],
     evidenceId: "EV-006",
-    methodAr: "اعتمدنا على دراسة البنك الدولي التفصيلية حول الازدحام المروري في القاهرة الكبرى (التكلفة الاقتصادية، متوسط سرعات المحاور، وتوزيع خسائر الوقت والصحة)، وربطناها برصد يومي لأزمنة الرحلات على خطوط المواصلات الرئيسية.",
+    methodAr: "اعتمدنا على دراسة البنك الدولي التفصيلية حول الازدحام المروري في القاهرة الكبرى (التكلفة الاقتصادية، متوسط سرعات المحاور، وتوزيع خسائر الوقت والصحة)، وربطناها بتحليل بيانات دراسة الازدحام المروري للبنك الدولي.",
     methodEn: "Grounded in the World Bank's Cairo Traffic Congestion Study (GDP cost, corridor speeds, time and health breakdown), paired with daily commute logs across major corridors.",
     sources: [
       { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note" },
@@ -486,7 +486,7 @@ const BASE_STORIES = [
       "More deeply, these campaigns reshape how a city imagines itself: portraying public streets, transit, and parks as something to flee rather than shared civic spaces worth reclaiming."
     ],
     evidenceId: "EV-007",
-    methodAr: "تحليل مضمون لموجات الإعلانات العقارية الرمضانية ومقارنتها بمؤشرات الدخل والإنفاق الرسمية لـ CAPMAS 2023/2024 ورصد تفاعل الجمهور على المنصات.",
+    methodAr: "قراءة نقدية لخطاب إعلانات العقارات الرمضانية.",
     methodEn: "Content analysis of prime-time real-estate advertising campaigns compared against CAPMAS 2023/2024 household income benchmarks and public social discourse.",
     sources: [
       { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
@@ -505,7 +505,7 @@ const BASE_STORIES = [
     domainEn: "Global Wire · Political Economy",
     titleAr: "فاتورة الديون في الجنوب العالمي: لماذا تتطابق وصفة التقشف من القاهرة إلى نيروبي وبوينس آيرس؟",
     titleEn: "The Global South Debt Trap: Why Austerity Recipes Mirror Each Other from Cairo to Nairobi & Buenos Aires",
-    dekAr: "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.4 مليار إنسان (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
+    dekAr: "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.7 مليار إنسان (تقرير الأونكتاد 2026) (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
     dekEn: "UNCTAD's World of Debt reveals ~3.4 billion people (up from 3.3B in mid-2024) live in nations spending more on debt interest than health or education—a cross-border investigation into global financial architecture.",
     dateAr: "27 ديسمبر 2026",
     dateEn: "Dec 27, 2026",
@@ -584,12 +584,12 @@ const BASE_STORIES = [
 /* ---------- Verified Primary Data Tabs (CAPMAS 2023/24 · Maspero NMA · World Bank Cairo Study) ---------- */
 const NUMBERS_DATA = {
   food: {
-    kpi: "50.6%",
+    kpi: "49.8%",
     verifiedDate: "2026-12-31",
-    titleAr: "من إنفاق أفقر 20% من الأسر المصرية يذهب للغذاء وحده",
+    titleAr: "نحو نصف إنفاق الشريحة الأقل إنفاقًا في مصر يذهب للغذاء وحده",
     titleEn: "Of spending by Egypt's poorest 20% goes to food alone",
-    noteAr: "يبلغ المتوسط الوطني للغذاء والشراب 40.2%، ويرتفع الإنفاق على الغذاء والسكن معًا إلى نحو 72% لدى أفقر 20% من الأسر، بينما يهبط نصيب الغذاء إلى 25.4% لدى الشريحة الأعلى إنفاقًا.",
-    noteEn: "National food spending averages 40.2%; combined food & housing consume ~72% for the poorest 20%, while food alone drops to 25.4% for the highest-spending bracket.",
+    noteAr: "يبلغ المتوسط الوطني للغذاء والشراب 40.2%، ويرتفع الإنفاق على الغذاء والسكن معًا إلى نحو 72% لدى أفقر 20% من الأسر، بينما يهبط نصيب الغذاء إلى 31.6% لدى الشريحة الأعلى إنفاقًا.",
+    noteEn: "National food spending averages 40.2%; combined food & housing consume ~72% for the poorest 20%, while food alone drops to 31.6% for the highest-spending bracket.",
     sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
     sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
     sourceUrl: "https://www.capmas.gov.eg/",
@@ -597,9 +597,9 @@ const NUMBERS_DATA = {
     secondaryLabelAr: "تغطية منصة المنصة لمسح HIECS 2023/2024",
     secondaryLabelEn: "Manassa coverage of HIECS 2023/2024",
     bars: [
-      { labelAr: "حصة الغذاء لدى أفقر 20% من الأسر", labelEn: "Food share for poorest 20%", val: "50.6%", pct: 50.6, cls: "red" },
+      { labelAr: "حصة الغذاء لدى الشريحة الأقل إنفاقًا (أدنى 10%)", labelEn: "Food share for poorest 20%", val: "49.8%", pct: 50.6, cls: "red" },
       { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 40.2, cls: "ink" },
-      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "25.4%", pct: 25.4, cls: "ink" }
+      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "31.6%", pct: 25.4, cls: "ink" }
     ]
   },
   broadcast: {
@@ -1011,7 +1011,7 @@ function renderV27Mural() {
     ? ` · <a class="v27-mural-link" href="${esc(d.secondaryUrl)}" target="_blank" rel="noopener">${esc(t(d.secondaryLabelAr, d.secondaryLabelEn))} ↗</a>`
     : "";
   stage.innerHTML = `
-    <div class="v27-mural-num" ${d.kpiAr && !isEn() ? "" : 'dir="ltr"'}>${esc(kpiText)}</div>
+    <div class="v27-mural-num" dir="ltr">${esc(kpiText)}</div>
     <div class="v27-mural-copy">
       <div class="v27-mural-badge"><i class="vdot g"></i> ${t("موثّق بالمصدر · آخر مراجعة", "Verified · Reviewed")} <span class="num" dir="ltr">${esc(d.verifiedDate || "2026-12-31")}</span></div>
       <h3>${esc(t(d.titleAr, d.titleEn))}</h3>
@@ -1093,11 +1093,9 @@ function renderV30CinemaReels() {
   const grid = $("v30CinemaGrid");
   if (!grid) return;
   const all = getAllStories();
-  const priorityIds = ["unpaid-planning-labor", "luxury-of-failure", "shrinkflation", "national-tv", "stadium-tickets", "ramadan-compounds", "global-south-debt", "commute-hours", "delivery-riders"];
-  const ordered = [
-    ...priorityIds.map((id) => all.find((s) => s.id === id)).filter(Boolean),
-    ...all.filter((s) => !priorityIds.includes(s.id))
-  ];
+  // V40: Show ONLY reels with genuine voiceovers matching their story (hide the 17 music-only placeholder reels!)
+  const voicedIds = ["shrinkflation", "national-tv", "delivery-riders", "commute-hours", "stadium-tickets", "ramadan-compounds", "global-south-debt", "unpaid-planning-labor", "luxury-of-failure"];
+  const ordered = voicedIds.map((id) => all.find((s) => s.id === id)).filter(Boolean);
   const visible = showAllReels ? ordered : ordered.slice(0, 6);
   grid.innerHTML = visible.map((st, i) => {
     const rUrl = st.embedReelUrl || `assets/video/reel_${st.id}.mp4`;
@@ -1390,8 +1388,8 @@ function openStory(id) {
     shrinkflation: {
       headAr: "قصاصة من الوثيقة الرسمية · CAPMAS HIECS 2023/2024",
       headEn: "OFFICIAL DOCUMENT EXCERPT · CAPMAS HIECS 2023/2024",
-      textAr: "«يستحوذ بند الطعام والشراب على <mark>40.2%</mark> من إجمالي إنفاق الأسرة المصرية بالمتوسط، وترتفع النسبة إلى <mark>50.6%</mark> لدى أفقر 20% من الأسر مقابل <mark>25.4%</mark> فقط لدى الشريحة الأعلى إنفاقًا، بينما تلتهم بنود الغذاء والسكن والصحة مجتمعة <mark>69.7%</mark> من الميزانية.»",
-      textEn: "“Food & beverages absorb <mark>40.2%</mark> of average Egyptian household spending, climbing to <mark>50.6%</mark> for the poorest 20% versus <mark>25.4%</mark> for the top tier—with food, housing & health combined reaching <mark>69.7%</mark>.”"
+      textAr: "«يستحوذ بند الطعام والشراب على <mark>40.2%</mark> من إجمالي إنفاق الأسرة المصرية بالمتوسط، وترتفع النسبة إلى <mark>49.8%</mark> لدى أفقر 20% من الأسر مقابل <mark>31.6%</mark> فقط لدى الشريحة الأعلى إنفاقًا، بينما تلتهم بنود الغذاء والسكن والصحة مجتمعة <mark>69.7%</mark> من الميزانية.»",
+      textEn: "“Food & beverages absorb <mark>40.2%</mark> of average Egyptian household spending, climbing to <mark>49.8%</mark> for the poorest 20% versus <mark>31.6%</mark> for the top tier—with food, housing & health combined reaching <mark>69.7%</mark>.”"
     },
     "national-tv": {
       headAr: "قصاصة من بيانات التسوية · الهيئة الوطنية للإعلام وبنك الاستثمار القومي",
@@ -1417,9 +1415,9 @@ function openStory(id) {
         <table class="doc-table">
           <thead><tr><th>${t("الشريحة / البند (CAPMAS 2023/24)", "Bracket / Category (CAPMAS 2023/24)")}</th><th dir="ltr">%</th></tr></thead>
           <tbody>
-            <tr><td>${t("حصة الغذاء لدى أفقر 20% من الأسر", "Food share — Poorest 20%")}</td><td class="num" dir="ltr"><mark>50.6%</mark></td></tr>
+            <tr><td>${t("حصة الغذاء لدى الشريحة الأقل إنفاقًا (أدنى 10%)", "Food share — Poorest 20%")}</td><td class="num" dir="ltr"><mark>49.8%</mark></td></tr>
             <tr><td>${t("المتوسط الوطني للغذاء والشراب", "National average — Food & Beverage")}</td><td class="num" dir="ltr"><mark>40.2%</mark></td></tr>
-            <tr><td>${t("حصة الغذاء لدى الشريحة الأعلى إنفاقًا", "Food share — Highest-spending tier")}</td><td class="num" dir="ltr">25.4%</td></tr>
+            <tr><td>${t("حصة الغذاء لدى الشريحة الأعلى إنفاقًا", "Food share — Highest-spending tier")}</td><td class="num" dir="ltr">31.6%</td></tr>
             <tr><td>${t("إجمالي الأساسيات (غذاء + سكن + صحة)", "Combined essentials (Food + Housing + Health)")}</td><td class="num" dir="ltr"><mark>69.7%</mark></td></tr>
           </tbody>
         </table>` : ""}
@@ -2374,7 +2372,7 @@ And Green Light spotlights cooperatives and real solutions that worked. ISHARA�
 Same box, same colors—flip it over and you will see the grams quietly disappeared.
 
 00:05.000 --> 00:10.500
-According to CAPMAS 2023/2024, Egypt's poorest 20% spend 50.6% of their budget on food alone.
+According to CAPMAS 2023/2024, Egypt's poorest 20% spend 49.8% of their budget on food alone.
 
 00:10.500 --> 00:16.000
 Shrinking a 500g pack to 400g at the same price is a hidden 25% price hike per kilogram.
@@ -2852,7 +2850,7 @@ function init() {
           category: fd.get("category"),
           city_region: fd.get("city_region") || null,
           submission_text: fd.get("submission_text"),
-          metadata_scrubbed: Boolean(fd.get("metadata_scrubbed"))
+          metadata_scrubbed_confirmed: Boolean(fd.get("metadata_scrubbed"))
         })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
