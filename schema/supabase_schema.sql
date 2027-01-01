@@ -112,3 +112,19 @@ create policy "Public read changelog_entries" on public.changelog_entries for se
 
 -- Citizen submissions: anyone can submit (INSERT), NO ONE public can SELECT/read others' tips!
 create policy "Anyone can submit citizen tip" on public.citizen_submissions for insert with check (true);
+
+-- 6. Newsletter Subscribers (نشرة دوس فرامل الأسبوعية — محمية بـ RLS: كتابة فقط للجمهور)
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text unique not null,
+  lang text not null default 'ar' check (lang in ('ar', 'en')),
+  source text not null default 'homepage_brakes',
+  status text not null default 'active' check (status in ('active', 'unsubscribed')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.newsletter_subscribers enable row level security;
+create policy "Anyone can subscribe to newsletter"
+  on public.newsletter_subscribers
+  for insert
+  with check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$');

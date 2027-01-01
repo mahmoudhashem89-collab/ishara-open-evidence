@@ -1326,7 +1326,7 @@ function openStory(id) {
     if (!quoteInserted && paraCount === quoteAfterPara) {
       quoteInserted = true;
       const qTxt = t(st.quoteAr, st.quoteEn);
-      const qUrl = `https://ishara-media.pages.dev/stories/${st.id}/`;
+      const qUrl = `https://ishara.media/stories/${st.id}/`;
       const qWa = `https://wa.me/?text=${encodeURIComponent(qTxt + "\n— إشارة | الشارع لنا\n" + qUrl)}`;
       const qX = `https://twitter.com/intent/tweet?text=${encodeURIComponent(qTxt + " — إشارة")}&url=${encodeURIComponent(qUrl)}`;
       return pHtml + `<blockquote class="magazine-ribbon-quote">
@@ -1446,7 +1446,7 @@ function openStory(id) {
       <div class="v32-rail-card">
         <div class="v32-rail-title">${t("تفاعل وشارك", "SHARE & VERIFY")}</div>
         <div style="display:flex;flex-direction:column;gap:0.45rem;">
-          <a class="tool-btn" href="https://wa.me/?text=${encodeURIComponent(t(st.titleAr, st.titleEn) + ' — إشارة\nhttps://ishara-media.pages.dev/stories/' + st.id + '/')}" target="_blank" rel="noopener">${t("شارك التحقيق على واتساب ↗", "Share on WhatsApp ↗")}</a>
+          <a class="tool-btn" href="https://wa.me/?text=${encodeURIComponent(t(st.titleAr, st.titleEn) + ' — إشارة\nhttps://ishara.media/stories/' + st.id + '/')}" target="_blank" rel="noopener">${t("شارك التحقيق على واتساب ↗", "Share on WhatsApp ↗")}</a>
           <a class="tool-btn" href="/stories/${esc(st.id)}/" target="_blank" rel="noopener">${t("افتح الرابط المستقل ↗", "Open Permalink ↗")}</a>
         </div>
       </div>
@@ -1556,7 +1556,7 @@ function openStory(id) {
     pop.className = "v32-select-pop";
     pop.style.left = `${Math.max(120, Math.min(window.innerWidth - 120, rect.left + rect.width / 2))}px`;
     pop.style.top = `${Math.max(84, rect.top - 10)}px`;
-    const url = `https://ishara-media.pages.dev/stories/${st.id}/`;
+    const url = `https://ishara.media/stories/${st.id}/`;
     pop.innerHTML = `
       <a href="https://wa.me/?text=${encodeURIComponent('«' + txt + '»\n— إشارة | الشارع لنا\n' + url)}" target="_blank" rel="noopener">${t("واتساب", "WhatsApp")}</a>
       <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent('«' + txt + '» — إشارة')}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">X</a>
@@ -2224,7 +2224,7 @@ function downloadDataFile(st, fmt) {
   if (fmt === "json") {
     triggerBlobDownload(`${st.id}-${st.evidenceId}.json`, JSON.stringify({
       id: st.evidenceId, title_ar: st.titleAr, title_en: st.titleEn,
-      date: st.dateEn, methodology: st.methodEn, url: `https://ishara-media.pages.dev/#${st.id}`
+      date: st.dateEn, methodology: st.methodEn, url: `https://ishara.media/#${st.id}`
     }, null, 2), "application/json");
   } else {
     const csv = `evidence_id,title_ar,title_en,date,methodology\n"${st.evidenceId}","${st.titleAr.replace(/"/g, '""')}","${st.titleEn.replace(/"/g, '""')}","${st.dateEn}","${st.methodEn.replace(/"/g, '""')}"`;
@@ -2419,9 +2419,15 @@ function syncReelSubtitles() {
 /* ---------- Event Binding ---------- */
 function bindStoryTriggers(root) {
   root.querySelectorAll("[data-open-story]").forEach((el) => {
-    el.addEventListener("click", () => {
-      closeAllModals();
-      openStory(el.dataset.openStory);
+    if (el.dataset.v35Bound) return;
+    el.dataset.v35Bound = "1";
+    el.addEventListener("click", (ev) => {
+      // Allow native links inside cards (e.g. external links) to work normally
+      if (ev.target && ev.target.closest("a[href^='http']")) return;
+      const id = el.dataset.openStory;
+      if (!id) return;
+      // V35: Navigate directly to the standalone SEO permalink (/stories/<id>/) for real back-button & sharing!
+      window.location.href = `/stories/${encodeURIComponent(id)}/`;
     });
   });
   root.querySelectorAll("[data-follow-id]").forEach((el) => {
@@ -2753,21 +2759,52 @@ function init() {
     }
   });
 
-  // Newsletter form
-  $("nlForm").addEventListener("submit", (e) => {
+  // Newsletter form (V35: Real Supabase newsletter_subscribers table with RLS)
+  if ($("nlForm")) $("nlForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = $("nlEmail").value.trim();
+    const email = $("nlEmail").value.trim().toLowerCase();
+    const fb = $("nlFeedback");
     if (!email) return;
-    showToast(t("أهلًا بك في نشرة «دوس فرامل» — تم تسجيل بريدك بنجاح.", "Welcome to Hit the Brakes—subscribed!"));
-    e.target.reset();
+    if (fb) fb.textContent = t("جاري تسجيل بريدك في نشرة «دوس فرامل»...", "Subscribing to Hit the Brakes...");
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/newsletter_subscribers`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          email,
+          lang: state.lang === "en" ? "en" : "ar",
+          source: "homepage_brakes"
+        })
+      });
+      if (res.status === 409) {
+        const msg = t("أنت مشترك بالفعل في نشرة «دوس فرامل» — شكرًا لمتابعتك!", "You are already subscribed to Hit the Brakes—thank you!");
+        if (fb) fb.textContent = msg;
+        showToast(msg);
+        e.target.reset();
+        return;
+      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const okMsg = t("✓ تم تسجيل بريدك بنجاح في نشرة «دوس فرامل» الأسبوعية. يمكنك إلغاء الاشتراك في أي وقت عبر editorial@ishara.media.", "✓ Subscribed to Hit the Brakes! Unsubscribe anytime via editorial@ishara.media.");
+      if (fb) fb.textContent = okMsg;
+      showToast(okMsg);
+      e.target.reset();
+    } catch {
+      const errMsg = t("تعذّر التسجيل مؤقتًا — جرّب مرة أخرى بعد قليل أو راسلنا على editorial@ishara.media.", "Temporary error—please try again shortly or email editorial@ishara.media.");
+      if (fb) fb.textContent = errMsg;
+    }
   });
 
-  // Citizen Tip Form (Live Supabase RLS insert-only)
-  $("tipForm").addEventListener("submit", async (e) => {
+  // Citizen Tip Form (Live Supabase RLS insert-only — 100% honest OPSEC messaging)
+  if ($("tipForm")) $("tipForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fb = $("formFeedback");
     const fd = new FormData(e.target);
-    fb.textContent = t("جاري إرسال إشارتك بأمان إلى غرفة التحرير...", "Sending your signal securely...");
+    fb.textContent = t("جاري حفظ إشارتك في صندوق غرفة التحرير...", "Submitting your signal to the newsroom inbox...");
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/citizen_submissions`, {
         method: "POST",
@@ -2785,7 +2822,7 @@ function init() {
         })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      fb.textContent = t("✓ وصلت إشارتك بأمان إلى غرفة التحرير (قناة مشفرة وغير معلنة للجمهور). شكرًا لك!", "✓ Your signal reached our newsroom safely via RLS-protected intake. Thank you!");
+      fb.textContent = t("✓ وصلت إشارتك إلى صندوق غرفة التحرير (قاعدة بيانات داخلية مقيدة الوصول Insert-Only). وللوثائق الحساسة عالية الخطورة راسل tips@ishara.media.", "✓ Signal saved to our Insert-Only newsroom inbox. For high-risk documents, use tips@ishara.media.");
       e.target.reset();
     } catch {
       fb.textContent = t("حدث خطأ مؤقت في الاتصال — يرجى المحاولة مرة أخرى بعد قليل.", "Temporary connection error—please try again shortly.");
