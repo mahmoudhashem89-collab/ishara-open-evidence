@@ -301,16 +301,16 @@ const BASE_STORIES = [
     domainEn: "Work & Gig Economy",
     titleAr: "الموتوسيكل بتاعه والبنزين عليه.. مين اللي بيكسب من تطبيقات التوصيل؟",
     titleEn: "His Bike, His Fuel, Zero Insurance: Who Actually Profits from Delivery Apps?",
-    dekAr: "شهادات ميدانية من عمال الدليفري حول الخوارزميات التي تحدد الأجر، وغياب التأمين الاجتماعي، ولماذا يُسمّى العامل «شريكًا» فقط حين يتحمل الخسارة.",
-    dekEn: "Field testimonies from delivery riders on algorithmic pay cuts, zero social insurance, and why workers are called 'partners' only when absorbing risk.",
+    dekAr: "تحليل موثّق لنتائج تقييم Fairwork Egypt وشروط تعاقد تطبيقات التوصيل: كيف تحدد الخوارزميات الأجر بلا تأمين اجتماعي، ولماذا يُسمّى العامل «شريكًا» فقط حين يتحمل الخسارة.",
+    dekEn: "A documented breakdown of Fairwork Egypt findings and delivery platform terms: how algorithms set pay with zero social insurance, calling riders 'partners' only when absorbing risk.",
     dateAr: "24 ديسمبر 2026",
     dateEn: "Dec 24, 2026",
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/cairo_delivery_rider.jpg",
     summaryAudioUrl: "assets/audio/quote_riders.mp3",
-    creditAr: "معالجة بصرية تحريرية بالذكاء الاصطناعي (Nano Banana) · غرفة تحرير إشارة",
-    creditEn: "AI Editorial Illustration (Nano Banana) · ISHARA Newsroom",
+    creditAr: "تصوير: SerChevalerie · عامل توصيل على دراجة نارية · ويكيميديا كومنز (CC0)",
+    creditEn: "Photo: SerChevalerie · Delivery motorcycle rider · Wikimedia Commons (CC0)",
     quoteAr: "«التطبيق يسميك شريكًا على الورق، لكنه لا يشاركك ثمن البنزين ولا فاتورة المستشفى.»",
     quoteEn: "“The app calls you a 'partner' on screen, never when paying for fuel or hospital bills.”",
     bodyAr: [
@@ -326,8 +326,8 @@ const BASE_STORIES = [
       "Riders also face unilateral algorithmic deactivation without formal appeal channels. This remains a living Work Zone dossier: workers can submit anonymous testimonies via 'Send a Tip'."
     ],
     evidenceId: "EV-003",
-    methodAr: "استند هذا الملف إلى نتائج تقارير مشروع Fairwork Egypt البحثية الصادرة عن جامعة أكسفورد والجامعة الأمريكية بالقاهرة، إلى جانب مراجعة شروط التعاقد المنشورة لتطبيقات التوصيل ومقابلات ميدانية مجهّلة الهوية مع طيارين في القاهرة والإسكندرية.",
-    methodEn: "Based on Fairwork Egypt research reports by Oxford University and AUC's A2K4D, published platform terms of service, and anonymized field interviews with delivery riders in Cairo and Alexandria.",
+    methodAr: "استند هذا الملف إلى نتائج تقارير مشروع Fairwork Egypt البحثية الصادرة عن جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة (2023–2024)، إلى جانب مراجعة شروط التعاقد المنشورة لتطبيقات التوصيل وقانون العمل المصري.",
+    methodEn: "Based on Fairwork Egypt research reports by Oxford University and AUC's A2K4D (2023–2024), published platform terms of service, and Egyptian labor law statutes.",
     sources: [
       { ar: "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2023–2024).", en: "Fairwork Egypt Ratings Report — University of Oxford & AUC A2K4D (2023–2024).", url: "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/" },
       { ar: "أرشيف «منشورات قانونية» — نصوص قانون العمل المصري وقانون التأمينات الاجتماعية.", en: "Manshurat Legal Archive — Egyptian Labor Law & Social Insurance statutes.", url: "https://manshurat.org/" },
@@ -390,8 +390,8 @@ const BASE_STORIES = [
     readAr: "5 دقائق قراءة",
     readEn: "5 min read",
     image: "assets/photos/cairo_market.jpg",
-    creditAr: "أرشيف MIT Libraries · سوق خضار شعبي · Openverse (CC BY-NC 2.0)",
-    creditEn: "MIT Libraries Archive · Public Produce Market · Openverse (CC BY-NC 2.0)",
+    creditAr: "تصوير: وائل قناوي (Wael.kenawey) · سوق خضار شعبي · ويكيميديا كومنز (CC BY-SA 4.0)",
+    creditEn: "Photo: Wael.kenawey · Street produce market · Wikimedia Commons (CC BY-SA 4.0)",
     quoteAr: "«الأمل مش شعارات.. الأمل إن 20 أسرة يتفقوا يشتروا سوا من الغيط للبيت مباشرة.»",
     quoteEn: "“Hope isn't a slogan—it's 20 households organizing a direct weekly order from the farm to the block.”",
     bodyAr: [
@@ -781,15 +781,25 @@ function updateContextBar() {
     : t(`تصفية حسب: ${s.ar}`, `Filtered by: ${s.en}`);
 }
 
+function normAr(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .trim();
+}
+
 /* ---------- Front Page Broadsheet (Lead Spread + 3-Col Grid) ---------- */
 function renderFrontPage() {
   const stories = getAllStories().filter((st) => {
     const matchSig = state.activeSignal === "all" || st.signal === state.activeSignal;
     const stScope = st.scope || "local";
     const matchScope = state.activeScope === "all" || stScope === state.activeScope;
-    const q = state.searchQuery.trim().toLowerCase();
-    const matchQ = !q || [st.titleAr, st.titleEn, st.dekAr, st.dekEn, st.domainAr, st.domainEn, st.datelineAr || "", st.datelineEn || ""]
-      .join(" ").toLowerCase().includes(q);
+    const q = normAr(state.searchQuery);
+    const haystack = normAr([st.titleAr, st.titleEn, st.dekAr, st.dekEn, st.methodAr || "", st.domainAr, st.domainEn, st.datelineAr || "", st.datelineEn || ""].join(" "));
+    const matchQ = !q || haystack.includes(q);
     return matchSig && matchScope && matchQ;
   });
 
@@ -945,15 +955,15 @@ function renderV27Mosaic(stories) {
   if (!wrap) return;
   if (!stories || !stories.length) {
     wrap.innerHTML = `<div style="grid-column:1/-1;padding:3rem;text-align:center;color:#B5B1A6;">
-      <p>${t("لا توجد ملفات مطابقة لهذا البحث أو الإشارة.", "No matching dossiers for this filter.")}</p>
-      <button type="button" class="v27-btn-signal" id="v27EmptyReset">${t("عرض كل الملفات الـ 24", "Show All 24 Dossiers")}</button>
+      <p>${t("لا توجد إشارات مطابقة لهذا البحث أو التصفية.", "No matching signals for this filter.")}</p>
+      <button type="button" class="v27-btn-signal" id="v27EmptyReset">${t("عرض كل الإشارات الـ 26", "Show All 26 Signals")}</button>
     </div>`;
     const rb = $("v27EmptyReset");
     if (rb) rb.addEventListener("click", resetFilters);
     return;
   }
 
-  // First 7 stories render as an Asymmetric Full-Bleed Photo Mosaic (ZERO uniform cards!)
+  // First 7 stories render as an Asymmetric Full-Bleed Photo Mosaic using real <a href> links!
   const mosaicItems = stories.slice(0, 7);
   const restItems = stories.slice(7);
   const spans = ["span-7", "span-5", "", "", "", "span-6", "span-6"];
@@ -961,7 +971,7 @@ function renderV27Mosaic(stories) {
   const mosaicHtml = mosaicItems.map((st, i) => {
     const sig = getSignalObj(st.signal);
     return `
-      <article class="v27-tile ${spans[i] || ""}" data-open-story="${st.id}">
+      <a class="v27-tile ${spans[i] || ""}" href="/stories/${encodeURIComponent(st.id)}/">
         <img src="${assetUrl(st.image)}" alt="${esc(t(st.titleAr, st.titleEn))}" loading="lazy" />
         <div class="v27-tile-scrim"></div>
         <div class="v27-tile-body">
@@ -969,7 +979,7 @@ function renderV27Mosaic(stories) {
           <h3>${esc(t(st.titleAr, st.titleEn))}</h3>
           ${st.creditAr ? `<div class="v27-tile-credit">${esc(t(st.creditAr, st.creditEn))}</div>` : ""}
         </div>
-      </article>`;
+      </a>`;
   }).join("");
 
   const indexHtml = restItems.length ? `
@@ -977,11 +987,11 @@ function renderV27Mosaic(stories) {
       ${restItems.map((st) => {
         const sig = getSignalObj(st.signal);
         return `
-          <div class="v27-index-row" data-open-story="${st.id}">
+          <a class="v27-index-row" href="/stories/${encodeURIComponent(st.id)}/">
             <span class="v27-idx-sig">${esc(isEn() ? sig.en : sig.ar)}</span>
             <h4 class="v27-idx-title">${esc(t(st.titleAr, st.titleEn))}</h4>
             <span class="v27-idx-city">${esc(t(st.datelineAr || st.domainAr, st.datelineEn || st.domainEn))}</span>
-          </div>`;
+          </a>`;
       }).join("")}
     </div>` : "";
 
@@ -1093,13 +1103,12 @@ function renderV30CinemaReels() {
     const rUrl = st.embedReelUrl || `assets/video/reel_${st.id}.mp4`;
     return `
       <article class="v27-reel">
-        <span class="v27-reel-idx num" dir="ltr">${String(i + 1).padStart(2, "0")}</span>
         <div class="v27-reel-frame">
           <video controls playsinline preload="metadata" poster="${assetUrl(st.image)}" src="${assetUrl(rUrl)}"></video>
           <div class="low-bw-note">${t("[وضع الباقة الخفيفة: الريل متوقف]", "[Lite Mode: Reel paused]")}</div>
         </div>
         <h3>${esc(t(st.titleAr, st.titleEn))}</h3>
-        <button class="v27-reel-link" type="button" data-open-story="${st.id}">${t("افتح الإشارة الكاملة ←", "Open Full Dossier →")}</button>
+        <a class="v27-reel-link" href="/stories/${encodeURIComponent(st.id)}/">${t("افتح الإشارة ←", "Open Signal →")}</a>
       </article>
     `;
   }).join("");
@@ -2017,30 +2026,18 @@ function openChangelogModal() {
 
 function openSupportModal() {
   const html = `
-    <p style="margin-top:0;">${t("تعمل «إشارة» بنموذج صحافة المصلحة العامة المستقلة بلا إعلانات مزعجة. شاهد بالشفافية الكاملة أين يذهب كل جنيه في دعم القراء والمنح:", "ISHARA runs as independent public-interest journalism with zero intrusive ads. See transparently where every pound of reader & grant support goes:")}</p>
-    <label style="display:flex;justify-content:space-between;font-weight:700;margin:1rem 0 0.4rem;">
-      <span>${t("مساهمة شهرية مقترحة:", "Simulated Monthly Support:")}</span>
-      <span class="num" dir="ltr" id="supAmountVal">200 EGP</span>
-    </label>
-    <input type="range" id="supSlider" min="50" max="2000" step="50" value="200" style="width:100%;margin-bottom:1.1rem;" />
-    <div id="supBreakdown"></div>
-    <p style="font-size:0.84rem;color:var(--ink-soft);margin-top:1rem;">${t("للمنح الدولية وشركاء صحافة المصلحة العامة (EED / IMS / Pulitzer / ARIJ): ملف الميزانية والشفافية جاهز وموثق داخل مستودع GitHub المفتوح.", "For international public-interest journalism grants (EED / IMS / Pulitzer / ARIJ): our transparency & sustainability file is publicly documented in our GitHub repo.")}</p>
+    <p style="margin-top:0;line-height:1.8;">${t("تعمل «إشارة» كمبادرة صحفية مستقلة تلتزم بصحافة المصلحة العامة دون إعلانات تجارية موجّهة أو تمويل حكومي أو مؤسسي حتى الآن.", "ISHARA operates as an independent public-interest journalism initiative with zero commercial ad pressure and no institutional or government funding to date.")}</p>
+    <p style="line-height:1.8;">${t("للاستفسار عن سبل المساندة أو الشراكات التحريرية أو الاطلاع على ملف الميزانية والشفافية، يسعدنا تواصلك المباشر معنا:", "To inquire about supporting ISHARA, editorial collaborations, or reviewing our transparency budget, please contact us directly:")}</p>
+    <div style="padding:1rem 1.15rem;background:#111214;color:#F7F5EF;margin:1rem 0;border-inline-start:4px solid #E9C46A;">
+      <div style="font-size:0.84rem;color:#E9C46A;font-weight:700;margin-bottom:0.35rem;">${t("التواصل المباشر للشراكات والمساندة", "Direct Contact for Support & Partnerships")}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;direction:ltr;font-size:0.95rem;">press@ishara.media</div>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="/contact/" class="solid-btn">${t("صفحة تواصل معنا", "Contact Page")}</a>
+      <a href="/about/" class="tool-btn">${t("عن إشارة واستقلالنا التحريري", "About & Independence")}</a>
+    </div>
   `;
-  openUtilityModal(t("ادعموا إشارة · شفافية الميزانية", "Support ISHARA · Budget Transparency"), html);
-  const drawSup = (val) => {
-    $("supAmountVal").textContent = `${val.toLocaleString("en-US")} EGP`;
-    const rows = [
-      [t("50% التحقيقات الميدانية وجمع البيانات المفتوحة", "50% Field Reporting & Open Data"), 0.50],
-      [t("22% التدقيق والمراجعة القانونية وحماية المصادر", "22% Fact-Checking, Legal Safety & OPSEC"), 0.22],
-      [t("16% الاستضافة المفتوحة والأرشيف والباقة الخفيفة", "16% Open Hosting, Archives & Lite Mode"), 0.16],
-      [t("12% القراءة الصوتية والريلز والترجمة الثنائية", "12% Audio, Bilingual Reels & Accessibility"), 0.12]
-    ];
-    $("supBreakdown").innerHTML = rows.map(([lbl, pct]) => `
-      <div class="receipt-line"><span>${lbl}</span><strong class="num" dir="ltr">${Math.round(val * pct)} EGP</strong></div>
-    `).join("");
-  };
-  drawSup(200);
-  $("supSlider").addEventListener("input", (e) => drawSup(Number(e.target.value)));
+  openUtilityModal(t("ادعم إشارة · التواصل والشفافية", "Support ISHARA · Contact & Transparency"), html);
 }
 
 function openSavedModal() {
@@ -2699,6 +2696,23 @@ function init() {
   if ($("openChangelogDrawer")) $("openChangelogDrawer").addEventListener("click", openChangelogModal);
   if ($("openSupportBtn")) $("openSupportBtn").addEventListener("click", openSupportModal);
   if ($("openSupportFooterBtn")) $("openSupportFooterBtn").addEventListener("click", openSupportModal);
+  // V39 Mobile Drawer bindings
+  const mobBtn = $("mobileMenuBtn"), mobDrawer = $("mobileDrawer");
+  if (mobBtn && mobDrawer) {
+    mobBtn.addEventListener("click", () => {
+      const hidden = mobDrawer.classList.toggle("hidden");
+      mobBtn.setAttribute("aria-expanded", String(!hidden));
+    });
+    mobDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobDrawer.classList.add("hidden")));
+  }
+  if ($("mobLiteBtn")) $("mobLiteBtn").addEventListener("click", () => {
+    if ($("lbwToggle")) $("lbwToggle").click();
+    if (mobDrawer) mobDrawer.classList.add("hidden");
+  });
+  if ($("mobSupportBtn")) $("mobSupportBtn").addEventListener("click", () => {
+    if (mobDrawer) mobDrawer.classList.add("hidden");
+    openSupportModal();
+  });
   if ($("followedOpenBtn")) $("followedOpenBtn").addEventListener("click", openSavedModal);
   if ($("openCmsBtn")) $("openCmsBtn").addEventListener("click", openCmsModal);
 
@@ -2842,7 +2856,7 @@ function init() {
         })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      fb.textContent = t("✓ وصلت إشارتك إلى صندوق غرفة التحرير (قاعدة بيانات داخلية مقيدة الوصول Insert-Only). وللوثائق الحساسة عالية الخطورة راسل tips@ishara.media.", "✓ Signal saved to our Insert-Only newsroom inbox. For high-risk documents, use tips@ishara.media.");
+      fb.textContent = t("✓ وصلت إشارتك إلى صندوق غرفة التحرير بنجاح. شكرًا لمشاركتك!", "✓ Your note reached the newsroom inbox. Thank you!");
       e.target.reset();
     } catch {
       fb.textContent = t("حدث خطأ مؤقت في الاتصال — يرجى المحاولة مرة أخرى بعد قليل.", "Temporary connection error—please try again shortly.");

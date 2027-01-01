@@ -12,7 +12,7 @@
   <meta property="og:title" content="إشارة | ISHARA — الشارع لنا" />
   <meta property="og:description" content="بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة بالصورة والرقم والوثيقة." />
   <meta property="og:url" content="https://ishara.media/" />
-  <meta property="og:image" content="https://ishara.media/assets/art_receipt_loupe.jpg" />
+  <meta property="og:image" content="https://ishara.media/assets/photos/hero_shrinkflation_cairo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-light.svg" />
   <script type="application/ld+json">
@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body class="v27-asphalt-body">
   <div class="v27-grain" aria-hidden="true"></div>
@@ -98,6 +98,20 @@
         <button id="searchToggle" class="v27-icon-btn" type="button" title="بحث" aria-label="بحث"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <button id="langToggle" class="v27-icon-btn v27-lang" type="button">EN</button>
         <button id="openSupportBtn" class="v27-icon-btn v27-hide-sm" type="button" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
+        <button id="mobileMenuBtn" class="v27-icon-btn v39-mob-only" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- V39 Mobile Navigation Drawer (shows Stop/Watch/Act, Lite Mode, Support & Contact on phones!) -->
+    <div id="mobileDrawer" class="v39-mob-drawer hidden" role="navigation" aria-label="قائمة الموبايل">
+      <a href="#street-pillars" class="v39-md-link"><i class="vdot r"></i> قِف</a>
+      <a href="#media-hub" class="v39-md-link"><i class="vdot a"></i> شوف</a>
+      <a href="#send-signal" class="v39-md-link"><i class="vdot g"></i> شارك</a>
+      <a href="/contact/" class="v39-md-link">تواصل معنا</a>
+      <a href="/privacy/" class="v39-md-link">الخصوصية</a>
+      <div class="v39-md-actions">
+        <button type="button" class="v27-icon-btn" id="mobLiteBtn">باقة خفيفة</button>
+        <button type="button" class="v27-icon-btn" id="mobSupportBtn">ادعمنا</button>
       </div>
     </div>
 
@@ -113,7 +127,7 @@
   <main id="top">
     <!-- 1. FULL-BLEED NIGHT STREET HERO -->
     <section class="v27-hero" data-open-story="shrinkflation">
-      <img class="v27-hero-bg" src="assets/art_receipt_loupe.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
+      <img class="v27-hero-bg" src="assets/photos/hero_shrinkflation_cairo.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
       <div class="v27-hero-scrim" aria-hidden="true"></div>
       <div class="v27-wrap v27-hero-content">
         <div class="v28-street-plaque"><i></i><span data-ar="شارع واحد.. عوالم متعددة · الشارع، المرأة، الطفولة، الفن، الرياضة والبدائل" data-en="ONE STREET, MANY WORLDS · STREET, GENDER, CULTURE, SPORTS & ALTERNATIVES">شارع واحد.. عوالم متعددة · الشارع، المرأة، الطفولة، الفن، الرياضة والبدائل</span></div>
@@ -252,14 +266,14 @@
         <div class="v27-wz-info">
           <span class="v27-stencil-kicker amber" data-ar="منطقة عمل — شاركنا من شارعك" data-en="WORK ZONE — FROM YOUR STREET">منطقة عمل — شاركنا من شارعك</span>
           <h2 class="v27-sec-h2" data-ar="هل يحدث هذا في مدينتك أيضًا؟ شاركنا إشارة" data-en="Is This Happening in Your City Too? Send a Signal">هل يحدث هذا في مدينتك أيضًا؟ شاركنا إشارة</h2>
-          <p class="v27-wz-lead" data-ar="للملاحظات والشهادات العامة: يُحفظ ردّك في قاعدة بيانات داخلية مقيدة الوصول (Insert-Only) لمراجعة هيئة التحرير فقط، ولا ننشر أي اسم أو بيانات تعريفية دون موافقتك. أما للوثائق والمصادر الحساسة عالية الخطورة: لا تستخدم هذا النموذج، وتواصل مباشرة عبر tips@ishara.media أو قناة Signal المشفّرة طرفًا لطرف." data-en="For general street notes: your submission goes to an Insert-Only newsroom database; we never publish identifying info without consent. For high-risk leaks or sensitive documents: do not use this web form—contact tips@ishara.media or our Signal channel directly.">
-            للملاحظات والشهادات العامة: يُحفظ ردّك في قاعدة بيانات داخلية مقيدة الوصول (Insert-Only) لمراجعة هيئة التحرير فقط، ولا ننشر أي اسم أو بيانات تعريفية دون موافقتك. أما للوثائق والمصادر الحساسة عالية الخطورة: لا تستخدم هذا النموذج، وتواصل مباشرة عبر <strong dir="ltr">tips@ishara.media</strong> أو قناة Signal المشفّرة طرفًا لطرف.
+          <p class="v27-wz-lead" data-ar="شاركنا ملاحظتك أو قصتك من حيك أو شغلك دون تسجيل دخول. تُحفظ الرسالة في قاعدة بيانات داخلية مقيدة الوصول لمراجعة هيئة التحرير فقط، ولا ننشر أي اسم أو بيانات شخصية دون موافقتك. طالع سياسة الخصوصية لمزيد من التفاصيل." data-en="Share a story or street observation without signing in. Submissions go to a restricted newsroom database and no personal info is published without consent.">
+            شاركنا ملاحظتك أو قصتك من حيك أو شغلك دون تسجيل دخول. تُحفظ الرسالة في قاعدة بيانات داخلية مقيدة الوصول لمراجعة هيئة التحرير فقط، ولا ننشر أي اسم أو بيانات شخصية دون موافقتك. طالع <a href="/privacy/" style="color:#E9C46A;text-decoration:underline;">سياسة الخصوصية</a>.
           </p>
 
           <div class="v27-nl-block">
             <span class="v27-nl-kicker" data-ar="دوس فرامل — نشرتنا الأسبوعية كل خميس" data-en="HIT THE BRAKES — OUR THURSDAY BRIEFING">دوس فرامل — نشرتنا الأسبوعية كل خميس</span>
             <h3 data-ar="دوس فرامل" data-en="Hit the Brakes">دوس فرامل</h3>
-            <p style="margin:0 0 0.75rem;font-size:0.84rem;color:#C9C5BB;" data-ar="ملخص هادئ لأهم تحقيقات الأسبوع وصدى الشارع العالمي. يمكنك إلغاء الاشتراك في أي وقت عبر editorial@ishara.media." data-en="A calm weekly roundup of our dossiers and global street echoes. Unsubscribe anytime via editorial@ishara.media.">ملخص هادئ لأهم تحقيقات الأسبوع وصدى الشارع العالمي. يمكنك إلغاء الاشتراك في أي وقت عبر <span dir="ltr">editorial@ishara.media</span>.</p>
+            <p style="margin:0 0 0.75rem;font-size:0.84rem;color:#C9C5BB;" data-ar="ملخص هادئ لأهم إشارات الأسبوع وصدى الشارع العالمي. يمكنك إلغاء الاشتراك في أي وقت عبر editorial@ishara.media — راجع سياسة الخصوصية." data-en="A calm weekly roundup of our signals and global street echoes. Unsubscribe anytime via editorial@ishara.media.">ملخص هادئ لأهم إشارات الأسبوع وصدى الشارع العالمي. يمكنك إلغاء الاشتراك في أي وقت عبر <bdi dir="ltr">editorial@ishara.media</bdi> · <a href="/privacy/" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a>.</p>
             <form id="nlForm" class="v27-nl-form">
               <input id="nlEmail" type="email" required placeholder="بريدك الإلكتروني..." data-ph-ar="بريدك الإلكتروني..." data-ph-en="Your email..." />
               <button type="submit" data-ar="اشترك" data-en="Subscribe">اشترك</button>
@@ -317,6 +331,7 @@
         <ul>
           <li><a href="/about/" data-ar="عن إشارة وميثاق العمل" data-en="About & Charter">عن إشارة وميثاق العمل</a></li>
           <li><a href="/contact/" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></li>
+          <li><a href="/privacy/" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a></li>
           <li><a href="/corrections/" data-ar="سجل التصحيحات وحق الرد" data-en="Corrections & Right of Reply">سجل التصحيحات وحق الرد</a></li>
           <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="استقلالنا التحريري" data-en="Editorial Independence">استقلالنا التحريري</button></li>
         </ul>
@@ -331,8 +346,8 @@
       </div>
     </div>
     <div class="v27-wrap v27-footer-bottom">
-      <span>© 2026 إشارة | ISHARA — الشارع لنا</span>
-      <span dir="ltr">Open Journalism · CC-BY-4.0</span>
+      <span>© 2027 إشارة | ISHARA — الشارع لنا</span>
+      <span>النصوص والبيانات المفتوحة بترخيص <bdi dir="ltr">CC-BY-4.0</bdi> · الصور بترخيص مصوّريها · <a href="/rss.xml" style="color:inherit;text-decoration:underline;">RSS</a></span>
     </div>
   </footer>
 
@@ -417,7 +432,7 @@
   <script src="stories-extra.js"></script>
   <script src="longform-dossiers.js"></script>
   <script src="longform-archive.js"></script>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=39"></script>
   <!-- Privacy-First Cloudflare Web Analytics (Zero Tracking Cookies) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c9e3f29f5324c2fbcabbad1284326a1"}'></script>
 </body>
