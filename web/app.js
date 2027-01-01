@@ -2500,11 +2500,9 @@ function init() {
     return;
   }
 
-  // V36: Day / Night Theme Toggle (نهاري / ليلي) persisted across all pages
+  // V37: Default homepage to Night Asphalt (obsidian) unless user explicitly saved Day (paper)
   const savedTheme = localStorage.getItem("ishara_theme");
-  if (savedTheme === "paper" || savedTheme === "obsidian") {
-    document.documentElement.dataset.theme = savedTheme;
-  }
+  document.documentElement.dataset.theme = (savedTheme === "paper" || savedTheme === "obsidian") ? savedTheme : "obsidian";
   const themeBtn = $("themeToggle");
   const syncThemeLabel = () => {
     if (!themeBtn) return;
@@ -2715,23 +2713,23 @@ function init() {
     });
   });
 
-  // Reader modal controls
-  $("fontUp").addEventListener("click", () => {
+  // Reader modal controls (guarded against null in V37)
+  if ($("fontUp")) $("fontUp").addEventListener("click", () => {
     state.fontScale = Math.min(1.42, +(state.fontScale + 0.08).toFixed(2));
     $("readerContent").style.fontSize = `${state.fontScale}rem`;
   });
-  $("fontDown").addEventListener("click", () => {
+  if ($("fontDown")) $("fontDown").addEventListener("click", () => {
     state.fontScale = Math.max(0.92, +(state.fontScale - 0.08).toFixed(2));
     $("readerContent").style.fontSize = `${state.fontScale}rem`;
   });
-  $("readerFollowBtn").addEventListener("click", () => {
+  if ($("readerFollowBtn")) $("readerFollowBtn").addEventListener("click", () => {
     if (state.activeStoryId) toggleFollow(state.activeStoryId);
   });
-  $("readerCardBtn").addEventListener("click", () => {
+  if ($("readerCardBtn")) $("readerCardBtn").addEventListener("click", () => {
     const st = getAllStories().find((s) => s.id === state.activeStoryId);
     if (st) openStoryCardModal(st.quoteAr, `${getSignalObj(st.signal).ar} · ${getSignalObj(st.signal).en}`, st.quoteEn);
   });
-  $("copyStoryLink").addEventListener("click", () => {
+  if ($("copyStoryLink")) $("copyStoryLink").addEventListener("click", () => {
     const shareUrl = state.activeStoryId
       ? `${location.origin}/stories/${state.activeStoryId}/`
       : `${location.origin}${location.pathname}`;

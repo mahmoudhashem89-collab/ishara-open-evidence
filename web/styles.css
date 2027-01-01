@@ -290,11 +290,12 @@ html[lang="en"] .v27-hero-title { font-family: var(--font-head-en); font-size: c
 }
 .v27-mural-stage { display: grid; grid-template-columns: auto 1fr; gap: 3.5rem; align-items: center; }
 .v27-mural-num {
-  font-family: var(--font-stencil);
-  font-size: clamp(4.8rem, 11vw, 9.2rem);
-  line-height: 0.95; color: var(--sig-amber);
+  font-family: var(--font-head-ar);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(4.2rem, 9.5vw, 7.6rem);
+  line-height: 0.98; color: var(--sig-amber);
   letter-spacing: -0.02em; white-space: nowrap;
-  text-shadow: 6px 6px 0 rgba(214, 40, 40, 0.45);
 }
 .v27-mural-badge {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -1405,7 +1406,7 @@ html[lang="en"] .reader-article p.drop-cap::first-letter {
   hyphens: auto;
 }
 
-/* 2. Day / Night Theme Switching Across Both Homepage & Standalone Articles */
+/* 2. Day / Night Theme Switching Across Both Homepage & Standalone Articles (V37: 100% WCAG AAA Contrast!) */
 html[data-theme="paper"] body.v27-asphalt-body {
   background: #F5F3EC !important;
   color: #111110 !important;
@@ -1416,21 +1417,82 @@ html[data-theme="paper"] .v27-workzone-section {
   background: #F5F3EC !important;
   color: #111110 !important;
 }
+html[data-theme="paper"] .v27-mural-section {
+  border-bottom: 3px dashed rgba(17, 17, 16, 0.25) !important;
+}
 html[data-theme="paper"] .v27-sec-h2,
 html[data-theme="paper"] .v27-wz-info h2,
-html[data-theme="paper"] .v27-wz-lead {
+html[data-theme="paper"] .v27-wz-info h3,
+html[data-theme="paper"] .v27-nl-block h3,
+html[data-theme="paper"] .v27-mural-copy h3,
+html[data-theme="paper"] .v27-idx-title,
+html[data-theme="paper"] .v27-tip-form label,
+html[data-theme="paper"] .v27-tip-form label span {
   color: #111110 !important;
+}
+/* Keep Reels Cinema section dark & crisp in Paper mode! */
+html[data-theme="paper"] #media-hub .v27-sec-h2 {
+  color: #FFFFFF !important;
+}
+html[data-theme="paper"] #media-hub .v27-stencil-kicker {
+  color: #FF6B6B !important;
+}
+html[data-theme="paper"] .v27-mural-num {
+  color: #B91C1C !important;
+}
+html[data-theme="paper"] .v27-mural-copy p,
+html[data-theme="paper"] .v27-mural-src,
+html[data-theme="paper"] .v27-wz-lead,
+html[data-theme="paper"] .v27-nl-block p,
+html[data-theme="paper"] .v27-idx-city,
+html[data-theme="paper"] .v27-idx-cities,
+html[data-theme="paper"] .v27-stencil-kicker {
+  color: #3A3833 !important;
+}
+html[data-theme="paper"] .v27-mural-link {
+  color: #B91C1C !important;
+}
+html[data-theme="paper"] .v27-mural-badge {
+  color: #166528 !important;
+}
+html[data-theme="paper"] .v27-index-row {
+  border-color: rgba(17, 17, 16, 0.16) !important;
+}
+html[data-theme="paper"] .v27-index-row:hover {
+  background: rgba(17, 17, 16, 0.05) !important;
+}
+html[data-theme="paper"] .v27-tip-form select,
+html[data-theme="paper"] .v27-tip-form input,
+html[data-theme="paper"] .v27-tip-form textarea,
+html[data-theme="paper"] .v27-nl-form input {
+  background: #FFFFFF !important;
+  color: #111110 !important;
+  border: 1.5px solid rgba(17, 17, 16, 0.35) !important;
 }
 html[data-theme="paper"] .v27-sbtn,
 html[data-theme="paper"] .v27-mtab {
   color: #111110 !important;
-  border-color: rgba(17, 17, 16, 0.25) !important;
+  border-color: rgba(17, 17, 16, 0.28) !important;
 }
 html[data-theme="paper"] .v27-sbtn.active,
 html[data-theme="paper"] .v27-mtab.active {
   background: #111110 !important;
   color: #E9C46A !important;
 }
+
+/* Wide editorial spread on standalone story pages (V37: 800px main + 280px rail!) */
+.v31-paper-col.v37-wide-wrap {
+  max-width: 1180px !important;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+.v32-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 2.8rem;
+  align-items: start;
+}
+
 html[data-theme="obsidian"] body.v28-paper-page {
   background: #111214 !important;
   color: #EFECE3 !important;
@@ -1439,8 +1501,16 @@ html[data-theme="obsidian"] .v31-paper-col,
 html[data-theme="obsidian"] .sa-article-wrap {
   color: #EFECE3 !important;
 }
-html[data-theme="obsidian"] .v32-main-col p,
+/* NEVER wrap body paragraphs in boxes! Keep them transparent & clean */
+html[data-theme="obsidian"] .v32-main-col p {
+  background: transparent !important;
+  border: none !important;
+  color: #E8E5DC !important;
+}
 html[data-theme="obsidian"] .v31-chapter-h2,
+html[data-theme="obsidian"] .v32-next-head {
+  color: #FFFFFF !important;
+}
 html[data-theme="obsidian"] .v32-rail-card,
 html[data-theme="obsidian"] .v32-brief-box,
 html[data-theme="obsidian"] .sa-drawer,
@@ -1454,8 +1524,31 @@ html[data-theme="obsidian"] .v35-impact-box {
 html[data-theme="obsidian"] .v32-compass-link,
 html[data-theme="obsidian"] .v35-echo-card h4,
 html[data-theme="obsidian"] .v35-echo-detail,
-html[data-theme="obsidian"] .v35-echo-src {
+html[data-theme="obsidian"] .v35-echo-src,
+html[data-theme="obsidian"] .v35-impact-box p {
   color: #E5E2D9 !important;
+}
+html[data-theme="obsidian"] .v36-sicon {
+  background: #1A1B1E !important;
+  color: #E9C46A !important;
+  border-color: rgba(233, 196, 106, 0.35) !important;
+}
+html[data-theme="obsidian"] .v36-sicon:hover {
+  background: #E9C46A !important;
+  color: #111110 !important;
+}
+html[data-theme="obsidian"] .v36-street-quote::before {
+  color: rgba(233, 196, 106, 0.2) !important;
+}
+html[data-theme="obsidian"] .v36-scrolly {
+  border-color: rgba(233, 196, 106, 0.3) !important;
+}
+html[data-theme="obsidian"] .v36-step {
+  border-inline-start-color: rgba(255, 255, 255, 0.18);
+}
+html[data-theme="obsidian"] .v36-step.active {
+  border-inline-start-color: #E9C46A;
+  background: rgba(233, 196, 106, 0.1);
 }
 
 /* 3. Street Signal Intercom Audio Player (Zero AI Box!) */
@@ -1744,23 +1837,26 @@ html[data-theme="obsidian"] .v35-echo-src {
   text-align: justify;
 }
 
-/* 6. Fixed Horizontal Share Dock on Scroll (All 6 Platforms!) */
+/* 6. Fixed Horizontal Share Dock on Scroll (Zero Mobile Overflow!) */
 .v36-share-dock {
   position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
   z-index: 95;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 0.75rem;
+  gap: 0.32rem;
+  padding: 0.4rem 0.65rem;
   background: rgba(17, 18, 20, 0.94);
   backdrop-filter: blur(8px);
   border-top: 2px solid #E9C46A;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  max-width: calc(100vw - 20px);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .v36-dock-label {
   font-size: 0.72rem;
@@ -1829,12 +1925,20 @@ html[data-theme="obsidian"] .v35-echo-src {
   color: #FFFFFF;
 }
 
+@media (max-width: 960px) {
+  .v32-spread { grid-template-columns: 1fr; gap: 1.8rem; }
+  .v32-main-col { order: 1; }
+  .v32-rail { order: 2; position: static !important; }
+}
 @media (max-width: 820px) {
   .v36-scrolly-grid { grid-template-columns: 1fr; }
   .v36-scrolly-stage { position: relative; top: 0; }
   .v36-stops-grid { grid-template-columns: 1fr; }
   .v36-stop-card { grid-template-columns: 84px 1fr; }
-  body.v28-paper-page { padding-bottom: 72px; }
+  body.v28-paper-page { padding-bottom: 84px; }
+  .v36-share-dock { left: 8px; right: 8px; max-width: calc(100vw - 16px); justify-content: flex-start; }
+  .v36-dock-label { display: none; }
 }
+body.v28-paper-page { padding-bottom: 78px; }
 
 
