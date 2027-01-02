@@ -220,7 +220,7 @@ const BASE_STORIES = [
     methodAr: "اعتمدنا في هذا التحقيق على تحليل بيانات مسح الدخل والإنفاق والاستهلاك الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، ومقارنته بنشرات التضخم الشهرية للبنك المركزي المصري.",
     methodEn: "We analyzed Egypt's official CAPMAS Household Income, Expenditure and Consumption Survey (HIECS 2023/2024), and cross-checked it against Central Bank of Egypt inflation bulletins.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
       { ar: "البنك المركزي المصري — النشرة الشهرية لتحليل التضخم الأساسي والعام (أغسطس 2025).", en: "Central Bank of Egypt — Monthly Inflation Analysis Note (August 2025).", url: "https://www.cbe.org.eg/en/economic-research/publications/inflation-rates" },
       { ar: "وزارة الاقتصاد الفرنسية (DGCCRF) — قرار إلزام المتاجر الكبرى بملصق تحذير الانكماش الخفي (يوليو 2024).", en: "French Ministry of Economy (DGCCRF) — Mandatory Supermarket Shrinkflation Warning Decree (July 2024).", url: "https://www.economie.gouv.fr/dgccrf" }
     ]
@@ -283,9 +283,9 @@ const BASE_STORIES = [
     methodAr: "راجعنا البيانات الرسمية والصحفية الموثقة حول تسوية مديونيات الهيئة الوطنية للإعلام (ماسبيرو) لصالح بنك الاستثمار القومي، ومضابط المناقشات البرلمانية حول تمويل البث العام والرسوم المرتبطة بأجهزة الاستقبال، ومقارنتها بتجارب حوكمة الإعلام العام المستقل دوليًا.",
     methodEn: "We reviewed official disclosures on the National Media Authority (Maspero) debt-to-asset settlement with the National Investment Bank, parliamentary debates on broadcast financing, and comparative international public-media governance models.",
     sources: [
-      { ar: "بيانات الهيئة العامة للاستعلامات والهيئة الوطنية للإعلام حول تسوية مديونيات ماسبيرو وبنك الاستثمار القومي (88.3 مليار جنيه).", en: "State Information Service & National Media Authority disclosures on EGP 88.3B asset-for-debt settlement.", url: "https://www.sis.gov.eg/" },
-      { ar: "مضابط ومناقشات مجلس النواب المصري حول هيكلة وتمويل الهيئة الوطنية للإعلام.", en: "Egyptian House of Representatives — Culture & Media Committee financing discussions.", url: "https://www.parliament.gov.eg/" },
-      { ar: "منصة «المنصة» — تغطيات الصحافة الاقتصادية المستقلة حول تسوية ديون وأصول ماسبيرو.", en: "Al-Manassa — Independent economic reporting on Maspero debt settlement and transferred public real estate.", url: "https://almanassa.com/" }
+      { ar: "بيانات الهيئة العامة للاستعلامات والهيئة الوطنية للإعلام حول تسوية مديونيات ماسبيرو وبنك الاستثمار القومي (88.3 مليار جنيه).", en: "State Information Service & National Media Authority disclosures on EGP 88.3B asset-for-debt settlement.", url: "" },
+      { ar: "مضابط ومناقشات مجلس النواب المصري حول هيكلة وتمويل الهيئة الوطنية للإعلام.", en: "Egyptian House of Representatives — Culture & Media Committee financing discussions.", url: "" },
+      { ar: "منصة «المنصة» — تغطيات الصحافة الاقتصادية المستقلة حول تسوية ديون وأصول ماسبيرو.", en: "Al-Manassa — Independent economic reporting on Maspero debt settlement and transferred public real estate.", url: "" }
     ]
   },
   {
@@ -325,7 +325,7 @@ const BASE_STORIES = [
     methodEn: "Based on Fairwork Egypt research reports by Oxford University and AUC's A2K4D (2023–2024), published platform terms of service, and Egyptian labor law statutes.",
     sources: [
       { ar: "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2022–2023).", en: "Fairwork Egypt Ratings Report — University of Oxford & AUC A2K4D (2023–2024).", url: "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/" },
-      { ar: "أرشيف «منشورات قانونية» — نصوص قانون العمل المصري وقانون التأمينات الاجتماعية.", en: "Manshurat Legal Archive — Egyptian Labor Law & Social Insurance statutes.", url: "https://manshurat.org/" },
+      { ar: "أرشيف «منشورات قانونية» — نصوص قانون العمل المصري وقانون التأمينات الاجتماعية.", en: "Manshurat Legal Archive — Egyptian Labor Law & Social Insurance statutes.", url: "" },
       { ar: "منظمة العمل الدولية (ILO) — بوابة الاقتصاد غير المنظم وعمل المنصات الرقمية.", en: "International Labour Organization (ILO) — Informal Economy & Digital Platforms Portal.", url: "https://www.ilo.org/topics/informal-economy" }
     ]
   },
@@ -364,7 +364,7 @@ const BASE_STORIES = [
     methodAr: "تتبعنا قوائم أسعار التذاكر المعلنة لدرجات الاستاد وباقات الاشتراكات الرياضية المشفرة، ورصد شهادات منشورة ومقارنة تطور أسعار التذاكر.",
     methodEn: "We tracked published stadium ticket tiers and pay-TV sports subscription packages.",
     sources: [
-      { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing.", url: "https://www.tazkarti.com/" },
+      { ar: "منصة حجز التذاكر الرسمية «تذكرتي» — فئات وأسعار تذاكر الدرجة الثالثة.", en: "Tazkarti official ticketing platform — published third-tier ticket pricing.", url: "" },
       { ar: "أرشيف Wikimedia Commons — ستاد القاهرة الدولي (تصوير Realman208 · CC BY-SA 3.0).", en: "Wikimedia Commons — Cairo International Stadium (Realman208 · CC BY-SA 3.0).", url: "https://commons.wikimedia.org/wiki/Cairo_International_Stadium" }
     ]
   },
@@ -404,7 +404,7 @@ const BASE_STORIES = [
     methodEn: "We compared 4 documented neighborhood buying clubs and community-supported agriculture (CSA) initiatives linking small farmers directly to households, examining middleman markups and logistics.",
     sources: [
       { ar: "تقرير منظمة الأغذية والزراعة (FAO) حول سلاسل الإمداد الغذائي القصيرة والتعاونيات الزراعية.", en: "FAO — Short Food Supply Chains and Agricultural Cooperatives.", url: "https://www.fao.org/family-farming/themes/short-food-supply-chains/en/" },
-      { ar: "التحالف التعاوني الدولي (ICA) — نماذج التعاونيات الاستهلاكية والزراعية.", en: "International Cooperative Alliance (ICA) — Consumer & Agricultural Cooperative Models.", url: "https://ica.coop/" }
+      { ar: "التحالف التعاوني الدولي (ICA) — نماذج التعاونيات الاستهلاكية والزراعية.", en: "International Cooperative Alliance (ICA) — Consumer & Agricultural Cooperative Models.", url: "https://ica.coop/en/cooperatives/cooperative-identity" }
     ]
   },
   {
@@ -445,7 +445,7 @@ const BASE_STORIES = [
     methodEn: "Grounded in the World Bank's Cairo Traffic Congestion Study (GDP cost, corridor speeds, time and health breakdown).",
     sources: [
       { ar: "البنك الدولي — دراسة الازدحام المروري في القاهرة الكبرى (Cairo Traffic Congestion Study).", en: "World Bank — Cairo Traffic Congestion Study (Executive Note).", url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note" },
-      { ar: "معهد سياسات النقل والتنمية (ITDP) — دليل النقل الجماعي السريع ومسارات BRT.", en: "Institute for Transportation & Development Policy (ITDP) — Rapid Transit & BRT Guide.", url: "https://itdp.org/" }
+      { ar: "معهد سياسات النقل والتنمية (ITDP) — دليل النقل الجماعي السريع ومسارات BRT.", en: "Institute for Transportation & Development Policy (ITDP) — Rapid Transit & BRT Guide.", url: "https://itdp.org/library/standards-and-guides/the-bus-rapid-transit-standard/" }
     ]
   },
   {
@@ -484,7 +484,7 @@ const BASE_STORIES = [
     methodAr: "قراءة نقدية لخطاب إعلانات العقارات الرمضانية.",
     methodEn: "A critical reading of the language of Ramadan real-estate advertising.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
     ]
   },
   {
@@ -570,7 +570,7 @@ const BASE_STORIES = [
     methodEn: "Review of City of Vienna social housing data (Wiener Wohnen), Barcelona's 2024–2028 short-term rental phase-out decree, and comparative urban rent pressures in Cairo.",
     sources: [
       { ar: "بلدية فيينا (City of Vienna) — منظومة الإسكان الاجتماعي والتعاوني غير الهادف للربح.", en: "City of Vienna — Social & Limited-Profit Housing Policy.", url: "https://www.wien.gv.at/english/housing/" },
-      { ar: "مجلس مدينة برشلونة — خطة إعادة 10,000 شقة سياحية للسكن الدائم بحلول 2028.", en: "Barcelona City Council — Plan to Phase Out Tourist Apartment Licenses by 2028.", url: "https://ajuntament.barcelona.cat/en/" }
+      { ar: "مجلس مدينة برشلونة — خطة إعادة 10,000 شقة سياحية للسكن الدائم بحلول 2028.", en: "Barcelona City Council — Plan to Phase Out Tourist Apartment Licenses by 2028.", url: "https://www.habitatge.barcelona/en/strategy/right-to-housing-plan" }
     ]
   }
 ];
@@ -586,10 +586,10 @@ const NUMBERS_DATA = {
     noteEn: "National food spending averages 40.2%; combined food & housing consume ~72% for the lowest-spending 10%, while food alone drops to 31.6% for the highest-spending bracket.",
     sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
     sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
-    sourceUrl: "https://www.capmas.gov.eg/",
-    secondaryUrl: "https://amwalalghad.com/2026/12/22/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9-%D8%A7%D9%84%D8%A3%D9%82%D9%84-%D8%A5%D9%86%D9%81%D8%A7%D9%82%D9%8B%D8%A7-%D8%AA%D8%AE%D8%B5%D8%B5-49/",
-    secondaryLabelAr: "تغطية «أموال الغد» لأرقام بحث 2023/2024",
-    secondaryLabelEn: "Amwal Al Ghad coverage of HIECS 2023/2024",
+    sourceUrl: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
+    secondaryUrl: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
+    secondaryLabelAr: "نشرة بحوث الدخل والإنفاق والاستهلاك — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)",
+    secondaryLabelEn: "CAPMAS Household Income, Expenditure & Consumption Survey (HIECS 2023/2024)",
     bars: [
       { labelAr: "حصة الغذاء لدى الشريحة الأقل إنفاقًا (أدنى 10%)", labelEn: "Food share, lowest-spending 10%", val: "49.8%", pct: 49.8, cls: "red" },
       { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 40.2, cls: "ink" },
@@ -604,9 +604,9 @@ const NUMBERS_DATA = {
     titleEn: "Maspero (NMA) settlement paid in public assets, after EGP 51.4B of interest and penalties was waived",
     noteAr: "تمت تسوية مديونيات الهيئة الوطنية للإعلام لبنك الاستثمار القومي عبر نقل ملكية أراضٍ ومبانٍ غير مستغلة وأراضٍ من أملاك الدولة.",
     noteEn: "NMA/ERTU liabilities to the National Investment Bank were cleared by transferring unused land and buildings plus state land.",
-    sourceAr: "المصدر: تفاصيل تسوية الهيئة الوطنية للإعلام وبنك الاستثمار القومي كما نشرتها «الشروق» (27 أغسطس 2026)",
+    sourceAr: "المصدر: إعلان الهيئة الوطنية للإعلام (ماسبيرو — أغسطس 2026) وبروتوكول التسوية مع بنك الاستثمار القومي",
     sourceEn: "Source: National Media Authority (NMA) & National Investment Bank debt settlement disclosures",
-    sourceUrl: "https://www.shorouknews.com/news/view.aspx?cdate=27082026&id=a621adce-2f53-401c-93e6-1e524ceee0f8",
+    sourceUrl: "https://www.maspero.eg/radio/2026/08/26/983760/%D9%85%D8%A7%D8%B3%D8%A8%D9%8A%D8%B1%D9%88-%D9%8A%D8%B7%D9%88%D9%8A-%D8%B5%D9%81%D8%AD%D8%A9-%D9%85%D8%AF%D9%8A%D9%88%D9%86%D9%8A%D8%A7%D8%AA%D9%87-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%AF%D8%B1%D9%87-%D8%A8-88.3-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87",
     bars: [
       { labelAr: "حصة الأصول والمباني المنقولة في تسوية الدين", labelEn: "Debt settled via public real-estate asset swap", val: "100%", pct: 100, cls: "red" }
     ]

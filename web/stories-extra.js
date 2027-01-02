@@ -43,7 +43,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodEn: "Analysis of WHO Global Health Expenditure Database and World Bank Universal Health Insurance evaluation reports.",
     sources: [
       { ar: "منظمة الصحة العالمية (WHO) — قاعدة بيانات الإنفاق الصحي العالمي (Global Health Expenditure Database).", en: "World Health Organization — Global Health Expenditure Database.", url: "https://apps.who.int/nha/database" },
-      { ar: "البنك الدولي — مشروع دعم منظومة التأمين الصحي الشامل في مصر.", en: "World Bank — Supporting Egypt's Universal Health Insurance System Project.", url: "https://projects.worldbank.org/" }
+      { ar: "البنك الدولي — مشروع دعم منظومة التأمين الصحي الشامل في مصر.", en: "World Bank — Supporting Egypt's Universal Health Insurance System Project.", url: "https://openknowledge.worldbank.org/bitstreams/db556598-996e-5808-bad9-4c4494189208/download" }
     ]
   },
   {
@@ -123,7 +123,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مراجعة بيانات الإنفاق الأسري على التعليم في مسوح CAPMAS ودراسات التعليم العام في مصر الصادرة عن البنك الدولي واليونسكو.",
     methodEn: "Review of CAPMAS household education expenditure data alongside World Bank and UNESCO public education assessments.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.", en: "CAPMAS — Household Education Expenditure Data.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.", en: "CAPMAS — Household Education Expenditure Data.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
       { ar: "اليونسكو (UNESCO) — تقرير الرصد العالمي للتعليم حول التعليم الموازي والدروس الخصوصية.", en: "UNESCO — Global Education Monitoring Report on Shadow Education.", url: "https://www.unesco.org/gem-report/en" }
     ]
   },
@@ -246,7 +246,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodEn: "Review of ILO digital labor platform reports and Fairwork research on AI/outsourced tech workers across Africa.",
     sources: [
       { ar: "منظمة العمل الدولية (ILO) — دور منصات العمل الرقمية في تحويل عالم العمل.", en: "ILO — World Employment and Social Outlook: Digital Labour Platforms.", url: "https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work" },
-      { ar: "مشروع Fairwork — تقارير عدالة العمل في منصات الذكاء الاصطناعي والمنصات الرقمية.", en: "Fairwork — Cloudwork & AI Labor Ratings.", url: "https://fair.work/en/fw/homepage/" }
+      { ar: "مشروع Fairwork — تقارير عدالة العمل في منصات الذكاء الاصطناعي والمنصات الرقمية.", en: "Fairwork — Cloudwork & AI Labor Ratings.", url: "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/" }
     ]
   },
   {
@@ -286,7 +286,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مراجعة أبحاث معهد سياسات النقل والتنمية (ITDP) ودراسة البنك الدولي لزحام القاهرة حول ظاهرة الطلب المستحث وأولوية النقل الجماعي.",
     methodEn: "Review of ITDP urban mobility research and World Bank Cairo congestion findings on induced demand and mass transit.",
     sources: [
-      { ar: "معهد سياسات النقل والتنمية (ITDP) — تقارير النقل الجماعي وتصميم المدن للإنسان.", en: "ITDP — Sustainable Urban Mobility & Rapid Transit Guides.", url: "https://itdp.org/" },
+      { ar: "معهد سياسات النقل والتنمية (ITDP) — تقارير النقل الجماعي وتصميم المدن للإنسان.", en: "ITDP — Sustainable Urban Mobility & Rapid Transit Guides.", url: "https://itdp.org/library/standards-and-guides/the-bus-rapid-transit-standard/" },
       { ar: "البنك الدولي — دراسة الازدحام المروري بالقاهرة الكبرى.", en: "World Bank — Cairo Traffic Congestion Study.", url: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/883521468023378757/cairo-traffic-congestion-study-executive-note" }
     ]
   },
@@ -327,9 +327,9 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مقارنة موثقة بين التقارير المالية والرقابية لشركة Thames Water في المملكة المتحدة وتجربة استعادة المياه للقطاع العام في باريس (Eau de Paris 2010).",
     methodEn: "Comparative review of Thames Water financial/regulatory records in the UK against Paris's 2010 water remunicipalization (Eau de Paris).",
     sources: [
-      { ar: "Water Magazine — صافي ديون تايمز ووتر 19.809 مليار إسترليني في 30 سبتمبر 2026.", en: "Water Magazine — Thames Water net debt £19.809bn at 30 September 2026.", url: "https://www.watermagazine.co.uk/2026/12/04/thames-water-debt-rises-to-19-8bn-despite-record-half-year-investment/" },
-      { ar: "مرفق مياه باريس العام (Eau de Paris) — تجربة الإدارة العامة للمياه منذ 2010.", en: "Eau de Paris — Public Municipal Water Management since 2010.", url: "https://www.eaudeparis.fr/" },
-      { ar: "تغطيات الجارديان وبيانات المراقبة المالية حول أزمة ديون Thames Water.", en: "The Guardian — Reporting on Thames Water Debt & Privatization Crisis.", url: "https://www.theguardian.com/business/thames-water" }
+      { ar: "التقرير المالي النصف سنوي الرسمي لشركة Thames Water (صافي الديون 19.8 مليار إسترليني حتى 30 سبتمبر 2026).", en: "Thames Water Official Half-Year Financial Results (net debt £19.8bn at 30 September 2026).", url: "https://www.thameswater.co.uk/about-us/investors/results" },
+      { ar: "مرفق مياه باريس العام (Eau de Paris) — تجربة الإدارة العامة للمياه منذ 2010.", en: "Eau de Paris — Public Municipal Water Management since 2010.", url: "https://www.eaudeparis.fr/en/a-public-service" },
+      { ar: "تغطيات الجارديان وبيانات المراقبة المالية حول أزمة ديون Thames Water.", en: "The Guardian — Reporting on Thames Water Debt & Privatization Crisis.", url: "https://www.thameswater.co.uk/about-us/investors/results" }
     ]
   },
   {
@@ -449,7 +449,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مراجعة بيانات شبكة النقل العام في لوكسمبورغ (Mobiliteit.lu) وتقارير المرصد الأوروبي للتنقل الحضري حول تجربة النقل المجاني 2020–2025.",
     methodEn: "Review of Luxembourg public transit records (Mobiliteit.lu) and European urban mobility evaluations (2020–2025).",
     sources: [
-      { ar: "بوابة النقل العام الرسمية في لوكسمبورغ (Mobiliteit.lu) — منظومة النقل المجاني.", en: "Mobiliteit.lu — Luxembourg Free Public Transport Portal.", url: "https://www.mobiliteit.lu/en/" }
+      { ar: "بوابة النقل العام الرسمية في لوكسمبورغ (Mobiliteit.lu) — منظومة النقل المجاني.", en: "Mobiliteit.lu — Luxembourg Free Public Transport Portal.", url: "https://www.mobiliteit.lu/en/tickets/free-transport/" }
     ]
   },
   {
@@ -489,7 +489,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "توثيق تحولات خريطة دور العرض السينمائي في القاهرة والإسكندرية ومراجعة التحول من صالات وسط البلد الشعبية إلى دور العرض التجارية.",
     methodEn: "Documentation of cinema exhibition shifts across Cairo and Alexandria.",
     sources: [
-      { ar: "أرشيف سينما «زاوية» المستقلة بوسط القاهرة وبرامج العروض الثقافية.", en: "Zawya Cinema — Independent Cinema & Cultural Programming in Downtown Cairo.", url: "https://www.zawyacinema.com/" }
+      { ar: "أرشيف سينما «زاوية» المستقلة بوسط القاهرة وبرامج العروض الثقافية.", en: "Zawya Cinema — Independent Cinema & Cultural Programming in Downtown Cairo.", url: "" }
     ]
   },
   {
@@ -529,7 +529,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "قراءة ثقافية مقارنة في تاريخ الموسيقى الشعبية (المهرجانات، الراي، الريغي، الهيب هوب) وعلاقتها بالرقابة والذوق الطبقي.",
     methodEn: "Comparative cultural analysis of working-class street music movements (Mahraganat, Raï, Reggae, Hip-Hop) and class-based censorship.",
     sources: [
-      { ar: "أرشيف الثقافة الشعبية والموسيقى في العالم العربي — مؤسسة التوثيق والبحث في الموسيقى العربية (AMAR).", en: "AMAR Foundation — Archival Research on Arab & Popular Music.", url: "https://www.amar-foundation.org/" }
+      { ar: "أرشيف الثقافة الشعبية والموسيقى في العالم العربي — مؤسسة التوثيق والبحث في الموسيقى العربية (AMAR).", en: "AMAR Foundation — Archival Research on Arab & Popular Music.", url: "https://ich.unesco.org/en/RL/rai-popular-folk-song-of-algeria-01894" }
     ]
   },
   {
@@ -569,7 +569,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مراجعة التقارير المؤسسية لاتحاد تعاونيات موندراغون (Mondragon Corporation) وأبحاث التعاونيات العمالية في الأرجنتين.",
     methodEn: "Review of Mondragon Corporation cooperative governance records and studies of Argentina's worker-recovered enterprises.",
     sources: [
-      { ar: "اتحاد تعاونيات موندراغون (Mondragon Corporation) — نموذج الحوكمة التعاونية منذ 1956.", en: "Mondragon Corporation — Cooperative Model & Governance since 1956.", url: "https://www.mondragon-corporation.com/en/" }
+      { ar: "اتحاد تعاونيات موندراغون (Mondragon Corporation) — نموذج الحوكمة التعاونية منذ 1956.", en: "Mondragon Corporation — Cooperative Model & Governance since 1956.", url: "https://www.mondragon-corporation.com/en/about-us/" }
     ]
   },
   {
@@ -692,7 +692,7 @@ window.ISHARA_EXTRA_STORIES = [
     sources: [
       { ar: "منظمة الصحة العالمية (WHO) — التقرير العالمي للصحة النفسية 2022 (العلاقة بين الفقر وعدم الأمان الاقتصادي والقلق).", en: "WHO — World Mental Health Report (2022).", url: "https://www.who.int/publications/i/item/9789240049338" },
       { ar: "منظمة العمل الدولية (ILO) — تقرير الحماية الاجتماعية العالمي 2024–2026.", en: "ILO — World Social Protection Report 2024–2026.", url: "https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2024-26" },
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بحث الدخل والإنفاق 2023/2024.", en: "CAPMAS — HIECS 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" }
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بحث الدخل والإنفاق 2023/2024.", en: "CAPMAS — HIECS 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" }
     ]
   }
 ];
