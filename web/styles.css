@@ -2475,12 +2475,17 @@ html[lang="en"] .v31-article-hero h1 {
   font-size: clamp(2.1rem, 4.4vw, 3.65rem);
 }
 html[lang="en"] .v27-tile h3,
+html[lang="en"] .v27-tile-body h3,
 html[lang="en"] .v31-chapter-h2,
 html[lang="en"] .v27-mural-copy h3 {
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-en) !important;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.24;
+}
+html[lang="en"] .v27-footer .v27-wm-sep,
+html[lang="en"] .v27-footer .v27-wm-en {
+  display: none;
 }
 html[lang="en"] .v36-quote-text,
 html[lang="en"] .v47-inline-quote,

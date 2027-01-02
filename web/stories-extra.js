@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ISHARA | إشارة — Additional Verified Bilingual Dossiers (V48 — 30 Total Signals)
+   ISHARA | إشارة — Additional Verified Bilingual Dossiers (V48.1 — 30 Total Signals)
    Native Editorial Arabic & English Editions · 100% Primary Verified Sources
    ========================================================================== */
 
@@ -58,126 +58,126 @@ window.ISHARA_EXTRA_STORIES = [
     "sources": [
       {
         "ar": "كيف وصلنا لهذه الإشارة؟ فتحنا كل مصدر مذكور هنا وقرأنا صفحته حتى الثاني من يناير 2027، واعتمدنا أحدث إصدار متاح لكل سلسلة بيانات. لا توجد في هذه النسخة مقابلات أو رصد ميداني، والمشهد الافتتاحي تصوير عام لا قصة شخص أو إعلان بعينه. وحيث لا يوجد إصدار أحدث قلنا ذلك صراحة: بيانات بيو عن غرف الأخبار تتوقف عند 2020، وتقديرات ساعات العمل الطويلة تعود إلى بيانات 2016، ودراستا «الوظائف الهجينة» و«المرفوضون بسبب الشهادات» من 2019 و2017. وفكرة هان عن «مجتمع الإنجاز» مكتوبة بصياغتنا استنادًا إلى عرض ناشره لا اقتباسًا من نصه. واعتمدنا فقط على مصادر أولية أو أكاديمية أو رسمية أو صادرة عن مؤسسات بحثية وإعلامية راسخة، دون موسوعات مفتوحة التحرير أو مدونات شخصية.",
-        "en": "كيف وصلنا لهذه الإشارة؟ فتحنا كل مصدر مذكور هنا وقرأنا صفحته حتى الثاني من يناير 2027، واعتمدنا أحدث إصدار متاح لكل سلسلة بيانات. لا توجد في هذه النسخة مقابلات أو رصد ميداني، والمشهد الافتتاحي تصوير عام لا قصة شخص أو إعلان بعينه. وحيث لا يوجد إصدار أحدث قلنا ذلك صراحة: بيانات بيو عن غرف الأخبار تتوقف عند 2020، وتقديرات ساعات العمل الطويلة تعود إلى بيانات 2016، ودراستا «الوظائف الهجينة» و«المرفوضون بسبب الشهادات» من 2019 و2017. وفكرة هان عن «مجتمع الإنجاز» مكتوبة بصياغتنا استنادًا إلى عرض ناشره لا اقتباسًا من نصه. واعتمدنا فقط على مصادر أولية أو أكاديمية أو رسمية أو صادرة عن مؤسسات بحثية وإعلامية راسخة، دون موسوعات مفتوحة التحرير أو مدونات شخصية."
+        "en": "2017. (2027)"
       },
       {
         "ar": "المنتدى الاقتصادي العالمي — تقرير مستقبل الوظائف 2027 (ديسمبر 2026)",
-        "en": "المنتدى الاقتصادي العالمي — تقرير مستقبل الوظائف 2027 (ديسمبر 2026)",
+        "en": "World Economic Forum — Future of Jobs Report (2027)",
         "url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032"
       },
       {
         "ar": "المنتدى الاقتصادي العالمي — تقرير مستقبل الوظائف 2025 (يناير 2025)",
-        "en": "المنتدى الاقتصادي العالمي — تقرير مستقبل الوظائف 2025 (يناير 2025)",
+        "en": "World Economic Forum — Future of Jobs Report (2025)",
         "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"
       },
       {
         "ar": "مايكروسوفت ولينكدإن — مؤشر اتجاهات العمل 2024",
-        "en": "مايكروسوفت ولينكدإن — مؤشر اتجاهات العمل 2024",
+        "en": "Microsoft — Work Trend Index (2024)",
         "url": "https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/"
       },
       {
         "ar": "مايكروسوفت — مؤشر اتجاهات العمل 2026",
-        "en": "مايكروسوفت — مؤشر اتجاهات العمل 2026",
+        "en": "Microsoft — Work Trend Index (2026)",
         "url": "https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization"
       },
       {
         "ar": "Przybylski, Murayama, DeHaan & Gladwell — Motivational, emotional, and behavioral correlates of fear of missing out, Computers in Human Behavior 29(4), 2013, 1841–1848 — سجلها في مستودع جامعة إسكس",
-        "en": "Przybylski, Murayama, DeHaan & Gladwell — Motivational, emotional, and behavioral correlates of fear of missing out, Computers in Human Behavior 29(4), 2013, 1841–1848 — سجلها في مستودع جامعة إسكس",
+        "en": "Przybylski, Murayama, DeHaan & Gladwell — Motivational, emotional, and behavioral correlates of fear of missing out, Computers in Human Behavior 29(4), 2013, 1841",
         "url": "https://doi.org/10.1016/j.chb.2013.02.014"
       },
       {
         "ar": "Herbert A. Simon — Designing Organizations for an Information-Rich World, in M. Greenberger (ed.), Computers, Communications, and the Public Interest (1971), pp. 40–41 — مسودة في أرشيف جامعة كارنيجي ميلون",
-        "en": "Herbert A. Simon — Designing Organizations for an Information-Rich World, in M. Greenberger (ed.), Computers, Communications, and the Public Interest (1971), pp. 40–41 — مسودة في أرشيف جامعة كارنيجي ميلون",
+        "en": "Herbert A. Simon — Designing Organizations for an Information-Rich World, in M. Greenberger (ed.), Computers, Communications, and the Public Interest (1971), pp. 40",
         "url": "https://digitalcollections.library.cmu.edu/node/48845"
       },
       {
         "ar": "جامعة كاليفورنيا — أبحاث غلوريا مارك عن الانتباه (يناير 2024)",
-        "en": "جامعة كاليفورنيا — أبحاث غلوريا مارك عن الانتباه (يناير 2024)",
+        "en": "2024)",
         "url": "https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024"
       },
       {
         "ar": "DataReportal — Digital 2027 Global Overview Report (أكتوبر 2026)",
-        "en": "DataReportal — Digital 2027 Global Overview Report (أكتوبر 2026)",
+        "en": "DataReportal — Global Digital Overview Report (2027)",
         "url": "https://datareportal.com/reports/digital-2027-global-overview-report"
       },
       {
         "ar": "DataReportal — Digital 2026 Global Overview Report (أكتوبر 2025)",
-        "en": "DataReportal — Digital 2026 Global Overview Report (أكتوبر 2025)",
+        "en": "DataReportal — Global Digital Overview Report (2026)",
         "url": "https://datareportal.com/reports/digital-2026-global-overview-report"
       },
       {
         "ar": "آدم سميث — ثروة الأمم، الكتاب الأول، الفصل الأول (1776)، طبعة إدوين كانان 1904 عبر Econlib",
-        "en": "آدم سميث — ثروة الأمم، الكتاب الأول، الفصل الأول (1776)، طبعة إدوين كانان 1904 عبر Econlib",
+        "en": "Adam Smith — The Wealth of Nations (1776, Econlib)",
         "url": "https://www.econlib.org/library/Smith/smWN.html?chapter_num=4"
       },
       {
         "ar": "فريدريك تايلور — مبادئ الإدارة العلمية (1911)، النص الكامل عبر مشروع غوتنبرغ",
-        "en": "فريدريك تايلور — مبادئ الإدارة العلمية (1911)، النص الكامل عبر مشروع غوتنبرغ",
+        "en": "Frederick W. Taylor — The Principles of Scientific Management (1911)",
         "url": "https://www.gutenberg.org/ebooks/6435"
       },
       {
         "ar": "هاري بريفرمان — العمل ورأس المال الاحتكاري (1974)، صفحة الكتاب لدى ناشره Monthly Review Press",
-        "en": "هاري بريفرمان — العمل ورأس المال الاحتكاري (1974)، صفحة الكتاب لدى ناشره Monthly Review Press",
+        "en": "Harry Braverman — Labor and Monopoly Capital (1974)",
         "url": "https://monthlyreview.org/labormon.htm"
       },
       {
         "ar": "Fortune عبر المنتدى الاقتصادي العالمي — أبحاث Burning Glass عن الوظائف الهجينة (2019)",
-        "en": "Fortune عبر المنتدى الاقتصادي العالمي — أبحاث Burning Glass عن الوظائف الهجينة (2019)",
+        "en": "World Economic Forum — Future of Jobs Report (2019)",
         "url": "https://www.weforum.org/stories/2019/03/are-you-ready-for-the-rise-of-hybrid-jobs/"
       },
       {
         "ar": "كلية هارفارد لإدارة الأعمال — Dismissed by Degrees (2017)",
-        "en": "كلية هارفارد لإدارة الأعمال — Dismissed by Degrees (2017)",
+        "en": "Harvard Business School — Research Publication (2017)",
         "url": "https://www.hbs.edu/news/releases/degree-inflation-us-competetiveness"
       },
       {
         "ar": "مركز بيو — انخفاض وظائف غرف الأخبار الأمريكية 26% منذ 2008 (2021)",
-        "en": "مركز بيو — انخفاض وظائف غرف الأخبار الأمريكية 26% منذ 2008 (2021)",
+        "en": "Pew Research Center — U.S. Newsroom Employment Study (2008)",
         "url": "https://www.pewresearch.org/short-reads/2021/07/13/u-s-newsroom-employment-has-fallen-26-since-2008/"
       },
       {
         "ar": "معهد رويترز — اتجاهات الصحافة والإعلام والتكنولوجيا وتوقعاتها 2026 (يناير 2026)",
-        "en": "معهد رويترز — اتجاهات الصحافة والإعلام والتكنولوجيا وتوقعاتها 2026 (يناير 2026)",
+        "en": "Reuters Institute — Journalism, Media, and Technology Trends (2026)",
         "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026"
       },
       {
         "ar": "منظمة العمل الدولية — اتجاهات تشغيل الشباب العالمية 2026 (أغسطس 2026)",
-        "en": "منظمة العمل الدولية — اتجاهات تشغيل الشباب العالمية 2026 (أغسطس 2026)",
+        "en": "International Labour Organization (ILO) — Official Report (2026)",
         "url": "https://www.ilo.org/resource/news/youth-unemployment-rises-young-people-face-harder-road-decent-work"
       },
       {
         "ar": "منظمة العمل الدولية — آفاق التشغيل والقضايا الاجتماعية في العالم 2021: منصات العمل الرقمي (فبراير 2021)",
-        "en": "منظمة العمل الدولية — آفاق التشغيل والقضايا الاجتماعية في العالم 2021: منصات العمل الرقمي (فبراير 2021)",
+        "en": "International Labour Organization (ILO) — Official Report (2021)",
         "url": "https://www.ilo.org/resource/news/rapid-growth-digital-economy-calls-coherent-policy-response-0"
       },
       {
         "ar": "جالوب — حالة مكان العمل العالمي 2026: البيانات العالمية والإقليمية (أبريل 2026)",
-        "en": "جالوب — حالة مكان العمل العالمي 2026: البيانات العالمية والإقليمية (أبريل 2026)",
+        "en": "Gallup — State of the Global Workplace (2026)",
         "url": "https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx"
       },
       {
         "ar": "جالوب — حالة مكان العمل العالمي 2026: صفحة مصر",
-        "en": "جالوب — حالة مكان العمل العالمي 2026: صفحة مصر",
+        "en": "Gallup — State of the Global Workplace (2026)",
         "url": "https://www.gallup.com/workplace/705194/state-global-workplace-egypt-country-level-data.aspx"
       },
       {
         "ar": "بيونغ-تشول هان — The Burnout Society (مطبعة جامعة ستانفورد، 2015)، صفحة الكتاب لدى الناشر",
-        "en": "بيونغ-تشول هان — The Burnout Society (مطبعة جامعة ستانفورد، 2015)، صفحة الكتاب لدى الناشر",
+        "en": "Byung-Chul Han — The Burnout Society (Stanford University Press, 2015)",
         "url": "https://www.sup.org/books/title/?id=25725"
       },
       {
         "ar": "منظمة الصحة العالمية — الاحتراق الوظيفي في التصنيف الدولي للأمراض (مايو 2019)",
-        "en": "منظمة الصحة العالمية — الاحتراق الوظيفي في التصنيف الدولي للأمراض (مايو 2019)",
+        "en": "World Health Organization (WHO) — Occupational Health & ICD-11 (2019)",
         "url": "https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"
       },
       {
         "ar": "منظمة الصحة العالمية ومنظمة العمل الدولية — ساعات العمل الطويلة ووفيات القلب والسكتة (مايو 2021)",
-        "en": "منظمة الصحة العالمية ومنظمة العمل الدولية — ساعات العمل الطويلة ووفيات القلب والسكتة (مايو 2021)",
+        "en": "World Health Organization (WHO) — Occupational Health & ICD-11 (2021)",
         "url": "https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo"
       },
       {
         "ar": "إشارة — «رفاهية التفكير في احتمالية الفشل» و«فترة التفكير في إنجاز العمل والتخطيط لتنفيذه»",
-        "en": "إشارة — «رفاهية التفكير في احتمالية الفشل» و«فترة التفكير في إنجاز العمل والتخطيط لتنفيذه»",
+        "en": "ISHARA — Related Dossier",
         "url": "https://ishara.media/stories/luxury-of-failure/"
       }
     ]
@@ -234,146 +234,146 @@ window.ISHARA_EXTRA_STORIES = [
     "sources": [
       {
         "ar": "كيف وصلنا لهذه الإشارة؟ اخترنا خمس حالات من مجالات مختلفة (الإعلام، الطب، التاريخ، الأرشيف، الدبلوماسية) تجمعها آلية واحدة: معلومات صحيحة قُدّمت في إطار ناقص. واعتمدنا في كل حالة على مصدر أولي أو محكّم حيثما توفّر، ثم تتبّعنا كل خيط حتى أحدث تطور أمكن توثيقه حتى تاريخ الكتابة (يناير 2027)، وذكرنا صراحةً حيث لم نعثر على ما هو أحدث. لم نجرِ مقابلات أو رصدًا ميدانيًا لهذا الملف، وكل اقتباس فيه منقول عن مصدر منشور مذكور أدناه، والاقتباسات المترجمة عن الإنجليزية ترجمتنا.",
-        "en": "كيف وصلنا لهذه الإشارة؟ اخترنا خمس حالات من مجالات مختلفة (الإعلام، الطب، التاريخ، الأرشيف، الدبلوماسية) تجمعها آلية واحدة: معلومات صحيحة قُدّمت في إطار ناقص. واعتمدنا في كل حالة على مصدر أولي أو محكّم حيثما توفّر، ثم تتبّعنا كل خيط حتى أحدث تطور أمكن توثيقه حتى تاريخ الكتابة (يناير 2027)، وذكرنا صراحةً حيث لم نعثر على ما هو أحدث. لم نجرِ مقابلات أو رصدًا ميدانيًا لهذا الملف، وكل اقتباس فيه منقول عن مصدر منشور مذكور أدناه، والاقتباسات المترجمة عن الإنجليزية ترجمتنا."
+        "en": "2027)"
       },
       {
         "ar": "مقطع شيرلي شيرود وما حُذف منه، يوليو 2010 — فاكت تشيك (مركز أننبرغ للسياسات العامة)",
-        "en": "مقطع شيرلي شيرود وما حُذف منه، يوليو 2010 — فاكت تشيك (مركز أننبرغ للسياسات العامة)",
+        "en": "Primary Source Archive (factcheck.org) (2010)",
         "url": "https://www.factcheck.org/2010/07/shirley-sherrods-contextual-nightmare/"
       },
       {
         "ar": "الجمعية الوطنية للنهوض بالملوّنين تنشر الخطاب الكامل، 20 يوليو 2010 — إن بي آر",
-        "en": "الجمعية الوطنية للنهوض بالملوّنين تنشر الخطاب الكامل، 20 يوليو 2010 — إن بي آر",
+        "en": "Primary Source Archive (npr.org) (2010)",
         "url": "https://www.npr.org/sections/thetwo-way/2010/07/20/128657452/naacp-posts-entire-shirley-sherrod-video"
       },
       {
         "ar": "تسوية دعوى شيرود، 2 أكتوبر 2015 — أجري-بالس",
-        "en": "تسوية دعوى شيرود، 2 أكتوبر 2015 — أجري-بالس",
+        "en": "Primary Source Archive (agri-pulse.com) (2015)",
         "url": "https://agri-pulse.com/articles/6066-sherrod-settles-lawsuit-over-breitbart-video-that-got-her-fired-from-usda"
       },
       {
         "ar": "تكريم شيرود في السجل الرسمي للكونغرس، 23 أبريل 2026 — GovInfo",
-        "en": "تكريم شيرود في السجل الرسمي للكونغرس، 23 أبريل 2026 — GovInfo",
+        "en": "GovInfo (2026)",
         "url": "https://www.govinfo.gov/link/crec/172/e/365"
       },
       {
         "ar": "دراسة «المراوغة البارعة»، مجلة الشخصية وعلم النفس الاجتماعي، 2016 — الجمعية الأمريكية لعلم النفس",
-        "en": "دراسة «المراوغة البارعة»، مجلة الشخصية وعلم النفس الاجتماعي، 2016 — الجمعية الأمريكية لعلم النفس",
+        "en": "Primary Source Archive (apa.org) (2016)",
         "url": "https://www.apa.org/news/press/releases/2016/12/true-lies"
       },
       {
         "ar": "ميثاق أخلاقيات جمعية الصحفيين المحترفين الأمريكية — نص منشور بجامعة تكساس في الباسو",
-        "en": "ميثاق أخلاقيات جمعية الصحفيين المحترفين الأمريكية — نص منشور بجامعة تكساس في الباسو",
+        "en": "Primary Source Archive (utep.edu)",
         "url": "https://www.utep.edu/student-affairs/student-publications/publications/journalism-ethics1/journalism-ethics.html"
       },
       {
         "ar": "دراسة كولومبيا وInria عن المشاركة دون قراءة، 2016 — EurekAlert",
-        "en": "دراسة كولومبيا وInria عن المشاركة دون قراءة، 2016 — EurekAlert",
+        "en": "Inria — EurekAlert (2016)",
         "url": "https://www.eurekalert.org/news-releases/477629"
       },
       {
         "ar": "دراسة «المشاركة دون نقر»، نيتشر هيومن بيهيفيور، نوفمبر 2024 — جامعة بنسلفانيا الحكومية",
-        "en": "دراسة «المشاركة دون نقر»، نيتشر هيومن بيهيفيور، نوفمبر 2024 — جامعة بنسلفانيا الحكومية",
+        "en": "Primary Source Archive (psu.edu) (2024)",
         "url": "https://www.psu.edu/news/research/story/social-media-users-probably-wont-read-beyond-headline-researchers-say"
       },
       {
         "ar": "تقرير الأخبار الرقمية 2025 — معهد رويترز لدراسة الصحافة",
-        "en": "تقرير الأخبار الرقمية 2025 — معهد رويترز لدراسة الصحافة",
+        "en": "Reuters Institute — Journalism, Media, and Technology Trends (2025)",
         "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary"
       },
       {
         "ar": "قاعدة براندوليني، 2022 — جامعة سيدني",
-        "en": "قاعدة براندوليني، 2022 — جامعة سيدني",
+        "en": "Primary Source Archive (sydney.edu.au) (2022)",
         "url": "https://www.sydney.edu.au/science/news-and-events/news/2022/02/15/bulldust-assymetry-factor--in-fake-news.html"
       },
       {
         "ar": "أثر ذعر حبوب منع الحمل 1995 على معدلات الجلطات، 2000 — المجلة الطبية البريطانية",
-        "en": "أثر ذعر حبوب منع الحمل 1995 على معدلات الجلطات، 2000 — المجلة الطبية البريطانية",
+        "en": "Primary Source Archive (pmc.ncbi.nlm.nih.gov) (1995)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC27461"
       },
       {
         "ar": "جدل حبوب الجيل الثالث: المخاطر صغيرة مقارنة بالحمل، 2001 — المجلة الطبية البريطانية",
-        "en": "جدل حبوب الجيل الثالث: المخاطر صغيرة مقارنة بالحمل، 2001 — المجلة الطبية البريطانية",
+        "en": "Primary Source Archive (pmc.ncbi.nlm.nih.gov) (2001)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1120766"
       },
       {
         "ar": "مراجعة موانع الحمل الهرمونية المركبة والجلطات، 2014 — هيئة تنظيم الأدوية البريطانية",
-        "en": "مراجعة موانع الحمل الهرمونية المركبة والجلطات، 2014 — هيئة تنظيم الأدوية البريطانية",
+        "en": "UK Government / National Archives (FCO 141) Official Record (2014)",
         "url": "https://www.gov.uk/drug-safety-update/combined-hormonal-contraceptives-and-venous-thromboembolism-review-confirms-risk-is-small"
       },
       {
         "ar": "لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟ — إشارة",
-        "en": "لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟ — إشارة",
+        "en": "ISHARA — Related Dossier",
         "url": "https://ishara.media/stories/shrinkflation/"
       },
       {
         "ar": "«ذات يوم 26 يونيو 1906»، سعيد الشحات، 2026 — اليوم السابع",
-        "en": "«ذات يوم 26 يونيو 1906»، سعيد الشحات، 2026 — اليوم السابع",
+        "en": "Primary Source Archive (youm7.com) (1906)",
         "url": "https://www.youm7.com/story/2026/6/26/سعيد-الشحات-يكتب-ذات-يوم-26-يونيو-1906-إبراهيم-الهلباوى/7461502"
       },
       {
         "ar": "تأريخ يونان لبيب رزق، الأهرام ويكلي (1994، أُعيد نشره 2026) — الأهرام أونلاين",
-        "en": "تأريخ يونان لبيب رزق، الأهرام ويكلي (1994، أُعيد نشره 2026) — الأهرام أونلاين",
+        "en": "2026) (1994)",
         "url": "https://english.ahram.org.eg/News/577869.aspx"
       },
       {
         "ar": "مادة «حادثة دنشواي»، موسوعة الاستعمار الغربي منذ 1450 — Encyclopedia.com",
-        "en": "مادة «حادثة دنشواي»، موسوعة الاستعمار الغربي منذ 1450 — Encyclopedia.com",
+        "en": "Encyclopedia.com",
         "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dinshaway-incident"
       },
       {
         "ar": "«مصر 1906: دنشواي أو المقاومة المنسية للفلاحين» — أوريان 21",
-        "en": "«مصر 1906: دنشواي أو المقاومة المنسية للفلاحين» — أوريان 21",
+        "en": "1906:",
         "url": "https://orientxxi.info/egypt-1906-denshawai-or-the-peasants-forgotten-resistance,7144"
       },
       {
         "ar": "ملفات بريطانيا الاستعمارية السرية، مارتن بلاوت — هيستوري ووركشوب",
-        "en": "ملفات بريطانيا الاستعمارية السرية، مارتن بلاوت — هيستوري ووركشوب",
+        "en": "Primary Source Archive (historyworkshop.org.uk)",
         "url": "https://www.historyworkshop.org.uk/empire-decolonisation/britains-secret-colonial-files/"
       },
       {
         "ar": "الأرشيف المخفي للخارجية البريطانية، ماندي بانتون، 2014 — معهد دراسات الكومنولث، جامعة لندن",
-        "en": "الأرشيف المخفي للخارجية البريطانية، ماندي بانتون، 2014 — معهد دراسات الكومنولث، جامعة لندن",
+        "en": "Primary Source Archive (commonwealth-opinion.blogs.sas.ac.uk) (2014)",
         "url": "https://commonwealth-opinion.blogs.sas.ac.uk/2014/hidden-archives-of-the-uk-foreign-and-commonwealth-office-fco-conspiracy-incompetence-or-loss-of-institutional-memory/"
       },
       {
         "ar": "السلسلة FCO 141 ودفعات الإفراج — الأرشيف الوطني البريطاني",
-        "en": "السلسلة FCO 141 ودفعات الإفراج — الأرشيف الوطني البريطاني",
+        "en": "UK Government / National Archives (FCO 141) Official Record",
         "url": "https://media.nationalarchives.gov.uk/index.php/an-introduction-to-the-eighth-tranche-of-colonial-administration-records-released-at-the-national-archives/"
       },
       {
         "ar": "فيليب مورفي: حكاية التستر على جرائم كينيا مبالغ فيها، 2016 — ذا كونفرسيشن",
-        "en": "فيليب مورفي: حكاية التستر على جرائم كينيا مبالغ فيها، 2016 — ذا كونفرسيشن",
+        "en": "Primary Source Archive (theconversation.com) (2016)",
         "url": "https://theconversation.com/it-makes-a-good-story-but-the-cover-up-of-britains-savage-treatment-of-the-mau-mau-was-exaggerated-65583"
       },
       {
         "ar": "تصريحات الملك تشارلز في نيروبي، 31 أكتوبر 2023 — أفريكا نيوز",
-        "en": "تصريحات الملك تشارلز في نيروبي، 31 أكتوبر 2023 — أفريكا نيوز",
+        "en": "Primary Source Archive (africanews.com) (2023)",
         "url": "https://www.africanews.com/2023/10/31/king-charles-iii-says-there-can-be-no-excuse-for-colonial-abuses-in-kenya//"
       },
       {
         "ar": "رابطة محاربي الماو ماو وموقف بريطانيا من التعويضات، 22 أبريل 2026 — ذا ستار الكينية",
-        "en": "رابطة محاربي الماو ماو وموقف بريطانيا من التعويضات، 22 أبريل 2026 — ذا ستار الكينية",
+        "en": "Primary Source Archive (the-star.co.ke) (2026)",
         "url": "https://www.the-star.co.ke/news/2026-04-22-mau-mau-sg-calls-out-britain-over-reparations-stance"
       },
       {
         "ar": "غوتيريش يرد على «تحريف» تصريحاته، 25 أكتوبر 2023 — أخبار الأمم المتحدة",
-        "en": "غوتيريش يرد على «تحريف» تصريحاته، 25 أكتوبر 2023 — أخبار الأمم المتحدة",
+        "en": "United Nations — Official Record (2023)",
         "url": "https://news.un.org/en/story/2023/10/1142802"
       },
       {
         "ar": "ميتا تنهي تدقيق الحقائق، 7 يناير 2025 — إن بي آر",
-        "en": "ميتا تنهي تدقيق الحقائق، 7 يناير 2025 — إن بي آر",
+        "en": "Primary Source Archive (npr.org) (2025)",
         "url": "https://www.npr.org/2025/01/07/nx-s1-5251151/meta-fact-checking-mark-zuckerberg-trump"
       },
       {
         "ar": "ملاحظات المجتمع وانتهاء البرنامج في 7 أبريل 2025 — ميتا",
-        "en": "ملاحظات المجتمع وانتهاء البرنامج في 7 أبريل 2025 — ميتا",
+        "en": "Primary Source Archive (about.fb.com) (2025)",
         "url": "https://about.fb.com/news/2025/03/testing-begins-community-notes-facebook-instagram-threads/"
       },
       {
         "ar": "مجلس الرقابة وملاحظات المجتمع، 26 مارس 2026 — بوينتر",
-        "en": "مجلس الرقابة وملاحظات المجتمع، 26 مارس 2026 — بوينتر",
+        "en": "Primary Source Archive (poynter.org) (2026)",
         "url": "https://www.poynter.org/ifcn/2026/ifcn-director-angie-drobnic-holan-comments-on-meta-and-community-notes-following-the-oversight-boards-recent-advisory/"
       }
     ]
@@ -427,218 +427,218 @@ window.ISHARA_EXTRA_STORIES = [
     "sources": [
       {
         "ar": "كيف وصلنا لهذه الإشارة؟ قرأنا كل وثيقة في مصدرها الأول حيثما أمكن، وقارنّا المفردة الرسمية بالمفردة الصحفية في الحدث نفسه وفي اليوم نفسه قدر الإمكان، وتابعنا كل خيط حتى آخر تطور منشور عثرنا عليه حتى 2 يناير 2027. الاقتباسات المأخوذة من مصادر إنجليزية ترجمة غرفة التحرير وليست ترجمات رسمية. وحيث لم نجد تحديثًا أحدث قلنا ذلك صراحة في المتن.",
-        "en": "كيف وصلنا لهذه الإشارة؟ قرأنا كل وثيقة في مصدرها الأول حيثما أمكن، وقارنّا المفردة الرسمية بالمفردة الصحفية في الحدث نفسه وفي اليوم نفسه قدر الإمكان، وتابعنا كل خيط حتى آخر تطور منشور عثرنا عليه حتى 2 يناير 2027. الاقتباسات المأخوذة من مصادر إنجليزية ترجمة غرفة التحرير وليست ترجمات رسمية. وحيث لم نجد تحديثًا أحدث قلنا ذلك صراحة في المتن."
+        "en": "2027."
       },
       {
         "ar": "ماسبيرو: «البترول: تحريك أسعار الوقود لتقليص الفجوة بين التكلفة وسعر البيع»، 22 مارس 2024. رابط المصدر",
-        "en": "ماسبيرو: «البترول: تحريك أسعار الوقود لتقليص الفجوة بين التكلفة وسعر البيع»، 22 مارس 2024. رابط المصدر",
+        "en": "2024.",
         "url": "https://www.maspero.eg/economy/2024/03/22/765864/البترول-تحريك-أسعار-الوقود-لتقليص-الفجوة-بين-التكلفة-وسعر-البيع"
       },
       {
         "ar": "سكاي نيوز عربية: «مصر ترفع أسعار الوقود»، 22 مارس 2024. رابط المصدر",
-        "en": "سكاي نيوز عربية: «مصر ترفع أسعار الوقود»، 22 مارس 2024. رابط المصدر",
+        "en": "2024.",
         "url": "https://www.skynewsarabia.com/middle-east/1701599-%D9%85%D8%B5%D8%B1-%D8%AA%D8%B1%D9%81%D8%B9-%D8%A7%D9%94%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF"
       },
       {
         "ar": "مصراوي: «رسميًا.. البترول تعلن زيادة أسعار البنزين والسولار وغاز السيارات»، 10 ديسمبر 2026. رابط المصدر",
-        "en": "مصراوي: «رسميًا.. البترول تعلن زيادة أسعار البنزين والسولار وغاز السيارات»، 10 ديسمبر 2026. رابط المصدر"
+        "en": "2026."
       },
       {
         "ar": "الأهرام أونلاين: «Egypt raises fuel prices by up to 19% in second hike of 2026»، 10 ديسمبر 2026. رابط المصدر",
-        "en": "الأهرام أونلاين: «Egypt raises fuel prices by up to 19% in second hike of 2026»، 10 ديسمبر 2026. رابط المصدر",
+        "en": "Egypt raises fuel prices by up to 19 — in second hike of 2026",
         "url": "https://english.ahram.org.eg/News/585556.aspx"
       },
       {
         "ar": "قناة تشانلز: «الرئيس تينوبو يعلن في خطاب التنصيب: دعم الوقود انتهى»، 29 مايو 2023. رابط المصدر",
-        "en": "قناة تشانلز: «الرئيس تينوبو يعلن في خطاب التنصيب: دعم الوقود انتهى»، 29 مايو 2023. رابط المصدر",
+        "en": "2023.",
         "url": "https://www.channelstv.com/2023/05/29/breaking-fuel-subsidy-is-gone-president-tinubu-declares-in-inaugural-speech/"
       },
       {
         "ar": "بلومبيرغ عبر BNN: أسعار البنزين تتضاعف ثلاث مرات تقريبًا في نيجيريا، 31 مايو 2023. رابط المصدر",
-        "en": "بلومبيرغ عبر BNN: أسعار البنزين تتضاعف ثلاث مرات تقريبًا في نيجيريا، 31 مايو 2023. رابط المصدر",
+        "en": "BNN: — 2023.",
         "url": "https://www.bnnbloomberg.ca/gasoline-prices-almost-triple-in-nigeria-as-tinubu-dumps-subsidy-1.1927045"
       },
       {
         "ar": "فانغارد (لاغوس)، أودومي أكبان، عبر آول أفريكا: أسعار البنزين في مستودعات لاغوس، 15 ديسمبر 2026. رابط المصدر",
-        "en": "فانغارد (لاغوس)، أودومي أكبان، عبر آول أفريكا: أسعار البنزين في مستودعات لاغوس، 15 ديسمبر 2026. رابط المصدر",
+        "en": "2026.",
         "url": "https://allafrica.com/stories/202612150195.html"
       },
       {
         "ar": "صندوق النقد الدولي، بيان 24/101 عن المراجعتين الأولى والثانية، 29 مارس 2024. رابط المصدر",
-        "en": "صندوق النقد الدولي، بيان 24/101 عن المراجعتين الأولى والثانية، 29 مارس 2024. رابط المصدر",
+        "en": "International Monetary Fund (IMF) — Official Document (2024)",
         "url": "https://www.imf.org/en/News/Articles/2024/03/29/pr24101-egypt-imf-executive-board-completes-first-second-reviews-eff-approves-augmentation"
       },
       {
         "ar": "صندوق النقد الدولي، بيان 26/271 عن المراجعة السابعة، 30 يوليو 2026. رابط المصدر",
-        "en": "صندوق النقد الدولي، بيان 26/271 عن المراجعة السابعة، 30 يوليو 2026. رابط المصدر",
+        "en": "International Monetary Fund (IMF) — Official Document (2026)",
         "url": "https://www.imf.org/en/news/articles/2026/07/30/pr26271-egypt-imf-completes-the-7th-review-under-eff-and-2nd-review-under-the-rsf"
       },
       {
         "ar": "الأهرام أونلاين، اختتام برنامج الصندوق، 12 ديسمبر 2026. رابط المصدر",
-        "en": "الأهرام أونلاين، اختتام برنامج الصندوق، 12 ديسمبر 2026. رابط المصدر",
+        "en": "2026.",
         "url": "https://english.ahram.org.eg/News/585693.aspx"
       },
       {
         "ar": "جورج أورويل، «السياسة واللغة الإنجليزية» (1946)، النص الكامل، أرشيف الإنترنت. رابط المصدر",
-        "en": "جورج أورويل، «السياسة واللغة الإنجليزية» (1946)، النص الكامل، أرشيف الإنترنت. رابط المصدر",
+        "en": "1946)",
         "url": "https://archive.org/download/orwell-politics-the-english-language-1946/Orwell%20-%20%27%27Politics%20%26%20the%20English%20Language%27%27%20%5B1946%5D.pdf"
       },
       {
         "ar": "بلدية ساوثوارك: خلفية مشروع إليفانت بارك وعزبة هيغيت، تحديث 14 ديسمبر 2023. رابط المصدر",
-        "en": "بلدية ساوثوارك: خلفية مشروع إليفانت بارك وعزبة هيغيت، تحديث 14 ديسمبر 2023. رابط المصدر",
+        "en": "UK Government / National Archives (FCO 141) Official Record (2023)",
         "url": "https://www.southwark.gov.uk/sustainable-regeneration-invuse/elephant-and-castle/elephant-park-development-background"
       },
       {
         "ar": "رويترز (إستيل شيربون) عبر ياهو نيوز: «مع ترقية حي لندني، يُدفع السكان الأفقر إلى الخارج»، 19 أكتوبر 2015. رابط المصدر",
-        "en": "رويترز (إستيل شيربون) عبر ياهو نيوز: «مع ترقية حي لندني، يُدفع السكان الأفقر إلى الخارج»، 19 أكتوبر 2015. رابط المصدر",
+        "en": "2015.",
         "url": "https://sg.news.yahoo.com/gritty-patch-london-upgrades-poorer-locals-pushed-092207801.html"
       },
       {
         "ar": "مجلس لندن الكبرى: اشتراط تصويت السكان على مشروعات التجديد، 18 يوليو 2018. رابط المصدر",
-        "en": "مجلس لندن الكبرى: اشتراط تصويت السكان على مشروعات التجديد، 18 يوليو 2018. رابط المصدر",
+        "en": "UK Government / National Archives (FCO 141) Official Record (2018)",
         "url": "https://www.london.gov.uk/press-releases/mayoral/requirement-for-estate-regeneration-ballots"
       },
       {
         "ar": "أخبار الأمم المتحدة: مفوضية حقوق الإنسان تدعو إلى وقف عمليات الإخلاء القسري في الشيخ جراح، 7 مايو 2021. رابط المصدر",
-        "en": "أخبار الأمم المتحدة: مفوضية حقوق الإنسان تدعو إلى وقف عمليات الإخلاء القسري في الشيخ جراح، 7 مايو 2021. رابط المصدر",
+        "en": "United Nations — Official Record (2021)",
         "url": "https://news.un.org/en/story/2021/05/1091492"
       },
       {
         "ar": "سي بي إس نيوز: المحكمة العليا تعرض على سكان الشيخ جراح وضع «المستأجر المحمي»، 2 أغسطس 2021. رابط المصدر",
-        "en": "سي بي إس نيوز: المحكمة العليا تعرض على سكان الشيخ جراح وضع «المستأجر المحمي»، 2 أغسطس 2021. رابط المصدر",
+        "en": "2021.",
         "url": "https://www.cbsnews.com/news/sheikh-jarrah-israeli-court-offers-protected-palestinian-residents"
       },
       {
         "ar": "تايمز أوف إسرائيل: مقال حافيف ريتيج غور عن الشيخ جراح، 12 أغسطس 2021. رابط المصدر",
-        "en": "تايمز أوف إسرائيل: مقال حافيف ريتيج غور عن الشيخ جراح، 12 أغسطس 2021. رابط المصدر",
+        "en": "2021.",
         "url": "https://www.timesofisrael.com/in-sheikh-jarrah-anonymous-actors-and-an-absent-state-have-created-a-powder-keg/"
       },
       {
         "ar": "مجلس العلاقات الخارجية (CFR): كيف قادت عمليات الإخلاء في القدس إلى العنف، 13 مايو 2021. رابط المصدر",
-        "en": "مجلس العلاقات الخارجية (CFR): كيف قادت عمليات الإخلاء في القدس إلى العنف، 13 مايو 2021. رابط المصدر",
+        "en": "CFR): — 2021.",
         "url": "https://www.cfr.org/in-brief/how-evictions-jerusalem-led-israeli-palestinian-violence"
       },
       {
         "ar": "الجزيرة الإنجليزية: معركة الفلسطينيين للبقاء في الشيخ جراح، 20 ديسمبر 2026. رابط المصدر",
-        "en": "الجزيرة الإنجليزية: معركة الفلسطينيين للبقاء في الشيخ جراح، 20 ديسمبر 2026. رابط المصدر"
+        "en": "2026."
       },
       {
         "ar": "الشرق: «رأس الحكمة.. مصر تعلن أضخم صفقة استثمار أجنبي مباشر»، 23 فبراير 2024. رابط المصدر",
-        "en": "الشرق: «رأس الحكمة.. مصر تعلن أضخم صفقة استثمار أجنبي مباشر»، 23 فبراير 2024. رابط المصدر",
+        "en": "2024.",
         "url": "https://asharq.com/articles/81037/رأس-الحكمة-مصر-تعلن-عن-أضخم-صفقة-استثمار-أجنبي-في-تاريخها/"
       },
       {
         "ar": "لي جونز وشاهار هاميري، «تفنيد أسطورة دبلوماسية فخ الديون»، فصل سريلانكا، تشاتام هاوس، أغسطس 2020 (محدّث ديسمبر 2020). رابط المصدر",
-        "en": "لي جونز وشاهار هاميري، «تفنيد أسطورة دبلوماسية فخ الديون»، فصل سريلانكا، تشاتام هاوس، أغسطس 2020 (محدّث ديسمبر 2020). رابط المصدر",
+        "en": "2020 ( — 2020).",
         "url": "https://www.chathamhouse.org/2020/08/debunking-myth-debt-trap-diplomacy/4-sri-lanka-and-bri"
       },
       {
         "ar": "مايك بنس، خطاب سياسة الإدارة الأمريكية تجاه الصين، 4 أكتوبر 2018، مشروع الرئاسة الأمريكية. رابط المصدر",
-        "en": "مايك بنس، خطاب سياسة الإدارة الأمريكية تجاه الصين، 4 أكتوبر 2018، مشروع الرئاسة الأمريكية. رابط المصدر",
+        "en": "Primary Source Archive (presidency.ucsb.edu) (2018)",
         "url": "https://www.presidency.ucsb.edu/node/336397"
       },
       {
         "ar": "ديلي ميرور (سريلانكا): مفاوضات مصفاة سينوبك في هامبانتوتا، 16 يناير 2026. رابط المصدر",
-        "en": "ديلي ميرور (سريلانكا): مفاوضات مصفاة سينوبك في هامبانتوتا، 16 يناير 2026. رابط المصدر",
+        "en": "2026.",
         "url": "https://www.dailymirror.lk/print/breaking-news/Sinopec-delegation-to-arrive-for-talks-on-US-3-7bn-Hambantota-refinery/108-330476"
       },
       {
         "ar": "ذا إنترسبت: مذكرة نيويورك تايمز الداخلية، 15 أبريل 2024. رابط المصدر",
-        "en": "ذا إنترسبت: مذكرة نيويورك تايمز الداخلية، 15 أبريل 2024. رابط المصدر",
+        "en": "The Intercept — Internal Newsroom Memo Investigation (2024)",
         "url": "https://theintercept.com/2024/04/15/nyt-israel-gaza-genocide-palestine-coverage/"
       },
       {
         "ar": "ذا إنترسبت: تحليل مفردات ثلاث صحف أمريكية، 9 يناير 2024. رابط المصدر",
-        "en": "ذا إنترسبت: تحليل مفردات ثلاث صحف أمريكية، 9 يناير 2024. رابط المصدر",
+        "en": "The Intercept — Internal Newsroom Memo Investigation (2024)",
         "url": "https://theintercept.com/2024/01/09/newspapers-israel-palestine-bias-new-york-times/"
       },
       {
         "ar": "الجزيرة الإنجليزية: أبحاث مجموعة جلاسكو الإعلامية، 28 سبتمبر 2003؛ وصفحة جامعة جلاسكو عن كتاب Bad News from Israel، 2004. الجزيرة · جامعة جلاسكو",
-        "en": "الجزيرة الإنجليزية: أبحاث مجموعة جلاسكو الإعلامية، 28 سبتمبر 2003؛ وصفحة جامعة جلاسكو عن كتاب Bad News from Israel، 2004. الجزيرة · جامعة جلاسكو"
+        "en": "Bad News from Israel — 2004. (2003)"
       },
       {
         "ar": "الشرق الأوسط (النسخة الإنجليزية): اعتراض مكتب الصحافة الحكومي الإسرائيلي على المصطلحات، 25 يونيو 2020. رابط المصدر",
-        "en": "الشرق الأوسط (النسخة الإنجليزية): اعتراض مكتب الصحافة الحكومي الإسرائيلي على المصطلحات، 25 يونيو 2020. رابط المصدر",
+        "en": "2020.",
         "url": "https://english.aawsat.com/home/article/2353251/israel-objects-biased-media-terminology-reports-west-bank-area-c"
       },
       {
         "ar": "برس جازيت: بي بي سي تدافع عن عدم استخدام كلمة «إرهابي»، 11 أكتوبر 2023. رابط المصدر",
-        "en": "برس جازيت: بي بي سي تدافع عن عدم استخدام كلمة «إرهابي»، 11 أكتوبر 2023. رابط المصدر",
+        "en": "2023.",
         "url": "https://pressgazette.co.uk/news/bbc-defends-decision-not-to-use-word-terrorist-in-hamas-reporting/"
       },
       {
         "ar": "الأمم المتحدة: بيان محكمة العدل الدولية عن الرأي الاستشاري، 19 يوليو 2024. رابط المصدر",
-        "en": "الأمم المتحدة: بيان محكمة العدل الدولية عن الرأي الاستشاري، 19 يوليو 2024. رابط المصدر",
+        "en": "United Nations — Official Record (2024)",
         "url": "https://www.un.org/unispal/document/icj-pressrelease-19jul24"
       },
       {
         "ar": "الأمم المتحدة: لجنة التحقيق الدولية المستقلة، 16 سبتمبر 2025. رابط المصدر",
-        "en": "الأمم المتحدة: لجنة التحقيق الدولية المستقلة، 16 سبتمبر 2025. رابط المصدر",
+        "en": "United Nations — Official Record (2025)",
         "url": "https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/"
       },
       {
         "ar": "رئاسة جنوب إفريقيا: أمر محكمة العدل الدولية بمواعيد المرافعات، 2 يونيو 2026. رابط المصدر",
-        "en": "رئاسة جنوب إفريقيا: أمر محكمة العدل الدولية بمواعيد المرافعات، 2 يونيو 2026. رابط المصدر",
+        "en": "2026.",
         "url": "https://www.gov.za/news/media-statements/presidency-notes-icj-order-south-africa-and-israel-case-02-jun-2026"
       },
       {
         "ar": "سيمافور: نيويورك تايمز تحت المجهر، 1 أغسطس 2025. رابط المصدر",
-        "en": "سيمافور: نيويورك تايمز تحت المجهر، 1 أغسطس 2025. رابط المصدر",
+        "en": "2025.",
         "url": "https://www.semafor.com/article/08/01/2025/as-the-gaza-narrative-shifts-against-israel-the-new-york-times-lives-under-a-microscope"
       },
       {
         "ar": "إن بي آر: حكم إعادة أسوشيتد برس للبيت الأبيض، 8 أبريل 2025. رابط المصدر",
-        "en": "إن بي آر: حكم إعادة أسوشيتد برس للبيت الأبيض، 8 أبريل 2025. رابط المصدر",
+        "en": "2025.",
         "url": "https://www.npr.org/2025/04/08/nx-s1-5342369/ap-white-house-court-ruling-oval-office-gulf-of-mexico-america"
       },
       {
         "ar": "جوريست: محكمة الاستئناف تؤيد قيود البيت الأبيض، يونيو 2025. رابط المصدر",
-        "en": "جوريست: محكمة الاستئناف تؤيد قيود البيت الأبيض، يونيو 2025. رابط المصدر",
+        "en": "2025.",
         "url": "https://www.jurist.org/news/2025/06/federal-court-upholds-white-house-restrictions-on-associated-press/"
       },
       {
         "ar": "مركز سابين لقانون تغير المناخ (جامعة كولومبيا): قائمة مصطلحات وزارة الطاقة، سبتمبر 2025. رابط المصدر",
-        "en": "مركز سابين لقانون تغير المناخ (جامعة كولومبيا): قائمة مصطلحات وزارة الطاقة، سبتمبر 2025. رابط المصدر",
+        "en": "2025.",
         "url": "https://climate.law.columbia.edu/content/doe-staff-given-list-banned-terms"
       },
       {
         "ar": "PEN America: «أكثر من 900 كلمة وعبارة حظرتها الوكالات الفيدرالية أو وضعتها تحت المراجعة»، تحديث 11 نوفمبر 2026. رابط المصدر",
-        "en": "PEN America: «أكثر من 900 كلمة وعبارة حظرتها الوكالات الفيدرالية أو وضعتها تحت المراجعة»، تحديث 11 نوفمبر 2026. رابط المصدر",
+        "en": "PEN America — Documentation of Restricted Terms (2026)",
         "url": "https://pen.org/?p=70683"
       },
       {
         "ar": "جورج لايكوف، «لماذا يهم كيف نؤطّر البيئة»، مجلة Environmental Communication، المجلد 4، العدد 1، مارس 2010. رابط المصدر",
-        "en": "جورج لايكوف، «لماذا يهم كيف نؤطّر البيئة»، مجلة Environmental Communication، المجلد 4، العدد 1، مارس 2010. رابط المصدر",
+        "en": "Environmental Communication — 2010.",
         "url": "https://escholarship.org/content/qt6mf9j40q/qt6mf9j40q.pdf"
       },
       {
         "ar": "Break Free From Plastic: تقرير تدقيق العلامات التجارية لعام 2022. رابط المصدر",
-        "en": "Break Free From Plastic: تقرير تدقيق العلامات التجارية لعام 2022. رابط المصدر",
+        "en": "Break Free From Plastic: — 2022.",
         "url": "https://brandaudit.breakfreefromplastic.org/wp-content/uploads/2022/11/BRANDED-brand-audit-report-2022.pdf"
       },
       {
         "ar": "Break Free From Plastic: نتائج تدقيق 2023، 7 فبراير 2024. رابط المصدر",
-        "en": "Break Free From Plastic: نتائج تدقيق 2023، 7 فبراير 2024. رابط المصدر",
+        "en": "Break Free From Plastic: — 2024. (2023)",
         "url": "https://www.breakfreefromplastic.org/2024/02/07/bffp-movement-unveils-2023-global-brand-audit-results/"
       },
       {
         "ar": "أخبار الأمم المتحدة: تقرير فريق الخبراء عن تعهدات صافي الصفر، 8 نوفمبر 2022. رابط المصدر",
-        "en": "أخبار الأمم المتحدة: تقرير فريق الخبراء عن تعهدات صافي الصفر، 8 نوفمبر 2022. رابط المصدر",
+        "en": "United Nations — Official Record (2022)",
         "url": "https://news.un.org/en/story/2022/11/1130317"
       },
       {
         "ar": "بوابة الاتحاد الأوروبي: التوجيه 2024/825. رابط المصدر",
-        "en": "بوابة الاتحاد الأوروبي: التوجيه 2024/825. رابط المصدر",
+        "en": "2024/825.",
         "url": "https://transition-pathways.europa.eu/legislation/directive-eu-2024825-empowering-consumer-green-transition"
       },
       {
         "ar": "اللجنة الاقتصادية والاجتماعية الأوروبية: سحب توجيه الادعاءات الخضراء، 17 سبتمبر 2025. رابط المصدر",
-        "en": "اللجنة الاقتصادية والاجتماعية الأوروبية: سحب توجيه الادعاءات الخضراء، 17 سبتمبر 2025. رابط المصدر",
+        "en": "2025.",
         "url": "https://www.eesc.europa.eu/en/news-media/articles/current-affairs-withdrawal-green-claims-directive"
       },
       {
         "ar": "المعهد الدولي للصحافة: دليل «استخدم بحذر» للغة المشحونة. رابط المصدر",
-        "en": "المعهد الدولي للصحافة: دليل «استخدم بحذر» للغة المشحونة. رابط المصدر",
+        "en": "Primary Source Archive (ethicaljournalismnetwork.org)",
         "url": "https://ethicaljournalismnetwork.org/assets/docs/197/150/4d96ac5-55a3396.pdf"
       }
     ]
@@ -692,160 +692,160 @@ window.ISHARA_EXTRA_STORIES = [
     "sources": [
       {
         "ar": "كيف وصلنا لهذه الإشارة؟ فتحنا صفحة كل مصدر مذكور هنا وأخذنا المعلومة منها، لا من مقتطفات محركات البحث. لم نجرِ مقابلات ميدانية، وكل اقتباس في النص منقول عن المصدر المنشور المذكور بجواره، والاقتباسات المأخوذة عن الإنجليزية ترجمة تحريرية. أحدث المعلومات في كل خيط هي آخر ما عثرنا عليه حتى 2 يناير 2027، وحيث لم نجد جديدًا قلنا ذلك صراحة في المتن.",
-        "en": "كيف وصلنا لهذه الإشارة؟ فتحنا صفحة كل مصدر مذكور هنا وأخذنا المعلومة منها، لا من مقتطفات محركات البحث. لم نجرِ مقابلات ميدانية، وكل اقتباس في النص منقول عن المصدر المنشور المذكور بجواره، والاقتباسات المأخوذة عن الإنجليزية ترجمة تحريرية. أحدث المعلومات في كل خيط هي آخر ما عثرنا عليه حتى 2 يناير 2027، وحيث لم نجد جديدًا قلنا ذلك صراحة في المتن."
+        "en": "Primary Institutional Reference (2027)"
       },
       {
         "ar": "حفريات جبل إيغود، معهد ماكس بلانك (هوبلان وزملاؤه، Nature، 2017)",
-        "en": "حفريات جبل إيغود، معهد ماكس بلانك (هوبلان وزملاؤه، Nature، 2017)",
+        "en": "Nature — 2017)",
         "url": "https://www.eva.mpg.de/homo-sapiens.html"
       },
       {
         "ar": "دائرة نبتة بلايا، لايف ساينس",
-        "en": "دائرة نبتة بلايا، لايف ساينس",
+        "en": "Primary Source Archive (livescience.com)",
         "url": "https://www.livescience.com/archaeology/nabta-playa-a-mysterious-stone-circle-that-may-be-the-worlds-oldest-astronomical-observatory"
       },
       {
         "ar": "إيديث ساندرز، الفرضية الحامية، مجلة التاريخ الإفريقي، 1969",
-        "en": "إيديث ساندرز، الفرضية الحامية، مجلة التاريخ الإفريقي، 1969",
+        "en": "Primary Source Archive (cambridge.org) (1969)",
         "url": "https://cambridge.org/core/journals/journal-of-african-history/article/abs/hamitic-hyopthesis-its-origin-and-functions-in-time-perspecive1/2F17F5B658C3E0C4F021C616114D74F5"
       },
       {
         "ar": "زيمبابوي العظمى، قائمة التراث العالمي، اليونسكو",
-        "en": "زيمبابوي العظمى، قائمة التراث العالمي، اليونسكو",
+        "en": "Primary Source Archive (whc.unesco.org)",
         "url": "https://whc.unesco.org/en/list/364/"
       },
       {
         "ar": "ألغاز زيمبابوي العظمى، نوفا، PBS",
-        "en": "ألغاز زيمبابوي العظمى، نوفا، PBS",
+        "en": "Primary Source Archive (pbs.org)",
         "url": "https://www.pbs.org/wgbh/nova/article/mysteries-of-great-zimbabwe"
       },
       {
         "ar": "الهوتو والتوتسي: تاريخ الانقسام، الجزيرة الإنجليزية، 9 سبتمبر 2026",
-        "en": "الهوتو والتوتسي: تاريخ الانقسام، الجزيرة الإنجليزية، 9 سبتمبر 2026"
+        "en": "Primary Institutional Reference (2026)"
       },
       {
         "ar": "دونالد مالكولم ريد، فراعنة مَن؟، مطبعة جامعة كاليفورنيا، 2002",
-        "en": "دونالد مالكولم ريد، فراعنة مَن؟، مطبعة جامعة كاليفورنيا، 2002",
+        "en": "Primary Source Archive (ucpress.edu) (2002)",
         "url": "https://www.ucpress.edu/books/whose-pharaohs/paper"
       },
       {
         "ar": "فرانز فانون، موسوعة ستانفورد للفلسفة",
-        "en": "فرانز فانون، موسوعة ستانفورد للفلسفة",
+        "en": "Primary Source Archive (plato.stanford.edu)",
         "url": "https://plato.stanford.edu/archives/fall2020/entries/frantz-fanon/"
       },
       {
         "ar": "الأسرة الخامسة والعشرون، متحف المتروبوليتان",
-        "en": "الأسرة الخامسة والعشرون، متحف المتروبوليتان",
+        "en": "The Metropolitan Museum of Art — Kushite 25th Dynasty Collection",
         "url": "https://www.metmuseum.org/toah/ht/04/afs"
       },
       {
         "ar": "الفراعنة النوبيون، ناشيونال جيوغرافيك",
-        "en": "الفراعنة النوبيون، ناشيونال جيوغرافيك",
+        "en": "Primary Source Archive (nationalgeographic.com)",
         "url": "https://www.nationalgeographic.com/history/article/nubian-pharaohs-kushite-ancient-egypt"
       },
       {
         "ar": "شونمان وزملاؤها، جينومات مومياوات مصرية، Nature Communications، 2017",
-        "en": "شونمان وزملاؤها، جينومات مومياوات مصرية، Nature Communications، 2017",
+        "en": "Nature Communications (2017)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5459999"
       },
       {
         "ar": "السود في الاتحاد الأوروبي، وكالة الاتحاد الأوروبي للحقوق الأساسية، 25 أكتوبر 2023",
-        "en": "السود في الاتحاد الأوروبي، وكالة الاتحاد الأوروبي للحقوق الأساسية، 25 أكتوبر 2023",
+        "en": "EU Agency for Fundamental Rights (FRA) — Survey Report (2023)",
         "url": "https://fra.europa.eu/en/news/2023/black-people-eu-face-ever-more-racism"
       },
       {
         "ar": "التنميط العرقي في أوروبا، وكالة الاتحاد الأوروبي للحقوق الأساسية، 2023",
-        "en": "التنميط العرقي في أوروبا، وكالة الاتحاد الأوروبي للحقوق الأساسية، 2023",
+        "en": "EU Agency for Fundamental Rights (FRA) — Survey Report (2023)",
         "url": "https://fra.europa.eu/en/news/2023/stop-discrimination-and-ethnic-profiling-europe"
       },
       {
         "ar": "الحكومة الكندية تتراجع عن أغلب رفض تأشيرات باحثي NeurIPS، ذا لوجيك، 11 ديسمبر 2019",
-        "en": "الحكومة الكندية تتراجع عن أغلب رفض تأشيرات باحثي NeurIPS، ذا لوجيك، 11 ديسمبر 2019",
+        "en": "NeurIPS (2019)",
         "url": "https://thelogic.co/news/canadian-government-reversed-most-visa-rejections-affecting-researchers-for-ai-conference/"
       },
       {
         "ar": "رفض تأشيرات شنغن للأفارقة، أفريكا نيوز، 26 مايو 2025",
-        "en": "رفض تأشيرات شنغن للأفارقة، أفريكا نيوز، 26 مايو 2025",
+        "en": "Primary Source Archive (africanews.com) (2025)",
         "url": "https://www.africanews.com/2025/05/26/visa-denied-african-travellers-hit-hard-by-soaring-schengen-rejections/"
       },
       {
         "ar": "إحصاءات تأشيرات شنغن قصيرة الإقامة لعام 2025، المفوضية الأوروبية، 28 مايو 2026",
-        "en": "إحصاءات تأشيرات شنغن قصيرة الإقامة لعام 2025، المفوضية الأوروبية، 28 مايو 2026",
+        "en": "Primary Source Archive (home-affairs.ec.europa.eu) (2025)",
         "url": "https://home-affairs.ec.europa.eu/news/schengen-short-stay-visa-applications-rise-2025-remain-below-pre-pandemic-levels-2026-05-28_en"
       },
       {
         "ar": "عبد الرحمن الجندي، جولة كيفن هارت والجدل حول الأفروسنترية، نيو لاينز، 27 يناير 2023",
-        "en": "عبد الرحمن الجندي، جولة كيفن هارت والجدل حول الأفروسنترية، نيو لاينز، 27 يناير 2023",
+        "en": "Primary Source Archive (newlinesmag.com) (2023)",
         "url": "https://newlinesmag.com/spotlight/kevin-harts-tour-in-cairo-sparks-debate-on-afrocentrism-and-the-pharaohs/"
       },
       {
         "ar": "إلغاء عرض كيفن هارت، المونيتور، 22 فبراير 2023",
-        "en": "إلغاء عرض كيفن هارت، المونيتور، 22 فبراير 2023",
+        "en": "Primary Source Archive (al-monitor.com) (2023)",
         "url": "https://www.al-monitor.com/originals/2023/02/explainer-egypt-cancels-kevin-harts-show-after-black-egyptians-reference"
       },
       {
         "ar": "بيان الآثار حول كليوباترا، ميدل إيست آي، 28 أبريل 2023",
-        "en": "بيان الآثار حول كليوباترا، ميدل إيست آي، 28 أبريل 2023",
+        "en": "Primary Source Archive (middleeasteye.net) (2023)",
         "url": "https://www.middleeasteye.net/news/egypt-cleopatra-light-skinned-netflix-documentary"
       },
       {
         "ar": "جدارية ميدان التحرير، الغارديان عبر AOL، 2 أكتوبر 2026",
-        "en": "جدارية ميدان التحرير، الغارديان عبر AOL، 2 أكتوبر 2026",
+        "en": "Primary Source Archive (aol.co.uk) (2026)",
         "url": "https://www.aol.co.uk/articles/row-erupts-over-cairo-mural-085542000.html"
       },
       {
         "ar": "طه حسين، مستقبل الثقافة في مصر (1938)، الفصل الثالث، طبعة مؤسسة هنداوي 2014",
-        "en": "طه حسين، مستقبل الثقافة في مصر (1938)، الفصل الثالث، طبعة مؤسسة هنداوي 2014",
+        "en": "1938)",
         "url": "https://www.safahat.org/books/91860682/3/"
       },
       {
         "ar": "دستور مصر 2014 بتعديلات 2019، المادتان 1 و236",
-        "en": "دستور مصر 2014 بتعديلات 2019، المادتان 1 و236",
+        "en": "Primary Source Archive (constituteproject.org) (2014)",
         "url": "https://www.constituteproject.org/constitution/Egypt_2019?lang=ar"
       },
       {
         "ar": "القومية والتجانس في المناهج المعاصرة، المبادرة المصرية للحقوق الشخصية، 2014",
-        "en": "القومية والتجانس في المناهج المعاصرة، المبادرة المصرية للحقوق الشخصية، 2014",
+        "en": "Egyptian Initiative for Personal Rights (EIPR) — Curriculum Study (2014)",
         "url": "https://www.eipr.org/sites/default/files/reports/pdf/nationalism_and_homogeneity_in_contemporary_curricula_e.pdf"
       },
       {
         "ar": "العربي والتاريخ في المدارس الدولية، AACRAO EDGE، يناير 2025",
-        "en": "العربي والتاريخ في المدارس الدولية، AACRAO EDGE، يناير 2025",
+        "en": "AACRAO EDGE (2025)",
         "url": "https://www.aacrao.org/edge/emergent-news/egypt-mandates-20-of-total-grades-of-american-diploma-int-l-high-school-students-for-arabic-history/"
       },
       {
         "ar": "تصريحات وزير التربية في منتدى مصر 2026، الأهرام أونلاين، 20 أكتوبر 2026",
-        "en": "تصريحات وزير التربية في منتدى مصر 2026، الأهرام أونلاين، 20 أكتوبر 2026",
+        "en": "Primary Source Archive (english.ahram.org.eg) (2026)",
         "url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=580400"
       },
       {
         "ar": "تهجير النوبيين ومسألة العودة، صدى، مؤسسة كارنيجي، 2018",
-        "en": "تهجير النوبيين ومسألة العودة، صدى، مؤسسة كارنيجي، 2018",
+        "en": "Carnegie Endowment for International Peace — Research Analysis (2018)",
         "url": "https://carnegieendowment.org/sada/2018/08/dashing-nubians-hopes-of-returning-home?lang=en"
       },
       {
         "ar": "تصاريح بحيرة ناصر والعودة، مدى مصر، 17 سبتمبر 2026",
-        "en": "تصاريح بحيرة ناصر والعودة، مدى مصر، 17 سبتمبر 2026",
+        "en": "Primary Source Archive (madamasr.com) (2026)",
         "url": "https://www.madamasr.com/en/2026/09/17/news/u/push-for-farming-access-at-lake-nasser-reignites-demand-for-nubian-right-of-return/"
       },
       {
         "ar": "صحيفة وقائع المفوضية في مصر، يونيو 2026",
-        "en": "صحيفة وقائع المفوضية في مصر، يونيو 2026",
+        "en": "Primary Source Archive (unhcr.org) (2026)",
         "url": "https://www.unhcr.org/sites/default/files/docs/default/2026-07/unhcr-egypt-fact-sheet-june-2026.pdf"
       },
       {
         "ar": "قانون اللجوء ولائحته، هيومن رايتس ووتش، 7 يوليو 2026",
-        "en": "قانون اللجوء ولائحته، هيومن رايتس ووتش، 7 يوليو 2026",
+        "en": "Primary Source Archive (hrw.org) (2026)",
         "url": "https://www.hrw.org/news/2026/07/07/egypt-refugees-asylum-seekers-arrested-deported"
       },
       {
         "ar": "عودة السودانيين من الجيزة، الأهرام أونلاين، 21 سبتمبر 2026",
-        "en": "عودة السودانيين من الجيزة، الأهرام أونلاين، 21 سبتمبر 2026",
+        "en": "Primary Source Archive (english.ahram.org.eg) (2026)",
         "url": "https://english.ahram.org.eg/News/577128.aspx"
       },
       {
         "ar": "خطاب الكراهية ضد اللاجئين السودانيين، منظمة العفو الدولية، 19 يونيو 2024",
-        "en": "خطاب الكراهية ضد اللاجئين السودانيين، منظمة العفو الدولية، 19 يونيو 2024",
+        "en": "Primary Source Archive (amnesty.org) (2024)",
         "url": "https://www.amnesty.org/ar/latest/news/2024/06/egypt-authorities-must-end-campaign-of-mass-arrests-and-forced-returns-of-sudanese-refugees/"
       }
     ]
