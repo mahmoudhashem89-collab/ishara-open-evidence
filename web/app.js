@@ -12,8 +12,11 @@ const assetUrl = (p) => (/^https?:\/\//.test(p) ? p : ASSET_BASE + p);
 const SUPABASE_URL = "https://ruhivzdmtguzthjzlhqc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lY6zbb7EkS9MkEiCcKqAeQ_nsIQm_dB";
 
+const initialLangParam = new URLSearchParams(window.location.search).get("lang");
 const state = {
-  lang: "ar",
+  lang: (initialLangParam === "en" || initialLangParam === "ar")
+    ? initialLangParam
+    : (localStorage.getItem("ishara_lang") || "ar"),
   theme: localStorage.getItem("ishara_theme") || "paper",
   lowBw: localStorage.getItem("ishara_low_bw") === "1",
   activeSignal: "all",
@@ -722,6 +725,7 @@ function applyLowBw() {
 }
 
 function applyLanguage() {
+  localStorage.setItem("ishara_lang", state.lang);
   document.documentElement.lang = state.lang;
   document.documentElement.dir = isEn() ? "ltr" : "rtl";
   document.title = t("إشارة | ISHARA — الشارع لنا", "ISHARA — The Street Is Ours");
@@ -740,6 +744,7 @@ function applyLanguage() {
   applyTheme();
   renderSignalsBar();
   renderFrontPage();
+  renderV27Mural();
   renderNumbersStage();
   renderStreetWalk(state.streetWalkIdx || 0);
   syncReelSubtitles();

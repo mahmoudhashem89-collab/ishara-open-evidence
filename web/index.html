@@ -40,9 +40,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Badeen+Display&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body class="v27-asphalt-body">
   <div class="v27-grain" aria-hidden="true"></div>
@@ -97,15 +97,15 @@
 
     <!-- V39 Mobile Navigation Drawer (shows Stop/Watch/Act, Lite Mode, Support & Contact on phones!) -->
     <div id="mobileDrawer" class="v39-mob-drawer hidden" role="navigation" aria-label="قائمة الموبايل">
-      <a href="#street-mosaic" class="v39-md-link"><i class="vdot r"></i> قِف · أحدث الإشارات</a>
-      <a href="#numbers-feature" class="v39-md-link"><i class="vdot a"></i> رادار · مفارقات الشارع</a>
-      <a href="#send-signal" class="v39-md-link"><i class="vdot g"></i> منطقة عمل</a>
-      <a href="/about/" class="v39-md-link">عن إشارة</a>
-      <a href="/contact/" class="v39-md-link">تواصل معنا</a>
-      <a href="/privacy/" class="v39-md-link">الخصوصية</a>
+      <a href="#street-mosaic" class="v39-md-link"><i class="vdot r"></i> <span data-ar="قِف · أحدث الإشارات" data-en="Stop · Latest Signals">قِف · أحدث الإشارات</span></a>
+      <a href="#numbers-feature" class="v39-md-link"><i class="vdot a"></i> <span data-ar="رادار · مفارقات الشارع" data-en="Radar · Street Paradoxes">رادار · مفارقات الشارع</span></a>
+      <a href="#send-signal" class="v39-md-link"><i class="vdot g"></i> <span data-ar="منطقة عمل" data-en="Work Zone">منطقة عمل</span></a>
+      <a href="/about/" class="v39-md-link" data-ar="عن إشارة" data-en="About ISHARA">عن إشارة</a>
+      <a href="/contact/" class="v39-md-link" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+      <a href="/privacy/" class="v39-md-link" data-ar="الخصوصية" data-en="Privacy Policy">الخصوصية</a>
       <div class="v39-md-actions">
-        <button type="button" class="v27-icon-btn" id="mobLiteBtn">باقة خفيفة</button>
-        <button type="button" class="v27-icon-btn" id="mobSupportBtn">ادعمنا</button>
+        <button type="button" class="v27-icon-btn" id="mobLiteBtn" data-ar="باقة خفيفة" data-en="Lite Mode">باقة خفيفة</button>
+        <button type="button" class="v27-icon-btn" id="mobSupportBtn" data-ar="ادعمنا" data-en="Support">ادعمنا</button>
       </div>
     </div>
 
@@ -128,7 +128,7 @@
           <span class="v27-live-lamp" aria-hidden="true"></span>
           <span class="v27-hero-tag" data-ar="إشارة حمراء · ملف الغلاف" data-en="RED LIGHT · COVER SIGNAL">إشارة حمراء · ملف الغلاف</span>
         </div>
-        <h1 class="v27-hero-title" data-ar="الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟" data-en="The Hustle for Knowledge: How &quot;Know Everything&quot; Became a One-Person Sweatshop">الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟</h1>
+        <h1 class="v27-hero-title" data-ar="الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟" data-en="The Knowledge Treadmill: How &quot;Learn Everything&quot; Became a One-Person Sweatshop">الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟</h1>
         <div class="v27-hero-actions">
           <a href="/stories/hustle-for-knowledge/" class="v27-btn-signal" data-ar="افتح الإشارة" data-en="Open Signal">افتح الإشارة</a>
           <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="hustle-for-knowledge" data-ar="تابع" data-en="Follow">تابع</button>
@@ -208,24 +208,24 @@
           <label>
             <span data-ar="موضوع الإشارة" data-en="Topic">موضوع الإشارة</span>
             <select name="category" id="tipCategory" required>
-              <option value="culture_sports">الثقافة، الفن، السينما، والموسيقى</option>
-              <option value="sports_public">الرياضة، المدرجات، والفضاء العام</option>
-              <option value="women_childhood">المرأة، الطفولة، الأسرة، والصحة النفسية</option>
-              <option value="city_services">المدينة، السكن، المواصلات، التعليم والصحة</option>
-              <option value="workplace_testimony">العمل، الأجور، والوقت غير المدفوع</option>
-              <option value="receipt_price">المعيشة اليومية والخدمات</option>
-              <option value="environment_climate">البيئة، المناخ، والموارد العامة</option>
-              <option value="community_alternative">تجربة ناجحة أو بديل جماعي يستحق النشر</option>
-              <option value="right_of_reply">طلب تصحيح أو حق رد موثّق</option>
+              <option value="culture_sports" data-ar="الثقافة، الفن، السينما، والموسيقى" data-en="Culture, Art, Cinema & Music">الثقافة، الفن، السينما، والموسيقى</option>
+              <option value="sports_public" data-ar="الرياضة، المدرجات، والفضاء العام" data-en="Sports, Stadiums & Public Space">الرياضة، المدرجات، والفضاء العام</option>
+              <option value="women_childhood" data-ar="المرأة، الطفولة، الأسرة، والصحة النفسية" data-en="Women, Childhood, Family & Mental Health">المرأة، الطفولة، الأسرة، والصحة النفسية</option>
+              <option value="city_services" data-ar="المدينة، السكن، المواصلات، التعليم والصحة" data-en="City, Housing, Transit, Education & Health">المدينة، السكن، المواصلات، التعليم والصحة</option>
+              <option value="workplace_testimony" data-ar="العمل، الأجور، والوقت غير المدفوع" data-en="Work, Wages & Unpaid Time">العمل، الأجور، والوقت غير المدفوع</option>
+              <option value="receipt_price" data-ar="المعيشة اليومية والخدمات" data-en="Everyday Living & Public Services">المعيشة اليومية والخدمات</option>
+              <option value="environment_climate" data-ar="البيئة، المناخ، والموارد العامة" data-en="Environment, Climate & Public Commons">البيئة، المناخ، والموارد العامة</option>
+              <option value="community_alternative" data-ar="تجربة ناجحة أو بديل جماعي يستحق النشر" data-en="A Working Collective Alternative Worth Covering">تجربة ناجحة أو بديل جماعي يستحق النشر</option>
+              <option value="right_of_reply" data-ar="طلب تصحيح أو حق رد موثّق" data-en="Correction Request or Documented Right of Reply">طلب تصحيح أو حق رد موثّق</option>
             </select>
           </label>
           <label>
             <span data-ar="المنطقة (اختياري)" data-en="Area (Optional)">المنطقة (اختياري)</span>
-            <input type="text" name="city_region" placeholder="مثال: القاهرة / الإسكندرية / طنطا / عمّان / نيروبي / برلين" />
+            <input type="text" name="city_region" data-ph-ar="مثال: القاهرة / الإسكندرية / طنطا / عمّان / نيروبي / برلين" data-ph-en="e.g. Cairo / Alexandria / Amman / Nairobi / London / Berlin" placeholder="مثال: القاهرة / الإسكندرية / طنطا / عمّان / نيروبي / برلين" />
           </label>
           <label>
             <span data-ar="اكتب إشارتك" data-en="Write Your Signal">اكتب إشارتك</span>
-            <textarea name="submission_text" rows="5" required placeholder="ما الظاهرة أو الحكاية أو السؤال الذي ترى أنه يستحق التفكيك في إشارة؟ (بدون ذكر بيانات تكشف هويتك)..."></textarea>
+            <textarea name="submission_text" rows="5" required data-ph-ar="ما الظاهرة أو الحكاية أو السؤال الذي ترى أنه يستحق التفكيك في إشارة؟ (بدون ذكر بيانات تكشف هويتك)..." data-ph-en="What pattern, story, or question deserves unpacking in ISHARA? (Please omit personal identifying details)..." placeholder="ما الظاهرة أو الحكاية أو السؤال الذي ترى أنه يستحق التفكيك في إشارة؟ (بدون ذكر بيانات تكشف هويتك)..."></textarea>
           </label>
           <label>
             <span data-ar="إرفاق صورة أو مستند (اختياري · حتى 10 ميجا)" data-en="Attach Photo or Document (Optional · max 10MB)">إرفاق صورة أو مستند (اختياري · حتى 10 ميجا)</span>
@@ -265,8 +265,8 @@
       </div>
     </div>
     <div class="v27-wrap v27-footer-bottom">
-      <span>© 2027 إشارة | ISHARA — الشارع لنا</span>
-      <span>النصوص والبيانات المفتوحة بترخيص <bdi dir="ltr">CC-BY-4.0</bdi> · الصور بترخيص مصوّريها · <a href="/rss.xml" style="color:inherit;text-decoration:underline;">RSS</a></span>
+      <span data-ar="© 2027 إشارة | ISHARA — الشارع لنا" data-en="© 2027 ISHARA — The Street Is Ours">© 2027 إشارة | ISHARA — الشارع لنا</span>
+      <span><span data-ar="النصوص والبيانات المفتوحة بترخيص CC-BY-4.0 · الصور بترخيص مصوّريها ·" data-en="Text & open data licensed CC-BY-4.0 · Photos licensed by their authors ·">النصوص والبيانات المفتوحة بترخيص CC-BY-4.0 · الصور بترخيص مصوّريها ·</span> <a href="/rss.xml" style="color:inherit;text-decoration:underline;">RSS</a></span>
     </div>
   </footer>
 
@@ -348,9 +348,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="stories-extra.js?v=49"></script>
-  <script src="app.js?v=49"></script>
-  <!-- Privacy-First Cloudflare Web Analytics (Zero Tracking Cookies) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c9e3f29f5324c2fbcabbad1284326a1"}'></script>
+  <script src="stories-extra.js?v=50"></script>
+  <script src="app.js?v=50"></script>
 </body>
 </html>

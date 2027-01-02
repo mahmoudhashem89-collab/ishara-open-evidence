@@ -62,8 +62,10 @@
   --font-stencil: 'Badeen Display', 'Milan Display', sans-serif;
   --font-body-ar: 'Readex Pro', system-ui, sans-serif;
   --font-quote-ar: 'Palestine', 'Readex Pro', serif;
-  --font-head-en: 'Newsreader', Georgia, serif;
-  --font-body-en: 'Source Serif 4', Georgia, serif;
+  --font-head-en: 'Anton', Impact, sans-serif;
+  --font-serif-en: 'Playfair Display', Georgia, serif;
+  --font-body-en: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --font-mono: 'IBM Plex Mono', monospace;
 }
 
@@ -2445,3 +2447,92 @@ html[data-theme="obsidian"] .v47-data-table td {
 html[data-theme="obsidian"] .v47-data-table tbody tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.03);
 }
+
+/* ==========================================================================
+   V48 — Iconic English Editorial Typography (Anton + Playfair + Bricolage + JetBrains Mono)
+   + Mobile Focus Bar & Share Dock Polish
+   ========================================================================== */
+html[lang="en"] body,
+html[lang="en"] body.v27-asphalt-body,
+html[lang="en"] body.v28-paper-page {
+  font-family: var(--font-body-en);
+  letter-spacing: -0.005em;
+}
+html[lang="en"] .v27-wm-ar,
+html[lang="en"] .v27-hero-title,
+html[lang="en"] .v27-sec-h2,
+html[lang="en"] .v31-article-hero h1 {
+  font-family: var(--font-head-en);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.06;
+}
+html[lang="en"] .v27-hero-title {
+  font-size: clamp(2.35rem, 5.2vw, 4.4rem);
+}
+html[lang="en"] .v31-article-hero h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+}
+html[lang="en"] .v27-tile h3,
+html[lang="en"] .v31-chapter-h2,
+html[lang="en"] .v27-mural-copy h3 {
+  font-family: var(--font-serif-en);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+}
+html[lang="en"] .v36-quote-text,
+html[lang="en"] .v47-inline-quote,
+html[lang="en"] .v28-nav-slogan {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+}
+html[lang="en"] .v27-mural-num {
+  font-family: var(--font-head-en);
+  letter-spacing: 0.02em;
+}
+html[lang="en"] .v27-stencil-kicker,
+html[lang="en"] .v27-hero-tag,
+html[lang="en"] .v27-tile-kicker,
+html[lang="en"] .v31-hero-meta,
+html[lang="en"] .v31-hero-credit {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+html[lang="en"] .v32-main-col p {
+  font-family: var(--font-body-en);
+  text-align: left;
+  line-height: 1.78;
+}
+html[lang="en"] .v32-main-col p.drop-cap .ar-mag-initial {
+  font-family: var(--font-head-en);
+  color: #D62828;
+}
+
+/* V48 QA Polish: Single-line Focus Bar (bottom-anchored on mobile) & Non-Clipping Share Dock */
+.v46-fbtn {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .v46-focus-bar {
+    top: auto !important;
+    bottom: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 20px);
+    padding: 0.35rem 0.5rem;
+    gap: 0.35rem;
+  }
+  .v36-share-dock {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: 0.75rem;
+  }
+  .v36-share-dock::-webkit-scrollbar { display: none; }
+  .v36-share-dock .v36-sicon { flex: 0 0 auto; white-space: nowrap; }
+}
+.v32-rail { padding-bottom: 5.5rem; }

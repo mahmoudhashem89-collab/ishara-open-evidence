@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ISHARA | إشارة — Complete V47 Longform Dossiers (30 Signals!)
-   100% Primary-Source Verified · Full Unabridged Essays & Investigations
+   ISHARA | إشارة — Complete V48 Longform Dossiers (30 Signals!)
+   Full Unabridged Arabic & Native Editorial English Editions
    ========================================================================== */
 window.ISHARA_LONGFORM = {
   "shrinkflation": {
@@ -1027,7 +1027,28 @@ window.ISHARA_LONGFORM = {
       "• للأرقام الأحدث: التقرير الكامل لمستقبل الوظائف 2027، وتقرير منظمة العمل الدولية عن تشغيل الشباب 2026، والبيانات الإقليمية والقُطرية في تقرير جالوب.",
       "• لما ينتظر التحديث: يصدر تقرير معهد رويترز عن اتجاهات الصحافة عادة في منتصف يناير، وتقرير جالوب في الربيع.",
       "• من إشارة: «رفاهية التفكير في احتمالية الفشل» و«فترة التفكير في إنجاز العمل والتخطيط لتنفيذه.. كمجهود من دون مقابل»."
-    ]
+    ],
+    "bodyEn": [
+      "Open your phone at seven in the morning and the verdict is already waiting. A new AI model dropped overnight; a thread warns that anyone who has not mastered it by Friday is obsolete; a recruiter lists seven distinct professions inside a single junior job posting. By the time you finish your coffee, you feel behind in a race whose finish line moved while you were asleep.",
+      "We are told this breathless scramble is the price of ambition—that \"lifelong learning\" is a personal virtue separating the agile from the left behind. Look closer at the ledger, however, and a far older economic arrangement comes into view: employers have steadily dismantled paid on-the-job training and shrunk team headcounts, shifting both the financial cost and the psychological burden of adaptation onto the individual worker.",
+      "## A Race Without a Finish Line: What the Labor Data Actually Shows",
+      "According to the World Economic Forum’s Future of Jobs analysis, roughly 64 in 100 workers worldwide require substantial reskilling to keep pace with shifting workflows—yet a significant share receive zero formal training from their employers. Microsoft’s Work Trend Index documents the same squeeze from inside the office: workers are drowning in pings, meetings, and \"infinite workday\" spillover after hours, while companies expect AI literacy on day one without carving out paid hours to acquire it.",
+      "The result is a quiet transfer of risk. In mid-twentieth-century firms, training an employee on new machinery was a line item on the corporate balance sheet. Today, workers are expected to buy the courses, sacrifice their evenings, absorb the anxiety, and arrive pre-trained—only to discover that the baseline moves again six months later.",
+      "## Anxiety as a Business Model: From FOMO to the Attention Economy",
+      "Long before social feeds monetized panic, economist Herbert Simon warned in 1971 that a wealth of information creates a poverty of attention. Decades later, cognitive researcher Gloria Mark measured how sharply that poverty has deepened: average uninterrupted focus on a single screen has collapsed to roughly 47 seconds.",
+      "When psychologist Andrew Przybylski and colleagues formalized the concept of FOMO (Fear of Missing Out) in 2013, it sounded like a social quirk. In a 2027 digital ecosystem spanning more than six billion connected users (DataReportal), professional FOMO has become a multi-billion-dollar extraction engine. Platforms, newsletters, and bootcamp marketers do not merely sell knowledge; they sell relief from the dread of irrelevance—a dread that renews every time the algorithm refreshes.",
+      "## From Adam Smith’s Pin Factory to the \"One-Man Crew\"",
+      "In 1776, Adam Smith famously marveled at how dividing pin-making into specialized tasks multiplied output. A century later, Frederick Taylor and industrial managers broke labor into ever smaller fragments—a deskilling process historian Harry Braverman dissected in Labor and Monopoly Capital.",
+      "Today we are witnessing the inverse distortion: radical re-bundling without radical pay. Labor market research by Burning Glass on \"hybrid jobs\" and Harvard Business School’s Dismissed by Degrees shows how employers stack unrelated technical, analytical, and creative demands onto a single role. Nowhere is this starker than in modern media: Pew Research Center documents a 26% contraction in U.S. newsroom employment since 2008, while the Reuters Institute tracks how a single journalist is now routinely expected to report, shoot, edit vertical video, design graphics, manage social distribution, and monitor analytics—all for one wage.",
+      "## The Global South: When an Extra Skill Is an Insurance Policy",
+      "In Cairo, Nairobi, Amman, or Buenos Aires, the knowledge treadmill carries an even sharper edge. With youth unemployment hovering at 26.2% across the Arab states and 22.6% in North Africa (ILO), and 57% of adults in Egypt reporting daily stress (Gallup), piling on unpaid certificates is rarely about self-actualization. It is a desperate insurance policy against precarity—a hedge against currency shocks, informal contracts, and the absence of a social safety net.",
+      "## The Unseen Boss: Burnout as a Deferred Bill",
+      "Philosopher Byung-Chul Han calls this The Burnout Society: a regime that no longer needs an external overseer cracking a whip because the worker internalizes the demand for perpetual optimization. You become both the exploited laborer and the ruthless manager berating yourself for resting on a Sunday.",
+      "The medical toll is neither metaphorical nor mild. The World Health Organization formally classifies burnout in ICD-11 as an occupational phenomenon driven by unmanaged chronic workplace stress, while joint WHO/ILO estimates attribute roughly 745,000 deaths annually worldwide to strokes and heart disease linked to working 55 hours or more per week.",
+      "## Reclaiming the Right to Depth",
+      "The exit from this treadmill is not another productivity hack or a weekend digital detox. Individualizing a structural crisis only sells more self-help books. Reclaiming depth means putting the bill back where it belongs: paid training hours written into labor contracts, transparent staffing standards that stop disguised three-person jobs, strong collective bargaining, and public investment in education that treats human curiosity as a civic right—not a frantic survival tax."
+    ],
+    "readEn": "6 min read"
   },
   "why-true-facts-lie": {
     "readAr": "20 دقائق قراءة",
@@ -1095,7 +1116,26 @@ window.ISHARA_LONGFORM = {
       "• كينيا: شهادات الناجين أنفسهم أوسع بكثير من أن تحيط بها فقرة، والخلاف التاريخي حول حجم ما غيّرته الملفات المخفية لم يُحسم.",
       "• حبوب منع الحمل: لم ندخل في التفاصيل الطبية لعوامل الخطر الفردية، وما ورد هنا ليس نصيحة طبية؛ القرار الطبي مكانه الطبيب.",
       "• المنصات: ركزنا على قرار ميتا وحده، ولم نتناول سياسات المنصات الأخرى في إضافة السياق، ولا أثر الذكاء الاصطناعي في تلخيص الأخبار وقصّها، وهو ملف يستحق إشارة مستقلة."
-    ]
+    ],
+    "bodyEn": [
+      "Most fact-checking assumes a clean binary: either a claim is true or it is fabricated. Yet the most durable forms of public deception rarely invent a fact out of thin air. They take something verifiably real—a verbatim sentence, an official percentage, a genuine photograph—and slice away the surrounding context until the truth testifies against itself.",
+      "Researchers at Harvard Business School gave this tactic a precise name in a landmark 2016 study: paltering—the active use of truthful statements to create a false impression. Unlike outright lying, paltering survives lazy verification. Every word inside the clip may be accurate, while the meaning engineered by the cut is a lie.",
+      "## Two Minutes Out of Forty-Three: Anatomy of a Viral Cut",
+      "In July 2010, a two-minute video clip of U.S. Department of Agriculture official Shirley Sherrod went viral, seemingly capturing her admitting racial bias against a white farmer. Within hours, outrage erupted and she was forced to resign. When the full 43-minute speech surfaced days later, it revealed the exact opposite: Sherrod was recounting a personal turning point decades earlier that led her to reject prejudice and fight relentlessly to save that very farmer’s land.",
+      "Not a single pixel in the two-minute clip was deepfaked. The distortion lived entirely in the edit—in choosing where the camera started rolling and where it stopped.",
+      "## Numbers Without Baselines: The 1995 UK Pill Scare",
+      "Statistics can be cropped just as aggressively as video. In October 1995, British regulators issued an urgent warning that third-generation oral contraceptive pills carried a \"100% increased risk\" of blood clots compared to older formulations. Headlines blared the doubling of risk; panic swept across clinics; thousands of women stopped taking the pill overnight.",
+      "Follow-up analyses published in the British Medical Journal (BMJ) and later reviewed by the MHRA exposed what the headline omitted: the absolute baseline risk had risen from roughly 1 in 7,000 women per year to 2 in 7,000—still far lower than the clotting risk of pregnancy itself. The panic triggered an estimated surge of unintended pregnancies and abortions. The \"100%\" figure was mathematically true and publicly disastrous because the denominator was left on the cutting-room floor.",
+      "## Starting the Clock at Act Two: History and the Hidden Archive",
+      "Control over where a story begins is one of the oldest instruments of power. Whether in colonial accounts of the 1906 Denshawai incident in Egypt—which framed a clash around a British officer’s death while erasing the preceding intrusion and collective reprisals—or in modern diplomatic disputes over whether naming historical context \"justifies\" violence, the fight over the starting timestamp is always a fight over moral responsibility.",
+      "Sometimes context is not merely cropped; it is physically locked away. For decades, the British Foreign Office concealed thousands of files from 37 former colonies—the infamous FCO 141 \"Migrated Archive\" held secretly at Hanslope Park—including records documenting systematic torture during the Mau Mau uprising in Kenya. Only court-ordered disclosure in 2011–2013 broke the silence, culminating in a £19.9 million settlement and formal acknowledgment. History looked far tidier while 8,800 to 20,000 sensitive files stayed off the shelf.",
+      "## Platform Velocity: Why Context Loses to the Scroll",
+      "Modern social feeds supercharge context-stripping by design. A classic study by Columbia University and Inria found that 59% of links shared on social media were never clicked by the person sharing them; a 2024 Penn State study in Nature Human Behaviour put clickless sharing on Facebook even higher, at roughly 75%.",
+      "Combined with Brandolini’s Law—the asymmetry that refuting a distortion takes an order of magnitude more effort than producing it—and Meta’s January 2025 pivot away from third-party fact-checking toward crowd-sourced Community Notes (whose structural blind spots the Oversight Board flagged again in 2026), the cropped clip travels ten times faster than the full transcript.",
+      "## Civic Defense: Three Questions Before You Share",
+      "Defending public reason does not require trusting gatekeepers blindly; it requires building habits of structural skepticism. Before sharing any shocking clip or explosive percentage, ask three questions: What happened five minutes before the video started? What is the absolute baseline behind the percentage? And who benefits from drawing the frame right here?"
+    ],
+    "readEn": "6 min read"
   },
   "who-owns-the-word": {
     "readAr": "21 دقائق قراءة",
@@ -1161,7 +1201,23 @@ window.ISHARA_LONGFORM = {
       "السؤال الأخير هو الأخطر، لأن الكلمة قد تكون صحيحة والمعلومة صحيحة، بينما يصنع السياق المحذوف التضليل كله. ولهذا حديث آخر في إشارة قادمة. وإذا وجدت في أي مادة لنا كلمة تفعل ما ينتقده هذا الملف، فراسلنا. أنت لست متلقيًا؛ أنت شريك في الفكرة وفي المسؤولية.",
       "من دفتر الشارع · الحدث والكلمة المهيمنة والكلمة الغائبة",
       "||TABLE||[[\"الحدث\",\"الكلمة المختارة ومن اختارها\",\"الكلمة الغائبة\"],[\"زيادة أسعار الوقود (نيجيريا 2023، مصر 2024 و2026)\",\"«انتهى الدعم»: رئيس نيجيريا. «تحريك»: لجنة التسعير في مصر. «تعديل» و«استرداد التكلفة»: صندوق النقد\",\"«رفع»، «غلاء»\"],[\"إخلاء عائلات في الشيخ جراح\",\"«نزاع عقاري بين أطراف خاصة»: مسؤولو الاحتلال الصهيوني. «تجديد حضري»: طلبات الترخيص الأحدث\",\"«إخلاء قسري» (مفوضية حقوق الإنسان الأممية)\"],[\"ميناء هامبانتوتا في سريلانكا\",\"«دبلوماسية الديون»: نائب الرئيس الأمريكي. «إيجار لمدة 99 عامًا»: نص الصفقة\",\"من قرر الاقتراض، ولماذا، وبأي شروط\"],[\"الضفة الغربية والقدس الشرقية وغزة\",\"«متنازع عليها»: مكتب الصحافة الحكومي لدى الاحتلال الصهيوني\",\"«محتلة» (توصيف محكمة العدل الدولية)\"],[\"مخيمات اللاجئين في غزة\",\"«أحياء أو مناطق»: مذكرة نيويورك تايمز\",\"«مخيمات لاجئين»\"],[\"خليج المكسيك\",\"«خليج أمريكا»: البيت الأبيض\",\"الاسم التقليدي، ومن يصر عليه يُستبعد\"],[\"المناخ في مراسلات حكومية أمريكية\",\"الحذف: وكالات فيدرالية (أكثر من 900 مصطلح حتى نوفمبر 2026)\",\"«تغير المناخ»، «الاستدامة»\"],[\"منتجات تُسوّق بيئيًا\",\"«صديق للبيئة» بلا دليل: محظور أوروبيًا منذ 27 سبتمبر 2026\",\"الأداء البيئي المثبت\"]]"
-    ]
+    ],
+    "bodyEn": [
+      "When fuel prices leap overnight, official communiqués rarely say \"the price went up.\" In Cairo it is called a \"price movement\"; in Abuja or Washington memos, \"cost recovery\" or \"subsidy rationalization.\" Nobody raised the bill, apparently—the price simply moved, like a tide or a change in barometric pressure.",
+      "George Orwell diagnosed this machinery in 1946 in Politics and the English Language: political euphemisms exist \"to name things without calling up mental pictures of them.\" Nearly eighty years later, the vocabulary of power has only grown more clinical, turning social choices into technical weather reports.",
+      "## Eviction Dressed as \"Urban Renewal\"",
+      "Look at how cities talk when working-class neighborhoods sit on prime real estate. In East Jerusalem’s Sheikh Jarrah, legal filings and mainstream dispatches repeatedly framed the removal of Palestinian families as a \"real-estate dispute\"—borrowing the polite grammar of landlord-tenant law to mask a structural regime of dispossession.",
+      "Half a world away in South London, the demolition of the Heygate Estate—home to over 3,000 working-class residents—was marketed by developers and municipal brochures as \"urban regeneration.\" Residents and urban researchers called it by a plainer name: social cleansing. Same bulldozers, two radically different dictionaries.",
+      "## Grammar as Alibi: Passive Voice in the Newsroom",
+      "Cognitive linguist George Lakoff demonstrated that frames are not mere slogans; once a frame enters public speech, even arguing against it reinforces its neural pathways. Inside major international newsrooms, leaked style guidance has repeatedly shown how tightly vocabulary is policed during moments of acute violence.",
+      "Investigations by The Intercept into internal New York Times coverage guidelines on Gaza—alongside decades of quantitative media analysis by the Glasgow Media Group—documented striking asymmetries: active verbs and humanizing detail for one side, passive constructions (\"died,\" \"clashes,\" \"tensions\") for the other, even as the International Court of Justice (July 2024) and UN investigative bodies issued explicit legal findings.",
+      "## From \"Gulf of America\" to Greenwashing Directives",
+      "Language battles are not subtle when states drop the pretense. From the White House dispute with the Associated Press over renaming the Gulf of Mexico to PEN America’s documentation of hundreds of restricted terms across federal agencies, naming is openly wielded as sovereignty.",
+      "Corporations play the same game on climate. When Coca-Cola sponsored COP27 while remaining one of the world’s largest producers of plastic packaging, critics exposed the gap between \"net-zero\" branding and material output—a gap so widespread that the European Union enacted Directive 2024/825 to outlaw unverified \"eco-friendly\" and \"climate-neutral\" marketing claims. Even the International Monetary Fund understands the power of a rebrand: in 1999, facing global backlash over austerity, it quietly renamed its Enhanced Structural Adjustment Facility (ESAF) the \"Poverty Reduction and Growth Facility\" (PRGF) while keeping the core fiscal conditionalities intact.",
+      "## Taking Back Plain Language",
+      "The International Press Institute’s \"Use with Care\" guidance reminds journalists of a foundational rule: never adopt a state or corporate euphemism as neutral fact. Naming things plainly—saying \"eviction\" instead of \"clearance,\" \"unpaid labor\" instead of \"flexibility,\" \"austerity\" instead of \"reform\"—is not bias. It is the minimum condition for an honest public conversation."
+    ],
+    "readEn": "6 min read"
   },
   "who-decided-your-history": {
     "readAr": "18 دقائق قراءة",
@@ -1238,6 +1294,22 @@ window.ISHARA_LONGFORM = {
       "• حين تسمع نكتة عن لون أحد، اسأل نفسك: لو قيلت عني في طابور سفارة أوروبية، بماذا سأشعر؟",
       "• لو كتبت أنت بداية تاريخك، من أين ستبدأ؟ ومن سيبقى خارج الصورة لو بدأت من هناك؟",
       "هل يحدث هذا في مدينتك أيضًا؟ إن كانت لديك وثيقة أو شهادة تصحح أو تكمل شيئًا مما ورد هنا، فابعثها إلى غرفة التحرير لتُنشر في سجل المتابعة بالتاريخ والمصدر."
-    ]
+    ],
+    "bodyEn": [
+      "History never begins by itself; someone always picks up a chalk stick and draws the starting line. Draw it in one place and a continent becomes a cradle of human civilization; draw it a few centuries later—or sever one river valley from the landmass beneath it—and entire peoples are written out of their own past.",
+      "In 2017, fossils unearthed at Jebel Irhoud in Morocco pushed the earliest known remains of Homo sapiens back to roughly 300,000 years ago (Nature). In southern Egypt’s Western Desert, the stone calendar circle at Nabta Playa predates Stonehenge by millennia. Yet for two centuries, colonial scholarship worked overtime to detach North Africa’s monumental achievements from Africa itself.",
+      "## The Colonial Erasure: From the Hamitic Hypothesis to Great Zimbabwe",
+      "In a classic 1969 paper, historian Edith Sanders traced the rise of the \"Hamitic Hypothesis\"—a nineteenth-century European racial fiction invented to explain away sophisticated African civilizations by attributing them to mythical light-skinned invaders from outside the continent.",
+      "When European explorers encountered the towering dry-stone walls of Great Zimbabwe, colonial authorities insisted local Shona builders could not have erected them, attributing the city instead to Phoenicians or the Queen of Sheba. In Rwanda, Belgian colonial administrators turned fluid social identities into rigid ethnic categories stamped onto mandatory 1933 identity cards—laying administrative tinder that would later explode into genocide. And in Egypt, as historian Donald Malcolm Reid documented in Whose Pharaohs?, European Egyptology long monopolized excavations and narratives while sidelining Egyptian scholars from interpreting their own antiquities.",
+      "## The Pharaohs Left Out of the Textbook: Kush and the 25th Dynasty",
+      "You do not need a Netflix casting controversy or an AI-generated mural to confront how selectively history is taught. For nearly a century (circa 744–656 BCE), Nubian kings from the Kingdom of Kush—Piye, Shabaka, Taharqa—ruled a unified Egypt and Nubia as the 25th Dynasty, reviving temple architecture and classical script, as documented in collections from the Metropolitan Museum of Art to the pyramids of Meroë in Sudan.",
+      "Yet studies of school curricula—including research by the Egyptian Initiative for Personal Rights (EIPR)—show how thin and fragmented coverage of Nubian, African, and pluralistic history remains in public classrooms. Modern ancient-DNA research (such as Schuenemann et al., Nature Communications 2017) refuses to hand anyone the myth of racial \"purity\": the Nile Valley has always been a crossroads of movement, trade, and kinship, never a sealed vault.",
+      "## Outside the Frame: Stopped at the Border, Judged by Skin",
+      "Selective history is never merely academic; it writes today’s hierarchy of suspicion. In October 2023, the European Union Agency for Fundamental Rights (EU FRA) reported that 45% of people of African descent surveyed across 13 EU countries had experienced racial discrimination in the past five years, while 58% of those stopped by police believed the stop was racially profiled.",
+      "At consular windows, the same hierarchy operates through paperwork: Schengen visa rejection statistics for 2024–2025 show citizens of African and Global South nations facing rejection rates multiples higher than applicants from wealthy countries—paying non-refundable fees to prove they are not a \"risk.\" And inside our own region, the same internalized hierarchies surface in how Nubian displacement (addressed in Article 236 of Egypt’s Constitution) and African refugees are treated in everyday street discourse—what Frantz Fanon dissected in Black Skin, White Masks as the colonizer’s gaze taking up residence inside the colonized.",
+      "## Rejecting Both Erasure and Reverse Purity",
+      "ISHARA rejects both traps: the colonial arrogance that erases African and Southern agency, and the mirror-image essentialism that turns history into a bloodline contest. Reclaiming history means opening the archives, teaching honest pluralistic curricula, ending racial profiling everywhere it occurs, and judging human dignity by equality—never by where someone drew the line on a map."
+    ],
+    "readEn": "6 min read"
   }
 };
