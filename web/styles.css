@@ -2321,3 +2321,60 @@ html[data-theme="obsidian"] .v43-covenant strong {
   width: 100%;
   max-width: 360px;
 }
+
+
+/* V46: Focus Reading Mode (قراءة مركّزة) + Low-Vision A+/A- Controls */
+.v46-focus-bar {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9998;
+  background: #111110;
+  color: #F7F5EF;
+  border: 1px solid rgba(233, 196, 106, 0.45);
+  padding: 0.45rem 0.9rem;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+body.focus-reading-mode .v46-focus-bar { display: flex; }
+body.focus-reading-mode .sa-header,
+body.focus-reading-mode .v32-rail,
+body.focus-reading-mode .v36-share-dock,
+body.focus-reading-mode .v36-intercom,
+body.focus-reading-mode .v35-echo-box,
+body.focus-reading-mode .v32-next-band,
+body.focus-reading-mode .v35-city-prompt,
+body.focus-reading-mode .v39-support-strip,
+body.focus-reading-mode .v27-footer {
+  display: none !important;
+}
+body.focus-reading-mode .v32-spread {
+  display: block !important;
+  max-width: 740px;
+  margin-inline: auto;
+}
+body.focus-reading-mode .v32-main-col {
+  max-width: 100%;
+  padding-top: 2rem;
+}
+body.focus-reading-mode .v32-main-col p {
+  font-size: var(--focus-font-size, 1.18rem);
+  line-height: 2;
+}
+.v46-fbtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #F7F5EF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-body-ar);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v46-fbtn.exit {
+  background: #D62828;
+  border-color: #D62828;
+}

@@ -20,7 +20,7 @@ const state = {
   activeScope: "all",
   showAllGrid: false,
   searchQuery: "",
-  activeNumTab: "food",
+  activeNumTab: "women",
   followed: JSON.parse(localStorage.getItem("ishara_followed") || "[]"),
   fontScale: 1.08,
   activeStoryId: null,
@@ -577,6 +577,36 @@ const BASE_STORIES = [
 
 /* ---------- Verified Primary Data Tabs (CAPMAS 2023/24 · Maspero NMA · World Bank Cairo Study) ---------- */
 const NUMBERS_DATA = {
+  women: {
+    kpi: "76%",
+    verifiedDate: "2027-01-02",
+    titleAr: "من ساعات الرعاية والعمل المنزلي غير مدفوع الأجر عالميًا تتحملها النساء",
+    titleEn: "Of all unpaid care and domestic work hours globally are performed by women",
+    noteAr: "وفق تقرير منظمة العمل الدولية، تؤدي النساء والفتيات أكثر من ثلاثة أرباع ساعات الرعاية اليومية في البيوت بلا أجر أو تأمين اجتماعي — وهو عمل لا يُحتسب في الناتج المحلي لكنه يُبقي المجتمع والاقتصاد واقفين.",
+    noteEn: "According to the ILO, women and girls perform over three-quarters of total unpaid care hours globally—work invisible in GDP yet indispensable to daily life.",
+    sourceAr: "المصدر: منظمة العمل الدولية (ILO — Care Work and Care Jobs for the Future of Decent Work)",
+    sourceEn: "Source: International Labour Organization (ILO — Care Work and Care Jobs)",
+    sourceUrl: "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work",
+    bars: [
+      { labelAr: "حصة النساء من ساعات الرعاية غير المدفوعة", labelEn: "Women's share of unpaid care hours", val: "76%", pct: 76, cls: "red" },
+      { labelAr: "حصة الرجال من ساعات الرعاية غير المدفوعة", labelEn: "Men's share of unpaid care hours", val: "24%", pct: 24, cls: "ink" }
+    ]
+  },
+  health: {
+    kpi: "57.2%",
+    verifiedDate: "2027-01-02",
+    titleAr: "من إجمالي الإنفاق الصحي في مصر تدفعه الأسر مباشرة من جيبها",
+    titleEn: "Of total health expenditure in Egypt is paid directly out-of-pocket by households",
+    noteAr: "تعني هذه النسبة المرتفعة أن أكثر من نصف فاتورة الكشف والدواء والعمليات يتحملها المواطن مباشرة وقت المرض بدلًا من تغطية تأمينية شاملة.",
+    noteEn: "Over half of medical visits, medicines, and procedures are paid directly by households at the point of illness rather than covered by public insurance.",
+    sourceAr: "المصدر: قاعدة بيانات الإنفاق الصحي العالمي — منظمة الصحة العالمية (WHO GHED 2023)",
+    sourceEn: "Source: WHO Global Health Expenditure Database (GHED 2023)",
+    sourceUrl: "https://apps.who.int/nha/database",
+    bars: [
+      { labelAr: "الإنفاق الصحي من جيب الأسر (مصر 2023)", labelEn: "Out-of-pocket health spending (Egypt 2023)", val: "57.2%", pct: 57.2, cls: "red" },
+      { labelAr: "التمويل العام والتأميني", labelEn: "Public & insured coverage", val: "42.8%", pct: 42.8, cls: "ink" }
+    ]
+  },
   food: {
     kpi: "49.8%",
     verifiedDate: "2027-01-02",
@@ -587,9 +617,6 @@ const NUMBERS_DATA = {
     sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
     sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
     sourceUrl: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
-    secondaryUrl: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
-    secondaryLabelAr: "نشرة بحوث الدخل والإنفاق والاستهلاك — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)",
-    secondaryLabelEn: "CAPMAS Household Income, Expenditure & Consumption Survey (HIECS 2023/2024)",
     bars: [
       { labelAr: "حصة الغذاء لدى الشريحة الأقل إنفاقًا (أدنى 10%)", labelEn: "Food share, lowest-spending 10%", val: "49.8%", pct: 49.8, cls: "red" },
       { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 40.2, cls: "ink" },
