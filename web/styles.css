@@ -2200,3 +2200,49 @@ html[data-theme="obsidian"] .v41-fpill.active {
   .v41-shelf-grid { grid-template-columns: 1fr; }
   .v41-shelf-row2 { grid-template-columns: 1fr; }
 }
+
+
+/* V42.1: Standalone Night-mode headings & non-wrapping date cells */
+html[data-theme="obsidian"] .sa-article-wrap h1,
+html[data-theme="obsidian"] .sa-article-wrap h2,
+html[data-theme="obsidian"] .sa-article-wrap h3,
+html[data-theme="obsidian"] .sa-article-wrap p,
+html[data-theme="obsidian"] .sa-article-wrap li {
+  color: #F4F1E8;
+}
+html[data-theme="obsidian"] .sa-article-wrap a {
+  color: #E9C46A;
+}
+.v35-ev-table td.num {
+  white-space: nowrap;
+}
+
+
+/* V43: Signature ISHARA Editorial Covenant (clean magazine typography, zero boxy AI clutter) */
+.v43-covenant {
+  margin: 1.6rem 0 2rem;
+  padding: 0.9rem 1.35rem 0.9rem 0.5rem;
+  border-right: 4px solid #D62828;
+  background: transparent;
+}
+.v43-covenant p {
+  margin: 0 !important;
+  font-family: var(--font-body-ar);
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #2B2A27;
+  text-align: justify;
+}
+.v43-covenant strong {
+  color: #111110;
+  font-weight: 700;
+}
+html[data-theme="obsidian"] .v43-covenant {
+  border-right-color: #E9C46A;
+}
+html[data-theme="obsidian"] .v43-covenant p {
+  color: #DDD9CE;
+}
+html[data-theme="obsidian"] .v43-covenant strong {
+  color: #F7F5EF;
+}

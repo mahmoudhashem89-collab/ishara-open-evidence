@@ -957,9 +957,28 @@ function renderV27Mosaic(stories) {
     return;
   }
 
+  // V43: Diversify the top 7 homepage mosaic tiles across ALL worlds of life (sports, cinema, women, mental health, media, street music, global alternatives)
+  const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(($("globalSearch")?.value || "").trim());
+  let orderedStories = stories;
+  if (!isFiltered) {
+    const curatedTop7 = [
+      "stadium-tickets",
+      "downtown-cinemas-streaming",
+      "unpaid-care-work-women",
+      "luxury-of-failure",
+      "national-tv",
+      "street-music-mahraganat-rai",
+      "housing-barcelona-vienna"
+    ];
+    const byId = new Map(stories.map((s) => [s.id, s]));
+    const picked = curatedTop7.map((id) => byId.get(id)).filter(Boolean);
+    const pickedIds = new Set(picked.map((s) => s.id));
+    orderedStories = [...picked, ...stories.filter((s) => !pickedIds.has(s.id))];
+  }
+
   // First 7 stories render as an Asymmetric Full-Bleed Photo Mosaic using real <a href> links!
-  const mosaicItems = stories.slice(0, 7);
-  const restItems = stories.slice(7);
+  const mosaicItems = orderedStories.slice(0, 7);
+  const restItems = orderedStories.slice(7);
   const spans = ["span-7", "span-5", "", "", "", "span-6", "span-6"];
 
   const mosaicHtml = mosaicItems.map((st, i) => {
@@ -976,7 +995,6 @@ function renderV27Mosaic(stories) {
       </a>`;
   }).join("");
 
-  const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(($("globalSearch")?.value || "").trim());
   const indexHtml = restItems.length ? `
     <div class="v41-archive-wrap">
       ${!isFiltered && !state.showAllGrid ? `
@@ -1126,10 +1144,15 @@ function renderV30CinemaReels() {
   bindStoryTriggers(grid);
   const toggleBtn = $("toggleAllReelsBtn");
   if (toggleBtn) {
-    toggleBtn.textContent = showAllReels
-      ? t("عرض أبرز 6 ريلز فقط", "Show Top 6 Reels")
-      : t(`اعرض كل الـ ${ordered.length} ريل (${ordered.length - 6}+ ريل إضافي) ↓`, `Show All ${ordered.length} Reels (+${ordered.length - 6}) ↓`);
-    toggleBtn.onclick = () => { showAllReels = !showAllReels; renderV30CinemaReels(); };
+    if (ordered.length <= 6) {
+      toggleBtn.style.display = "none";
+    } else {
+      toggleBtn.style.display = "";
+      toggleBtn.textContent = showAllReels
+        ? t("عرض أبرز 6 ريلز فقط", "Show Top 6 Reels")
+        : t(`اعرض كل الـ ${ordered.length} ريل (${ordered.length - 6}+ ريل إضافي) ↓`, `Show All ${ordered.length} Reels (+${ordered.length - 6}) ↓`);
+      toggleBtn.onclick = () => { showAllReels = !showAllReels; renderV30CinemaReels(); };
+    }
   }
 }
 
