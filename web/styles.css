@@ -2077,20 +2077,50 @@ html[data-theme="paper"] .v41-shelf-copy p { color: #2D2C29; }
   gap: 2rem;
   margin-top: 1.75rem;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
 }
 .v41-shelf-card {
   background: #FFFFFF;
   border: 1px solid rgba(17, 17, 16, 0.14);
   border-top: 5px solid #D62828;
   padding: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 .v41-shelf-card.feed {
   border-top-color: #1E7E34;
+}
+.v41-shelf-card .v35-ev-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.v41-shelf-card .v35-ev-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
 }
 html[data-theme="obsidian"] .v41-shelf-card {
   background: #141518;
   border-color: rgba(255, 255, 255, 0.14);
   color: #F4F1E8;
+}
+html[data-theme="obsidian"] .v35-ev-table,
+html[data-theme="obsidian"] .v35-ev-table tbody,
+html[data-theme="obsidian"] .v35-ev-table tr,
+html[data-theme="obsidian"] .v35-ev-table td {
+  background: #141518 !important;
+  color: #F4F1E8 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-theme="obsidian"] .v35-ev-table th {
+  background: #1E2025 !important;
+  color: #E9C46A !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
 }
 .v41-shelf-form {
   display: grid;

@@ -37,7 +37,7 @@
     "sign_code": "WORKZONE",
     "evidence_type": "document_and_data",
     "claim_ar": "تحليل موثّق لنتائج تقييم Fairwork Egypt وشروط تعاقد تطبيقات التوصيل: كيف تحدد الخوارزميات الأجر بلا تأمين اجتماعي، ولماذا يُسمّى العامل «شريكًا» فقط حين يتحمل الخسارة.",
-    "primary_source": "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2023–2024).",
+    "primary_source": "تقرير Fairwork Egypt (جامعة أكسفورد ومركز A2K4D بالجامعة الأمريكية بالقاهرة 2022–2023).",
     "source_url": "https://fair.work/en/fw/publications/fairwork-egypt-ratings-2023/",
     "dossier_url": "https://ishara.media/stories/delivery-riders/",
     "captured_at": "2027-01-01",
@@ -102,7 +102,7 @@
     "dossier_url": "https://ishara.media/stories/ramadan-compounds/",
     "captured_at": "2027-01-01",
     "verification_status": "pending_direct_archive",
-    "sources_count": 2
+    "sources_count": 1
   },
   {
     "evidence_code": "EV-008",
@@ -111,7 +111,7 @@
     "dossier_label_en": "The Global South Debt Trap: Why Austerity Recipes Mirror Each Other from Cairo to Nairobi & Buenos Aires",
     "sign_code": "RED",
     "evidence_type": "document_and_data",
-    "claim_ar": "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.7 مليار إنسان (تقرير الأونكتاد 2026) (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
+    "claim_ar": "تقرير الأونكتاد (UNCTAD) يكشف أن نحو 3.7 مليار إنسان (صعودًا من 3.3 مليار منتصف 2024) يعيشون في دول تنفق على فوائد الديون أكثر مما تنفقه على الصحة أو التعليم — تحقيق مقارن عابر للحدود حول الهندسة المالية العالمية.",
     "primary_source": "تقرير الأونكتاد «عالم الديون» (UNCTAD World of Debt 2026 — 3.7 مليار إنسان)",
     "source_url": "https://unctad.org/publication/world-of-debt",
     "dossier_url": "https://ishara.media/stories/global-south-debt/",
@@ -243,7 +243,7 @@
     "evidence_code": "EV-017",
     "dossier_slug": "water-privatization-thames-paris",
     "dossier_label_ar": "خصخصة المياه في إنجلترا مقابل استعادتها في باريس: لماذا وصلت «تايمز ووتر» إلى 19.8 مليار إسترليني ديون (سبتمبر 2026)؟",
-    "dossier_label_en": "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £14B+ in Debt",
+    "dossier_label_en": "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £19.8B in Net Debt",
     "sign_code": "DEADEND",
     "evidence_type": "document_and_data",
     "claim_ar": "بدأت «تايمز ووتر» عام 1989 بلا ديون، ثم غرقت في أكثر من 19.8 مليار إسترليني ديون (سبتمبر 2026) وتسريبات صرف صحي — بينما استعادت باريس مياهها للقطاع العام عام 2010 ووفرت للمواطنين.",

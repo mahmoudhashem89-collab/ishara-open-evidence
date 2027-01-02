@@ -24,8 +24,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_hospital.jpg",
     creditAr: "مصدر الصورة: Direct Media · أرشيف مستشفى عام · CC0 (Openverse)",
     creditEn: "Photo: Direct Media · Public Hospital Archive · CC0 (Openverse)",
-    quoteAr: "«المرض لا يجب أن يكون قرارًا ماليًا يبيع فيه البيت مدخراته على باب الاستقبال.»",
-    quoteEn: "“Illness should never be a financial sentence forcing families to liquidate savings at the hospital door.”",
+    quoteAr: "المرض لا يجب أن يكون قرارًا ماليًا يبيع فيه البيت مدخراته على باب الاستقبال.",
+    quoteEn: "Illness should never be a financial sentence forcing families to liquidate savings at the hospital door.",
     bodyAr: [
       "في كثير من البيوت، لا يبدأ الخوف من المرض بالتشخيص الطبي بقدر ما يبدأ بسؤال واحد ثقيل: «الكشف والتحاليل والأشعة هيتكلفوا كام؟». خلف هذا السؤال اليومي تكمن واحدة من أخطر الفجوات الهيكلية في الخدمات العامة.",
       "وفق قواعد بيانات منظمة الصحة العالمية والبنك الدولي للإنفاق الصحي، ظلّ الإنفاق المباشر من جيوب المواطنين (Out-of-Pocket) في مصر يدور تاريخيًا حول 50% إلى 60% من إجمالي الإنفاق الصحي — وهي نسبة مرتفعة عالميًا تدفع أسرًا كاملة إلى تأجيل العلاج أو الاستدانة عند أول أزمة صحية طارئة.",
@@ -65,8 +65,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_finance_towers.jpg",
     creditAr: "مصدر الصورة: Miradortigre · أبراج المال والأعمال · CC BY-NC (Openverse)",
     creditEn: "Photo: Miradortigre · Financial District Towers · CC BY-NC (Openverse)",
-    quoteAr: "«يقولون إن الخزينة فارغة ولا مال للتعليم والصحة — بينما تختفي نصف تريليون دولار كل عام خلف شركات وهمية.»",
-    quoteEn: "“They claim public coffers are empty for schools and hospitals—while nearly half a trillion dollars vanishes offshore every year.”",
+    quoteAr: "يقولون إن الخزينة فارغة ولا مال للتعليم والصحة — بينما تختفي نصف تريليون دولار كل عام خلف شركات وهمية.",
+    quoteEn: "They claim public coffers are empty for schools and hospitals—while nearly half a trillion dollars vanishes offshore every year.",
     bodyAr: [
       "كلما طالب عمال أو معلمون أو أطباء بزيادة ميزانيات التعليم والصحة، يأتي الرد الرسمي الجاهز في كل عاصمة: «الموازنة لا تسمح». لكن تقرير «حالة العدالة الضريبية 2024» الصادر عن شبكة العدالة الضريبية (Tax Justice Network) يفتح الباب المغلق وراء هذا العجز.",
       "وفق التقرير، تخسر دول العالم 492 مليار دولار كل عام بسبب التهرب والتجنب الضريبي العابر للحدود: منها 347.6 مليار دولار بسبب ترحيل أرباح الشركات متعددة الجنسيات إلى ملاذات ضريبية، و144.8 مليار دولار بسبب إخفاء ثروات فائقي الثراء في حسابات خارجية (Offshore).",
@@ -105,8 +105,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_classroom.jpg",
     creditAr: "مصدر الصورة: World Bank Photo Collection · فصل دراسي · CC BY-NC-ND",
     creditEn: "Photo: World Bank Photo Collection · Classroom · CC BY-NC-ND",
-    quoteAr: "«لا يمكن محاربة الدروس الخصوصية بالحملات الأمنية وحدها بينما يقف المعلم أمام فصل من 70 طالبًا براتب لا يكفي منتصف الشهر.»",
-    quoteEn: "“You cannot police away private tutoring while a teacher faces 70 students on a salary that runs out mid-month.”",
+    quoteAr: "لا يمكن محاربة الدروس الخصوصية بالحملات الأمنية وحدها بينما يقف المعلم أمام فصل من 70 طالبًا براتب لا يكفي منتصف الشهر.",
+    quoteEn: "You cannot police away private tutoring while a teacher faces 70 students on a salary that runs out mid-month.",
     bodyAr: [
       "مع بداية كل عام دراسي، يتحول التعليم في ملايين البيوت المصرية من خدمة عامة دستورية مجانية إلى بند إنفاق شهري ينافس الإيجار والغذاء. السناتر والمذكرات والمجموعات أصبحت «التحويلة» الإجبارية التي يمر بها الطالب من المرحلة الإعدادية حتى الثانوية العامة.",
       "وتشير بيانات مسح الدخل والإنفاق والاستهلاك (CAPMAS) ودراسات التعليم بالبنك الدولي إلى أن الدروس الخصوصية تستحوذ على الحصة الأكبر من إنفاق الأسر المصرية على التعليم، مما يعيد إنتاج الفجوة الطبقية مبكرًا: من يملك تكلفة المدرس والسنتر يحصل على فرص أعلى لدخول كليات القمة.",
@@ -146,8 +146,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_mobile_pay.jpg",
     creditAr: "مصدر الصورة: downloadsource.fr · دفع رقمي بالموبايل · CC BY (Openverse)",
     creditEn: "Photo: downloadsource.fr · Mobile Payment · CC BY (Openverse)",
-    quoteAr: "«حين يتوقف الأجر عن اللحاق بالأسعار، لا يرفع السوق الأجر.. بل يعرض عليك تقسيط فاتورة الطعام.»",
-    quoteEn: "“When wages stop keeping up with prices, the market doesn't raise wages—it offers to put your groceries on installments.”",
+    quoteAr: "حين يتوقف الأجر عن اللحاق بالأسعار، لا يرفع السوق الأجر.. بل يعرض عليك تقسيط فاتورة الطعام.",
+    quoteEn: "When wages stop keeping up with prices, the market doesn't raise wages—it offers to put your groceries on installments.",
     bodyAr: [
       "في إعلانات الشوارع وعلى شاشات الهواتف، تتكرر الرسالة نفسها بابتسامة عريضة: «قسّط كل حاجة بضغطة زر.. بدون مقدم». لم يعد التقسيط مقتصرًا على الأجهزة الكهربائية؛ بل امتد في مدن عديدة إلى الملابس والأدوية وحتى سلة السوبرماركت.",
       "وتحذر تقارير البنك الدولي (Global Findex) وهيئات حماية المستهلك في أوروبا وأفريقيا من ظاهرة «تراكم القروض الرقمية الصغيرة»: فسهولة الموافقة الفورية على التطبيق تخفي وراءها مصاريف إدارية وغرامات تأخير مركّبة تدفع أصحاب الدخول المحدودة إلى دوامة اقتراض من تطبيق لسداد تطبيق آخر.",
@@ -186,8 +186,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_nile_delta.jpg",
     creditAr: "مصدر الصورة: Planet Labs · وادي النيل والدلتا من الفضاء · CC BY-SA 4.0",
     creditEn: "Photo: Planet Labs · Nile River Valley & Delta · CC BY-SA 4.0",
-    quoteAr: "«أزمة المناخ ليست درجات حرارة على خريطة — إنها محصول يضيع في الدلتا وعامل بناء يقف تحت شمس 45 درجة بلا حماية.»",
-    quoteEn: "“Climate change isn't just red shading on a map—it is saltwater in Delta soil and a day laborer standing under 45°C heat without protection.”",
+    quoteAr: "أزمة المناخ ليست درجات حرارة على خريطة — إنها محصول يضيع في الدلتا وعامل بناء يقف تحت شمس 45 درجة بلا حماية.",
+    quoteEn: "Climate change isn't just red shading on a map—it is saltwater in Delta soil and a day laborer standing under 45°C heat without protection.",
     bodyAr: [
       "لم يعد الحديث عن «تغير المناخ» رفاهية مؤتمرات دولية؛ في صيف القاهرة والصعيد، وفي أراضي شمال الدلتا، تحوّل المناخ إلى قضية معيشة يومية تمس سعر الخضار، وفاتورة الكهرباء، وصحة ملايين العمال في الشارع.",
       "وفق تقرير المناخ والتنمية لمصر الصادر عن مجموعة البنك الدولي (Egypt CCDR)، يواجه ما بين 70% و80% من سكان الحضر في مصر مخاطر بيئية ومناخية متصاعدة، بينما تعتمد البلاد بنسبة 97% من مواردها المائية العذبة على نهر النيل وحده.",
@@ -227,8 +227,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_tech_workers.jpg",
     creditAr: "مصدر الصورة: National Archives (NARA) · أرشيف عمل البيانات · ملكية عامة",
     creditEn: "Photo: National Archives (NARA) · Data Processing Labor · Public Domain",
-    quoteAr: "«ما يُسوّق كأتمتة سحرية في الشمال يقوم على ساعات عمل بشرية منهكة ومنخفضة الأجر في الجنوب.»",
-    quoteEn: "“What is marketed as seamless automation in the North relies on exhausting, underpaid human labor in the South.”",
+    quoteAr: "ما يُسوّق كأتمتة سحرية في الشمال يقوم على ساعات عمل بشرية منهكة ومنخفضة الأجر في الجنوب.",
+    quoteEn: "What is marketed as seamless automation in the North relies on exhausting, underpaid human labor in the South.",
     bodyAr: [
       "كل نموذج ذكاء اصطناعي لامع يُبهر العالم يمر أولًا عبر آلاف الساعات من العمل البشري غير المرئي: تصنيف الصور، تنقية المحتوى العنيف، وتدريب الخوارزميات على اللغة — وهي وظائف تتمركز بشكل متزايد في شركات التعهيد (Outsourcing) في كينيا ومصر والفلبين والهند.",
       "وقد وثّقت تقارير منظمة العمل الدولية (ILO) ومشروع Fairwork ومبادرات نقابية في نيروبي أن كثيرًا من هؤلاء العمال يعملون عبر عقود من الباطن بأجور متدنية للغاية مقارنة بمليارات الشركات التكنولوجية، مع غياب الدعم النفسي الكافي لمراقبي المحتوى وتهديد دائم بإنهاء العقود فجأة.",
@@ -268,8 +268,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_highway_flyover.jpg",
     creditAr: "مصدر الصورة: Wikimedia Commons · تكدس طرق سريعة وكباري · CC BY 2.0",
     creditEn: "Photo: Wikimedia Commons · Highway Traffic Congestion · CC BY 2.0",
-    quoteAr: "«محاولة حل الزحام بتوسيع الشارع للسيارات الخاصة تشبه محاولة علاج السمنة بفكّ الحزام درجة إضافية.»",
-    quoteEn: "“Trying to cure traffic congestion by adding car lanes is like trying to cure obesity by loosening your belt.”",
+    quoteAr: "محاولة حل الزحام بتوسيع الشارع للسيارات الخاصة تشبه محاولة علاج السمنة بفكّ الحزام درجة إضافية.",
+    quoteEn: "Trying to cure traffic congestion by adding car lanes is like trying to cure obesity by loosening your belt.",
     bodyAr: [
       "في كثير من المدن الكبرى حول العالم، يتكرر المشهد نفسه: يُقتطع الرصيف وتُزال الأشجار وتُبنى كباري خرسانية ضخمة بوعد القضاء على الزحام، ثم بعد عامين فقط يعود التكدس المروري أشد مما كان.",
       "يسمي خبراء النقل الحضري ومعهد سياسات النقل والتنمية (ITDP) هذه الظاهرة «الطلب المستحث» (Induced Demand): حين تجعل القيادة بالسيارة الخاصة أسهل مؤقتًا وتُهمّش المشاة والنقل العام، يضطر مزيد من الناس لشراء سيارات أو الاعتماد عليها، فتمتلئ الحارات الجديدة سريعًا.",
@@ -299,9 +299,9 @@ window.ISHARA_EXTRA_STORIES = [
     domainAr: "أممي · المرافق العامة",
     domainEn: "Global Wire · Public Utilities",
     titleAr: "خصخصة المياه في إنجلترا مقابل استعادتها في باريس: لماذا وصلت «تايمز ووتر» إلى 19.8 مليار إسترليني ديون (سبتمبر 2026)؟",
-    titleEn: "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £14B+ in Debt",
+    titleEn: "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £19.8B in Net Debt",
     dekAr: "بدأت «تايمز ووتر» عام 1989 بلا ديون، ثم غرقت في أكثر من 19.8 مليار إسترليني ديون (سبتمبر 2026) وتسريبات صرف صحي — بينما استعادت باريس مياهها للقطاع العام عام 2010 ووفرت للمواطنين.",
-    dekEn: "Thames Water was privatized debt-free in 1989 and ended up buried in £14B+ of debt and sewage spills—while Paris remunicipalized water in 2010 under public Eau de Paris.",
+    dekEn: "Thames Water was privatized debt-free in 1989 and ended up buried in debt (£19.8B net at 30 September 2026) and sewage spills—while Paris remunicipalized water in 2010 under public Eau de Paris.",
     dateAr: "25 ديسمبر 2026",
     dateEn: "Dec 25, 2026",
     readAr: "5 دقائق قراءة",
@@ -309,8 +309,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_water_river.jpg",
     creditAr: "مصدر الصورة: neilalderney123 · نهر ومرفق مياه · CC BY-NC (Openverse)",
     creditEn: "Photo: neilalderney123 · River & Water Utility · CC BY-NC (Openverse)",
-    quoteAr: "«عندما يُدار شريان المياه بمنطق توزيع الأرباح على المساهمين، تتراكم الديون على المرفق وتتسرب الفاتورة إلى النهر والمواطن.»",
-    quoteEn: "“When water utilities are run to extract shareholder dividends, debt piles onto the utility while the public pays the bill.”",
+    quoteAr: "عندما يُدار شريان المياه بمنطق توزيع الأرباح على المساهمين، تتراكم الديون على المرفق وتتسرب الفاتورة إلى النهر والمواطن.",
+    quoteEn: "When water utilities are run to extract shareholder dividends, debt piles onto the utility while the public pays the bill.",
     bodyAr: [
       "لطالما رُوّج لخصخصة المرافق الأساسية (المياه والكهرباء والنقل) بوصفها الطريق السحري للكفاءة والإنقاذ المالي. لكن التجربة البريطانية في خصخصة المياه قدّمت للعالم أوضح مثال على «الطريق المغلق».",
       "عام 1989، خُصخصت شركة «تايمز ووتر» (Thames Water) — أكبر شركة مياه وصرف صحي في بريطانيا — وهي خالية تمامًا من الديون. وبعد عقود من الملكية الخاصة والهندسة المالية وتوزيع مليارات الجنيهات كأرباح للمساهمين، تجاوزت ديون الشركة 19.8 مليار جنيه إسترليني (حتى سبتمبر 2026) وسط فضائح تسريب مياه الصرف في الأنهار ومطالبات برفع الفواتير على السكان.",
@@ -319,7 +319,7 @@ window.ISHARA_EXTRA_STORIES = [
     ],
     bodyEn: [
       "Privatizing essential utilities—water, power, transit—has long been sold as a shortcut to efficiency. Yet England's water privatization offers the clearest global cautionary tale of a policy dead end.",
-      "In 1989, Thames Water—Britain's largest water utility—was privatized completely debt-free. Decades of leveraged private ownership and massive shareholder dividends left it buried under more than £14 billion in debt amid widespread sewage spills and demands for steeper customer bills.",
+      "In 1989, Thames Water—Britain's largest water utility—was privatized completely debt-free. Decades of leveraged private ownership and massive shareholder dividends left it with net debt of £19.8 billion at 30 September 2026 amid widespread sewage spills and demands for steeper customer bills.",
       "Across the Channel, Paris took the opposite road: in 2010, the city ended private contracts with Veolia and Suez and remunicipalized water under a single public utility, Eau de Paris.",
       "By cutting out shareholder extraction, Paris reinvested savings directly into infrastructure, ecological protection, and fairer bills—proving public utilities thrive under transparent democratic stewardship."
     ],
@@ -327,6 +327,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مقارنة موثقة بين التقارير المالية والرقابية لشركة Thames Water في المملكة المتحدة وتجربة استعادة المياه للقطاع العام في باريس (Eau de Paris 2010).",
     methodEn: "Comparative review of Thames Water financial/regulatory records in the UK against Paris's 2010 water remunicipalization (Eau de Paris).",
     sources: [
+      { ar: "Water Magazine — صافي ديون تايمز ووتر 19.809 مليار إسترليني في 30 سبتمبر 2026.", en: "Water Magazine — Thames Water net debt £19.809bn at 30 September 2026.", url: "https://www.watermagazine.co.uk/2026/12/04/thames-water-debt-rises-to-19-8bn-despite-record-half-year-investment/" },
       { ar: "مرفق مياه باريس العام (Eau de Paris) — تجربة الإدارة العامة للمياه منذ 2010.", en: "Eau de Paris — Public Municipal Water Management since 2010.", url: "https://www.eaudeparis.fr/" },
       { ar: "تغطيات الجارديان وبيانات المراقبة المالية حول أزمة ديون Thames Water.", en: "The Guardian — Reporting on Thames Water Debt & Privatization Crisis.", url: "https://www.theguardian.com/business/thames-water" }
     ]
@@ -350,8 +351,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_care_home.jpg",
     creditAr: "مصدر الصورة: US Army Africa Archive · رعاية أسرية · CC BY (Openverse)",
     creditEn: "Photo: US Army Africa Archive · Family Care Work · CC BY (Openverse)",
-    quoteAr: "«الاقتصاد الرسمي لا يتحرك ساعة واحدة بدون ملايين ساعات الطبخ والتربية والتمريض المجاني داخل البيوت.»",
-    quoteEn: "“The formal economy could not run for a single hour without millions of unpaid hours of cooking, childcare, and eldercare inside homes.”",
+    quoteAr: "الاقتصاد الرسمي لا يتحرك ساعة واحدة بدون ملايين ساعات الطبخ والتربية والتمريض المجاني داخل البيوت.",
+    quoteEn: "The formal economy could not run for a single hour without millions of unpaid hours of cooking, childcare, and eldercare inside homes.",
     bodyAr: [
       "حين تُحسب أرقام الناتج المحلي الإجمالي في نشرات الأخبار، يختفي منها تمامًا أكبر قطاع عمل على كوكب الأرض: العمل اليومي الذي تقوم به النساء داخل البيوت من طبخ وتنظيف ورعاية للأطفال وكبار السن والمرضى دون جنيه واحد ولا تأمين اجتماعي.",
       "وفق إحصاءات منظمة العمل الدولية (ILO)، تؤدي النساء والفتيات أكثر من ثلاثة أرباع (أكثر من 75%) إجمالي عمل الرعاية غير مدفوع الأجر عالميًا — بمتوسط 4 ساعات و25 دقيقة يوميًا مقابل ساعة و23 دقيقة فقط للرجال، وتتسع الفجوة أكثر في منطقة الشرق الأوسط وشمال أفريقيا.",
@@ -390,8 +391,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_work_clock.jpg",
     creditAr: "مصدر الصورة: Wikimedia Commons · برج الساعة في لندن · CC BY-SA 4.0",
     creditEn: "Photo: Wikimedia Commons · Elizabeth Tower Clock, London · CC BY-SA 4.0",
-    quoteAr: "«معركة الـ 8 ساعات عمل كانت تبدو حلمًا مستحيلًا قبل قرن — واليوم تثبت الأرقام أن تقليص أسبوع العمل ينقذ صحة الناس وإنتاجهم معًا.»",
-    quoteEn: "“The 8-hour workday looked impossible a century ago—today hard data proves a shorter workweek protects both human health and productivity.”",
+    quoteAr: "معركة الـ 8 ساعات عمل كانت تبدو حلمًا مستحيلًا قبل قرن — واليوم تثبت الأرقام أن تقليص أسبوع العمل ينقذ صحة الناس وإنتاجهم معًا.",
+    quoteEn: "The 8-hour workday looked impossible a century ago—today hard data proves a shorter workweek protects both human health and productivity.",
     bodyAr: [
       "حين يُطرح تقليص أسبوع العمل إلى 4 أيام دون خفض الأجر، يسارع البعض لوصفه بأنه «حلم غير واقعي». لكن النتائج الميدانية لأكبر تجربة منظّمة في المملكة المتحدة كسرت هذه الأسطورة بالأرقام.",
       "بإشراف مركز أبحاث «Autonomy» وباحثين من جامعة كامبريدج وبوسطن كوليدج، شاركت 61 شركة وقرابة 2,900 عامل في تجربة تطبيق نموذج (100-80-100): 100% من الراتب مقابل 80% من ساعات العمل مع الحفاظ على الإنتاجية.",
@@ -430,8 +431,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_europe_tram.jpg",
     creditAr: "مصدر الصورة: Wikimedia Commons · مدينة لوكسمبورغ والنقل العام · CC BY-SA",
     creditEn: "Photo: Wikimedia Commons · Luxembourg City Transit · CC BY-SA",
-    quoteAr: "«إلغاء التذكرة يخفف العبء عن العمال فورًا — لكن إقناع أصحاب السيارات يتطلب أيضًا شبكة سريعة ومنتظمة تصل لكل حي.»",
-    quoteEn: "“Abolishing fares delivers instant relief to working commuters—and pairing it with frequent, reliable lines transforms the whole city.”",
+    quoteAr: "إلغاء التذكرة يخفف العبء عن العمال فورًا — لكن إقناع أصحاب السيارات يتطلب أيضًا شبكة سريعة ومنتظمة تصل لكل حي.",
+    quoteEn: "Abolishing fares delivers instant relief to working commuters—and pairing it with frequent, reliable lines transforms the whole city.",
     bodyAr: [
       "في الأول من مارس 2020، اتخذت لوكسمبورغ خطوة غير مسبوقة عالميًا: إلغاء جميع تذاكر الأتوبيسات والترام والقطارات (الدرجة الثانية) لتصبح المواصلات العامة مجانية 100% للمقيمين والعمال العابرين للحدود والزوار، وتمويلها بالكامل من الموازنة العامة والضرائب.",
       "الهدف كان مزدوجًا: تخفيف كلفة المعيشة عن ذوي الدخول المحدودة، وتقليل التكدس المروري الخانق في بلد يسجل من أعلى معدلات ملكية السيارات في أوروبا.",
@@ -470,8 +471,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_cinema_hall.jpg",
     creditAr: "مصدر الصورة: Elijah Flores · قاعة سينما · CC0 (Wikimedia Commons)",
     creditEn: "Photo: Elijah Flores · Movie Theater Seats · CC0 (Wikimedia Commons)",
-    quoteAr: "«حين تُغلق سينما الحي وتنتقل الشاشة إلى مول على الطريق الدائري، لا يتغير المكان فقط.. بل يتغير من يُسمح له بالحلم.»",
-    quoteEn: "“When the neighborhood cinema closes and moves to a ring-road mall, more than the address changes—who gets to share the room changes too.”",
+    quoteAr: "حين تُغلق سينما الحي وتنتقل الشاشة إلى مول على الطريق الدائري، لا يتغير المكان فقط.. بل يتغير من يُسمح له بالحلم.",
+    quoteEn: "When the neighborhood cinema closes and moves to a ring-road mall, more than the address changes—who gets to share the room changes too.",
     bodyAr: [
       "في ذاكرة أجيال كاملة من المصريين، لم تكن السينما رفاهية موسمية، بل طقسًا أسبوعيًا في قلب الشارع: صالات وسط البلد ومحطة الرمل والمنصورة وطنطا، حيث يجلس العامل بجوار الطالب والأسرة في قاعة واحدة ضخمة.",
       "مع تحول صناعة العرض نحو مجمعات المولات المغلقة وتصاعد أسعار التذاكر وتعدد اشتراكات منصات البث المدفوعة، تقلصت مساحة السينما كفضاء عام مشترك، وتحولت تجربة مشاهدة فيلم جديد إلى قرار ميزانية صعب لأسرة من 4 أفراد.",
@@ -486,7 +487,7 @@ window.ISHARA_EXTRA_STORIES = [
     ],
     evidenceId: "EV-021",
     methodAr: "توثيق تحولات خريطة دور العرض السينمائي في القاهرة والإسكندرية ومراجعة التحول من صالات وسط البلد الشعبية إلى دور العرض التجارية.",
-    methodEn: "Documentation of cinema exhibition shifts across Cairo and Alexandria comparing independent venues and mall multiplex pricing.",
+    methodEn: "Documentation of cinema exhibition shifts across Cairo and Alexandria.",
     sources: [
       { ar: "أرشيف سينما «زاوية» المستقلة بوسط القاهرة وبرامج العروض الثقافية.", en: "Zawya Cinema — Independent Cinema & Cultural Programming in Downtown Cairo.", url: "https://www.zawyacinema.com/" }
     ]
@@ -510,8 +511,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_street_music.jpg",
     creditAr: "مصدر الصورة: Metropolitan Museum of Art · آلة عود عربية · CC0",
     creditEn: "Photo: Metropolitan Museum of Art · Arabic Oud · CC0",
-    quoteAr: "«الصراع حول الذوق العام غالبًا ما يكون صراعًا طبقيًا مقنّعًا حول: من يحق له أن يروي حكاية المدينة بصوته؟»",
-    quoteEn: "“Battles over 'good taste' are almost always disguised class battles over who is allowed to narrate the city in their own voice.”",
+    quoteAr: "الصراع حول الذوق العام غالبًا ما يكون صراعًا طبقيًا مقنّعًا حول: من يحق له أن يروي حكاية المدينة بصوته؟",
+    quoteEn: "Battles over 'good taste' are almost always disguised class battles over who is allowed to narrate the city in their own voice.",
     bodyAr: [
       "قبل أن يتهم أحد أغاني «المهرجانات» في القاهرة بإفساد الذوق العام، قيلت الجملة نفسها حرفيًا ضد موسيقى «الراي» في وهران بالجزائر في الثمانينيات، وضد «الريغي» في كينغستون بجامايكا، و«الهيب هوب» في برونكس بنيويورك، بل وضد أغاني سيد درويش والشيخ إمام في زمانهما.",
       "ما يجمع كل هذه الفنون الشارعية ليس تشابه الإيقاع فقط، بل شروط ولادتها: شباب من الأحياء الشعبية لا يملكون استوديوهات كبرى ولا شركات إنتاج، فصنعوا صوتهم بكمبيوتر بسيط وميكروفون وسماعة فرح شعبي، وحكوا بلغتهم اليومية عن الغلاء والغربة والصداقة والشارع.",
@@ -550,8 +551,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_factory_workers.jpg",
     creditAr: "مصدر الصورة: Wikimedia Commons · مجموعة تعاونيات موندراغون (الباسك) · CC BY-SA",
     creditEn: "Photo: Wikimedia Commons · Mondragon Cooperative (Basque Country) · CC BY-SA",
-    quoteAr: "«حين يملك العمال مكان عملهم، تصبح الأولوية لحماية الوظائف والحي لا لتسريح الناس لرفع سعر السهم.»",
-    quoteEn: "“When workers own their workplace, the priority shifts from layoffs for stock prices to protecting jobs and communities.”",
+    quoteAr: "حين يملك العمال مكان عملهم، تصبح الأولوية لحماية الوظائف والحي لا لتسريح الناس لرفع سعر السهم.",
+    quoteEn: "When workers own their workplace, the priority shifts from layoffs for stock prices to protecting jobs and communities.",
     bodyAr: [
       "أكبر أسطورة اقتصادية تُلقّن للناس هي أنه «لا يوجد بديل» عن نموذج الشركة التي يملكها مستثمر بعيد ويسرّح عمالها عند أول أزمة. لكن «إشارة خضراء» تضيء تجارب حقيقية صمدت لعقود.",
       "في إقليم الباسك بإسبانيا، تأسست مجموعة «موندراغون» (Mondragon Corporation) عام 1956 لتصبح أكبر اتحاد عالمي للتعاونيات المملوكة لعمالها في قطاعات الصناعة والتجزئة والتمويل والمعرفة. القاعدة الأساسية فيها ديمقراطية واضحة: «صوت واحد لكل عامل»، مع سقف صارم يقلص الفجوة بين أجر المدير وأقل عامل، وإعادة توزيع الأرباح وتدوير العمال بين التعاونيات بدل التسريح في الأزمات.",
@@ -590,8 +591,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_inequality_city.jpg",
     creditAr: "مصدر الصورة: chensiyuan · حي روسينيا والتفاوت الحضري · Wikimedia Commons (CC BY-SA 4.0)",
     creditEn: "Photo: chensiyuan · Rocinha Urban Inequality · Wikimedia Commons (CC BY-SA 4.0)",
-    quoteAr: "«نحن لا نعيش أزمة ندرة في الموارد — بل أزمة توزيع غير مسبوقة تضخّ الثروة لأعلى وتترك فاتورة التضخم لأسفل.»",
-    quoteEn: "“We are not living through an age of scarcity—we are living through an unprecedented upward concentration of wealth.”",
+    quoteAr: "نحن لا نعيش أزمة ندرة في الموارد — بل أزمة توزيع غير مسبوقة تضخّ الثروة لأعلى وتترك فاتورة التضخم لأسفل.",
+    quoteEn: "We are not living through an age of scarcity—we are living through an unprecedented upward concentration of wealth.",
     bodyAr: [
       "كل شتاء يجتمع قادة الاقتصاد العالمي في منتجع «دافوس» بسويسرا للحديث عن «التعافي» و«الابتكار». لكن تقرير منظمة أوكسفام السنوي (Inequality Inc. 2024) وضع أمام الكاميرات الرقم الذي يختصر العقد الحالي.",
       "وفق التقرير، منذ عام 2020 تضاعفت ثروات أغنى خمسة رجال في العالم بأكثر من الضعف، بينما ازداد قرابة 5 مليارات إنسان — أكثر من نصف سكان الكوكب — فقرًا خلال الفترة نفسها نتيجة موجات التضخم وتآكل الأجور الحقيقية.",
@@ -630,8 +631,8 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_tech_workers.jpg",
     creditAr: "تصوير وثائقي: ويكيميديا كومنز · بيئة العمل الرقمي والتخطيط · CC BY-SA 4.0",
     creditEn: "Documentary Photo: Wikimedia Commons · Digital Work & Planning · CC BY-SA 4.0",
-    quoteAr: "«وقت التفكير والتخطيط ليس استراحة قبل الشغل.. هو الشغل نفسه، وعدم الدفع مقابله هو سرقة هادئة لعمر الناس.»",
-    quoteEn: "“Thinking and planning are not warm-up before work—they are the work itself.”",
+    quoteAr: "وقت التفكير والتخطيط ليس استراحة قبل الشغل.. هو الشغل نفسه، وعدم الدفع مقابله هو سرقة هادئة لعمر الناس.",
+    quoteEn: "Thinking and planning are not warm-up before work—they are the work itself.",
     bodyAr: [
       "قبل أن يكتب المصمم سطرًا أو يفتح المبرمج محرر الكود أو يضغط الصحفي على زر التسجيل أو يبدأ الحرفي في التركيب، هناك ساعات كاملة — وأحيانًا أيام — من البحث والتفكير والتخطيط وتجربة البدائل والرد على رسائل العملاء وتعديل التصورات. ومع ذلك، حين تصل لحظة الفاتورة أو الأجر، يختزل السوق كل هذا الجهد الذهني والبدني في «ساعات التنفيذ النهائية» فقط.",
       "وفق تقارير منظمة العمل الدولية (ILO — Working Time and Work-Life Balance Around the World) ودراسات اقتصاد المنصات الرقمية، يقضي العاملون المستقلون وعمال المهام الحرة ما بين 20% و33% من أسبوع عملهم في مهام ضرورية غير مدفوعة الأجر: إعداد العروض، البحث المسبق، الاجتماعات التمهيدية، والتخطيط الفني قبل بدء التنفيذ الفعلي.",
@@ -645,7 +646,7 @@ window.ISHARA_EXTRA_STORIES = [
       "Recognizing discovery, scoping, and planning as billable, legally protected labor—backed by Right-to-Disconnect laws and transparent project milestones—is essential to stop silent wage theft."
     ],
     evidenceId: "EV-025",
-    methodAr: "تحليل تقارير منظمة العمل الدولية (ILO) حول ساعات العمل والعمل الحر غير المدفوع، وأبحاث Eurofound حول الحق في الانفصال عن العمل، مع مقابلات ميدانية مع عاملين مستقلين في القاهرة.",
+    methodAr: "تحليل تقارير منظمة العمل الدولية (ILO) حول ساعات العمل والعمل الحر غير المدفوع، وأبحاث Eurofound حول الحق في الانفصال عن العمل.",
     methodEn: "Analysis of ILO working-time and platform-labor reports alongside Eurofound Right-to-Disconnect research.",
     sources: [
       { ar: "منظمة العمل الدولية (ILO) — تقرير ساعات العمل والتوازن بين العمل والحياة حول العالم.", en: "ILO — Working Time and Work-Life Balance Around the World.", url: "https://www.ilo.org/publications/working-time-and-work-life-balance-around-world" },
@@ -663,7 +664,7 @@ window.ISHARA_EXTRA_STORIES = [
     titleAr: "رفاهية التفكير في احتمالية الفشل: كيف تحاصرك الضغوط النفسية والاقتصادية والاجتماعية؟",
     titleEn: "The Luxury of Failing: How Economic Insecurity Turns Everyday Risk Into Chronic Anxiety",
     dekAr: "لماذا يحتفي الأثرياء بشعار «افشل سريعًا وتعلّم»، بينما يملك أغلب الناس هامش خطأ يساوي صفرًا في غياب شبكة الأمان الاجتماعي وتآكل المدخرات؟",
-    dekEn: "Why wealthy founders celebrate 'failing fast' while working families face zero margin for error when 70% of income goes to survival with no social safety net.",
+    dekEn: "Why wealthy founders celebrate 'failing fast' while working families face zero margin for error when about 70% of household spending goes to food, housing and health with no social safety net.",
     dateAr: "31 ديسمبر 2026",
     dateEn: "Dec 31, 2026",
     readAr: "10 دقائق قراءة",
@@ -671,11 +672,11 @@ window.ISHARA_EXTRA_STORIES = [
     image: "assets/photos/doc_inequality_city.jpg",
     creditAr: "تصوير وثائقي: ويكيميديا كومنز · ضغوط المدينة والتفاوت الاجتماعي · CC BY-SA 4.0",
     creditEn: "Documentary Photo: Wikimedia Commons · Urban Pressure & Inequality · CC BY-SA 4.0",
-    quoteAr: "«الفشل ليس تجربة ملهمة حين لا يكون تحتك شبكة أمان؛ القدرة على التجربة والخطأ والنهوض من جديد هي امتياز طبقي قبل أن تكون شجاعة فردية.»",
-    quoteEn: "“Failure is only romantic when you have a safety net beneath you; the freedom to fail and try again is a class privilege.”",
+    quoteAr: "الفشل ليس تجربة ملهمة حين لا يكون تحتك شبكة أمان؛ القدرة على التجربة والخطأ والنهوض من جديد هي امتياز طبقي قبل أن تكون شجاعة فردية.",
+    quoteEn: "Failure is only romantic when you have a safety net beneath you; the freedom to fail and try again is a class privilege.",
     bodyAr: [
       "تمتلئ منصات ريادة الأعمال والتنمية البشرية بنصائح متكررة: «غامر، اترك وظيفتك، افشل سريعًا وتعلّم من أخطائك». لكن هذا الخطاب يتجاهل الحقيقة الطبقية الأبسط في الشارع المصري والعالمي: القدرة على تحمّل تكلفة خطأ واحد — دون أن تفقد بيتك أو تعجز عن سداد إيجار الشهر أو علاج أسرتك — هي رفاهية لا يملكها أغلب الناس.",
-      "وفق مسح الدخل والإنفاق الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، تلتهم ثلاثة بنود أساسية فقط (الغذاء والسكن والرعاية الصحية) قرابة 69.7% من إنفاق الأسرة المصرية بالمتوسط، وتقفز لدى الشرائح الأقل دخلًا إلى أكثر من 72%. في هذه المعادلة الخانقة، يصبح هامش الادخار قريبًا من الصفر، وتتحول أي عثرة — مرض طارئ، تسريح من العمل، أو تعثر مشروع صغير — إلى أزمة وجودية فورية.",
+      "وفق مسح الدخل والإنفاق الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، تلتهم ثلاثة بنود أساسية فقط (الغذاء والسكن والرعاية الصحية) قرابة 69.7% من إنفاق الأسرة المصرية بالمتوسط، ويأخذ الغذاء والسكن وحدهما نحو 72% من إنفاق أقل 10% من الأفراد. في هذه المعادلة الخانقة، يصبح هامش الادخار قريبًا من الصفر، وتتحول أي عثرة — مرض طارئ، تسريح من العمل، أو تعثر مشروع صغير — إلى أزمة وجودية فورية.",
       "لا تقف الكلفة عند حدود الجيب وحده؛ فقد أكد التقرير العالمي للصحة النفسية الصادر عن منظمة الصحة العالمية (WHO World Mental Health Report 2022) أن الفقر، والديون، وعدم استقرار الدخل، وغياب الحماية الاجتماعية تُعد من أقوى المحدّدات الهيكلية للاكتئاب واضطرابات القلق المزمن. كما يوثّق تقرير الحماية الاجتماعية العالمي لمنظمة العمل الدولية (ILO World Social Protection Report 2024–2026) أن مليارات العاملين حول العالم ما زالوا خارج أي تغطية حقيقية ضد البطالة أو الصدمات الاقتصادية.",
       "في «إشارة حمراء»، نعيد تسمية الأشياء بأسمائها الحقيقية: الخوف الذي يشعر به ملايين الشباب والأسر ليس «ضعفًا في الطموح» ولا «كسلًا نفسيًا» كما تزعم خطابات اللوم الفردي، بل هو استجابة عقلانية لواقع بلا شبكة أمان. وبناء حماية اجتماعية شاملة وتأمين بطالة حقيقي وتعليم وصحة عامّين هو وحده ما يمنح كل مواطن — لا الأثرياء وحدهم — حق المحاولة دون رعب السقوط."
     ],
