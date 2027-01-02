@@ -20,7 +20,7 @@ const state = {
   activeScope: "all",
   showAllGrid: false,
   searchQuery: "",
-  activeNumTab: "women",
+  activeNumTab: "hustle",
   followed: JSON.parse(localStorage.getItem("ishara_followed") || "[]"),
   fontScale: 1.08,
   activeStoryId: null,
@@ -577,50 +577,48 @@ const BASE_STORIES = [
 
 /* ---------- Verified Primary Data Tabs (CAPMAS 2023/24 · Maspero NMA · World Bank Cairo Study) ---------- */
 const NUMBERS_DATA = {
-  women: {
-    kpi: "76%",
+  hustle: {
+    kpi: "64 / 100",
     verifiedDate: "2027-01-02",
-    titleAr: "من ساعات الرعاية والعمل المنزلي غير مدفوع الأجر عالميًا تتحملها النساء",
-    titleEn: "Of all unpaid care and domestic work hours globally are performed by women",
-    noteAr: "وفق تقرير منظمة العمل الدولية، تؤدي النساء والفتيات أكثر من ثلاثة أرباع ساعات الرعاية اليومية في البيوت بلا أجر أو تأمين اجتماعي — وهو عمل لا يُحتسب في الناتج المحلي لكنه يُبقي المجتمع والاقتصاد واقفين.",
-    noteEn: "According to the ILO, women and girls perform over three-quarters of total unpaid care hours globally—work invisible in GDP yet indispensable to daily life.",
-    sourceAr: "المصدر: منظمة العمل الدولية (ILO — Care Work and Care Jobs for the Future of Decent Work)",
-    sourceEn: "Source: International Labour Organization (ILO — Care Work and Care Jobs)",
-    sourceUrl: "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work",
+    titleAr: "عامل حول العالم يحتاجون إعادة تدريب — بينما تنقل الشركات كلفة التعلم إلى أعصاب الفرد",
+    titleEn: "Workers worldwide need retraining—while employers quietly shift learning costs onto individuals",
+    noteAr: "وفق تقرير مستقبل الوظائف للمنتدى الاقتصادي العالمي، يواجه ثلثا العاملين سباق مهارات مفتوحًا دون تدريب كافٍ من المؤسسات، فيما يصل التوتر اليومي في مصر إلى 57% (جالوب 2026).",
+    noteEn: "According to the World Economic Forum Future of Jobs report, nearly two-thirds of workers face nonstop upskilling demands without adequate employer training.",
+    sourceAr: "المصدر: المنتدى الاقتصادي العالمي (WEF — Future of Jobs Report)",
+    sourceEn: "Source: World Economic Forum (Future of Jobs Report)",
+    sourceUrl: "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
     bars: [
-      { labelAr: "حصة النساء من ساعات الرعاية غير المدفوعة", labelEn: "Women's share of unpaid care hours", val: "76%", pct: 76, cls: "red" },
-      { labelAr: "حصة الرجال من ساعات الرعاية غير المدفوعة", labelEn: "Men's share of unpaid care hours", val: "24%", pct: 24, cls: "ink" }
+      { labelAr: "نسبة العاملين المحتاجين لإعادة تدريب", labelEn: "Workers needing reskilling", val: "64%", pct: 64, cls: "red" },
+      { labelAr: "التوتر اليومي بين العاملين في مصر (جالوب)", labelEn: "Daily stress in Egypt (Gallup)", val: "57%", pct: 57, cls: "ink" }
     ]
   },
-  health: {
-    kpi: "57.2%",
+  context: {
+    kpi: "59% – 75%",
     verifiedDate: "2027-01-02",
-    titleAr: "من إجمالي الإنفاق الصحي في مصر تدفعه الأسر مباشرة من جيبها",
-    titleEn: "Of total health expenditure in Egypt is paid directly out-of-pocket by households",
-    noteAr: "تعني هذه النسبة المرتفعة أن أكثر من نصف فاتورة الكشف والدواء والعمليات يتحملها المواطن مباشرة وقت المرض بدلًا من تغطية تأمينية شاملة.",
-    noteEn: "Over half of medical visits, medicines, and procedures are paid directly by households at the point of illness rather than covered by public insurance.",
-    sourceAr: "المصدر: قاعدة بيانات الإنفاق الصحي العالمي — منظمة الصحة العالمية (WHO GHED 2023)",
-    sourceEn: "Source: WHO Global Health Expenditure Database (GHED 2023)",
-    sourceUrl: "https://apps.who.int/nha/database",
+    titleAr: "من الروابط على منصات التواصل يُعاد نشرها دون فتحها أو قراءة سياقها أصلًا",
+    titleEn: "Of shared links on social platforms are reposted without ever being clicked or read",
+    noteAr: "تثبت دراسات محكّمة في جامعة كولومبيا/Inria وNature Human Behaviour أن سرعة المنصات تكافئ المعلومة المقصوصة والعنوان المثير على حساب السياق الكامل.",
+    noteEn: "Peer-reviewed studies by Columbia/Inria and Penn State (Nature Human Behaviour) show platform speed rewards cropped headlines over full context.",
+    sourceAr: "المصدر: Nature Human Behaviour (2024) + Columbia University / Inria",
+    sourceEn: "Source: Nature Human Behaviour (2024) + Columbia University / Inria",
+    sourceUrl: "https://www.nature.com/articles/s41562-024-02067-4",
     bars: [
-      { labelAr: "الإنفاق الصحي من جيب الأسر (مصر 2023)", labelEn: "Out-of-pocket health spending (Egypt 2023)", val: "57.2%", pct: 57.2, cls: "red" },
-      { labelAr: "التمويل العام والتأميني", labelEn: "Public & insured coverage", val: "42.8%", pct: 42.8, cls: "ink" }
+      { labelAr: "روابط أُعيد نشرها دون فتح (Nature Human Behaviour)", labelEn: "Links shared without clicking (Nature)", val: "75%", pct: 75, cls: "red" },
+      { labelAr: "روابط أُعيد نشرها دون فتح (Columbia/Inria)", labelEn: "Links shared without clicking (Columbia)", val: "59%", pct: 59, cls: "ink" }
     ]
   },
-  food: {
-    kpi: "49.8%",
+  vienna: {
+    kpi: "60%+",
     verifiedDate: "2027-01-02",
-    titleAr: "من إنفاق أقل 10% من المصريين إنفاقًا يذهب للغذاء وحده",
-    titleEn: "Of spending by Egypt's lowest-spending 10% goes to food alone",
-    noteAr: "يبلغ المتوسط الوطني للغذاء والشراب 40.2%، ويرتفع الإنفاق على الغذاء والسكن معًا إلى نحو 72% لدى أقل 10% من الأفراد إنفاقًا، بينما يهبط نصيب الغذاء إلى 31.6% لدى الشريحة الأعلى إنفاقًا.",
-    noteEn: "National food spending averages 40.2%; combined food & housing consume ~72% for the lowest-spending 10%, while food alone drops to 31.6% for the highest-spending bracket.",
-    sourceAr: "المصدر: مسح الدخل والإنفاق والاستهلاك 2023/2024 — الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)",
-    sourceEn: "Source: HIECS 2023/2024 — Central Agency for Public Mobilization and Statistics (CAPMAS)",
-    sourceUrl: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
+    titleAr: "من سكان فيينا يعيشون في إسكان اجتماعي أو تعاوني مدعوم محمي من جنون المضاربات",
+    titleEn: "Of Vienna residents live in municipal or subsidized cooperative housing shielded from speculation",
+    noteAr: "إشارة خضراء: تثبت تجربة بلدية فيينا (Wiener Wohnen) أن السكن الكريم ليس حلمًا مثاليًا بل سياسة عامة ممكنة حين تتملك المدينة الأرض وتبني للناس لا للمستثمرين.",
+    noteEn: "Green Signal: Vienna’s municipal housing model proves affordable, dignified urban housing works when cities build for residents rather than speculators.",
+    sourceAr: "المصدر: بلدية فيينا (Wiener Wohnen — Social Housing in Vienna)",
+    sourceEn: "Source: City of Vienna (Wiener Wohnen — Social Housing)",
+    sourceUrl: "https://www.wienerwohnen.at/wiener-gemeindebau/municipal-housing-in-vienna.html",
     bars: [
-      { labelAr: "حصة الغذاء لدى الشريحة الأقل إنفاقًا (أدنى 10%)", labelEn: "Food share, lowest-spending 10%", val: "49.8%", pct: 49.8, cls: "red" },
-      { labelAr: "المتوسط الوطني للغذاء والشراب", labelEn: "National average food share", val: "40.2%", pct: 40.2, cls: "ink" },
-      { labelAr: "حصة الغذاء لدى الشريحة الأعلى إنفاقًا", labelEn: "Food share for highest-spending bracket", val: "31.6%", pct: 31.6, cls: "ink" }
+      { labelAr: "سكان فيينا في الإسكان الاجتماعي والتعاوني", labelEn: "Vienna residents in social/co-op housing", val: "60%+", pct: 62, cls: "ink" }
     ]
   },
   broadcast: {
@@ -977,24 +975,24 @@ function renderV27Mosaic(stories) {
   if (!stories || !stories.length) {
     wrap.innerHTML = `<div style="grid-column:1/-1;padding:3rem;text-align:center;color:#B5B1A6;">
       <p>${t("لا توجد إشارات مطابقة لهذا البحث أو التصفية.", "No matching signals for this filter.")}</p>
-      <button type="button" class="v27-btn-signal" id="v27EmptyReset">${t("عرض كل الإشارات الـ 26", "Show All 26 Signals")}</button>
+      <button type="button" class="v27-btn-signal" id="v27EmptyReset">${t("عرض كل الإشارات الـ 30", "Show All 30 Signals")}</button>
     </div>`;
     const rb = $("v27EmptyReset");
     if (rb) rb.addEventListener("click", resetFilters);
     return;
   }
 
-  // V43: Diversify the top 7 homepage mosaic tiles across ALL worlds of life (sports, cinema, women, mental health, media, street music, global alternatives)
+  // V47: Lead with the 3 new flagship dossiers (Hero is hustle-for-knowledge) + Sports, Cinema, Women & Green Signal Vienna!
   const isFiltered = state.activeSignal !== "all" || state.activeScope !== "all" || Boolean(($("globalSearch")?.value || "").trim());
   let orderedStories = stories;
   if (!isFiltered) {
     const curatedTop7 = [
+      "why-true-facts-lie",
+      "who-owns-the-word",
+      "who-decided-your-history",
       "stadium-tickets",
       "downtown-cinemas-streaming",
       "unpaid-care-work-women",
-      "luxury-of-failure",
-      "national-tv",
-      "street-music-mahraganat-rai",
       "housing-barcelona-vienna"
     ];
     const byId = new Map(stories.map((s) => [s.id, s]));
@@ -1060,7 +1058,7 @@ function renderV27Mosaic(stories) {
 function renderV27Mural() {
   const stage = $("v27MuralStage");
   if (!stage) return;
-  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
+  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.hustle;
   const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
   const srcLinkHtml = d.sourceUrl
     ? `<a class="v27-mural-link" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(t(d.sourceAr, d.sourceEn))} ↗</a>`
@@ -1188,7 +1186,7 @@ function renderNumbersStage() {
   renderV30CinemaReels();
   const stage = $("numbersStage");
   if (!stage) return;
-  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.food;
+  const d = NUMBERS_DATA[state.activeNumTab] || NUMBERS_DATA.hustle;
   const kpiText = d.kpiAr ? t(d.kpiAr, d.kpiEn) : d.kpi;
   const srcLinkHtml = d.sourceUrl
     ? `<a class="verified-src-link" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(t(d.sourceAr, d.sourceEn))} ↗</a>`

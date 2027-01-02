@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إشارة | ISHARA — الشارع لنا</title>
-  <meta name="description" content="إشارة.. الشارع لنا. تجربة صحفية استقصائية حية من قلب الشارع: خريطة تقاطع الـ 12 إشارة، 26 تحقيقًا موثّقًا بالمصدر، قاعة ريلز، وخاصية صدى الشارع العالمية." />
+  <meta name="description" content="إشارة.. الشارع لنا. تجربة صحفية استقصائية وتحليلية حية من قلب الشارع: 30 إشارة موثّقة بالمصادر الأولية، خريطة الـ 12 إشارة، وصدى الشارع العالمي." />
   <link rel="canonical" href="https://ishara.media/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:site_name" content="إشارة | ISHARA" />
   <meta property="og:title" content="إشارة | ISHARA — الشارع لنا" />
-  <meta property="og:description" content="بنوقف عند التفاصيل اللي بتعدّي، ونحكي حكاية الناس والمدينة بالصورة والرقم والوثيقة." />
+  <meta property="og:description" content="نظام قراءة وإيقاظ شعبي مستقل: نفكّك ما وراء الواقع في العمل والإعلام واللغة والتاريخ والمدينة والثقافة." />
   <meta property="og:url" content="https://ishara.media/" />
-  <meta property="og:image" content="https://ishara.media/assets/photos/hero_shrinkflation_cairo.jpg" />
+  <meta property="og:image" content="https://ishara.media/assets/photos/doc_hustle_screens.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/ishara-sign-emblem-light.svg" />
   <script type="application/ld+json">
@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=49" />
 </head>
 <body class="v27-asphalt-body">
   <div class="v27-grain" aria-hidden="true"></div>
@@ -70,11 +70,11 @@
       </a>
 
       <nav class="v27-verbs" aria-label="تنقل الشارع">
-        <a href="#street-pillars" class="v27-verb" data-ar="قِف" data-en="Stop">
+        <a href="#street-mosaic" class="v27-verb" data-ar="قِف" data-en="Stop">
           <i class="vdot r"></i><span data-ar="قِف" data-en="Stop">قِف</span>
         </a>
-        <a href="#media-hub" class="v27-verb" data-ar="شوف" data-en="Watch">
-          <i class="vdot a"></i><span data-ar="شوف" data-en="Watch">شوف</span>
+        <a href="#numbers-feature" class="v27-verb" data-ar="رادار" data-en="Radar">
+          <i class="vdot a"></i><span data-ar="رادار" data-en="Radar">رادار</span>
         </a>
         <a href="#send-signal" class="v27-verb" data-ar="منطقة عمل" data-en="Work Zone">
           <i class="vdot g"></i><span data-ar="منطقة عمل" data-en="Work Zone">منطقة عمل</span>
@@ -97,8 +97,8 @@
 
     <!-- V39 Mobile Navigation Drawer (shows Stop/Watch/Act, Lite Mode, Support & Contact on phones!) -->
     <div id="mobileDrawer" class="v39-mob-drawer hidden" role="navigation" aria-label="قائمة الموبايل">
-      <a href="#street-pillars" class="v39-md-link"><i class="vdot r"></i> قِف</a>
-      <a href="#media-hub" class="v39-md-link"><i class="vdot a"></i> شوف</a>
+      <a href="#street-mosaic" class="v39-md-link"><i class="vdot r"></i> قِف · أحدث الإشارات</a>
+      <a href="#numbers-feature" class="v39-md-link"><i class="vdot a"></i> رادار · مفارقات الشارع</a>
       <a href="#send-signal" class="v39-md-link"><i class="vdot g"></i> منطقة عمل</a>
       <a href="/about/" class="v39-md-link">عن إشارة</a>
       <a href="/contact/" class="v39-md-link">تواصل معنا</a>
@@ -112,26 +112,26 @@
     <!-- Search Drawer -->
     <div id="searchBar" class="search-drawer hidden">
       <div class="v27-wrap search-drawer-inner">
-        <input id="globalSearch" type="search" data-ph-ar="ابحث في الـ 26 ملفًا (الغلاء، ماسبيرو، التوصيل، الكورة، الديون، فيينا، المرأة، الطفولة)..." data-ph-en="Search all 26 dossiers..." placeholder="ابحث في الـ 26 ملفًا (الغلاء، ماسبيرو، التوصيل، الكورة، الديون، فيينا، المرأة، الطفولة)..." />
+        <input id="globalSearch" type="search" data-ph-ar="ابحث في الـ 30 إشارة (المعرفة، السياق، اللغة، التاريخ، ماسبيرو، الكورة، فيينا، الغلاء)..." data-ph-en="Search all 30 signals..." placeholder="ابحث في الـ 30 إشارة (المعرفة، السياق، اللغة، التاريخ، ماسبيرو، الكورة، فيينا، الغلاء)..." />
         <button id="clearSearch" class="v27-ghost-btn" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. FULL-BLEED NIGHT STREET HERO -->
-    <section class="v27-hero" data-open-story="shrinkflation">
-      <img class="v27-hero-bg" src="assets/photos/hero_shrinkflation_cairo.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
+    <!-- 1. FULL-BLEED NIGHT STREET HERO (V47 Flagship: Hustle for Knowledge) -->
+    <section class="v27-hero" data-open-story="hustle-for-knowledge">
+      <img class="v27-hero-bg" src="assets/photos/doc_hustle_screens.jpg" alt="الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟" />
       <div class="v27-hero-scrim" aria-hidden="true"></div>
       <div class="v27-wrap v27-hero-content">
         <div class="v27-hero-lamp-row">
           <span class="v27-live-lamp" aria-hidden="true"></span>
-          <span class="v27-hero-tag" data-ar="إشارة حمراء · ملف الغلاف" data-en="RED LIGHT · COVER DOSSIER">إشارة حمراء · ملف الغلاف</span>
+          <span class="v27-hero-tag" data-ar="إشارة حمراء · ملف الغلاف" data-en="RED LIGHT · COVER SIGNAL">إشارة حمراء · ملف الغلاف</span>
         </div>
-        <h1 class="v27-hero-title" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Become the System Itself?">لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟</h1>
+        <h1 class="v27-hero-title" data-ar="الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟" data-en="The Hustle for Knowledge: How &quot;Know Everything&quot; Became a One-Person Sweatshop">الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟</h1>
         <div class="v27-hero-actions">
-          <a href="/stories/shrinkflation/" class="v27-btn-signal" data-ar="افتح الإشارة" data-en="Open Signal">افتح الإشارة</a>
-          <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="shrinkflation" data-ar="تابع" data-en="Follow">تابع</button>
+          <a href="/stories/hustle-for-knowledge/" class="v27-btn-signal" data-ar="افتح الإشارة" data-en="Open Signal">افتح الإشارة</a>
+          <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="hustle-for-knowledge" data-ar="تابع" data-en="Follow">تابع</button>
         </div>
       </div>
     </section>
@@ -147,81 +147,10 @@
       </div>
     </div>
 
-    <!-- 2. 5 VERTICAL FULL-HEIGHT STREET GATEFOLD PILLARS (560px — Zero Boxes, Pure Visual Punch!) -->
-    <section id="street-pillars" class="v27-pillars-section">
-      <div class="v27-pillars">
-        <button type="button" class="v27-strip" data-sig-jump="red" style="--accent:#D62828">
-          <img src="assets/photos/doc_debt_protest.jpg" alt="" loading="lazy" />
-          <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-body">
-            <i class="v27-strip-bar"></i>
-            <strong data-ar="إشارة حمراء" data-en="Red Light">إشارة حمراء</strong>
-            <em data-ar="إشارات عاجلة" data-en="Urgent Signals">إشارات عاجلة</em>
-          </span>
-        </button>
-
-        <button type="button" class="v27-strip" data-sig-jump="amber" style="--accent:#E9C46A">
-          <img src="assets/photos/hero_maspero_cairo.jpg" alt="" loading="lazy" />
-          <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-body">
-            <i class="v27-strip-bar"></i>
-            <strong data-ar="رادار" data-en="Radar">رادار</strong>
-            <em data-ar="تفكيك الأرقام" data-en="Data Check">تفكيك الأرقام</em>
-          </span>
-        </button>
-
-        <button type="button" class="v27-strip" data-sig-jump="cross" style="--accent:#F2F0EA">
-          <img src="assets/photos/cairo_football.jpg" alt="" loading="lazy" />
-          <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-body">
-            <i class="v27-strip-bar"></i>
-            <strong data-ar="تقاطع طرق" data-en="Crossroads">تقاطع طرق</strong>
-            <em data-ar="الشارع والثقافة" data-en="Street Culture">الشارع والثقافة</em>
-          </span>
-        </button>
-
-        <button type="button" class="v27-strip" data-sig-jump="green" style="--accent:#2ECC71">
-          <img src="assets/photos/cairo_market.jpg" alt="" loading="lazy" />
-          <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-body">
-            <i class="v27-strip-bar"></i>
-            <strong data-ar="إشارة خضراء" data-en="Green Light">إشارة خضراء</strong>
-            <em data-ar="بدائل نجحت" data-en="What Works">بدائل نجحت</em>
-          </span>
-        </button>
-
-        <button type="button" class="v27-strip" data-sig-jump="curve" style="--accent:#60A5FA">
-          <img src="assets/photos/doc_vienna_housing.jpg" alt="" loading="lazy" />
-          <span class="v27-strip-scrim"></span>
-          <span class="v27-strip-body">
-            <i class="v27-strip-bar"></i>
-            <strong data-ar="مرآة العالم" data-en="Global Wire">مرآة العالم</strong>
-            <em data-ar="أممي وعابر للحدود" data-en="Cross-Border">أممي وعابر للحدود</em>
-          </span>
-        </button>
-      </div>
-    </section>
-
     <!-- Crosswalk Divider -->
     <div class="v28-zebra-divider" aria-hidden="true"></div>
 
-    <!-- 3. RADAR: Verified Numbers Across ALL Worlds of Life -->
-    <section id="numbers-feature" class="v27-mural-section">
-      <div class="v27-wrap">
-        <div class="v27-mural-head">
-          <span class="v27-stencil-kicker" data-ar="رادار" data-en="RADAR">رادار</span>
-          <div class="v27-mural-tabs" role="tablist">
-            <button type="button" class="v27-mtab active" data-num="women" data-ar="المرأة والبيت" data-en="Women &amp; Care">المرأة والبيت</button>
-            <button type="button" class="v27-mtab" data-num="health" data-ar="العلاج والحياة" data-en="Health &amp; Life">العلاج والحياة</button>
-            <button type="button" class="v27-mtab" data-num="commute" data-ar="المدينة والوقت" data-en="City &amp; Time">المدينة والوقت</button>
-            <button type="button" class="v27-mtab" data-num="food" data-ar="المعيشة" data-en="Living Cost">المعيشة</button>
-          </div>
-        </div>
-        <div id="v27MuralStage" class="v27-mural-stage"></div>
-      </div>
-    </section>
-
-    <!-- 4. LATEST SIGNALS (Zero duplicate filters — Pillars & Signal Map already handle categories!) -->
+    <!-- 2. LATEST SIGNALS IMMEDIATELY AFTER COVER (Zero duplicate 5-pillar strip!) -->
     <section id="street-mosaic" class="v27-mosaic-section">
       <div class="v27-wrap">
         <div class="v27-mosaic-head">
@@ -233,17 +162,22 @@
       </div>
     </section>
 
-    <!-- 5. PITCH-BLACK CINEMA SCREENING ROOM (ALL 26 Vertical Reels!) -->
-    <section id="media-hub" class="v27-cinema-section">
+    <!-- Crosswalk Divider -->
+    <div class="v28-zebra-divider" aria-hidden="true"></div>
+
+    <!-- 3. RADAR: Street Paradoxes Across Work, Context, Green Hope & Public Media (Zero NGO Misery Dashboard!) -->
+    <section id="numbers-feature" class="v27-mural-section">
       <div class="v27-wrap">
-        <div class="v27-cinema-head">
-          <span class="v27-stencil-kicker red" data-ar="رصيف · الشارع بيشوف" data-en="SIDEWALK · THE STREET WATCHES">رصيف · الشارع بيشوف</span>
-          <h2 class="v27-sec-h2" data-ar="الشارع بيشوف" data-en="The Street Watches">الشارع بيشوف</h2>
+        <div class="v27-mural-head">
+          <span class="v27-stencil-kicker" data-ar="رادار · مفارقات الشارع" data-en="RADAR · STREET PARADOXES">رادار · مفارقات الشارع</span>
+          <div class="v27-mural-tabs" role="tablist">
+            <button type="button" class="v27-mtab active" data-num="hustle" data-ar="العمل والمعرفة" data-en="Work &amp; Hustle">العمل والمعرفة</button>
+            <button type="button" class="v27-mtab" data-num="context" data-ar="السياق والتضليل" data-en="Cropped Context">السياق والتضليل</button>
+            <button type="button" class="v27-mtab" data-num="vienna" data-ar="بديل نجح" data-en="What Worked">بديل نجح</button>
+            <button type="button" class="v27-mtab" data-num="broadcast" data-ar="الإعلام العام" data-en="Public Media">الإعلام العام</button>
+          </div>
         </div>
-        <div id="v30CinemaGrid" class="v27-cinema-grid"></div>
-        <div style="margin-top:2rem;text-align:center;">
-          <button id="toggleAllReelsBtn" type="button" class="v27-btn-outline" data-ar="اعرض كل مقاطع الرصيف ↓" data-en="Show All Sidewalk Clips ↓">اعرض كل مقاطع الرصيف ↓</button>
-        </div>
+        <div id="v27MuralStage" class="v27-mural-stage"></div>
       </div>
     </section>
 
@@ -414,8 +348,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="stories-extra.js"></script>
-  <script src="app.js?v=48"></script>
+  <script src="stories-extra.js?v=49"></script>
+  <script src="app.js?v=49"></script>
   <!-- Privacy-First Cloudflare Web Analytics (Zero Tracking Cookies) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c9e3f29f5324c2fbcabbad1284326a1"}'></script>
 </body>

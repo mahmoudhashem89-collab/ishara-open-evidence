@@ -136,6 +136,66 @@
   },
   {
     "evidence_code": "EV-010",
+    "dossier_slug": "hustle-for-knowledge",
+    "dossier_label_ar": "الهرولة نحو المعرفة: كيف صار «اعرف كل شيء» استعبادًا جديدًا بأجر شخص واحد؟",
+    "dossier_label_en": "The Hustle for Knowledge: How \"Know Everything\" Became a One-Person Sweatshop",
+    "sign_code": "RED",
+    "evidence_type": "document_and_data",
+    "claim_ar": "لماذا يُطلب منك اليوم أن تتعلم كل شيء، وتلحق بكل ترند، وتتقن مهام فريق كامل، بينما يبقى أجرك أجر فرد واحد؟ ومن يقبض ثمن هذا الركض؟",
+    "primary_source": "المنتدى الاقتصادي العالمي — تقرير مستقبل الوظائف 2027 (ديسمبر 2026)",
+    "source_url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032",
+    "dossier_url": "https://ishara.media/stories/hustle-for-knowledge/",
+    "captured_at": "2027-01-01",
+    "verification_status": "pending_direct_archive",
+    "sources_count": 24
+  },
+  {
+    "evidence_code": "EV-011",
+    "dossier_slug": "why-true-facts-lie",
+    "dossier_label_ar": "لماذا تكذب المعلومة الصحيحة؟.. عن السياق الذي يسقط من الكادر",
+    "dossier_label_en": "Why True Facts Lie: On the Context That Gets Cropped Out of the Frame",
+    "sign_code": "AMBER",
+    "evidence_type": "document_and_data",
+    "claim_ar": "كيف تتحوّل المعلومة الصحيحة، حين تُنتزع من سياقها، إلى أداة تضليل أخطر من الكذب الصريح؟ ومن يملك حق القصّ في الخبر والرقم والتاريخ والأرشيف؟",
+    "primary_source": "مقطع شيرلي شيرود وما حُذف منه، يوليو 2010 — فاكت تشيك (مركز أننبرغ للسياسات العامة)",
+    "source_url": "https://www.factcheck.org/2010/07/shirley-sherrods-contextual-nightmare/",
+    "dossier_url": "https://ishara.media/stories/why-true-facts-lie/",
+    "captured_at": "2027-01-01",
+    "verification_status": "pending_direct_archive",
+    "sources_count": 28
+  },
+  {
+    "evidence_code": "EV-012",
+    "dossier_slug": "who-owns-the-word",
+    "dossier_label_ar": "من يهيمن على الكلمة يملك السردية: كيف تُختار المفردات التي نفهم بها العالم؟",
+    "dossier_label_en": "Who Owns the Word Owns the Story: How Vocabulary Shapes What We See",
+    "sign_code": "CROSS",
+    "evidence_type": "document_and_data",
+    "claim_ar": "بين «تحريك السعر» و«غلاء المعيشة»، وبين «التجديد الحضري» و«الإخلاء»، وبين «الاشتباكات» و«الاحتلال».. كيف تتحوّل الكلمة الواحدة إلى قرار سياسي واقتصادي قبل أن يبدأ النقاش؟",
+    "primary_source": "كيف وصلنا لهذه الإشارة؟ قرأنا كل وثيقة في مصدرها الأول حيثما أمكن، وقارنّا المفردة الرسمية بالمفردة الصحفية في الحدث نفسه وفي اليوم نفسه قدر الإمكان، وتابعنا كل خيط حتى آخر تطور منشور عثرنا عليه حتى 2 يناير 2027. الاقتباسات المأخوذة من مصادر إنجليزية ترجمة غرفة التحرير وليست ترجمات رسمية. وحيث لم نجد تحديثًا أحدث قلنا ذلك صراحة في المتن.",
+    "source_url": "https://ishara.media/stories/who-owns-the-word/",
+    "dossier_url": "https://ishara.media/stories/who-owns-the-word/",
+    "captured_at": "2027-01-01",
+    "verification_status": "pending_direct_archive",
+    "sources_count": 44
+  },
+  {
+    "evidence_code": "EV-013",
+    "dossier_slug": "who-decided-your-history",
+    "dossier_label_ar": "مين قرّر إن تاريخك يبدأ من هنا؟",
+    "dossier_label_en": "Who Decided Where Your History Begins?",
+    "sign_code": "LEFT",
+    "evidence_type": "document_and_data",
+    "claim_ar": "من «الفرضية الحامية» الاستعمارية وأهرامات كوش في مروي وزيمبابوي العظمى، إلى الكتب المدرسية والتنميط العنصري ورفض التأشيرات.. كيف يُرسم خط البداية في التاريخ ليحدّد من يُحسب من أهله؟",
+    "primary_source": "حفريات جبل إيغود، معهد ماكس بلانك (هوبلان وزملاؤه، Nature، 2017)",
+    "source_url": "https://www.eva.mpg.de/homo-sapiens.html",
+    "dossier_url": "https://ishara.media/stories/who-decided-your-history/",
+    "captured_at": "2027-01-01",
+    "verification_status": "pending_direct_archive",
+    "sources_count": 31
+  },
+  {
+    "evidence_code": "EV-014",
     "dossier_slug": "oop-healthcare-egypt",
     "dossier_label_ar": "من جيبك مباشرة: لماذا يدفع المصريون أكثر من نصف فاتورة العلاج خارج التأمين؟",
     "dossier_label_en": "Straight Out of Pocket: Why Households Still Shoulder Over Half of Healthcare Costs",
@@ -150,7 +210,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-011",
+    "evidence_code": "EV-015",
     "dossier_slug": "global-tax-havens",
     "dossier_label_ar": "492 مليار دولار تتبخر سنويًا: كيف تسرق الملاذات الضريبية ميزانيات المستشفيات والمدارس؟",
     "dossier_label_en": "USD 492 Billion Vanishing Every Year: How Offshore Tax Havens Drain Public Schools & Hospitals",
@@ -165,7 +225,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-012",
+    "evidence_code": "EV-016",
     "dossier_slug": "shadow-tutoring-egypt",
     "dossier_label_ar": "اقتصاد السناتر: كيف تحوّل التعليم المجاني إلى «تحويلة» إجبارية تلتهم ميزانية البيوت؟",
     "dossier_label_en": "The Shadow Economy of Private Tutoring: How Free Public Schooling Became a Monthly Toll",
@@ -180,7 +240,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-013",
+    "evidence_code": "EV-017",
     "dossier_slug": "bnpl-microdebt-trap",
     "dossier_label_ar": "«اشتري الآن وادفع لاحقًا»: كيف تحوّلت تطبيقات التقسيط إلى بديل صامت لزيادة الأجور؟",
     "dossier_label_en": "“Buy Now, Pay Later”: How Installment Apps Quietly Replaced Fair Wages Worldwide",
@@ -195,7 +255,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-014",
+    "evidence_code": "EV-018",
     "dossier_slug": "nile-delta-climate-heat",
     "dossier_label_ar": "الدلتا وموجات الحر: لماذا يدفع الفلاح وعامل اليومية ثمن أزمة مناخ لم يصنعها؟",
     "dossier_label_en": "The Nile Delta & Scorching Heatwaves: Why Farmers & Outdoor Workers Pay for a Climate Crisis They Didn't Cause",
@@ -210,7 +270,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-015",
+    "evidence_code": "EV-019",
     "dossier_slug": "ai-ghost-workers-global-south",
     "dossier_label_ar": "العمال المخفيون وراء «الذكاء الاصطناعي»: من ينظّف الإنترنت في نيروبي والقاهرة ومانيلا بأجر زهيد؟",
     "dossier_label_en": "The Hidden Workers Behind AI: Who Cleans the Internet in Nairobi, Cairo & Manila for Poverty Wages?",
@@ -225,7 +285,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-016",
+    "evidence_code": "EV-020",
     "dossier_slug": "highway-flyovers-induced-demand",
     "dossier_label_ar": "لماذا لا تحل الكباري وتوسيع الطرق الزحام أبدًا؟ «الطلب المستحث» من القاهرة إلى لوس أنجلوس",
     "dossier_label_en": "Why Widening Roads & Building Flyovers Never Solves Traffic: Induced Demand from Cairo to Los Angeles",
@@ -240,7 +300,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-017",
+    "evidence_code": "EV-021",
     "dossier_slug": "water-privatization-thames-paris",
     "dossier_label_ar": "خصخصة المياه في إنجلترا مقابل استعادتها في باريس: لماذا وصلت «تايمز ووتر» إلى 19.8 مليار إسترليني ديون (سبتمبر 2026)؟",
     "dossier_label_en": "Privatized Water in England vs. Public Water in Paris: How Thames Water Racked Up £19.8B in Net Debt",
@@ -255,7 +315,7 @@
     "sources_count": 3
   },
   {
-    "evidence_code": "EV-018",
+    "evidence_code": "EV-022",
     "dossier_slug": "unpaid-care-work-women",
     "dossier_label_ar": "الشغل اللي محدش بيدفع فيه جنيه: كيف تحمل النساء أكثر من 75% من عمل الرعاية اليومي بلا أجر؟",
     "dossier_label_en": "The Unpaid Shift Holding Up the Economy: Women Perform Over 75% of Global Care Work for Zero Pay",
@@ -270,7 +330,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-019",
+    "evidence_code": "EV-023",
     "dossier_slug": "four-day-workweek-uk",
     "dossier_label_ar": "4 أيام عمل بنفس الراتب: لماذا واصلت 92% من الشركات التجربة البريطانية بعد نجاحها؟",
     "dossier_label_en": "A 4-Day Workweek at Full Pay: Why 92% of Companies Kept It After the UK's Landmark Trial",
@@ -285,7 +345,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-020",
+    "evidence_code": "EV-024",
     "dossier_slug": "luxembourg-free-transit",
     "dossier_label_ar": "مواصلات عامة مجانية للجميع: ماذا حدث في لوكسمبورغ بعد إلغاء التذاكر تمامًا عام 2020؟",
     "dossier_label_en": "100% Free Public Transit: What Actually Happened After Luxembourg Abolished Fares in 2020?",
@@ -300,7 +360,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-021",
+    "evidence_code": "EV-025",
     "dossier_slug": "downtown-cinemas-streaming",
     "dossier_label_ar": "من سينما الترسو إلى اشتراكات المول: كيف فقد الشارع المصري صالاته الشعبية؟",
     "dossier_label_en": "From Neighborhood Cinemas to Mall Multiplexes: How the Street Lost Its Public Movie Houses",
@@ -315,7 +375,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-022",
+    "evidence_code": "EV-026",
     "dossier_slug": "street-music-mahraganat-rai",
     "dossier_label_ar": "من المهرجانات في القاهرة إلى الراي في وهران والريغي في جامايكا: لماذا تخاف النخب حين يمسك الشارع بالميكروفون؟",
     "dossier_label_en": "From Mahraganat in Cairo to Raï in Oran & Reggae in Kingston: Why Elites Panic When the Street Grabs the Mic",
@@ -330,7 +390,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-023",
+    "evidence_code": "EV-027",
     "dossier_slug": "mondragon-worker-coops",
     "dossier_label_ar": "مصانع يملكها عمالها: كيف أثبتت «موندراغون» في إسبانيا و«المصانع المستعادة» في الأرجنتين أن البديل يعمل؟",
     "dossier_label_en": "Factories Owned by Their Workers: How Spain's Mondragon & Argentina's Recovered Factories Proved Another Model Works",
@@ -345,7 +405,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-024",
+    "evidence_code": "EV-028",
     "dossier_slug": "oxfam-5-billion-poorer",
     "dossier_label_ar": "تضاعفت ثروة أغنى 5 رجال بينما ازداد قرابة 5 مليارات إنسان فقرًا: قراءة في أرقام أوكسفام",
     "dossier_label_en": "5 Richest Men Doubled Their Wealth While Nearly 5 Billion People Got Poorer: Unpacking Oxfam's Data",
@@ -360,7 +420,7 @@
     "sources_count": 1
   },
   {
-    "evidence_code": "EV-025",
+    "evidence_code": "EV-029",
     "dossier_slug": "unpaid-planning-labor",
     "dossier_label_ar": "فترة التفكير في إنجاز العمل والتخطيط لتنفيذه.. كمجهود من دون مقابل",
     "dossier_label_en": "Thinking & Planning Work Before Execution: The Hidden Unpaid Labor Economy",
@@ -375,7 +435,7 @@
     "sources_count": 2
   },
   {
-    "evidence_code": "EV-026",
+    "evidence_code": "EV-030",
     "dossier_slug": "luxury-of-failure",
     "dossier_label_ar": "رفاهية التفكير في احتمالية الفشل: كيف تحاصرك الضغوط النفسية والاقتصادية والاجتماعية؟",
     "dossier_label_en": "The Luxury of Failing: How Economic Insecurity Turns Everyday Risk Into Chronic Anxiety",
