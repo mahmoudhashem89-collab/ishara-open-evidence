@@ -2302,3 +2302,22 @@ html[data-theme="obsidian"] .v43-covenant strong {
   color: #B5B1A6;
   margin-top: 0.25rem;
 }
+
+
+/* V45: File attachment input + single featured Remotion reel spotlight */
+.v27-tip-form input[type="file"] {
+  padding: 0.65rem;
+  border: 1px dashed rgba(233, 196, 106, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F4F1E8;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+#v30CinemaGrid:has(> :only-child) {
+  display: flex;
+  justify-content: center;
+}
+#v30CinemaGrid:has(> :only-child) > * {
+  width: 100%;
+  max-width: 360px;
+}

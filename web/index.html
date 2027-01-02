@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Readex+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=46" />
+  <link rel="stylesheet" href="styles.css?v=47" />
 </head>
 <body class="v27-asphalt-body">
   <div class="v27-grain" aria-hidden="true"></div>
@@ -50,13 +50,6 @@
   <div class="v27-road-spine" aria-hidden="true">
     <div class="road-progress-fill" id="roadProgressFill"></div>
   </div>
-
-  <!-- Living Street-Corner Traffic Signal Beacon (scroll-reactive) -->
-  <aside class="v28-traffic-pole" id="streetTrafficPole" aria-hidden="true">
-    <span class="v28-pole-lamp r on" id="poleR"></span>
-    <span class="v28-pole-lamp a" id="poleA"></span>
-    <span class="v28-pole-lamp g" id="poleG"></span>
-  </aside>
 
   <!-- Low-Bandwidth Notice Bar -->
   <div class="low-bw-bar" id="lowBwBar">
@@ -131,7 +124,6 @@
       <img class="v27-hero-bg" src="assets/photos/hero_shrinkflation_cairo.jpg" alt="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" />
       <div class="v27-hero-scrim" aria-hidden="true"></div>
       <div class="v27-wrap v27-hero-content">
-        <div class="v28-street-plaque"><i></i><span data-ar="شارع واحد.. عوالم متعددة · الشارع، المرأة، الطفولة، الفن، الرياضة والبدائل" data-en="ONE STREET, MANY WORLDS · STREET, GENDER, CULTURE, SPORTS & ALTERNATIVES">شارع واحد.. عوالم متعددة · الشارع، المرأة، الطفولة، الفن، الرياضة والبدائل</span></div>
         <div class="v27-hero-lamp-row">
           <span class="v27-live-lamp" aria-hidden="true"></span>
           <span class="v27-hero-tag" data-ar="إشارة حمراء · ملف الغلاف" data-en="RED LIGHT · COVER DOSSIER">إشارة حمراء · ملف الغلاف</span>
@@ -139,7 +131,7 @@
         <h1 class="v27-hero-title" data-ar="لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟" data-en="When Did Rising Prices Become the System Itself?">لماذا لم يعد الغلاء موجة أسعار.. بل نظام حياة؟</h1>
         <div class="v27-hero-actions">
           <a href="/stories/shrinkflation/" class="v27-btn-signal" data-ar="افتح الإشارة" data-en="Open Signal">افتح الإشارة</a>
-          <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="shrinkflation" data-ar="تابع الإشارة" data-en="Follow Signal">تابع الإشارة</button>
+          <button type="button" class="v27-btn-outline" id="heroFollowBtn" data-follow-id="shrinkflation" data-ar="تابع" data-en="Follow">تابع</button>
         </div>
       </div>
     </section>
@@ -299,12 +291,16 @@
             </select>
           </label>
           <label>
-            <span data-ar="الحي أو المدينة (اختياري)" data-en="Neighborhood / City (Optional)">الحي أو المدينة (اختياري)</span>
+            <span data-ar="المنطقة (اختياري)" data-en="Area (Optional)">المنطقة (اختياري)</span>
             <input type="text" name="city_region" placeholder="مثال: القاهرة / الإسكندرية / طنطا / عمّان / نيروبي / برلين" />
           </label>
           <label>
-            <span data-ar="اكتب إشارتك أو فكرة الملف" data-en="Your Signal or Story Lead">اكتب إشارتك أو فكرة الملف</span>
+            <span data-ar="اكتب إشارتك" data-en="Write Your Signal">اكتب إشارتك</span>
             <textarea name="submission_text" rows="5" required placeholder="ما الظاهرة أو الحكاية أو السؤال الذي ترى أنه يستحق التفكيك في إشارة؟ (بدون ذكر بيانات تكشف هويتك)..."></textarea>
+          </label>
+          <label>
+            <span data-ar="إرفاق صورة أو مستند (اختياري · حتى 10 ميجا)" data-en="Attach Photo or Document (Optional · max 10MB)">إرفاق صورة أو مستند (اختياري · حتى 10 ميجا)</span>
+            <input type="file" id="tipAttachment" name="attachment" accept="image/jpeg,image/png,image/webp,application/pdf,audio/mpeg,audio/mp4,audio/wav" />
           </label>
           <label class="v27-check">
             <input type="checkbox" name="metadata_scrubbed" required />
@@ -317,9 +313,9 @@
     </section>
   </main>
 
-  <!-- Minimal Street Footer -->
+  <!-- Clean Street Footer (Zero repetition with top nav!) -->
   <footer class="v27-footer">
-    <div class="v27-wrap v27-footer-grid">
+    <div class="v27-wrap v27-footer-grid" style="grid-template-columns:1.4fr 1fr;">
       <div>
         <div class="v27-brand">
           <img class="v27-emblem" src="assets/ishara-sign-emblem-light.svg" alt="" />
@@ -327,24 +323,15 @@
           <span class="v27-wm-sep">/</span>
           <span class="v27-wm-en" dir="ltr">ISHARA</span>
         </div>
-        <p class="v27-footer-slogan" data-ar="الشارع لنا — بنوقف عند التفاصيل اللي بتعدّي." data-en="The Street Is Ours.">الشارع لنا — بنوقف عند التفاصيل اللي بتعدّي.</p>
+        <p class="v27-footer-slogan" data-ar="إشارة.. الشارع لنا" data-en="ISHARA — The Street Is Ours">إشارة.. الشارع لنا</p>
       </div>
       <div>
-        <h4 data-ar="الشفافية والمصادر" data-en="Transparency & Sources">الشفافية والمصادر</h4>
+        <h4 data-ar="الشفافية والتواصل" data-en="Transparency & Contact">الشفافية والتواصل</h4>
         <ul>
           <li><a href="/about/" data-ar="عن إشارة وميثاق العمل" data-en="About & Charter">عن إشارة وميثاق العمل</a></li>
           <li><a href="/contact/" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a></li>
           <li><a href="/privacy/" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a></li>
           <li><a href="/corrections/" data-ar="سجل التصحيحات وحق الرد" data-en="Corrections & Right of Reply">سجل التصحيحات وحق الرد</a></li>
-          <li><button type="button" class="footer-link-btn" id="openTransparencyDrawer" data-ar="استقلالنا التحريري" data-en="Editorial Independence">استقلالنا التحريري</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-ar="أدوات الشارع" data-en="Tools">أدوات الشارع</h4>
-        <ul>
-          <li><button type="button" class="footer-link-btn" id="openGuideFooterBtn" data-ar="خريطة الـ 12 إشارة التفاعلية" data-en="Interactive 12-Sign Map">خريطة الـ 12 إشارة التفاعلية</button></li>
-          <li><button type="button" class="footer-link-btn" id="openSupportFooterBtn" data-ar="ادعم إشارة · شفافية الميزانية" data-en="Support · Budget Transparency">ادعم إشارة · شفافية الميزانية</button></li>
-          <li><a href="/#send-signal" data-ar="ابعتلنا إشارة من شارعك" data-en="Send a Street Signal">ابعتلنا إشارة من شارعك</a></li>
         </ul>
       </div>
     </div>
@@ -433,7 +420,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="stories-extra.js"></script>
-  <script src="app.js?v=46"></script>
+  <script src="app.js?v=47"></script>
   <!-- Privacy-First Cloudflare Web Analytics (Zero Tracking Cookies) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c9e3f29f5324c2fbcabbad1284326a1"}'></script>
 </body>

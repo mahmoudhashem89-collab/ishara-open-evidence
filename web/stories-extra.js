@@ -123,7 +123,7 @@ window.ISHARA_EXTRA_STORIES = [
     methodAr: "مراجعة بيانات الإنفاق الأسري على التعليم في مسوح CAPMAS ودراسات التعليم العام في مصر الصادرة عن البنك الدولي واليونسكو.",
     methodEn: "Review of CAPMAS household education expenditure data alongside World Bank and UNESCO public education assessments.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.", en: "CAPMAS — Household Education Expenditure Data.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.", en: "CAPMAS — Household Education Expenditure Data.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
       { ar: "اليونسكو (UNESCO) — تقرير الرصد العالمي للتعليم حول التعليم الموازي والدروس الخصوصية.", en: "UNESCO — Global Education Monitoring Report on Shadow Education.", url: "https://www.unesco.org/gem-report/en" }
     ]
   },
@@ -692,7 +692,7 @@ window.ISHARA_EXTRA_STORIES = [
     sources: [
       { ar: "منظمة الصحة العالمية (WHO) — التقرير العالمي للصحة النفسية 2022 (العلاقة بين الفقر وعدم الأمان الاقتصادي والقلق).", en: "WHO — World Mental Health Report (2022).", url: "https://www.who.int/publications/i/item/9789240049338" },
       { ar: "منظمة العمل الدولية (ILO) — تقرير الحماية الاجتماعية العالمي 2024–2026.", en: "ILO — World Social Protection Report 2024–2026.", url: "https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2024-26" },
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بحث الدخل والإنفاق 2023/2024.", en: "CAPMAS — HIECS 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" }
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بحث الدخل والإنفاق 2023/2024.", en: "CAPMAS — HIECS 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" }
     ]
   }
 ];

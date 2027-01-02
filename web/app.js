@@ -220,7 +220,7 @@ const BASE_STORIES = [
     methodAr: "اعتمدنا في هذا التحقيق على تحليل بيانات مسح الدخل والإنفاق والاستهلاك الرسمي الصادر عن الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS 2023/2024)، ومقارنته بنشرات التضخم الشهرية للبنك المركزي المصري.",
     methodEn: "We analyzed Egypt's official CAPMAS Household Income, Expenditure and Consumption Survey (HIECS 2023/2024), and cross-checked it against Central Bank of Egypt inflation bulletins.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — نتائج بحث الدخل والإنفاق والاستهلاك 2023/2024.", en: "CAPMAS — Household Income, Expenditure and Consumption Survey (HIECS) 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
       { ar: "البنك المركزي المصري — النشرة الشهرية لتحليل التضخم الأساسي والعام (أغسطس 2025).", en: "Central Bank of Egypt — Monthly Inflation Analysis Note (August 2025).", url: "https://www.cbe.org.eg/en/economic-research/publications/inflation-rates" },
       { ar: "وزارة الاقتصاد الفرنسية (DGCCRF) — قرار إلزام المتاجر الكبرى بملصق تحذير الانكماش الخفي (يوليو 2024).", en: "French Ministry of Economy (DGCCRF) — Mandatory Supermarket Shrinkflation Warning Decree (July 2024).", url: "https://www.economie.gouv.fr/dgccrf" }
     ]
@@ -484,7 +484,7 @@ const BASE_STORIES = [
     methodAr: "قراءة نقدية لخطاب إعلانات العقارات الرمضانية.",
     methodEn: "A critical reading of the language of Ramadan real-estate advertising.",
     sources: [
-      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109" },
+      { ar: "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.", en: "CAPMAS — Household Income & Expenditure Survey 2023/2024.", url: "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109" },
     ]
   },
   {
@@ -1124,8 +1124,8 @@ function renderV30CinemaReels() {
   const grid = $("v30CinemaGrid");
   if (!grid) return;
   const all = getAllStories();
-  // V40: Show ONLY reels with genuine voiceovers matching their story (hide the 17 music-only placeholder reels!)
-  const voicedIds = ["national-tv", "commute-hours", "stadium-tickets", "ramadan-compounds", "unpaid-planning-labor"];
+  // V45: Show ONLY our Remotion-built bilingual motion reel (hide all old FFmpeg slideshow reels!)
+  const voicedIds = ["national-tv"];
   const ordered = voicedIds.map((id) => all.find((s) => s.id === id)).filter(Boolean);
   const visible = showAllReels ? ordered : ordered.slice(0, 6);
   grid.innerHTML = visible.map((st, i) => {
@@ -2874,6 +2874,31 @@ function init() {
     const fd = new FormData(e.target);
     fb.textContent = t("جاري حفظ إشارتك في صندوق غرفة التحرير...", "Submitting your signal to the newsroom inbox...");
     try {
+      let attachmentName = null;
+      let attachmentUrl = null;
+      const fileInput = $("tipAttachment");
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (file) {
+        if (file.size > 10 * 1024 * 1024) {
+          fb.textContent = t("حجم الملف أكبر من 10 ميجا. يرجى اختيار ملف أصغر.", "File exceeds 10MB limit.");
+          return;
+        }
+        fb.textContent = t("جاري رفع الملف المرفق بأمان...", "Uploading attachment securely...");
+        const safeExt = (file.name.split(".").pop() || "bin").replace(/[^a-z0-9]/gi, "").slice(0, 8);
+        const objPath = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
+        const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/citizen-uploads/${objPath}`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": file.type || "application/octet-stream"
+          },
+          body: file
+        });
+        if (!upRes.ok) throw new Error("Upload HTTP " + upRes.status);
+        attachmentName = file.name.slice(0, 120);
+        attachmentUrl = `citizen-uploads/${objPath}`;
+      }
       const res = await fetch(`${SUPABASE_URL}/rest/v1/citizen_submissions`, {
         method: "POST",
         headers: {
@@ -2886,7 +2911,9 @@ function init() {
           category: fd.get("category"),
           city_region: fd.get("city_region") || null,
           submission_text: fd.get("submission_text"),
-          metadata_scrubbed_confirmed: Boolean(fd.get("metadata_scrubbed"))
+          metadata_scrubbed_confirmed: Boolean(fd.get("metadata_scrubbed")),
+          attachment_name: attachmentName,
+          attachment_url: attachmentUrl
         })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);

@@ -12,7 +12,7 @@
     "dossier_url": "https://ishara.media/stories/shrinkflation/",
     "captured_at": "2027-01-01",
     "verification_status": "verified",
-    "sources_count": 4
+    "sources_count": 3
   },
   {
     "evidence_code": "EV-002",
@@ -98,7 +98,7 @@
     "evidence_type": "document_and_data",
     "claim_ar": "في 30 ثانية بين أذان المغرب والمسلسل، تتحول الشاشة إلى كتالوج أسوار وبحيرات صناعية ومصطلحات إنجليزية — قراءة ساخرة في انفصال الخيال الإعلاني عن بيوت الغالبية.",
     "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — مؤشرات الدخل والإنفاق 2023/2024.",
-    "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109",
+    "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/ramadan-compounds/",
     "captured_at": "2027-01-01",
     "verification_status": "pending_direct_archive",
@@ -173,7 +173,7 @@
     "evidence_type": "document_and_data",
     "claim_ar": "بين فصول مكتظة ومعلم بأجر ضعيف، تمدد سوق الدروس الخصوصية ليصبح نظام تعليم موازيًا يفرض فاتورة شهرية ثقيلة على ملايين الأسر — قراءة في جذور الأزمة وحلولها.",
     "primary_source": "الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS) — بيانات الإنفاق الأسري على التعليم.",
-    "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109Pages/Publications.aspx?page_id=5109",
+    "source_url": "https://www.capmas.gov.eg/Pages/Publications.aspx?page_id=5109",
     "dossier_url": "https://ishara.media/stories/shadow-tutoring-egypt/",
     "captured_at": "2027-01-01",
     "verification_status": "pending_direct_archive",
